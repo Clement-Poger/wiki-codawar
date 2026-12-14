@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Consultez la liste des apparitions de bugs et les informations de carte de Tower-Defense.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#191916">
+  <title>Informations par vagues — Codawar Wiki</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-brand" href="../index.html" aria-label="Codawar Wiki, accueil">
+      <span class="site-logo" aria-hidden="true">CW</span>
+      <h1>Codawar Wiki</h1>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="./">Tower-Defense</a>
+      <a href="../canvas/">Canvas</a>
+      <a href="../fonderie/">Fonderie</a>
+    </nav>
+  </header>
+
+  <main class="wiki-page wave-page">
+    <section class="wiki-page-intro" aria-labelledby="wave-page-title">
+      <h2 id="wave-page-title">Informations par vagues</h2>
+      <p>Retrouvez les apparitions des bugs et les informations de carte.</p>
+    </section>
+
+    <div class="wave-page-grid">
+      <section class="wiki-section wave-list-section" aria-labelledby="wave-list-title">
+        <header class="wiki-section-heading">
+          <h2 id="wave-list-title">Liste des bugs</h2>
+        </header>
+        <ol class="wave-list" data-wave-list aria-live="polite"></ol>
+        <p class="wiki-empty" data-wave-empty hidden>Aucune information de vague n’est disponible.</p>
+      </section>
+
+      <section class="wiki-section wave-map-section" aria-labelledby="wave-map-title">
+        <header class="wiki-section-heading">
+          <h2 id="wave-map-title">Carte</h2>
+        </header>
+        <div class="wave-map-placeholder" role="img" aria-label="Carte non disponible">
+          <span>Carte indisponible</span>
+          <p>Le fichier de la carte n’est pas encore présent dans les ressources du wiki.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <section>
+      <a class="brand footer-brand" href="../index.html"><span>Codawar <b>Wiki</b></span></a>
+      <p>Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie de CodaWar.</p>
+      <p>Projet par Nathan Pautrat & Clément Poger.</p>
+    </section>
+    <section aria-label="Liens utiles">
+      <h2>Navigation</h2>
+      <a href="../index.html">Accueil</a>
+      <a href="./">Tower-Defense</a>
+      <a href="../canvas/">Canvas</a>
+      <a href="../fonderie/">Fonderie</a>
+    </section>
+  </footer>
+
+  <script src="../js/shared/menu.js" defer></script>
+  <script type="module" src="../js/waves.js"></script>
+</body>
+</html>

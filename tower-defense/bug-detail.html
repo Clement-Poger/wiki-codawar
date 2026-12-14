@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="Statistiques et informations de la tour sélectionnée dans le Codawar Wiki.">
+  <meta name="description" content="Statistiques et informations du bug sélectionné dans le Codawar Wiki.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#191916">
-  <title>Fiche de tour — Codawar Wiki</title>
+  <title>Fiche de bug — Codawar Wiki</title>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
@@ -25,35 +25,37 @@
   <main>
     <p class="wiki-page-status" data-page-status role="status" aria-live="polite" hidden>
       <span data-page-message></span>
-      <a href="./">Retour à l’encyclopédie</a>
+      <a href="./bugs.html">Retour à l’encyclopédie</a>
     </p>
 
-    <article class="tower-page tower-detail-page" data-tower-page hidden>
-      <section class="tower-detail-hero" aria-labelledby="tower-name">
+    <article class="tower-page tower-detail-page bug-detail-page" data-bug-page hidden>
+      <section class="tower-detail-hero" aria-labelledby="bug-name">
         <div class="tower-detail-art">
-          <img data-tower-image alt="">
+          <img data-bug-image alt="">
+          <span class="bug-image-fallback" data-bug-image-fallback hidden>Illustration indisponible</span>
         </div>
         <div class="tower-detail-heading">
-          <p class="wiki-eyebrow">FICHE D’UNITÉ <span aria-hidden="true">//</span> <span data-tower-rarity></span></p>
-          <h2 id="tower-name" data-tower-name></h2>
-          <p>Statistiques répertoriées pour cette tour.</p>
+          <p class="wiki-eyebrow">FICHE D’ENNEMI</p>
+          <h2 id="bug-name" data-bug-name></h2>
+          <p>Statistiques répertoriées pour ce bug.</p>
         </div>
       </section>
 
       <div class="tower-accent-bar" aria-hidden="true"></div>
 
-      <section class="tower-stats-panel" aria-labelledby="stats-title">
+      <section class="tower-stats-panel" aria-labelledby="bug-stats-title">
         <header>
           <p class="wiki-eyebrow">DONNÉES DE COMBAT</p>
-          <h2 id="stats-title">Statistiques</h2>
+          <h2 id="bug-stats-title">Statistiques</h2>
         </header>
         <dl class="tower-stats">
-          <div><dt>Dégâts par seconde</dt><dd><span data-tower-dps></span><small>DPS</small></dd></div>
-          <div><dt>Vitesse d’attaque</dt><dd data-tower-attack-speed></dd></div>
-          <div><dt>Chance critique</dt><dd data-tower-crit></dd></div>
-          <div><dt>Portée</dt><dd data-tower-range></dd></div>
+          <div><dt>Santé (ratio)</dt><dd data-bug-health></dd></div>
+          <div><dt>Vitesse (ratio)</dt><dd data-bug-speed></dd></div>
+          <div><dt>Valeur</dt><dd data-bug-value></dd></div>
+          <div><dt>Apparition</dt><dd data-bug-arrival></dd></div>
+          <div><dt>Ressource obtenue</dt><dd data-bug-drop></dd></div>
         </dl>
-        <a class="wiki-text-link" href="./">← Retour à toutes les tours</a>
+        <a class="wiki-text-link" href="./bugs.html">← Retour à tous les bugs</a>
       </section>
     </article>
   </main>
@@ -74,6 +76,6 @@
   </footer>
 
   <script src="../js/shared/menu.js" defer></script>
-  <script type="module" src="../js/tower.js"></script>
+  <script type="module" src="../js/bugs.js"></script>
 </body>
 </html>

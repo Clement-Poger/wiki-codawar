@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="Consultez les tours et les ennemis de Tower-Defense dans le Codawar Wiki.">
+  <meta name="description" content="Explorez les encyclopédies et les informations par vagues de Tower-Defense dans le Codawar Wiki.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#191916">
   <title>Tower-Defense — Codawar Wiki</title>
@@ -22,37 +22,37 @@
     </nav>
   </header>
 
-  <main class="wiki-page">
-    <section class="wiki-page-intro" aria-labelledby="catalog-title">
-      <p class="wiki-eyebrow">CODAWAR // MODE DE JEU</p>
-      <h2 id="catalog-title">Tower-Defense</h2>
-      <p>Consultez les tours et leurs statistiques, puis découvrez les ennemis répertoriés dans le jeu.</p>
-      <label class="tower-search">
-        <span>Rechercher une tour par nom ou rareté</span>
-        <input type="search" placeholder="Ex. Oracle, Mythique" aria-label="Rechercher une tour par nom ou rareté" data-tower-search>
-      </label>
+  <main class="wiki-page tower-defense-lobby">
+    <section class="td-lobby-intro" aria-labelledby="lobby-title">
+      <div>
+        <h2 id="lobby-title">Tower Defense.</h2>
+        <p>Tout ce qu’il faut pour connaître vos unités, les bugs ou suivre les vagues.</p>
+      </div>
     </section>
 
-    <section class="wiki-section catalog-section" aria-labelledby="towers-title">
-      <header class="wiki-section-heading">
-        <div>
-          <p class="wiki-eyebrow">UNITÉS // DÉFENSE</p>
-          <h2 id="towers-title">Tours</h2>
-        </div>
-      </header>
-      <div class="tower-grid" data-tower-list aria-live="polite"></div>
-      <p class="wiki-empty" data-tower-empty hidden>Aucune tour ne correspond à cette recherche.</p>
-    </section>
-
-    <section class="wiki-section topic-section" aria-labelledby="bugs-title">
-      <header class="wiki-section-heading">
-        <div>
-          <p class="wiki-eyebrow">UNITÉS // ADVERSAIRES</p>
-          <h2 id="bugs-title">Bugs (ennemis)</h2>
-        </div>
-      </header>
-      <p class="wiki-data-placeholder">Les fiches des ennemis et leurs statistiques seront ajoutées ici quand leurs données seront disponibles.</p>
-    </section>
+    <nav class="td-lobby-grid" aria-label="Explorer Tower-Defense">
+      <a class="td-lobby-card td-lobby-card-towers" href="./towers.html">
+        <span class="td-lobby-card-index" aria-hidden="true">01</span>
+        <img src="../img/TowerDefense/Asset/gif_gallery/proxy.gif" class="td-lobby-icon">
+        <h3>Encyclopédie des tours</h3>
+        <p>Découvrez les tours, leurs raretés et leurs statistiques.</p>
+        <span class="td-lobby-card-action">Explorer les tours ↗</span>
+      </a>
+      <a class="td-lobby-card td-lobby-card-bugs" href="./bugs.html">
+        <span class="td-lobby-card-index" aria-hidden="true">02</span>
+        <img src="../img/Bugs/Asset/Asset_gif/classique.gif" class="td-lobby-icon">
+        <h3>Encyclopédie des bugs</h3>
+        <p>Parcourez les bugs et les boss répertoriés.</p>
+        <span class="td-lobby-card-action">Explorer le bestiaire ↗</span>
+      </a>
+      <a class="td-lobby-card td-lobby-card-waves" href="./waves.html">
+        <span class="td-lobby-card-index" aria-hidden="true">03</span>
+        <img src="../img/Bugs/Asset/Asset_gif/classique.gif" class="td-lobby-icon">
+        <h3>Informations par vagues</h3>
+        <p>Consultez la liste des apparitions et la carte du mode.</p>
+        <span class="td-lobby-card-action">Voir les vagues ↗</span>
+      </a>
+    </nav>
   </main>
 
   <footer class="site-footer">
@@ -71,6 +71,5 @@
   </footer>
 
   <script src="../js/shared/menu.js" defer></script>
-  <script type="module" src="../js/tower_defense.js"></script>
 </body>
 </html>

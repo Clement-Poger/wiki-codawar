@@ -8,13 +8,13 @@ document.querySelectorAll(".site-header").forEach((header) => {
   // Normalise les chemins afin que l'accueil soit reconnu comme sa page index.
   const normalizePath = path => path.endsWith("/") ? `${path}index.html` : path;
   const currentPath = normalizePath(window.location.pathname);
-  const isTowerDetailPage = currentPath.endsWith("/tower-defense/tower.html");
+  const isTowerDefensePage = currentPath.includes("/tower-defense/");
 
   // Marque le lien correspondant à la page actuellement consultée.
   header.querySelectorAll("a[href]").forEach(link => {
     const linkPath = normalizePath(new URL(link.href).pathname);
     const isCurrentPage = linkPath === currentPath
-      || (isTowerDetailPage && linkPath.endsWith("/tower-defense/index.html"));
+      || (isTowerDefensePage && linkPath.endsWith("/tower-defense/index.html"));
     link.classList.toggle("active", isCurrentPage);
 
     if (isCurrentPage) {
