@@ -8,7 +8,7 @@
     "sps": 2.6,
     "critic_percentage": 15,
     "portee": 3.3,
-    "ability": null
+    "ability": 0
   },
   "broadcast": {
     "id": "broadcast",
@@ -23,7 +23,7 @@
   },
   "ci_cd": {
     "id": "ci_cd",
-    "name": "Ci_cd",
+    "name": "CI/CD",
     "rarity": "Épique",
     "gif": "./img/TowerDefense/Asset/gif_gallery/ci_cd.gif",
     "dps": 2500,
@@ -56,7 +56,7 @@
   },
   "garbage_collector": {
     "id": "garbage_collector",
-    "name": "Garbage_collector",
+    "name": "Garbage Collector",
     "rarity": "Rare",
     "gif": "./img/TowerDefense/Asset/gif_gallery/garbage_collector.gif",
     "dps": 1563,
@@ -103,9 +103,9 @@
     "name": "Nightly",
     "rarity": "Limitée",
     "gif": "./img/TowerDefense/Asset/gif_gallery/nightly.gif",
-    "dps": null,
-    "sps": null,
-    "critic_percentage": null,
+    "dps": 0,
+    "sps": 0,
+    "critic_percentage": 0,
     "portee": 6.1,
     "ability": ""
   },
@@ -133,7 +133,7 @@
   },
   "rm_rf": {
     "id": "rm_rf",
-    "name": "Rm_rf",
+    "name": "Rm-rf",
     "rarity": "Légendaire",
     "gif": "./img/TowerDefense/Asset/gif_gallery/rm_rf.gif",
     "dps": 5281,
@@ -155,12 +155,12 @@
   },
   "rubber_duck": {
     "id": "rubber_duck",
-    "name": "Rubber_duck",
+    "name": "Rubber Duck",
     "rarity": "Peu commune",
     "gif": "./img/TowerDefense/Asset/gif_gallery/rubber_duck.gif",
-    "dps": null,
-    "sps": null,
-    "critic_percentage": null,
+    "dps": 0,
+    "sps": 0,
+    "critic_percentage": 0,
     "portee": 6.1,
     "ability": ""
   },

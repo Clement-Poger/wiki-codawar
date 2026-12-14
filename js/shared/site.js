@@ -27,9 +27,15 @@ export async function loadTowersData() {
       && typeof tower.critic_percentage === "number"
       && typeof tower.portee === "string";
 
-    if (!towers.every(isValidTower)) {
-      throw new Error("Une ou plusieurs fiches de tours sont incomplètes dans towers.json.");
-    }
+    towers.forEach(tower => {
+      if (!isValidTower(tower)) {
+        throw new Error(`La Tour ${tower.name} pose probleme (${typeof tower.id},
+          ${typeof tower.name}, ${typeof tower.rarity}, ${typeof tower.gif},
+          ${typeof tower.dps}, ${typeof tower.sps}, ${typeof tower.critic_percentage},
+          ${typeof tower.portee})`);
+        
+      }
+    })
 
     return towers;
   });
@@ -63,18 +69,12 @@ export function createTowerCard(tower) {
 
   const content = document.createElement("div");
   content.className = "tower-card-content";
-  const rarity = document.createElement("p");
-  rarity.className = "tower-rarity";
-  rarity.textContent = tower.rarity || "Rareté inconnue";
   const name = document.createElement("h3");
   name.textContent = tower.name;
-  const stats = document.createElement("p");
-  stats.className = "tower-card-stats";
-  stats.textContent = `${Number(tower.dps).toLocaleString("fr-FR")} DPS · ${tower.portee || "Portée inconnue"}`;
   const action = document.createElement("span");
   action.className = "tower-card-action";
-  action.textContent = "Consulter la fiche ↗";
-  content.append(rarity, name, stats, action);
+  action.textContent = "Voir plus ↗";
+  content.append(name, action);
   card.append(art, content);
   return card;
 }

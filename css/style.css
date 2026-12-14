@@ -13,6 +13,15 @@
     --shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
     --display-font: "Orbitron", "Arial Black", Impact, sans-serif;
     --body-font: "Rajdhani", "Trebuchet MS", Arial, sans-serif;
+
+    --color-rarity-common: #b4b4bc;
+    --color-rarity-uncommon: #6fd16f;
+    --color-rarity-rare: #5aa9ff;
+    --color-rarity-epic: #c77dff;
+    --color-rarity-legendary: #ffa43c;
+    --color-rarity-mythic: #ff6b6b;
+    --color-rarity-secret: #9fb3c0;
+    --color-rarity-limited: #45d4c8
 }
 
 body.light-theme {
@@ -879,12 +888,12 @@ body.light-theme .wiki-hero {
 }
 
 .tower-card {
-    display: flex;
+    position: relative;
+    display: block;
     min-height: 225px;
-    align-items: stretch;
     overflow: hidden;
     border: 1px solid var(--border);
-    background: linear-gradient(145deg, var(--surface-light), var(--surface));
+    background: #17151c;
     color: var(--text);
     text-decoration: none;
     transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
@@ -898,9 +907,9 @@ body.light-theme .wiki-hero {
 }
 
 .tower-card-art {
+    position: absolute;
+    inset: 0;
     display: grid;
-    flex: 0 0 42%;
-    min-width: 110px;
     place-items: center;
     overflow: hidden;
     background:
@@ -908,35 +917,44 @@ body.light-theme .wiki-hero {
         #17151c;
 }
 
-.tower-card-art img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    max-height: 225px;
-    object-fit: contain;
-    image-rendering: pixelated;
-    transition: transform 0.25s ease;
+.tower-card::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 38%, rgba(12, 10, 16, 0.28) 58%, rgba(12, 10, 16, 0.96));
+    content: "";
+    pointer-events: none;
 }
 
-.tower-card:hover .tower-card-art img {
-    transform: scale(1.06);
+.tower-card-art img {
+    display: block;
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    transition: transform 0.25s ease, filter 0.25s ease;
 }
+
+/*
+.tower-card:hover .tower-card-art img,
+.tower-card:focus-visible .tower-card-art img {
+    filter: drop-shadow();
+}*/
 
 .tower-card-content {
     display: flex;
-    flex: 1;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: center;
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    bottom: 0;
+    left: 0;
     padding: 18px;
-}
-
-.tower-rarity {
-    margin: 0 0 8px;
-    color: var(--accent);
-    font: 700 0.62rem var(--display-font);
-    letter-spacing: 0.11em;
-    text-transform: uppercase;
+    transform: translateX(-18px);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.24s ease, opacity 0.24s ease, visibility 0s linear 0.24s;
 }
 
 .tower-card h3 {
@@ -945,18 +963,29 @@ body.light-theme .wiki-hero {
     text-transform: uppercase;
 }
 
-.tower-card-stats {
-    margin: 10px 0 14px;
-    color: var(--muted);
-    font-size: 0.9rem;
-}
-
 .tower-card-action {
-    margin-top: auto;
+    margin-top: 8px;
     color: var(--accent);
     font: 700 0.58rem var(--display-font);
     letter-spacing: 0.04em;
     text-transform: uppercase;
+}
+
+.tower-card:hover .tower-card-content,
+.tower-card:focus-visible .tower-card-content {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .tower-card-content {
+        transform: translateX(0);
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0s;
+    }
 }
 
 .wiki-empty {
