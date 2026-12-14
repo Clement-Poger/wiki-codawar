@@ -25,7 +25,7 @@ export async function loadTowersData() {
       && typeof tower.dps === "number"
       && typeof tower.sps === "number"
       && typeof tower.critic_percentage === "number"
-      && typeof tower.portee === "string";
+      && typeof tower.portee === "number";
 
     towers.forEach(tower => {
       if (!isValidTower(tower)) {

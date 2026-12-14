@@ -73,7 +73,7 @@
     "dps": 1150,
     "sps": 1.3,
     "critic_percentage": 18,
-    "portee": "",
+    "portee": 3,
     "ability": ""
   },
   "kernel": {
@@ -117,7 +117,7 @@
     "dps": 7188,
     "sps": 2.6,
     "critic_percentage": 20,
-    "portee": "Toute la map",
+    "portee": -1,
     "ability": ""
   },
   "proxy": {
