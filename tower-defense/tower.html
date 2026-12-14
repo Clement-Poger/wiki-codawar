@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Statistiques et informations de la tour sélectionnée dans le Codawar Wiki.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#191916">
+  <title>Fiche de tour — Codawar Wiki</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-brand" href="../index.html" aria-label="Codawar Wiki, accueil">
+      <span class="site-logo" aria-hidden="true">CW</span>
+      <h1>Codawar Wiki</h1>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="./">Tower-Defense</a>
+      <a href="../canvas/">Canvas</a>
+      <a href="../fonderie/">Fonderie</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="wiki-page-status" data-page-status role="status" aria-live="polite" hidden>
+      <span data-page-message></span>
+      <a href="./">Retour à l’encyclopédie</a>
+    </p>
+
+    <article class="tower-page tower-detail-page" data-tower-page hidden>
+      <section class="tower-detail-hero" aria-labelledby="tower-name">
+        <div class="tower-detail-art">
+          <img data-tower-image alt="">
+        </div>
+        <div class="tower-detail-heading">
+          <p class="wiki-eyebrow">FICHE D’UNITÉ <span aria-hidden="true">//</span> <span data-tower-rarity></span></p>
+          <h2 id="tower-name" data-tower-name></h2>
+          <p>Statistiques répertoriées pour cette tour.</p>
+        </div>
+      </section>
+
+      <div class="tower-accent-bar" aria-hidden="true"></div>
+
+      <section class="tower-stats-panel" aria-labelledby="stats-title">
+        <header>
+          <p class="wiki-eyebrow">DONNÉES DE COMBAT</p>
+          <h2 id="stats-title">Statistiques</h2>
+        </header>
+        <dl class="tower-stats">
+          <div><dt>Dégâts par seconde</dt><dd><span data-tower-dps></span><small>DPS</small></dd></div>
+          <div><dt>Vitesse d’attaque</dt><dd data-tower-attack-speed></dd></div>
+          <div><dt>Chance critique</dt><dd data-tower-crit></dd></div>
+          <div><dt>Portée</dt><dd data-tower-range></dd></div>
+        </dl>
+        <a class="wiki-text-link" href="./">← Retour à toutes les tours</a>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <section>
+      <a class="brand footer-brand" href="../index.html"><span>Codawar <b>Wiki</b></span></a>
+      <p>Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie de CodaWar.</p>
+      <p>Projet par Nathan Pautrat & Clément Poger.</p>
+    </section>
+    <section aria-label="Liens utiles">
+      <h2>Navigation</h2>
+      <a href="../index.html">Accueil</a>
+      <a href="./">Tower-Defense</a>
+      <a href="../canvas/">Canvas</a>
+      <a href="../fonderie/">Fonderie</a>
+    </section>
+  </footer>
+
+  <script src="../js/shared/menu.js" defer></script>
+  <script type="module" src="../js/tower.js"></script>
+</body>
+</html>

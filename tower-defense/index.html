@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Consultez les tours et les ennemis de Tower-Defense dans le Codawar Wiki.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#191916">
+  <title>Tower-Defense — Codawar Wiki</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-brand" href="../index.html" aria-label="Codawar Wiki, accueil">
+      <span class="site-logo" aria-hidden="true">CW</span>
+      <h1>Codawar Wiki</h1>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="./">Tower-Defense</a>
+      <a href="../canvas/">Canvas</a>
+      <a href="../fonderie/">Fonderie</a>
+    </nav>
+  </header>
+
+  <main class="wiki-page">
+    <section class="wiki-page-intro" aria-labelledby="catalog-title">
+      <p class="wiki-eyebrow">CODAWAR // MODE DE JEU</p>
+      <h2 id="catalog-title">Tower-Defense</h2>
+      <p>Consultez les tours et leurs statistiques, puis découvrez les ennemis répertoriés dans le jeu.</p>
+      <label class="tower-search">
+        <span>Rechercher une tour par nom ou rareté</span>
+        <input type="search" placeholder="Ex. Oracle, Mythique" aria-label="Rechercher une tour par nom ou rareté" data-tower-search>
+      </label>
+    </section>
+
+    <section class="wiki-section catalog-section" aria-labelledby="towers-title">
+      <header class="wiki-section-heading">
+        <div>
+          <p class="wiki-eyebrow">UNITÉS // DÉFENSE</p>
+          <h2 id="towers-title">Tours</h2>
+        </div>
+      </header>
+      <div class="tower-grid" data-tower-list aria-live="polite"></div>
+      <p class="wiki-empty" data-tower-empty hidden>Aucune tour ne correspond à cette recherche.</p>
+    </section>
+
+    <section class="wiki-section topic-section" aria-labelledby="bugs-title">
+      <header class="wiki-section-heading">
+        <div>
+          <p class="wiki-eyebrow">UNITÉS // ADVERSAIRES</p>
+          <h2 id="bugs-title">Bugs (ennemis)</h2>
+        </div>
+      </header>
+      <p class="wiki-data-placeholder">Les fiches des ennemis et leurs statistiques seront ajoutées ici quand leurs données seront disponibles.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <section>
+      <a class="brand footer-brand" href="../index.html"><span>Codawar <b>Wiki</b></span></a>
+      <p>Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie de CodaWar.</p>
+      <p>Projet par Nathan Pautrat & Clément Poger.</p>
+    </section>
+    <section aria-label="Liens utiles">
+      <h2>Navigation</h2>
+      <a href="../index.html">Accueil</a>
+      <a href="./">Tower-Defense</a>
+      <a href="../canvas/">Canvas</a>
+      <a href="../fonderie/">Fonderie</a>
+    </section>
+  </footer>
+
+  <script src="../js/shared/menu.js" defer></script>
+  <script type="module" src="../js/tower_defense.js"></script>
+</body>
+</html>

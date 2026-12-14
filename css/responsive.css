@@ -1,0 +1,311 @@
+@media (min-width: 1400px) {
+    .home-page [data-enemies-list] {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1201px) and (max-width: 1399px) {
+    .home-page [data-enemies-list] {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1200px) {
+    .home-page [data-enemies-list] {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .home-page [data-enemies-list] {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .enemy-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .wiki-item-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .enemies-browser {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "enemies enemies"
+            "previous next";
+        gap: 12px;
+    }
+
+    .enemies-browser .enemy-list {
+        grid-area: enemies;
+    }
+
+    .enemies-browser [data-enemies-previous] {
+        grid-area: previous;
+        width: 100%;
+    }
+
+    .enemies-browser [data-enemies-next] {
+        grid-area: next;
+        width: 100%;
+    }
+
+    .site-header {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        margin-left: auto;
+        padding: 0;
+        order: 1;
+        border: 1px solid var(--border);
+        border-radius: 3px;
+        color: var(--text);
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .menu-toggle:hover,
+    .menu-toggle:focus-visible,
+    .menu-toggle[aria-expanded="true"] {
+        border-color: var(--tower-accent, var(--accent));
+        color: var(--tower-accent-ink, #191916);
+        background: var(--tower-accent, var(--accent));
+    }
+
+    .menu-toggle-icon,
+    .menu-toggle-icon::before,
+    .menu-toggle-icon::after {
+        display: block;
+        width: 20px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .menu-toggle-icon {
+        position: relative;
+    }
+
+    .menu-toggle-icon::before,
+    .menu-toggle-icon::after {
+        position: absolute;
+        left: 0;
+        content: "";
+    }
+
+    .menu-toggle-icon::before {
+        top: -6px;
+    }
+
+    .menu-toggle-icon::after {
+        top: 6px;
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-toggle-icon {
+        background: transparent;
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-toggle-icon::before {
+        top: 0;
+        transform: rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-toggle-icon::after {
+        top: 0;
+        transform: rotate(-45deg);
+    }
+
+    .site-nav {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 8px;
+        border: 1px solid var(--border);
+        border-radius: 3px;
+        background: rgba(25, 25, 22, 0.98);
+        box-shadow: var(--shadow);
+    }
+
+    body.light-theme .site-nav {
+        background: rgba(255, 255, 255, 0.98);
+    }
+
+    .site-header.menu-open .site-nav {
+        display: flex;
+    }
+
+    .site-nav a {
+        width: 100%;
+        padding: 12px;
+        text-align: center;
+    }
+
+    .theme-toggle {
+        align-self: center;
+        margin: 4px 0;
+    }
+
+    .tower-detail-page .enemy-role {
+        max-height: 3em;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (min-width: 701px) {
+    .menu-toggle {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .home-page [data-enemies-list] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .site-footer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 14px;
+        padding: 24px 20px;
+    }
+
+    .site-footer>section:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .tower-carousel-viewport {
+        height: clamp(180px, 34vh, 280px);
+        padding: 18px;
+        scroll-padding-inline: 18px;
+    }
+
+    .tower-carousel-track {
+        gap: 12px;
+    }
+
+    .tower-carousel .tower-box {
+        height: auto;
+        padding: 12px;
+    }
+
+    .tower-title {
+        max-width: none;
+        gap: 6px;
+        padding: 14px;
+    }
+
+    .tower-btn {
+        align-self: flex-end;
+        min-height: 36px;
+        padding: 6px 10px;
+        opacity: 1;
+    }
+
+    .tower-btn-label {
+        display: none;
+    }
+
+    .tower-btn-label-short {
+        display: inline;
+    }
+
+    .tower-detail-page {
+        padding: 104px 0 48px;
+    }
+
+    .tower-hero {
+        min-height: clamp(300px, 58vh, 440px);
+    }
+
+    .tower-hero-content {
+        padding: 28px 16px 22px;
+    }
+
+    .tower-section {
+        padding: 22px 16px;
+    }
+
+    .tower-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .enemy-search {
+        width: 100%;
+    }
+
+    .enemy-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .tower-quote {
+        padding: 24px 16px;
+    }
+
+    .enemy-facts {
+        grid-template-columns: 1fr;
+    }
+
+    .enemy-hero-portrait {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 480px) {
+    .site-header {
+        width: calc(100% - 20px);
+        padding: 8px 12px;
+    }
+
+    .site-nav {
+        gap: 2px;
+    }
+
+    .site-nav a {
+        padding: 8px;
+        font-size: 13px;
+        width: auto;
+        margin: 0 auto;
+    }
+
+    main {
+        padding: 0 16px 36px;
+    }
+
+    .faq-item {
+        padding: 18px;
+    }
+
+    .tower-logo-frame {
+        height: 56px;
+    }
+
+    .enemy-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}

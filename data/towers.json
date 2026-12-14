@@ -1,0 +1,12 @@
+{
+    "oracle": {
+        "id": "oracle",
+        "name": "Oracle",
+        "rarity": "Mythique",
+        "gif": "./img/TowerDefense/Tower/gif_gallery/oracle.gif",
+        "dps": 7188,
+        "sps": 2.6,
+        "critic_percentage": 20,
+        "portee": "Toute la map"
+    }
+}
