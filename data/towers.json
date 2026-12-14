@@ -1,12 +1,178 @@
 {
-    "oracle": {
-        "id": "oracle",
-        "name": "Oracle",
-        "rarity": "Mythique",
-        "gif": "./img/TowerDefense/Tower/gif_gallery/oracle.gif",
-        "dps": 7188,
-        "sps": 2.6,
-        "critic_percentage": 20,
-        "portee": "Toute la map"
-    }
+  "antivirus": {
+    "id": "antivirus",
+    "name": "Antivirus",
+    "rarity": "rare",
+    "gif": "./img/TowerDefense/Asset/gif_gallery/antivirus.gif",
+    "dps": 1563,
+    "sps": 2.6,
+    "critic_percentage": 15,
+    "portee": 3.3,
+    "ability": null
+  },
+  "broadcast": {
+    "id": "broadcast",
+    "name": "Broadcast",
+    "rarity": "Peu commune",
+    "gif": "./img/TowerDefense/Asset/gif_gallery/broadcast.gif",
+    "dps": 701,
+    "sps": 2.6,
+    "critic_percentage": 3,
+    "portee": 3,
+    "ability": ""
+  },
+  "ci_cd": {
+    "id": "ci_cd",
+    "name": "Ci_cd",
+    "rarity": "Épique",
+    "gif": "./img/TowerDefense/Asset/gif_gallery/ci_cd.gif",
+    "dps": 2500,
+    "sps": 2.6,
+    "critic_percentage": 8,
+    "portee": 3.6,
+    "ability": ""
+  },
+  "cluster": {
+    "id": "cluster",
+    "name": "Cluster",
+    "rarity": "Légendaire",
+    "gif": "./img/TowerDefense/Asset/gif_gallery/cluster.gif",
+    "dps": 4672,
+    "sps": 20.8,
+    "critic_percentage": 4,
+    "portee": 3.4,
+    "ability": ""
+  },
+  "curl": {
+    "id": "curl",
+    "name": "Curl",
+    "rarity": "Commune",
+    "gif": "./img/TowerDefense/Asset/gif_gallery/curl.gif",
+    "dps": 438,
+    "sps": 5.2,
+    "critic_percentage": 3,
+    "portee": 3,
+    "ability": ""
+  },
+  "garbage_collector": {
+    "id": "garbage_collector",
+    "name": "Garbage_collector",
+    "rarity": "Rare",
+    "gif": "./img/TowerDefense/Asset/gif_gallery/garbage_collector.gif",
+    "dps": 1563,
+    "sps": 2.6,
+    "critic_percentage": 8,
+    "portee": 3.2,
+    "ability": ""
+  },
+  "hotfix": {
+    "id": "hotfix",
+    "name": "Hotfix",
+    "rarity": "Peu commune",
+    "gif": "./img/TowerDefense/Asset/gif_gallery/hotfix.gif",
+    "dps": 1150,
+    "sps": 1.3,
+    "critic_percentage": 18,
+    "portee": "",
+    "ability": ""
+  },
+  "kernel": {
+    "id": "kernel",
+    "name": "Kernel",
+    "rarity": "Secrète",
+    "gif": "./img/TowerDefense/Asset/gif_gallery/kernel.gif",
+    "dps": 13000,
+    "sps": 3.9,
+    "critic_percentage": 12,
+    "portee": 3.9,
+    "ability": ""
+  },
+  "mulex": {
+    "id": "mulex",
+    "name": "Mulex",
+    "rarity": "Rare",
+    "gif": "./img/TowerDefense/Asset/gif_gallery/mulex.gif",
+    "dps": 1094,
+    "sps": 1.3,
+    "critic_percentage": 5,
+    "portee": 3,
+    "ability": ""
+  },
+  "nightly": {
+    "id": "nightly",
+    "name": "Nightly",
+    "rarity": "Limitée",
+    "gif": "./img/TowerDefense/Asset/gif_gallery/nightly.gif",
+    "dps": null,
+    "sps": null,
+    "critic_percentage": null,
+    "portee": 6.1,
+    "ability": ""
+  },
+  "oracle": {
+    "id": "oracle",
+    "name": "Oracle",
+    "rarity": "Mythique",
+    "gif": "./img/TowerDefense/Asset/gif_gallery/oracle.gif",
+    "dps": 7188,
+    "sps": 2.6,
+    "critic_percentage": 20,
+    "portee": "Toute la map",
+    "ability": ""
+  },
+  "proxy": {
+    "id": "proxy",
+    "name": "Proxy",
+    "rarity": "Commune",
+    "gif": "./img/TowerDefense/Asset/gif_gallery/proxy.gif",
+    "dps": 625,
+    "sps": 2.6,
+    "critic_percentage": 8,
+    "portee": 3,
+    "ability": ""
+  },
+  "rm_rf": {
+    "id": "rm_rf",
+    "name": "Rm_rf",
+    "rarity": "Légendaire",
+    "gif": "./img/TowerDefense/Asset/gif_gallery/rm_rf.gif",
+    "dps": 5281,
+    "sps": 0.9,
+    "critic_percentage": 10,
+    "portee": 3.8,
+    "ability": ""
+  },
+  "rollback": {
+    "id": "rollback",
+    "name": "Rollback",
+    "rarity": "Épique",
+    "gif": "./img/TowerDefense/Asset/gif_gallery/rollback.gif",
+    "dps": 1750,
+    "sps": 0.9,
+    "critic_percentage": 5,
+    "portee": 3.1,
+    "ability": ""
+  },
+  "rubber_duck": {
+    "id": "rubber_duck",
+    "name": "Rubber_duck",
+    "rarity": "Peu commune",
+    "gif": "./img/TowerDefense/Asset/gif_gallery/rubber_duck.gif",
+    "dps": null,
+    "sps": null,
+    "critic_percentage": null,
+    "portee": 6.1,
+    "ability": ""
+  },
+  "scanner": {
+    "id": "scanner",
+    "name": "Scanner",
+    "rarity": "Épique",
+    "gif": "./img/TowerDefense/Asset/gif_gallery/scanner.gif",
+    "dps": 2125,
+    "sps": 1.3,
+    "critic_percentage": 10,
+    "portee": 4.4,
+    "ability": ""
+  }
 }
