@@ -2,9 +2,45 @@ const siteRoot = new URL("../../", import.meta.url);
 const towersDataFile = new URL("data/towers.json", siteRoot);
 const bugsDataFile = new URL("data/bugs.json", siteRoot);
 const ItemsDataFile = new URL("data/items.json", siteRoot);
+const paletteDataFile = new URL("data/codawar-palette.json", siteRoot);
+const canvasToolsDataFile = new URL("data/canvas-tools.json", siteRoot);
+const canvasInventoryDataFile = new URL("data/canvas-inventory.json", siteRoot);
 
 let towersDataPromise;
 let bugsDataPromise;
+let paletteDataPromise;
+let canvasToolsDataPromise;
+let canvasInventoryDataPromise;
+
+async function loadCanvasItems(file, label) {
+  const response = await fetch(file);
+  if (!response.ok) {
+    throw new Error(`Impossible de charger les données ${label} : ${response.status}`);
+  }
+
+  const items = await response.json();
+  if (!Array.isArray(items) || items.some(item =>
+    !item || typeof item !== "object"
+    || typeof item.name !== "string"
+    || typeof item.image !== "string"
+    || typeof item.rarity !== "string"
+    || typeof item.rarityLabel !== "string"
+  )) {
+    throw new Error(`Les données ${label} sont invalides.`);
+  }
+
+  return items;
+}
+
+export async function loadCanvasToolsData() {
+  canvasToolsDataPromise ??= loadCanvasItems(canvasToolsDataFile, "des outils");
+  return canvasToolsDataPromise;
+}
+
+export async function loadCanvasInventoryData() {
+  canvasInventoryDataPromise ??= loadCanvasItems(canvasInventoryDataFile, "de l’inventaire");
+  return canvasInventoryDataPromise;
+}
 
 export async function loadTowersData() {
   towersDataPromise ??= fetch(towersDataFile).then(response => {
@@ -44,6 +80,25 @@ export async function loadTowersData() {
   });
 
   return towersDataPromise;
+}
+
+export async function loadPaletteData() {
+  paletteDataPromise ??= fetch(paletteDataFile).then(response => {
+    if (!response.ok) {
+      throw new Error(`Impossible de charger les données de la palette`);
+    }
+
+    return response.json();
+  }).then(data => {
+    if (!data || typeof data !== "object" || Array.isArray(data)
+      || !Array.isArray(data.colors)) {
+      throw new Error("Le fichier codawar-palette.json doit contenir un objet.");
+    }
+
+    return data.colors;
+  });
+
+  return paletteDataPromise;
 }
 
 export async function loadBugsData() {
@@ -216,6 +271,51 @@ export function createBugCard(bug, bugsById = {}) {
   action.className = "tower-card-action";
   action.textContent = "Voir plus ↗";
   content.append(name, action);
+  card.append(art, content);
+  return card;
+}
+
+export function createPaletteCard(palette) {
+  const card = document.createElement("div");
+  card.className = "item-card color-card";
+  card.style.setProperty("--swatch", palette.hex);
+  const art = document.createElement("div");
+  art.className = "item-card-art";
+
+  const content = document.createElement("div");
+  content.className = "item-card-content";
+  const name = document.createElement("h3");
+  name.textContent = palette.name;
+  const hex_color = document.createElement("span");
+  hex_color.className = "item-card-rarity";
+  hex_color.textContent = palette.hex;
+  content.append(name, hex_color);
+  card.append(art, content);
+  return card;
+}
+
+export function createCanvasItemCard(item) {
+  const card = document.createElement("a");
+  card.className = "item-card";
+  card.href = "#";
+  card.dataset.rarity = item.rarity;
+
+  const art = document.createElement("div");
+  art.className = "item-card-art";
+  const image = document.createElement("img");
+  image.src = resolveSiteAsset(item.image);
+  image.alt = item.name;
+  image.loading = "lazy";
+  art.appendChild(image);
+
+  const content = document.createElement("div");
+  content.className = "item-card-content";
+  const name = document.createElement("h3");
+  name.textContent = item.name;
+  const rarity = document.createElement("span");
+  rarity.className = "item-card-rarity";
+  rarity.textContent = item.rarityLabel;
+  content.append(name, rarity);
   card.append(art, content);
   return card;
 }

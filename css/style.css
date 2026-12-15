@@ -522,33 +522,56 @@ body.light-theme .wiki-hero {
 }
 
 .tower-grid {
+    display: grid;
+    max-width: 1000px;
+    margin: 16px auto 0;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
     gap: 16px;
+    align-items: start;
+}
+
+@media (max-width: 700px) {
+    .tower-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .tower-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 .tower-card {
+    --item-accent: var(--tower-accent, var(--accent));
     position: relative;
     display: block;
-    min-height: 225px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
     overflow: hidden;
-    border: 1px solid var(--border);
+    border: 4px solid var(--border, rgba(184, 180, 255, 0.28));
     background: #17151c;
-    color: var(--text);
+    color: #fff;
     text-decoration: none;
     transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.42), 0 8px 0 rgba(0, 0, 0, 0.42);
 }
 
 .tower-card:hover,
 .tower-card:focus-visible {
-    transform: translateY(-4px);
-    border-color: var(--tower-accent, var(--accent));
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    transform: translateY(8px);
+    border-color: var(--item-accent, var(--accent, #eafb45));
+    box-shadow: none;
 }
 
-.bug-card:hover,
-.bug-card:focus-visible {
-    transform: translateY(-4px);
-    border-color: var(--bug-glint-color, var(--accent));
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+.tower-card:focus-visible {
+    outline: 2px solid var(--item-accent, var(--accent, #eafb45));
+    outline-offset: 2px;
+}
+
+.tower-card.bug-card {
+    --item-accent: var(--bug-glint-color, var(--accent));
 }
 
 .tower-card-art {
@@ -557,33 +580,32 @@ body.light-theme .wiki-hero {
     display: grid;
     place-items: center;
     overflow: hidden;
+    padding: 14px;
     background:
-        radial-gradient(circle at center, color-mix(in srgb, var(--tower-accent, var(--accent)), transparent 76%), transparent 68%),
-        #17151c;
-}
-
-.bug-card .tower-card-art {
-    background:
-        radial-gradient(circle at center, color-mix(in srgb, var(--bug-glint-color), transparent 76%), transparent 68%),
+        radial-gradient(circle at center, color-mix(in srgb, var(--item-accent, var(--accent)), transparent 76%), transparent 68%),
         #17151c;
 }
 
 .tower-card::after {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, transparent 38%, rgba(12, 10, 16, 0.28) 58%, rgba(12, 10, 16, 0.96));
+    background: linear-gradient(180deg, transparent 20%, rgba(12, 10, 16, 0.5) 52%, rgba(12, 10, 16, 0.96));
     content: "";
     pointer-events: none;
 }
 
 .tower-card-art img {
     display: block;
-    width: auto;
-    height: 100%;
-    max-width: 100%;
+    width: 72%;
+    height: 72%;
     object-fit: contain;
     image-rendering: pixelated;
-    transition: transform 0.25s ease, filter 0.25s ease;
+    transition: transform 0.25s ease;
+}
+
+.tower-card:hover .tower-card-art img,
+.tower-card:focus-visible .tower-card-art img {
+    transform: scale(1.08);
 }
 
 .tower-card-content {
@@ -595,8 +617,8 @@ body.light-theme .wiki-hero {
     right: 0;
     bottom: 0;
     left: 0;
-    padding: 18px;
-    transform: translateX(-18px);
+    padding: 9px 10px;
+    transform: translateX(-12px);
     opacity: 0;
     visibility: hidden;
     transition: transform 0.24s ease, opacity 0.24s ease, visibility 0s linear 0.24s;
@@ -604,23 +626,26 @@ body.light-theme .wiki-hero {
 
 .tower-card h3 {
     margin: 0;
-    font: 800 1.2rem var(--display-font);
+    color: #fff;
+    font: 800 0.7rem/1.2 var(--display-font, "Orbitron", "Arial Black", Impact, sans-serif);
     text-transform: uppercase;
+    overflow-wrap: break-word;
+    word-break: break-word;
 }
 
 .tower-card-rarity {
-    margin-top: 5px;
-    color: var(--tower-accent, var(--accent));
-    font: 800 0.62rem var(--display-font);
-    letter-spacing: 0.08em;
+    margin-top: 3px;
+    color: var(--item-accent, var(--accent, #eafb45));
+    font: 800 0.54rem var(--display-font, "Orbitron", "Arial Black", Impact, sans-serif);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
 }
 
 .tower-card-action {
-    margin-top: 8px;
-    color: var(--bug-glint-color, var(--accent));
-    font: 700 0.58rem var(--display-font);
-    letter-spacing: 0.04em;
+    margin-top: 3px;
+    color: var(--item-accent, var(--accent, #eafb45));
+    font: 800 0.54rem var(--display-font, "Orbitron", "Arial Black", Impact, sans-serif);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
 }
 
@@ -1298,10 +1323,6 @@ body.light-theme .tower-stats-panel {
 }
 
 @media (max-width: 480px) {
-    .tower-card {
-        min-height: 190px;
-    }
-
     .td-lobby-grid {
         grid-template-columns: 1fr;
     }

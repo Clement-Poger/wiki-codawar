@@ -92,7 +92,7 @@
     "valueQuarters": 8,
     "arrival": { "kind": "wave", "wave": 55 },
     "drop": "zombie-residue",
-    "glint-color": "Épique",
+    "glint-color": "Rare",
     "type": "Bug"
   },
   "heisenbug": {
@@ -104,7 +104,7 @@
     "valueQuarters": 4,
     "arrival": { "kind": "wave", "wave": 65 },
     "drop": "uncertain-quark",
-    "glint-color": "Épique",
+    "glint-color": "Rare",
     "type": "Bug"
   },
   "memory-leak": {
@@ -116,7 +116,7 @@
     "valueQuarters": 6,
     "arrival": { "kind": "wave", "wave": 75 },
     "drop": "zombie-residue",
-    "glint-color": "Épique",
+    "glint-color": "Rare",
     "type": "Bug"
   },
   "race-condition": {
@@ -128,7 +128,7 @@
     "valueQuarters": 3,
     "arrival": { "kind": "wave", "wave": 85 },
     "drop": "jammed-semaphore",
-    "glint-color": "Épique",
+    "glint-color": "Rare",
     "type": "Bug"
   },
   "monkey-patch": {
@@ -140,7 +140,7 @@
     "valueQuarters": 5,
     "arrival": { "kind": "wave", "wave": 95 },
     "drop": "wild-patch",
-    "glint-color": "Légendaire",
+    "glint-color": "Épique",
     "type": "Bug"
   },
   "spam": {
@@ -152,7 +152,7 @@
     "valueQuarters": 6,
     "arrival": { "kind": "wave", "wave": 105 },
     "drop": "spam-bundle",
-    "glint-color": "Légendaire",
+    "glint-color": "Épique",
     "type": "Bug"
   },
   "spam-larva": {
@@ -164,7 +164,7 @@
     "valueQuarters": 1,
     "arrival": { "kind": "spawn", "parent": "spam", "creature": "spam-larva" },
     "drop": "spam-bundle",
-    "glint-color": "Légendaire",
+    "glint-color": "Épique",
     "type": "Bug"
   },
   "segfault": {
@@ -176,7 +176,7 @@
     "valueQuarters": 5,
     "arrival": { "kind": "wave", "wave": 115 },
     "drop": "null-pointer",
-    "glint-color": "Mythique",
+    "glint-color": "Légendaire",
     "type": "Bug"
   },
   "rootkit": {
@@ -188,7 +188,7 @@
     "valueQuarters": 6,
     "arrival": { "kind": "wave", "wave": 125 },
     "drop": "rootkit-root",
-    "glint-color": "Mythique",
+    "glint-color": "Légendaire",
     "type": "Bug"
   },
   "boss-legacy-code": {
@@ -200,7 +200,7 @@
     "valueQuarters": 20,
     "arrival": { "kind": "boss", "wave": 10, "period": 50 },
     "drop": "core-legacy-code",
-    "glint-color": "Rare",
+    "glint-color": "Mythique",
     "type": "Boss"
   },
   "boss-spaghetti-code": {
@@ -212,7 +212,7 @@
     "valueQuarters": 20,
     "arrival": { "kind": "boss", "wave": 20, "period": 50 },
     "drop": "core-spaghetti-code",
-    "glint-color": "Rare",
+    "glint-color": "Mythique",
     "type": "Boss"
   },
   "boss-blue-screen": {
@@ -224,7 +224,7 @@
     "valueQuarters": 20,
     "arrival": { "kind": "boss", "wave": 30, "period": 50 },
     "drop": "core-blue-screen",
-    "glint-color": "Rare",
+    "glint-color": "Mythique",
     "type": "Boss"
   },
   "boss-zero-day": {
@@ -236,7 +236,7 @@
     "valueQuarters": 20,
     "arrival": { "kind": "boss", "wave": 40, "period": 50 },
     "drop": "core-zero-day",
-    "glint-color": "Rare",
+    "glint-color": "Mythique",
     "type": "Boss"
   },
   "boss-backlog-queen": {
@@ -248,7 +248,7 @@
     "valueQuarters": 20,
     "arrival": { "kind": "boss", "wave": 50, "period": 50 },
     "drop": "core-backlog-queen",
-    "glint-color": "Rare",
+    "glint-color": "Mythique",
     "type": "Boss"
   },
   "boss-end-of-life": {
@@ -260,7 +260,7 @@
     "valueQuarters": 40,
     "arrival": { "kind": "final", "wave": 51 },
     "drop": "core-end-of-life",
-    "glint-color": "Rare",
+    "glint-color": "Mythique",
     "type": "Boss"
   }
 }

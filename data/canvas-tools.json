@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Auto Masque",
+    "image": "canvas/img/auto_masque.png",
+    "rarity": "legendary",
+    "rarityLabel": "Légendaire"
+  },
+  {
+    "name": "Crayon",
+    "image": "canvas/img/crayon.png",
+    "rarity": "legendary",
+    "rarityLabel": "Légendaire"
+  },
+  {
+    "name": "Lettre",
+    "image": "canvas/img/lettre.png",
+    "rarity": "legendary",
+    "rarityLabel": "Légendaire"
+  },
+  {
+    "name": "Pinceau",
+    "image": "canvas/img/pinceau.png",
+    "rarity": "legendary",
+    "rarityLabel": "Légendaire"
+  },
+  {
+    "name": "Pixel Rainbow",
+    "image": "canvas/img/pixel_rainbow.png",
+    "rarity": "rare",
+    "rarityLabel": "Rare"
+  },
+  {
+    "name": "Pixel Shiny",
+    "image": "canvas/img/pixel_shiny.png",
+    "rarity": "rare",
+    "rarityLabel": "Rare"
+  },
+  {
+    "name": "Trait",
+    "image": "canvas/img/trait.png",
+    "rarity": "legendary",
+    "rarityLabel": "Légendaire"
+  }
+]
