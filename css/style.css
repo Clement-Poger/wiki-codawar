@@ -1031,15 +1031,19 @@ body.light-theme .tower-stats-panel {
 }
 
 .td-lobby-card-towers {
-    --lobby-accent: var(--color-rarity-rare);
+    --lobby-accent: var(--color-rarity-uncommon);
 }
 
 .td-lobby-card-bugs {
-    --lobby-accent: var(--color-rarity-epic);
+    --lobby-accent: var(--color-rarity-rare);
 }
 
 .td-lobby-card-waves {
-    --lobby-accent: var(--color-rarity-uncommon);
+    --lobby-accent: var(--color-rarity-epic);
+}
+
+.td-lobby-card-items {
+    --lobby-accent: var(--color-rarity-legendary);
 }
 
 .td-lobby-card:hover,
