@@ -1,0 +1,133 @@
+{
+  "name": "CodaWar",
+  "colors": [
+    {
+      "name": "Bordeaux",
+      "hex": "#6d001a"
+    },
+    {
+      "name": "Rouge",
+      "hex": "#be0039"
+    },
+    {
+      "name": "Rouge orangé",
+      "hex": "#ff4500"
+    },
+    {
+      "name": "Orange",
+      "hex": "#ffa800"
+    },
+    {
+      "name": "Jaune",
+      "hex": "#ffd635"
+    },
+    {
+      "name": "Jaune pâle",
+      "hex": "#fff8b8"
+    },
+    {
+      "name": "Vert",
+      "hex": "#00a368"
+    },
+    {
+      "name": "Vert vif",
+      "hex": "#00cc78"
+    },
+    {
+      "name": "Vert clair",
+      "hex": "#7eed56"
+    },
+    {
+      "name": "Sarcelle foncé",
+      "hex": "#00756f"
+    },
+    {
+      "name": "Sarcelle",
+      "hex": "#009eaa"
+    },
+    {
+      "name": "Turquoise",
+      "hex": "#00ccc0"
+    },
+    {
+      "name": "Bleu foncé",
+      "hex": "#2450a4"
+    },
+    {
+      "name": "Bleu",
+      "hex": "#3690ea"
+    },
+    {
+      "name": "Bleu ciel",
+      "hex": "#51e9f4"
+    },
+    {
+      "name": "Indigo",
+      "hex": "#493ac1"
+    },
+    {
+      "name": "Indigo clair",
+      "hex": "#6a5cff"
+    },
+    {
+      "name": "Pervenche",
+      "hex": "#94b3ff"
+    },
+    {
+      "name": "Violet foncé",
+      "hex": "#811e9f"
+    },
+    {
+      "name": "Violet",
+      "hex": "#b44ac0"
+    },
+    {
+      "name": "Lilas",
+      "hex": "#e4abff"
+    },
+    {
+      "name": "Magenta",
+      "hex": "#de107f"
+    },
+    {
+      "name": "Rose vif",
+      "hex": "#ff3881"
+    },
+    {
+      "name": "Rose",
+      "hex": "#ff99aa"
+    },
+    {
+      "name": "Marron",
+      "hex": "#6d482f"
+    },
+    {
+      "name": "Marron clair",
+      "hex": "#9c6926"
+    },
+    {
+      "name": "Pêche",
+      "hex": "#ffb470"
+    },
+    {
+      "name": "Noir",
+      "hex": "#000000"
+    },
+    {
+      "name": "Gris foncé",
+      "hex": "#515252"
+    },
+    {
+      "name": "Gris",
+      "hex": "#898d90"
+    },
+    {
+      "name": "Gris clair",
+      "hex": "#d4d7d9"
+    },
+    {
+      "name": "Blanc",
+      "hex": "#ffffff"
+    }
+  ]
+}

@@ -1,78 +1,691 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="description" content="Couleurs, modes de dessin et objets utilisables dans le Canvas de CodaWar.">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#191916">
-  <title>Canvas — Codawar Wiki</title>
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
-</head>
-<body>
-  <header class="site-header">
-    <a class="site-brand" href="../index.html" aria-label="Codawar Wiki, accueil">
-      <span class="site-logo" aria-hidden="true">CW</span>
-      <h1>Codawar Wiki</h1>
-    </a>
-    <nav class="site-nav" aria-label="Navigation principale">
-      <a href="../tower-defense/">Tower-Defense</a>
-      <a href="./">Canvas</a>
-      <a href="../fonderie/">Fonderie</a>
-    </nav>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Couleurs, modes de dessin et objets utilisables dans le Canvas de CodaWar."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#191916" />
+    <title>Canvas — Codawar Wiki</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/stylecanva.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a
+        class="site-brand"
+        href="../index.html"
+        aria-label="Codawar Wiki, accueil"
+      >
+        <span class="site-logo" aria-hidden="true">CW</span>
+        <h1>Codawar Wiki</h1>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="../tower-defense/">Tower-Defense</a>
+        <a href="./">Canvas</a>
+        <a href="../fonderie/">Fonderie</a>
+      </nav>
+    </header>
 
-  <main class="wiki-page">
-    <section class="wiki-page-intro" aria-labelledby="canvas-title">
-      <p class="wiki-eyebrow">CODAWAR // CRÉATION</p>
-      <h2 id="canvas-title">Canvas</h2>
-      <p>Référence des couleurs disponibles, des modes de dessin et des objets utilisables dans le Canvas.</p>
-    </section>
+    <main class="wiki-page">
+      <section class="wiki-page-intro" aria-labelledby="canvas-title">
+        <p class="wiki-eyebrow">CODAWAR // CRÉATION</p>
+        <h2 id="canvas-title">Canvas</h2>
+        <p>
+          Référence des couleurs disponibles, des modes de dessin et des objets
+          utilisables dans le Canvas.
+        </p>
+      </section>
 
-    <section class="wiki-section topic-section" aria-labelledby="colors-title">
-      <header class="wiki-section-heading">
-        <div>
-          <p class="wiki-eyebrow">CANVAS // PALETTE</p>
-          <h2 id="colors-title">Couleurs disponibles</h2>
+      <section
+        class="wiki-section topic-section"
+        aria-labelledby="colors-title"
+      >
+        <header class="wiki-section-heading">
+          <div>
+            <p class="wiki-eyebrow">CANVAS // PALETTE</p>
+            <h2 id="colors-title">Couleurs disponibles</h2>
+          </div>
+        </header>
+
+        <div class="item-grid">
+          <div
+            class="item-card color-card"
+            style="--swatch: #6d001a"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Bordeaux</h3>
+              <span class="item-card-rarity">#6D001A</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #be0039"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Rouge</h3>
+              <span class="item-card-rarity">#BE0039</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #ff4500"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Rouge orangé</h3>
+              <span class="item-card-rarity">#FF4500</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #ffa800"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Orange</h3>
+              <span class="item-card-rarity">#FFA800</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #ffd635"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Jaune</h3>
+              <span class="item-card-rarity">#FFD635</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #fff8b8"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Jaune pâle</h3>
+              <span class="item-card-rarity">#FFF8B8</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #00a368"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Vert</h3>
+              <span class="item-card-rarity">#00A368</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #00cc78"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Vert vif</h3>
+              <span class="item-card-rarity">#00CC78</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #7eed56"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Vert clair</h3>
+              <span class="item-card-rarity">#7EED56</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #00756f"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Sarcelle foncé</h3>
+              <span class="item-card-rarity">#00756F</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #009eaa"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Sarcelle</h3>
+              <span class="item-card-rarity">#009EAA</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #00ccc0"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Turquoise</h3>
+              <span class="item-card-rarity">#00CCC0</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #2450a4"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Bleu foncé</h3>
+              <span class="item-card-rarity">#2450A4</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #3690ea"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Bleu</h3>
+              <span class="item-card-rarity">#3690EA</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #51e9f4"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Bleu ciel</h3>
+              <span class="item-card-rarity">#51E9F4</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #493ac1"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Indigo</h3>
+              <span class="item-card-rarity">#493AC1</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #6a5cff"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Indigo clair</h3>
+              <span class="item-card-rarity">#6A5CFF</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #94b3ff"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Pervenche</h3>
+              <span class="item-card-rarity">#94B3FF</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #811e9f"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Violet foncé</h3>
+              <span class="item-card-rarity">#811E9F</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #b44ac0"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Violet</h3>
+              <span class="item-card-rarity">#B44AC0</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #e4abff"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Lilas</h3>
+              <span class="item-card-rarity">#E4ABFF</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #de107f"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Magenta</h3>
+              <span class="item-card-rarity">#DE107F</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #ff3881"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Rose vif</h3>
+              <span class="item-card-rarity">#FF3881</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #ff99aa"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Rose</h3>
+              <span class="item-card-rarity">#FF99AA</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #6d482f"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Marron</h3>
+              <span class="item-card-rarity">#6D482F</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #9c6926"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Marron clair</h3>
+              <span class="item-card-rarity">#9C6926</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #ffb470"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Pêche</h3>
+              <span class="item-card-rarity">#FFB470</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #000000; --swatch-border: #898d90"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Noir</h3>
+              <span class="item-card-rarity">#000000</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #515252"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Gris foncé</h3>
+              <span class="item-card-rarity">#515252</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #898d90"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Gris</h3>
+              <span class="item-card-rarity">#898D90</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #d4d7d9"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Gris clair</h3>
+              <span class="item-card-rarity">#D4D7D9</span>
+            </div>
+          </div>
+
+          <div
+            class="item-card color-card"
+            style="--swatch: #ffffff"
+            tabindex="0"
+          >
+            <div class="item-card-art"></div>
+            <div class="item-card-content">
+              <h3>Blanc</h3>
+              <span class="item-card-rarity">#FFFFFF</span>
+            </div>
+          </div>
         </div>
-      </header>
-      <p class="wiki-data-placeholder">Les couleurs disponibles seront répertoriées ici dès que leurs données seront ajoutées.</p>
-    </section>
-
-    <section class="wiki-section topic-section" aria-labelledby="drawing-modes-title">
-      <header class="wiki-section-heading">
-        <div>
-          <p class="wiki-eyebrow">CANVAS // OUTILS</p>
-          <h2 id="drawing-modes-title">Modes de dessin</h2>
+        <div class="download-box">
+          <div class="download-box-info">
+            <h3>Palette CodaWar</h3>
+            <p>Télécharge le fichier JSON des 32 couleurs du Canvas (.json).</p>
+          </div>
+          <a
+            class="download-btn"
+            href="../data/codawar-palette.json"
+            download="codawar-palette.json"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Télécharger</span>
+          </a>
         </div>
-      </header>
-      <p class="wiki-data-placeholder">Les modes de dessin ne sont pas encore documentés.</p>
-    </section>
+      </section>
 
-    <section class="wiki-section topic-section" aria-labelledby="canvas-items-title">
-      <header class="wiki-section-heading">
-        <div>
-          <p class="wiki-eyebrow">CANVAS // INVENTAIRE</p>
-          <h2 id="canvas-items-title">Items et objets utilisables</h2>
+      <section
+        class="wiki-section topic-section"
+        aria-labelledby="drawing-modes-title"
+      >
+        <header class="wiki-section-heading">
+          <div>
+            <p class="wiki-eyebrow">CANVAS // OUTILS</p>
+            <h2 id="drawing-modes-title">Modes de dessin</h2>
+          </div>
+        </header>
+        <div class="item-grid">
+          <a class="item-card" href="#" data-rarity="legendary">
+            <div class="item-card-art">
+              <img src="img/auto_masque.png" alt="Auto Masque" />
+            </div>
+            <div class="item-card-content">
+              <h3>Auto Masque</h3>
+              <span class="item-card-rarity">Légendaire</span>
+            </div>
+          </a>
+
+          <a class="item-card" href="#" data-rarity="legendary">
+            <div class="item-card-art">
+              <img src="img/jeu_de_la_mort.png" alt="Jeu de la Mort" />
+            </div>
+            <div class="item-card-content">
+              <h3>Jeu de la Mort</h3>
+              <span class="item-card-rarity">Légendaire</span>
+            </div>
+          </a>
+
+          <a class="item-card" href="#" data-rarity="legendary">
+            <div class="item-card-art">
+              <img src="img/lettre.png" alt="Lettre" />
+            </div>
+            <div class="item-card-content">
+              <h3>Lettre</h3>
+              <span class="item-card-rarity">Légendaire</span>
+            </div>
+          </a>
+
+          <a class="item-card" href="#" data-rarity="legendary">
+            <div class="item-card-art">
+              <img src="img/pinceau.png" alt="Pinceau" />
+            </div>
+            <div class="item-card-content">
+              <h3>Pinceau</h3>
+              <span class="item-card-rarity">Légendaire</span>
+            </div>
+          </a>
+
+          <a class="item-card" href="#" data-rarity="rare">
+            <div class="item-card-art">
+              <img src="img/pixel_rainbow.png" alt="Pixel Rainbow" />
+            </div>
+            <div class="item-card-content">
+              <h3>Pixel Rainbow</h3>
+              <span class="item-card-rarity">Rare</span>
+            </div>
+          </a>
+
+          <a class="item-card" href="#" data-rarity="rare">
+            <div class="item-card-art">
+              <img src="img/pixel_shiny.png" alt="Pixel Shiny" />
+            </div>
+            <div class="item-card-content">
+              <h3>Pixel Shiny</h3>
+              <span class="item-card-rarity">Rare</span>
+            </div>
+          </a>
+
+          <a class="item-card" href="#" data-rarity="legendary">
+            <div class="item-card-art">
+              <img src="img/trait.png" alt="Trait" />
+            </div>
+            <div class="item-card-content">
+              <h3>Trait</h3>
+              <span class="item-card-rarity">Légendaire</span>
+            </div>
+          </a>
         </div>
-      </header>
-      <p class="wiki-data-placeholder">La liste des items et objets utilisables sera ajoutée ici quand elle sera disponible.</p>
-    </section>
-  </main>
+      </section>
 
-  <footer class="site-footer">
-    <section>
-      <a class="brand footer-brand" href="../index.html"><span>Codawar <b>Wiki</b></span></a>
-      <p>Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie de CodaWar.</p>
-      <p>Projet par Nathan Pautrat & Clément Poger.</p>
-    </section>
-    <section aria-label="Liens utiles">
-      <h2>Rubriques</h2>
-      <a href="../tower-defense/">Tower-Defense</a>
-      <a href="./">Canvas</a>
-      <a href="../fonderie/">Fonderie</a>
-    </section>
-  </footer>
-  <script src="../js/shared/menu.js" defer></script>
-</body>
+      <section
+        class="wiki-section topic-section"
+        aria-labelledby="canvas-items-title"
+      >
+        <header class="wiki-section-heading">
+          <div>
+            <p class="wiki-eyebrow">CANVAS // INVENTAIRE</p>
+            <h2 id="canvas-items-title">Items et objets utilisables</h2>
+          </div>
+        </header>
+
+        <div class="item-grid">
+          <a class="item-card" href="#" data-rarity="uncommon">
+            <div class="item-card-art">
+              <img src="img/bombe.png" alt="Bombe" />
+            </div>
+            <div class="item-card-content">
+              <h3>Bombe</h3>
+              <span class="item-card-rarity">Peu Commun</span>
+            </div>
+          </a>
+
+          <a class="item-card" href="#" data-rarity="legendary">
+            <div class="item-card-art">
+              <img src="img/crayon.png" alt="Crayon" />
+            </div>
+            <div class="item-card-content">
+              <h3>Crayon</h3>
+              <span class="item-card-rarity">Légendaire</span>
+            </div>
+          </a>
+
+          <a class="item-card" href="#" data-rarity="uncommon">
+            <div class="item-card-art">
+              <img src="img/dynamite.png" alt="Dynamite" />
+            </div>
+            <div class="item-card-content">
+              <h3>Dynamite</h3>
+              <span class="item-card-rarity">Peu Commun</span>
+            </div>
+          </a>
+
+          <a class="item-card" href="#" data-rarity="epic">
+            <div class="item-card-art">
+              <img src="img/napalm.png" alt="Napalm" />
+            </div>
+            <div class="item-card-content">
+              <h3>Napalm</h3>
+              <span class="item-card-rarity">Épique</span>
+            </div>
+          </a>
+
+          <a class="item-card" href="#" data-rarity="legendary">
+            <div class="item-card-art">
+              <img src="img/nuke.png" alt="Nuke" />
+            </div>
+            <div class="item-card-content">
+              <h3>Nuke</h3>
+              <span class="item-card-rarity">Légendaire</span>
+            </div>
+          </a>
+
+          <a class="item-card" href="#" data-rarity="common">
+            <div class="item-card-art">
+              <img src="img/pioche.png" alt="Pioche" />
+            </div>
+            <div class="item-card-content">
+              <h3>Pioche</h3>
+              <span class="item-card-rarity">Commun</span>
+            </div>
+          </a>
+
+          <a class="item-card" href="#" data-rarity="rare">
+            <div class="item-card-art">
+              <img
+                src="img/saut_dans_le_temps_2h.png"
+                alt="Saut dans le temps 2h"
+              />
+            </div>
+            <div class="item-card-content">
+              <h3>Saut dans le temps 2h</h3>
+              <span class="item-card-rarity">Rare</span>
+            </div>
+          </a>
+          <a class="item-card" href="#" data-rarity="rare">
+            <div class="item-card-art">
+              <img
+                src="img/saut_dans_le_temps_6h.png"
+                alt="Saut dans le temps 6h"
+              />
+            </div>
+            <div class="item-card-content">
+              <h3>Saut dans le temps 6h</h3>
+              <span class="item-card-rarity">Rare</span>
+            </div>
+          </a>
+          <a class="item-card" href="#" data-rarity="rare">
+            <div class="item-card-art">
+              <img
+                src="img/saut_dans_le_temps_12h.png"
+                alt="Saut dans le temps 12h"
+              />
+            </div>
+            <div class="item-card-content">
+              <h3>Saut dans le temps 12h</h3>
+              <span class="item-card-rarity">Rare</span>
+            </div>
+          </a>
+          <a class="item-card" href="#" data-rarity="rare">
+            <div class="item-card-art">
+              <img
+                src="img/saut_dans_le_temps_24h.png"
+                alt="Saut dans le temps 24h"
+              />
+            </div>
+            <div class="item-card-content">
+              <h3>Saut dans le temps 24h</h3>
+              <span class="item-card-rarity">Rare</span>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <section>
+        <a class="brand footer-brand" href="../index.html"
+          ><span>Codawar <b>Wiki</b></span></a
+        >
+        <p>
+          Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie
+          de CodaWar.
+        </p>
+        <p>Projet par Nathan Pautrat & Clément Poger.</p>
+      </section>
+      <section aria-label="Liens utiles">
+        <h2>Rubriques</h2>
+        <a href="../tower-defense/">Tower-Defense</a>
+        <a href="./">Canvas</a>
+        <a href="../fonderie/">Fonderie</a>
+      </section>
+    </footer>
+    <script src="../js/shared/menu.js" defer></script>
+  </body>
 </html>
