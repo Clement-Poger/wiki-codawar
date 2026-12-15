@@ -76,7 +76,7 @@ async function renderBugCatalog() {
         heading.className = "bug-category-title";
         heading.textContent = type;
         const grid = document.createElement("div");
-        grid.className = "tower-grid";
+        grid.className = "tower-grid grid-auto";
         grid.append(...typeBugs.map(bug => createBugCard(bug, bugsById)));
         category.append(heading, grid);
         return category;
@@ -84,7 +84,7 @@ async function renderBugCatalog() {
       bugList.classList.add("bug-categories");
     } else {
       const grid = document.createElement("div");
-      grid.className = "tower-grid";
+      grid.className = "tower-grid grid-auto";
       grid.append(...visibleBugs.sort(compareBugs).map(bug => createBugCard(bug, bugsById)));
       content = [grid];
       bugList.classList.remove("bug-categories");

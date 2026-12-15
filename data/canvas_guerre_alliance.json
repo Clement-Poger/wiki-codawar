@@ -1,0 +1,823 @@
+{
+  "zones": [
+    {
+      "zoneColumn": 0,
+      "zoneRow": 0,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 34,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 1,
+      "zoneRow": 0,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 26,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 2,
+      "zoneRow": 0,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 29,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 3,
+      "zoneRow": 0,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 47,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 4,
+      "zoneRow": 0,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 44,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 5,
+      "zoneRow": 0,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 50,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 6,
+      "zoneRow": 0,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 28,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 7,
+      "zoneRow": 0,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 30,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 8,
+      "zoneRow": 0,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 31,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 9,
+      "zoneRow": 0,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 98,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 0,
+      "zoneRow": 1,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 31,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 1,
+      "zoneRow": 1,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 45,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 2,
+      "zoneRow": 1,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 29,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 3,
+      "zoneRow": 1,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 25,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 4,
+      "zoneRow": 1,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 28,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 5,
+      "zoneRow": 1,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 49,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 6,
+      "zoneRow": 1,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 40,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 7,
+      "zoneRow": 1,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 29,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 8,
+      "zoneRow": 1,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 67,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 9,
+      "zoneRow": 1,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 97,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 0,
+      "zoneRow": 2,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 35,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 1,
+      "zoneRow": 2,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 78,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 2,
+      "zoneRow": 2,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 44,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 3,
+      "zoneRow": 2,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 35,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 5,
+      "zoneRow": 2,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 39,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 6,
+      "zoneRow": 2,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 25,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 7,
+      "zoneRow": 2,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 37,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 8,
+      "zoneRow": 2,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 34,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 9,
+      "zoneRow": 2,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 67,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 0,
+      "zoneRow": 3,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 30,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 2,
+      "zoneRow": 3,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 34,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 3,
+      "zoneRow": 3,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 35,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 4,
+      "zoneRow": 3,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 35,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 5,
+      "zoneRow": 3,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 32,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 6,
+      "zoneRow": 3,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 30,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 7,
+      "zoneRow": 3,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 28,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 9,
+      "zoneRow": 3,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 71,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 0,
+      "zoneRow": 4,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 59,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 1,
+      "zoneRow": 4,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 42,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 2,
+      "zoneRow": 4,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 27,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 3,
+      "zoneRow": 4,
+      "allianceId": "731cc3cf-9a14-4769-a447-5bcb6b5a87d9",
+      "pixels": 26,
+      "name": "La Table du Fond",
+      "trigram": "LTF"
+    },
+    {
+      "zoneColumn": 4,
+      "zoneRow": 4,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 41,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 5,
+      "zoneRow": 4,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 47,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 6,
+      "zoneRow": 4,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 30,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 7,
+      "zoneRow": 4,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 33,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 8,
+      "zoneRow": 4,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 45,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 9,
+      "zoneRow": 4,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 85,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 0,
+      "zoneRow": 5,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 34,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 1,
+      "zoneRow": 5,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 33,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 2,
+      "zoneRow": 5,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 31,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 3,
+      "zoneRow": 5,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 43,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 4,
+      "zoneRow": 5,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 30,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 5,
+      "zoneRow": 5,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 48,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 6,
+      "zoneRow": 5,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 27,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 7,
+      "zoneRow": 5,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 26,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 8,
+      "zoneRow": 5,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 39,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 9,
+      "zoneRow": 5,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 99,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 0,
+      "zoneRow": 6,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 37,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 1,
+      "zoneRow": 6,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 35,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 2,
+      "zoneRow": 6,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 26,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 3,
+      "zoneRow": 6,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 62,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 4,
+      "zoneRow": 6,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 32,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 5,
+      "zoneRow": 6,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 38,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 6,
+      "zoneRow": 6,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 26,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 7,
+      "zoneRow": 6,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 27,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 8,
+      "zoneRow": 6,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 38,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 9,
+      "zoneRow": 6,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 100,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 0,
+      "zoneRow": 7,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 33,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 1,
+      "zoneRow": 7,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 29,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 2,
+      "zoneRow": 7,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 26,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 3,
+      "zoneRow": 7,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 34,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 4,
+      "zoneRow": 7,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 38,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 5,
+      "zoneRow": 7,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 28,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 6,
+      "zoneRow": 7,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 26,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 7,
+      "zoneRow": 7,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 26,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 8,
+      "zoneRow": 7,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 33,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 9,
+      "zoneRow": 7,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 97,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 0,
+      "zoneRow": 8,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 51,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 1,
+      "zoneRow": 8,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 38,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 2,
+      "zoneRow": 8,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 26,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 3,
+      "zoneRow": 8,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 52,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 4,
+      "zoneRow": 8,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 28,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 5,
+      "zoneRow": 8,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 35,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 6,
+      "zoneRow": 8,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 69,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 7,
+      "zoneRow": 8,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 65,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 8,
+      "zoneRow": 8,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 84,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 9,
+      "zoneRow": 8,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 97,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 0,
+      "zoneRow": 9,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 38,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 1,
+      "zoneRow": 9,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 33,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 2,
+      "zoneRow": 9,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 36,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 3,
+      "zoneRow": 9,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 38,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 4,
+      "zoneRow": 9,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 32,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 5,
+      "zoneRow": 9,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 44,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 6,
+      "zoneRow": 9,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 72,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 7,
+      "zoneRow": 9,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 67,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 8,
+      "zoneRow": 9,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 74,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    },
+    {
+      "zoneColumn": 9,
+      "zoneRow": 9,
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "pixels": 42,
+      "name": "Le Canard",
+      "trigram": "LCD"
+    }
+  ],
+  "standings": [
+    {
+      "allianceId": "c23dfed5-9721-415c-afd0-bda739b753ab",
+      "name": "Le Canard",
+      "trigram": "LCD",
+      "points": 217,
+      "rank": 1,
+      "zones": 96
+    },
+    {
+      "allianceId": "f2cace83-003f-4be2-91cd-e7bc81f2d754",
+      "name": "Error404-Skill Not Found",
+      "trigram": "404",
+      "points": 48,
+      "rank": 2,
+      "zones": 0
+    },
+    {
+      "allianceId": "7c86e732-32ed-4eb4-a60f-ad85126e4ceb",
+      "name": "The Fallen Moon",
+      "trigram": "FMO",
+      "points": 31,
+      "rank": 3,
+      "zones": 0
+    },
+    {
+      "allianceId": "3c99abb4-c743-4ac3-a81c-7ed29705e50e",
+      "name": "District 12",
+      "trigram": "D12",
+      "points": 23,
+      "rank": 4,
+      "zones": 0
+    },
+    {
+      "allianceId": "f5a9195c-f37e-467e-a9ec-7c27bc78ba5a",
+      "name": "Unlucky-Players",
+      "trigram": "0LK",
+      "points": 2,
+      "rank": 5,
+      "zones": 0
+    }
+  ],
+  "ownAllianceId": "c23dfed5-9721-415c-afd0-bda739b753ab"
+}

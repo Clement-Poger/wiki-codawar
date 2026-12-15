@@ -321,6 +321,20 @@
     }
 }
 
+@media (max-width: 600px) {
+    .alliance-war-page main.alliance-war-map {
+        padding: 32px 16px;
+    }
+
+    .alliance-war-header {
+        margin-bottom: 20px;
+    }
+
+    .alliance-war-grid {
+        --alliance-war-zone-size: clamp(1.5rem, 7vw, 2rem);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
 
     *,

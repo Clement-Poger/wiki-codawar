@@ -1,6 +1,7 @@
 const siteRoot = new URL("../../", import.meta.url);
 const towersDataFile = new URL("data/towers.json", siteRoot);
 const bugsDataFile = new URL("data/bugs.json", siteRoot);
+const ItemsDataFile = new URL("data/items.json", siteRoot);
 
 let towersDataPromise;
 let bugsDataPromise;
@@ -99,6 +100,12 @@ export function getTowerPageUrl(towerId) {
 export function getBugPageUrl(bugId) {
   const url = new URL("tower-defense/bug-detail.html", siteRoot);
   url.searchParams.set("id", bugId);
+  return url;
+}
+
+export function getItemPageUrl(itemId) {
+  const url = new URL("tower-defense/item-detail.html", siteRoot);
+  url.searchParams.set("id", itemId);
   return url;
 }
 
