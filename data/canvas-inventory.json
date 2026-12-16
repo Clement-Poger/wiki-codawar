@@ -56,7 +56,7 @@
   {
     "name": "Saut dans le temps 24h",
     "image": "canvas/img/saut_dans_le_temps_24h.png",
-    "rarity": "rare",
-    "rarityLabel": "Rare"
+    "rarity": "epic",
+    "rarityLabel": "Épique"
   }
 ]
