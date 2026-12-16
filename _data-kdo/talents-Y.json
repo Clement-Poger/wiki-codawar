@@ -1,0 +1,2221 @@
+{
+  "root": {
+    "0": "Un cadenas de tourelle, offert : une tourelle gardée à la fin de chaque saison.",
+    "1": "Un cadenas de tourelle, offert : une tourelle gardée à la fin de chaque saison."
+  },
+  "trunk.lock.4": {
+    "0": "Un cadenas de tourelle de plus : une tourelle de plus gardée à la fin de chaque saison.",
+    "1": "Un cadenas de tourelle de plus : une tourelle de plus gardée à la fin de chaque saison."
+  },
+  "trunk.lock.8": {
+    "0": "Un cadenas de tourelle de plus : une tourelle de plus gardée à la fin de chaque saison.",
+    "1": "Un cadenas de tourelle de plus : une tourelle de plus gardée à la fin de chaque saison."
+  },
+  "tokens.towers.towerPower.0": {
+    "0": "Puissance des tourelles : +0 %",
+    "1": "Puissance des tourelles : +0,2 %",
+    "2": "Puissance des tourelles : +0,4 %",
+    "3": "Puissance des tourelles : +0,6 %"
+  },
+  "tokens.towers.towerCadence.0": {
+    "0": "Vitesse d'attaque des tourelles : +0 %",
+    "1": "Vitesse d'attaque des tourelles : +0,1 %",
+    "2": "Vitesse d'attaque des tourelles : +0,2 %",
+    "3": "Vitesse d'attaque des tourelles : +0,3 %"
+  },
+  "tokens.towers.towerCritical.0": {
+    "0": "Chance de coup critique des tourelles : +0 point(s)",
+    "1": "Chance de coup critique des tourelles : +0,04 point(s)",
+    "2": "Chance de coup critique des tourelles : +0,08 point(s)",
+    "3": "Chance de coup critique des tourelles : +0,12 point(s)"
+  },
+  "tokens.towers.towerPower.1": {
+    "0": "Puissance des tourelles : +0 %",
+    "1": "Puissance des tourelles : +0,2 %",
+    "2": "Puissance des tourelles : +0,4 %",
+    "3": "Puissance des tourelles : +0,6 %"
+  },
+  "tokens.towers.towerCadence.1": {
+    "0": "Vitesse d'attaque des tourelles : +0 %",
+    "1": "Vitesse d'attaque des tourelles : +0,1 %",
+    "2": "Vitesse d'attaque des tourelles : +0,2 %",
+    "3": "Vitesse d'attaque des tourelles : +0,3 %"
+  },
+  "tokens.towers.towerCritical.1": {
+    "0": "Chance de coup critique des tourelles : +0 point(s)",
+    "1": "Chance de coup critique des tourelles : +0,04 point(s)",
+    "2": "Chance de coup critique des tourelles : +0,08 point(s)",
+    "3": "Chance de coup critique des tourelles : +0,12 point(s)"
+  },
+  "tokens.towers.towerPower.2": {
+    "0": "Puissance des tourelles : +0 %",
+    "1": "Puissance des tourelles : +0,2 %",
+    "2": "Puissance des tourelles : +0,4 %",
+    "3": "Puissance des tourelles : +0,6 %"
+  },
+  "tokens.towers.towerPower.3": {
+    "0": "Puissance des tourelles : +0 %",
+    "1": "Puissance des tourelles : +0,2 %",
+    "2": "Puissance des tourelles : +0,4 %",
+    "3": "Puissance des tourelles : +0,6 %",
+    "4": "Puissance des tourelles : +0,8 %",
+    "5": "Puissance des tourelles : +1 %"
+  },
+  "tokens.towers.towerCadence.2": {
+    "0": "Vitesse d'attaque des tourelles : +0 %",
+    "1": "Vitesse d'attaque des tourelles : +0,1 %",
+    "2": "Vitesse d'attaque des tourelles : +0,2 %",
+    "3": "Vitesse d'attaque des tourelles : +0,3 %"
+  },
+  "tokens.towers.towerCritical.2": {
+    "0": "Chance de coup critique des tourelles : +0 point(s)",
+    "1": "Chance de coup critique des tourelles : +0,04 point(s)",
+    "2": "Chance de coup critique des tourelles : +0,08 point(s)",
+    "3": "Chance de coup critique des tourelles : +0,12 point(s)"
+  },
+  "tokens.towers.towerPower.4": {
+    "0": "Puissance des tourelles : +0 %",
+    "1": "Puissance des tourelles : +0,2 %",
+    "2": "Puissance des tourelles : +0,4 %",
+    "3": "Puissance des tourelles : +0,6 %",
+    "4": "Puissance des tourelles : +0,8 %",
+    "5": "Puissance des tourelles : +1 %"
+  },
+  "tokens.towers.towerCadence.3": {
+    "0": "Vitesse d'attaque des tourelles : +0 %",
+    "1": "Vitesse d'attaque des tourelles : +0,1 %",
+    "2": "Vitesse d'attaque des tourelles : +0,2 %",
+    "3": "Vitesse d'attaque des tourelles : +0,3 %",
+    "4": "Vitesse d'attaque des tourelles : +0,4 %",
+    "5": "Vitesse d'attaque des tourelles : +0,5 %"
+  },
+  "tokens.towers.towerCadence.4": {
+    "0": "Vitesse d'attaque des tourelles : +0 %",
+    "1": "Vitesse d'attaque des tourelles : +0,1 %",
+    "2": "Vitesse d'attaque des tourelles : +0,2 %",
+    "3": "Vitesse d'attaque des tourelles : +0,3 %",
+    "4": "Vitesse d'attaque des tourelles : +0,4 %",
+    "5": "Vitesse d'attaque des tourelles : +0,5 %"
+  },
+  "tokens.towers.towerCritical.3": {
+    "0": "Chance de coup critique des tourelles : +0 point(s)",
+    "1": "Chance de coup critique des tourelles : +0,04 point(s)",
+    "2": "Chance de coup critique des tourelles : +0,08 point(s)",
+    "3": "Chance de coup critique des tourelles : +0,12 point(s)",
+    "4": "Chance de coup critique des tourelles : +0,16 point(s)",
+    "5": "Chance de coup critique des tourelles : +0,2 point(s)"
+  },
+  "tokens.towers.towerCritical.4": {
+    "0": "Chance de coup critique des tourelles : +0 point(s)",
+    "1": "Chance de coup critique des tourelles : +0,04 point(s)",
+    "2": "Chance de coup critique des tourelles : +0,08 point(s)",
+    "3": "Chance de coup critique des tourelles : +0,12 point(s)",
+    "4": "Chance de coup critique des tourelles : +0,16 point(s)",
+    "5": "Chance de coup critique des tourelles : +0,2 point(s)"
+  },
+  "tokens.towers.towerPower.5": {
+    "0": "Puissance des tourelles : +0 %",
+    "1": "Puissance des tourelles : +0,2 %",
+    "2": "Puissance des tourelles : +0,4 %",
+    "3": "Puissance des tourelles : +0,6 %",
+    "4": "Puissance des tourelles : +0,8 %",
+    "5": "Puissance des tourelles : +1 %"
+  },
+  "tokens.towers.towerPower.6": {
+    "0": "Puissance des tourelles : +0 %",
+    "1": "Puissance des tourelles : +0,2 %",
+    "2": "Puissance des tourelles : +0,4 %",
+    "3": "Puissance des tourelles : +0,6 %",
+    "4": "Puissance des tourelles : +0,8 %",
+    "5": "Puissance des tourelles : +1 %"
+  },
+  "tokens.towers.towerCadence.5": {
+    "0": "Vitesse d'attaque des tourelles : +0 %",
+    "1": "Vitesse d'attaque des tourelles : +0,1 %",
+    "2": "Vitesse d'attaque des tourelles : +0,2 %",
+    "3": "Vitesse d'attaque des tourelles : +0,3 %",
+    "4": "Vitesse d'attaque des tourelles : +0,4 %",
+    "5": "Vitesse d'attaque des tourelles : +0,5 %"
+  },
+  "tokens.towers.towerCadence.6": {
+    "0": "Vitesse d'attaque des tourelles : +0 %",
+    "1": "Vitesse d'attaque des tourelles : +0,1 %",
+    "2": "Vitesse d'attaque des tourelles : +0,2 %",
+    "3": "Vitesse d'attaque des tourelles : +0,3 %",
+    "4": "Vitesse d'attaque des tourelles : +0,4 %",
+    "5": "Vitesse d'attaque des tourelles : +0,5 %"
+  },
+  "tokens.towers.towerCritical.5": {
+    "0": "Chance de coup critique des tourelles : +0 point(s)",
+    "1": "Chance de coup critique des tourelles : +0,04 point(s)",
+    "2": "Chance de coup critique des tourelles : +0,08 point(s)",
+    "3": "Chance de coup critique des tourelles : +0,12 point(s)",
+    "4": "Chance de coup critique des tourelles : +0,16 point(s)",
+    "5": "Chance de coup critique des tourelles : +0,2 point(s)"
+  },
+  "tokens.towers.riposte": {
+    "0": "Quand un Bug prend un cœur, les autres Bugs vont deux fois moins vite pendant 1 s (sauf les boss). Niveau 2 : ils s'arrêtent pendant 2 s (sauf les boss et leur escorte), et les Bugs à venir attendent d'autant.",
+    "1": "Quand un Bug prend un cœur, les autres Bugs vont deux fois moins vite pendant 1 s (sauf les boss). Niveau 2 : ils s'arrêtent pendant 2 s (sauf les boss et leur escorte), et les Bugs à venir attendent d'autant.",
+    "2": "Quand un Bug prend un cœur, les autres Bugs vont deux fois moins vite pendant 1 s (sauf les boss). Niveau 2 : ils s'arrêtent pendant 2 s (sauf les boss et leur escorte), et les Bugs à venir attendent d'autant."
+  },
+  "tokens.towers.towerPower.7": {
+    "0": "Puissance des tourelles : +0 %",
+    "1": "Puissance des tourelles : +0,2 %",
+    "2": "Puissance des tourelles : +0,4 %",
+    "3": "Puissance des tourelles : +0,6 %",
+    "4": "Puissance des tourelles : +0,8 %",
+    "5": "Puissance des tourelles : +1 %"
+  },
+  "tokens.towers.towerPower.8": {
+    "0": "Puissance des tourelles : +0 %",
+    "1": "Puissance des tourelles : +0,2 %",
+    "2": "Puissance des tourelles : +0,4 %",
+    "3": "Puissance des tourelles : +0,6 %",
+    "4": "Puissance des tourelles : +0,8 %",
+    "5": "Puissance des tourelles : +1 %",
+    "6": "Puissance des tourelles : +1,2 %",
+    "7": "Puissance des tourelles : +1,4 %",
+    "8": "Puissance des tourelles : +1,6 %",
+    "9": "Puissance des tourelles : +1,8 %",
+    "10": "Puissance des tourelles : +2 %"
+  },
+  "tokens.towers.towerCadence.7": {
+    "0": "Vitesse d'attaque des tourelles : +0 %",
+    "1": "Vitesse d'attaque des tourelles : +0,1 %",
+    "2": "Vitesse d'attaque des tourelles : +0,2 %",
+    "3": "Vitesse d'attaque des tourelles : +0,3 %",
+    "4": "Vitesse d'attaque des tourelles : +0,4 %",
+    "5": "Vitesse d'attaque des tourelles : +0,5 %"
+  },
+  "tokens.towers.towerCritical.6": {
+    "0": "Chance de coup critique des tourelles : +0 point(s)",
+    "1": "Chance de coup critique des tourelles : +0,04 point(s)",
+    "2": "Chance de coup critique des tourelles : +0,08 point(s)",
+    "3": "Chance de coup critique des tourelles : +0,12 point(s)",
+    "4": "Chance de coup critique des tourelles : +0,16 point(s)",
+    "5": "Chance de coup critique des tourelles : +0,2 point(s)"
+  },
+  "tokens.towers.towerCritical.7": {
+    "0": "Chance de coup critique des tourelles : +0 point(s)",
+    "1": "Chance de coup critique des tourelles : +0,04 point(s)",
+    "2": "Chance de coup critique des tourelles : +0,08 point(s)",
+    "3": "Chance de coup critique des tourelles : +0,12 point(s)",
+    "4": "Chance de coup critique des tourelles : +0,16 point(s)",
+    "5": "Chance de coup critique des tourelles : +0,2 point(s)"
+  },
+  "tokens.towers.undo": {
+    "0": "Compétence du Tower Defense, une fois par vague : rend un cœur perdu pendant la vague.",
+    "1": "Compétence du Tower Defense, une fois par vague : rend un cœur perdu pendant la vague."
+  },
+  "tokens.towers.towerPower.9": {
+    "0": "Puissance des tourelles : +0 %",
+    "1": "Puissance des tourelles : +0,2 %",
+    "2": "Puissance des tourelles : +0,4 %",
+    "3": "Puissance des tourelles : +0,6 %",
+    "4": "Puissance des tourelles : +0,8 %",
+    "5": "Puissance des tourelles : +1 %"
+  },
+  "tokens.towers.towerPower.10": {
+    "0": "Puissance des tourelles : +0 %",
+    "1": "Puissance des tourelles : +0,2 %"
+  },
+  "tokens.towers.towerCadence.8": {
+    "0": "Vitesse d'attaque des tourelles : +0 %",
+    "1": "Vitesse d'attaque des tourelles : +0,1 %",
+    "2": "Vitesse d'attaque des tourelles : +0,2 %",
+    "3": "Vitesse d'attaque des tourelles : +0,3 %",
+    "4": "Vitesse d'attaque des tourelles : +0,4 %",
+    "5": "Vitesse d'attaque des tourelles : +0,5 %",
+    "6": "Vitesse d'attaque des tourelles : +0,6 %",
+    "7": "Vitesse d'attaque des tourelles : +0,7 %",
+    "8": "Vitesse d'attaque des tourelles : +0,8 %",
+    "9": "Vitesse d'attaque des tourelles : +0,9 %",
+    "10": "Vitesse d'attaque des tourelles : +1 %"
+  },
+  "tokens.towers.towerCadence.9": {
+    "0": "Vitesse d'attaque des tourelles : +0 %",
+    "1": "Vitesse d'attaque des tourelles : +0,1 %",
+    "2": "Vitesse d'attaque des tourelles : +0,2 %",
+    "3": "Vitesse d'attaque des tourelles : +0,3 %",
+    "4": "Vitesse d'attaque des tourelles : +0,4 %",
+    "5": "Vitesse d'attaque des tourelles : +0,5 %"
+  },
+  "tokens.towers.towerCritical.8": {
+    "0": "Chance de coup critique des tourelles : +0 point(s)",
+    "1": "Chance de coup critique des tourelles : +0,04 point(s)",
+    "2": "Chance de coup critique des tourelles : +0,08 point(s)",
+    "3": "Chance de coup critique des tourelles : +0,12 point(s)",
+    "4": "Chance de coup critique des tourelles : +0,16 point(s)",
+    "5": "Chance de coup critique des tourelles : +0,2 point(s)",
+    "6": "Chance de coup critique des tourelles : +0,24 point(s)",
+    "7": "Chance de coup critique des tourelles : +0,28 point(s)",
+    "8": "Chance de coup critique des tourelles : +0,32 point(s)",
+    "9": "Chance de coup critique des tourelles : +0,36 point(s)",
+    "10": "Chance de coup critique des tourelles : +0,4 point(s)"
+  },
+  "tokens.towers.towerCritical.9": {
+    "0": "Chance de coup critique des tourelles : +0 point(s)",
+    "1": "Chance de coup critique des tourelles : +0,04 point(s)",
+    "2": "Chance de coup critique des tourelles : +0,08 point(s)",
+    "3": "Chance de coup critique des tourelles : +0,12 point(s)",
+    "4": "Chance de coup critique des tourelles : +0,16 point(s)",
+    "5": "Chance de coup critique des tourelles : +0,2 point(s)"
+  },
+  "tokens.towers.overclocking": {
+    "0": "Compétence du Tower Defense, une fois par vague, prête après 30 s de combat : vos tourelles tirent 25 % plus vite et font 25 % de dégâts en plus pendant 3 s, puis plus rien ne tire ni ne frappe pendant 5 s.",
+    "1": "Compétence du Tower Defense, une fois par vague, prête après 30 s de combat : vos tourelles tirent 25 % plus vite et font 25 % de dégâts en plus pendant 3 s, puis plus rien ne tire ni ne frappe pendant 5 s."
+  },
+  "tokens.towers.towerCadence.10": {
+    "0": "Vitesse d'attaque des tourelles : +0 %",
+    "1": "Vitesse d'attaque des tourelles : +0,1 %"
+  },
+  "tokens.towers.towerCritical.10": {
+    "0": "Chance de coup critique des tourelles : +0 point(s)",
+    "1": "Chance de coup critique des tourelles : +0,04 point(s)"
+  },
+  "tokens.towers.refactorMemory": {
+    "0": "Vos tourelles gardées par un cadenas gardent leur note de refactor à la fin de chaque saison.",
+    "1": "Vos tourelles gardées par un cadenas gardent leur note de refactor à la fin de chaque saison."
+  },
+  "tokens.towers.sigkill": {
+    "0": "Compétence du Tower Defense, une fois par vague : achève tous les Bugs visables sous 15 % de leurs PV (jamais les boss).",
+    "1": "Compétence du Tower Defense, une fois par vague : achève tous les Bugs visables sous 15 % de leurs PV (jamais les boss)."
+  },
+  "tokens.towers.enchantment": {
+    "0": "Un emplacement d'enchantement de plus sur chaque tourelle.",
+    "1": "Un emplacement d'enchantement de plus sur chaque tourelle."
+  },
+  "tokens.specialties.towerRange.0": {
+    "0": "Portée des tourelles : +0 %",
+    "1": "Portée des tourelles : +0,5 %",
+    "2": "Portée des tourelles : +1 %",
+    "3": "Portée des tourelles : +1,5 %"
+  },
+  "tokens.specialties.towerZone.0": {
+    "0": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +0 %",
+    "1": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +1 %",
+    "2": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +2 %",
+    "3": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +3 %"
+  },
+  "tokens.specialties.proxyDamage": {
+    "0": "Les Proxy, tourelle de base comprise, font 105 % de leurs dégâts (au lieu de 100 %).",
+    "1": "Les Proxy, tourelle de base comprise, font 105 % de leurs dégâts (au lieu de 100 %).",
+    "2": "Les Proxy, tourelle de base comprise, font 110 % de leurs dégâts (au lieu de 100 %)."
+  },
+  "tokens.specialties.towerRange.1": {
+    "0": "Portée des tourelles : +0 %",
+    "1": "Portée des tourelles : +0,5 %",
+    "2": "Portée des tourelles : +1 %",
+    "3": "Portée des tourelles : +1,5 %"
+  },
+  "tokens.specialties.curlDamage": {
+    "0": "Le Curl fait 105 % de ses dégâts (au lieu de 100 %).",
+    "1": "Le Curl fait 105 % de ses dégâts (au lieu de 100 %).",
+    "2": "Le Curl fait 110 % de ses dégâts (au lieu de 100 %)."
+  },
+  "tokens.specialties.towerRange.2": {
+    "0": "Portée des tourelles : +0 %",
+    "1": "Portée des tourelles : +0,5 %",
+    "2": "Portée des tourelles : +1 %",
+    "3": "Portée des tourelles : +1,5 %"
+  },
+  "tokens.specialties.towerZone.1": {
+    "0": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +0 %",
+    "1": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +1 %",
+    "2": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +2 %",
+    "3": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +3 %"
+  },
+  "tokens.specialties.timeoutSleep": {
+    "0": "Le Timeout endort un Bug 1,25 s (au lieu de 1 s).",
+    "1": "Le Timeout endort un Bug 1,25 s (au lieu de 1 s).",
+    "2": "Le Timeout endort un Bug 1,5 s (au lieu de 1 s)."
+  },
+  "tokens.specialties.towerZone.2": {
+    "0": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +0 %",
+    "1": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +1 %",
+    "2": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +2 %",
+    "3": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +3 %"
+  },
+  "tokens.specialties.duckRange": {
+    "0": "Le Rubber Duck aide les tourelles jusqu'à 6,4 tuiles (au lieu de 6,1).",
+    "1": "Le Rubber Duck aide les tourelles jusqu'à 6,4 tuiles (au lieu de 6,1).",
+    "2": "Le Rubber Duck aide les tourelles jusqu'à 6,7 tuiles (au lieu de 6,1).",
+    "3": "Le Rubber Duck aide les tourelles jusqu'à 7 tuiles (au lieu de 6,1)."
+  },
+  "tokens.specialties.mutexLock": {
+    "0": "Le Mutex verrouille un Bug 2,5 s (au lieu de 2 s), le double contre un Rapide.",
+    "1": "Le Mutex verrouille un Bug 2,5 s (au lieu de 2 s), le double contre un Rapide.",
+    "2": "Le Mutex verrouille un Bug 3 s (au lieu de 2 s), le double contre un Rapide."
+  },
+  "tokens.specialties.towerRange.3": {
+    "0": "Portée des tourelles : +0 %",
+    "1": "Portée des tourelles : +0,5 %",
+    "2": "Portée des tourelles : +1 %",
+    "3": "Portée des tourelles : +1,5 %",
+    "4": "Portée des tourelles : +2 %",
+    "5": "Portée des tourelles : +2,5 %"
+  },
+  "tokens.specialties.towerZone.3": {
+    "0": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +0 %",
+    "1": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +1 %",
+    "2": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +2 %",
+    "3": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +3 %",
+    "4": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +4 %",
+    "5": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +5 %"
+  },
+  "tokens.specialties.hotfixFront": {
+    "0": "Le Hotfix fait ×2,25 contre le Bug le plus avancé (au lieu de ×2).",
+    "1": "Le Hotfix fait ×2,25 contre le Bug le plus avancé (au lieu de ×2).",
+    "2": "Le Hotfix fait ×2,5 contre le Bug le plus avancé (au lieu de ×2)."
+  },
+  "tokens.specialties.broadcastWave": {
+    "0": "L'onde du Broadcast fait 55 % d'un tir (au lieu de 50 %).",
+    "1": "L'onde du Broadcast fait 55 % d'un tir (au lieu de 50 %).",
+    "2": "L'onde du Broadcast fait 60 % d'un tir (au lieu de 50 %)."
+  },
+  "tokens.specialties.towerRange.4": {
+    "0": "Portée des tourelles : +0 %",
+    "1": "Portée des tourelles : +0,5 %",
+    "2": "Portée des tourelles : +1 %",
+    "3": "Portée des tourelles : +1,5 %",
+    "4": "Portée des tourelles : +2 %",
+    "5": "Portée des tourelles : +2,5 %"
+  },
+  "tokens.specialties.towerRange.5": {
+    "0": "Portée des tourelles : +0 %",
+    "1": "Portée des tourelles : +0,5 %"
+  },
+  "tokens.specialties.towerZone.4": {
+    "0": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +0 %",
+    "1": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +1 %",
+    "2": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +2 %",
+    "3": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +3 %",
+    "4": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +4 %",
+    "5": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +5 %"
+  },
+  "tokens.specialties.clusterOverheat": {
+    "0": "Le Cluster tire 14 s avant de surchauffer (au lieu de 13 s).",
+    "1": "Le Cluster tire 14 s avant de surchauffer (au lieu de 13 s).",
+    "2": "Le Cluster tire 15 s avant de surchauffer (au lieu de 13 s).",
+    "3": "Le Cluster tire 16 s avant de surchauffer (au lieu de 13 s)."
+  },
+  "tokens.specialties.clusterRecovery": {
+    "0": "La panne du Cluster dure 1,5 s (au lieu de 2 s).",
+    "1": "La panne du Cluster dure 1,5 s (au lieu de 2 s).",
+    "2": "La panne du Cluster dure 1 s (au lieu de 2 s).",
+    "3": "La panne du Cluster dure 0,5 s (au lieu de 2 s)."
+  },
+  "tokens.specialties.towerZone.5": {
+    "0": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +0 %",
+    "1": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +1 %"
+  },
+  "tokens.specialties.collectorExecute": {
+    "0": "Le Garbage Collector achève les Bugs sous 12 % de leurs PV (au lieu de 10 %).",
+    "1": "Le Garbage Collector achève les Bugs sous 12 % de leurs PV (au lieu de 10 %).",
+    "2": "Le Garbage Collector achève les Bugs sous 15 % de leurs PV (au lieu de 10 %)."
+  },
+  "tokens.specialties.antivirusIsolated": {
+    "0": "L'Antivirus fait ×1,65 contre un Bug isolé (au lieu de ×1,5).",
+    "1": "L'Antivirus fait ×1,65 contre un Bug isolé (au lieu de ×1,5).",
+    "2": "L'Antivirus fait ×1,8 contre un Bug isolé (au lieu de ×1,5)."
+  },
+  "tokens.specialties.scannerMark": {
+    "0": "La marque du Scanner dure 6 s (au lieu de 5 s).",
+    "1": "La marque du Scanner dure 6 s (au lieu de 5 s).",
+    "2": "La marque du Scanner dure 7 s (au lieu de 5 s)."
+  },
+  "tokens.specialties.pipelineTough": {
+    "0": "Le CI/CD Pipeline fait ×1,75 contre les Résistants (au lieu de ×1,5).",
+    "1": "Le CI/CD Pipeline fait ×1,75 contre les Résistants (au lieu de ×1,5).",
+    "2": "Le CI/CD Pipeline fait ×2 contre les Résistants (au lieu de ×1,5)."
+  },
+  "tokens.specialties.rollbackPeriod": {
+    "0": "Le Rollback fait reculer les Bugs toutes les 13 s (au lieu de 15 s).",
+    "1": "Le Rollback fait reculer les Bugs toutes les 13 s (au lieu de 15 s).",
+    "2": "Le Rollback fait reculer les Bugs toutes les 11 s (au lieu de 15 s)."
+  },
+  "tokens.specialties.erasePeriod": {
+    "0": "Le Rm -rf frappe sa zone toutes les 27 s (au lieu de 30 s).",
+    "1": "Le Rm -rf frappe sa zone toutes les 27 s (au lieu de 30 s).",
+    "2": "Le Rm -rf frappe sa zone toutes les 24 s (au lieu de 30 s)."
+  },
+  "tokens.specialties.oracleTough": {
+    "0": "L'Oracle fait ×1,75 contre les Résistants (au lieu de ×1,5).",
+    "1": "L'Oracle fait ×1,75 contre les Résistants (au lieu de ×1,5).",
+    "2": "L'Oracle fait ×2 contre les Résistants (au lieu de ×1,5)."
+  },
+  "tokens.specialties.kernelEntry": {
+    "0": "Découvrez-le d'abord pour lire ce talent.",
+    "1": "Découvrez-le d'abord pour lire ce talent.",
+    "2": "Découvrez-le d'abord pour lire ce talent."
+  },
+  "tokens.foes.bugSlow.0": {
+    "0": "Vitesse des Bugs (sauf les boss et leur escorte) : −0 %",
+    "1": "Vitesse des Bugs (sauf les boss et leur escorte) : −0,5 %",
+    "2": "Vitesse des Bugs (sauf les boss et leur escorte) : −1 %",
+    "3": "Vitesse des Bugs (sauf les boss et leur escorte) : −1,5 %"
+  },
+  "tokens.foes.bossDamage.0": {
+    "0": "Dégâts des tourelles contre les boss : +0 %",
+    "1": "Dégâts des tourelles contre les boss : +1 %",
+    "2": "Dégâts des tourelles contre les boss : +2 %",
+    "3": "Dégâts des tourelles contre les boss : +3 %"
+  },
+  "tokens.foes.horde": {
+    "0": "Un lot de Horde compte 9 Bugs (au lieu de 10) : les autres comptent comme tués à son arrivée.",
+    "1": "Un lot de Horde compte 9 Bugs (au lieu de 10) : les autres comptent comme tués à son arrivée.",
+    "2": "Un lot de Horde compte 8 Bugs (au lieu de 10) : les autres comptent comme tués à son arrivée.",
+    "3": "Un lot de Horde compte 7 Bugs (au lieu de 10) : les autres comptent comme tués à son arrivée."
+  },
+  "tokens.foes.criticalDamage.0": {
+    "0": "Dégâts des coups critiques : +0 %",
+    "1": "Dégâts des coups critiques : +0,5 %",
+    "2": "Dégâts des coups critiques : +1 %",
+    "3": "Dégâts des coups critiques : +1,5 %"
+  },
+  "tokens.foes.heisenbug": {
+    "0": "Le Heisenbug reste déphasé 0,75 s après un coup (au lieu de 1 s).",
+    "1": "Le Heisenbug reste déphasé 0,75 s après un coup (au lieu de 1 s).",
+    "2": "Le Heisenbug reste déphasé 0,5 s après un coup (au lieu de 1 s).",
+    "3": "Le Heisenbug reste déphasé 0,25 s après un coup (au lieu de 1 s)."
+  },
+  "tokens.foes.bugSlow.1": {
+    "0": "Vitesse des Bugs (sauf les boss et leur escorte) : −0 %",
+    "1": "Vitesse des Bugs (sauf les boss et leur escorte) : −0,5 %",
+    "2": "Vitesse des Bugs (sauf les boss et leur escorte) : −1 %",
+    "3": "Vitesse des Bugs (sauf les boss et leur escorte) : −1,5 %"
+  },
+  "tokens.foes.bossDamage.1": {
+    "0": "Dégâts des tourelles contre les boss : +0 %",
+    "1": "Dégâts des tourelles contre les boss : +1 %",
+    "2": "Dégâts des tourelles contre les boss : +2 %",
+    "3": "Dégâts des tourelles contre les boss : +3 %"
+  },
+  "tokens.foes.encrypted": {
+    "0": "Le bouclier du Chiffré absorbe 2 coups (au lieu de 3).",
+    "1": "Le bouclier du Chiffré absorbe 2 coups (au lieu de 3)."
+  },
+  "tokens.foes.bugSlow.2": {
+    "0": "Vitesse des Bugs (sauf les boss et leur escorte) : −0 %",
+    "1": "Vitesse des Bugs (sauf les boss et leur escorte) : −0,5 %",
+    "2": "Vitesse des Bugs (sauf les boss et leur escorte) : −1 %",
+    "3": "Vitesse des Bugs (sauf les boss et leur escorte) : −1,5 %"
+  },
+  "tokens.foes.criticalDamage.1": {
+    "0": "Dégâts des coups critiques : +0 %",
+    "1": "Dégâts des coups critiques : +0,5 %",
+    "2": "Dégâts des coups critiques : +1 %",
+    "3": "Dégâts des coups critiques : +1,5 %"
+  },
+  "tokens.foes.daemon": {
+    "0": "Le Daemon se régénère de 2,25 % de ses PV par seconde (au lieu de 3 %).",
+    "1": "Le Daemon se régénère de 2,25 % de ses PV par seconde (au lieu de 3 %).",
+    "2": "Le Daemon se régénère de 1,5 % de ses PV par seconde (au lieu de 3 %)."
+  },
+  "tokens.foes.bugSlow.3": {
+    "0": "Vitesse des Bugs (sauf les boss et leur escorte) : −0 %",
+    "1": "Vitesse des Bugs (sauf les boss et leur escorte) : −0,5 %",
+    "2": "Vitesse des Bugs (sauf les boss et leur escorte) : −1 %",
+    "3": "Vitesse des Bugs (sauf les boss et leur escorte) : −1,5 %",
+    "4": "Vitesse des Bugs (sauf les boss et leur escorte) : −2 %",
+    "5": "Vitesse des Bugs (sauf les boss et leur escorte) : −2,5 %"
+  },
+  "tokens.foes.bossDamage.2": {
+    "0": "Dégâts des tourelles contre les boss : +0 %",
+    "1": "Dégâts des tourelles contre les boss : +1 %",
+    "2": "Dégâts des tourelles contre les boss : +2 %",
+    "3": "Dégâts des tourelles contre les boss : +3 %"
+  },
+  "tokens.foes.criticalDamage.2": {
+    "0": "Dégâts des coups critiques : +0 %",
+    "1": "Dégâts des coups critiques : +0,5 %",
+    "2": "Dégâts des coups critiques : +1 %",
+    "3": "Dégâts des coups critiques : +1,5 %"
+  },
+  "tokens.foes.memoryLeak": {
+    "0": "Le Memory Leak grossit de 2,25 % de ses PV par seconde (au lieu de 3 %).",
+    "1": "Le Memory Leak grossit de 2,25 % de ses PV par seconde (au lieu de 3 %).",
+    "2": "Le Memory Leak grossit de 1,5 % de ses PV par seconde (au lieu de 3 %)."
+  },
+  "tokens.foes.bugSlow.4": {
+    "0": "Vitesse des Bugs (sauf les boss et leur escorte) : −0 %",
+    "1": "Vitesse des Bugs (sauf les boss et leur escorte) : −0,5 %",
+    "2": "Vitesse des Bugs (sauf les boss et leur escorte) : −1 %",
+    "3": "Vitesse des Bugs (sauf les boss et leur escorte) : −1,5 %",
+    "4": "Vitesse des Bugs (sauf les boss et leur escorte) : −2 %",
+    "5": "Vitesse des Bugs (sauf les boss et leur escorte) : −2,5 %"
+  },
+  "tokens.foes.bossDamage.3": {
+    "0": "Dégâts des tourelles contre les boss : +0 %",
+    "1": "Dégâts des tourelles contre les boss : +1 %",
+    "2": "Dégâts des tourelles contre les boss : +2 %",
+    "3": "Dégâts des tourelles contre les boss : +3 %",
+    "4": "Dégâts des tourelles contre les boss : +4 %",
+    "5": "Dégâts des tourelles contre les boss : +5 %"
+  },
+  "tokens.foes.criticalDamage.3": {
+    "0": "Dégâts des coups critiques : +0 %",
+    "1": "Dégâts des coups critiques : +0,5 %",
+    "2": "Dégâts des coups critiques : +1 %",
+    "3": "Dégâts des coups critiques : +1,5 %",
+    "4": "Dégâts des coups critiques : +2 %",
+    "5": "Dégâts des coups critiques : +2,5 %"
+  },
+  "tokens.foes.raceCondition": {
+    "0": "L'aura de la Race Condition fait aller ses voisins à 115 % de leur vitesse (au lieu de 120 %).",
+    "1": "L'aura de la Race Condition fait aller ses voisins à 115 % de leur vitesse (au lieu de 120 %).",
+    "2": "L'aura de la Race Condition fait aller ses voisins à 110 % de leur vitesse (au lieu de 120 %)."
+  },
+  "tokens.foes.monkeyPatch": {
+    "0": "Le Monkey Patch soigne ses voisins de 1,5 % de leurs PV par seconde (au lieu de 2 %).",
+    "1": "Le Monkey Patch soigne ses voisins de 1,5 % de leurs PV par seconde (au lieu de 2 %).",
+    "2": "Le Monkey Patch soigne ses voisins de 1 % de leurs PV par seconde (au lieu de 2 %)."
+  },
+  "tokens.foes.bugSlow.5": {
+    "0": "Vitesse des Bugs (sauf les boss et leur escorte) : −0 %",
+    "1": "Vitesse des Bugs (sauf les boss et leur escorte) : −0,5 %"
+  },
+  "tokens.foes.bossDamage.4": {
+    "0": "Dégâts des tourelles contre les boss : +0 %",
+    "1": "Dégâts des tourelles contre les boss : +1 %"
+  },
+  "tokens.foes.criticalDamage.4": {
+    "0": "Dégâts des coups critiques : +0 %",
+    "1": "Dégâts des coups critiques : +0,5 %",
+    "2": "Dégâts des coups critiques : +1 %",
+    "3": "Dégâts des coups critiques : +1,5 %",
+    "4": "Dégâts des coups critiques : +2 %",
+    "5": "Dégâts des coups critiques : +2,5 %"
+  },
+  "tokens.foes.criticalDamage.5": {
+    "0": "Dégâts des coups critiques : +0 %",
+    "1": "Dégâts des coups critiques : +0,5 %"
+  },
+  "tokens.foes.spam": {
+    "0": "Un Spam pond 2 Larves au plus (au lieu de 3).",
+    "1": "Un Spam pond 2 Larves au plus (au lieu de 3)."
+  },
+  "tokens.foes.segfault": {
+    "0": "À sa mort, un Segfault coupe les tourelles proches 1,5 s (au lieu de 2 s).",
+    "1": "À sa mort, un Segfault coupe les tourelles proches 1,5 s (au lieu de 2 s).",
+    "2": "À sa mort, un Segfault coupe les tourelles proches 1 s (au lieu de 2 s)."
+  },
+  "tokens.foes.rootkit": {
+    "0": "Un Rootkit devient visable à 2,5 tuiles d'une tourelle (au lieu de 2).",
+    "1": "Un Rootkit devient visable à 2,5 tuiles d'une tourelle (au lieu de 2).",
+    "2": "Un Rootkit devient visable à 3 tuiles d'une tourelle (au lieu de 2)."
+  },
+  "tokens.foes.fork": {
+    "0": "Les Fragments d'un Fork ont 80 % de leurs PV (au lieu de 100 %).",
+    "1": "Les Fragments d'un Fork ont 80 % de leurs PV (au lieu de 100 %).",
+    "2": "Les Fragments d'un Fork ont 60 % de leurs PV (au lieu de 100 %)."
+  },
+  "tokens.foes.extraHearts": {
+    "0": "+1 cœur au départ de chaque vague du Tower Defense par niveau : jusqu'à 5 cœurs, 3 en Hardcore.",
+    "1": "+1 cœur au départ de chaque vague du Tower Defense par niveau : jusqu'à 5 cœurs, 3 en Hardcore.",
+    "2": "+1 cœur au départ de chaque vague du Tower Defense par niveau : jusqu'à 5 cœurs, 3 en Hardcore."
+  },
+  "tokens.yield.bitRate.0": {
+    "0": "Rendement horaire du Tower Defense : +0 %",
+    "1": "Rendement horaire du Tower Defense : +0,2 %",
+    "2": "Rendement horaire du Tower Defense : +0,4 %",
+    "3": "Rendement horaire du Tower Defense : +0,6 %"
+  },
+  "tokens.yield.idleWindow.0": {
+    "0": "Fenêtre du rendement du Tower Defense : +0 min",
+    "1": "Fenêtre du rendement du Tower Defense : +5 min",
+    "2": "Fenêtre du rendement du Tower Defense : +10 min",
+    "3": "Fenêtre du rendement du Tower Defense : +15 min"
+  },
+  "tokens.yield.bitRate.1": {
+    "0": "Rendement horaire du Tower Defense : +0 %",
+    "1": "Rendement horaire du Tower Defense : +0,2 %",
+    "2": "Rendement horaire du Tower Defense : +0,4 %",
+    "3": "Rendement horaire du Tower Defense : +0,6 %"
+  },
+  "tokens.yield.idleWindow.1": {
+    "0": "Fenêtre du rendement du Tower Defense : +0 min",
+    "1": "Fenêtre du rendement du Tower Defense : +5 min",
+    "2": "Fenêtre du rendement du Tower Defense : +10 min",
+    "3": "Fenêtre du rendement du Tower Defense : +15 min"
+  },
+  "tokens.yield.bitRate.2": {
+    "0": "Rendement horaire du Tower Defense : +0 %",
+    "1": "Rendement horaire du Tower Defense : +0,2 %",
+    "2": "Rendement horaire du Tower Defense : +0,4 %",
+    "3": "Rendement horaire du Tower Defense : +0,6 %"
+  },
+  "tokens.yield.bitRate.3": {
+    "0": "Rendement horaire du Tower Defense : +0 %",
+    "1": "Rendement horaire du Tower Defense : +0,2 %",
+    "2": "Rendement horaire du Tower Defense : +0,4 %",
+    "3": "Rendement horaire du Tower Defense : +0,6 %",
+    "4": "Rendement horaire du Tower Defense : +0,8 %",
+    "5": "Rendement horaire du Tower Defense : +1 %"
+  },
+  "tokens.yield.idleWindow.2": {
+    "0": "Fenêtre du rendement du Tower Defense : +0 min",
+    "1": "Fenêtre du rendement du Tower Defense : +5 min",
+    "2": "Fenêtre du rendement du Tower Defense : +10 min",
+    "3": "Fenêtre du rendement du Tower Defense : +15 min"
+  },
+  "tokens.yield.bitRate.4": {
+    "0": "Rendement horaire du Tower Defense : +0 %",
+    "1": "Rendement horaire du Tower Defense : +0,2 %",
+    "2": "Rendement horaire du Tower Defense : +0,4 %",
+    "3": "Rendement horaire du Tower Defense : +0,6 %",
+    "4": "Rendement horaire du Tower Defense : +0,8 %",
+    "5": "Rendement horaire du Tower Defense : +1 %"
+  },
+  "tokens.yield.idleWindow.3": {
+    "0": "Fenêtre du rendement du Tower Defense : +0 min",
+    "1": "Fenêtre du rendement du Tower Defense : +5 min",
+    "2": "Fenêtre du rendement du Tower Defense : +10 min",
+    "3": "Fenêtre du rendement du Tower Defense : +15 min",
+    "4": "Fenêtre du rendement du Tower Defense : +20 min",
+    "5": "Fenêtre du rendement du Tower Defense : +25 min"
+  },
+  "tokens.yield.idleWindow.4": {
+    "0": "Fenêtre du rendement du Tower Defense : +0 min",
+    "1": "Fenêtre du rendement du Tower Defense : +5 min",
+    "2": "Fenêtre du rendement du Tower Defense : +10 min",
+    "3": "Fenêtre du rendement du Tower Defense : +15 min",
+    "4": "Fenêtre du rendement du Tower Defense : +20 min",
+    "5": "Fenêtre du rendement du Tower Defense : +25 min"
+  },
+  "tokens.yield.bitRate.5": {
+    "0": "Rendement horaire du Tower Defense : +0 %",
+    "1": "Rendement horaire du Tower Defense : +0,2 %",
+    "2": "Rendement horaire du Tower Defense : +0,4 %",
+    "3": "Rendement horaire du Tower Defense : +0,6 %",
+    "4": "Rendement horaire du Tower Defense : +0,8 %",
+    "5": "Rendement horaire du Tower Defense : +1 %"
+  },
+  "tokens.yield.bitRate.6": {
+    "0": "Rendement horaire du Tower Defense : +0 %",
+    "1": "Rendement horaire du Tower Defense : +0,2 %",
+    "2": "Rendement horaire du Tower Defense : +0,4 %",
+    "3": "Rendement horaire du Tower Defense : +0,6 %",
+    "4": "Rendement horaire du Tower Defense : +0,8 %",
+    "5": "Rendement horaire du Tower Defense : +1 %"
+  },
+  "tokens.yield.idleWindow.5": {
+    "0": "Fenêtre du rendement du Tower Defense : +0 min",
+    "1": "Fenêtre du rendement du Tower Defense : +5 min",
+    "2": "Fenêtre du rendement du Tower Defense : +10 min",
+    "3": "Fenêtre du rendement du Tower Defense : +15 min",
+    "4": "Fenêtre du rendement du Tower Defense : +20 min",
+    "5": "Fenêtre du rendement du Tower Defense : +25 min"
+  },
+  "tokens.yield.idleWindow.6": {
+    "0": "Fenêtre du rendement du Tower Defense : +0 min",
+    "1": "Fenêtre du rendement du Tower Defense : +5 min",
+    "2": "Fenêtre du rendement du Tower Defense : +10 min",
+    "3": "Fenêtre du rendement du Tower Defense : +15 min",
+    "4": "Fenêtre du rendement du Tower Defense : +20 min",
+    "5": "Fenêtre du rendement du Tower Defense : +25 min"
+  },
+  "tokens.yield.bitRate.7": {
+    "0": "Rendement horaire du Tower Defense : +0 %",
+    "1": "Rendement horaire du Tower Defense : +0,2 %",
+    "2": "Rendement horaire du Tower Defense : +0,4 %",
+    "3": "Rendement horaire du Tower Defense : +0,6 %",
+    "4": "Rendement horaire du Tower Defense : +0,8 %",
+    "5": "Rendement horaire du Tower Defense : +1 %"
+  },
+  "tokens.yield.bitRate.8": {
+    "0": "Rendement horaire du Tower Defense : +0 %",
+    "1": "Rendement horaire du Tower Defense : +0,2 %",
+    "2": "Rendement horaire du Tower Defense : +0,4 %",
+    "3": "Rendement horaire du Tower Defense : +0,6 %",
+    "4": "Rendement horaire du Tower Defense : +0,8 %",
+    "5": "Rendement horaire du Tower Defense : +1 %",
+    "6": "Rendement horaire du Tower Defense : +1,2 %",
+    "7": "Rendement horaire du Tower Defense : +1,4 %",
+    "8": "Rendement horaire du Tower Defense : +1,6 %",
+    "9": "Rendement horaire du Tower Defense : +1,8 %",
+    "10": "Rendement horaire du Tower Defense : +2 %"
+  },
+  "tokens.yield.idleWindow.7": {
+    "0": "Fenêtre du rendement du Tower Defense : +0 min",
+    "1": "Fenêtre du rendement du Tower Defense : +5 min",
+    "2": "Fenêtre du rendement du Tower Defense : +10 min",
+    "3": "Fenêtre du rendement du Tower Defense : +15 min",
+    "4": "Fenêtre du rendement du Tower Defense : +20 min",
+    "5": "Fenêtre du rendement du Tower Defense : +25 min"
+  },
+  "tokens.yield.nightWatch": {
+    "0": "+12 h à la fenêtre du rendement du Tower Defense (48 h au plus).",
+    "1": "+12 h à la fenêtre du rendement du Tower Defense (48 h au plus)."
+  },
+  "tokens.yield.bitRate.9": {
+    "0": "Rendement horaire du Tower Defense : +0 %",
+    "1": "Rendement horaire du Tower Defense : +0,2 %",
+    "2": "Rendement horaire du Tower Defense : +0,4 %",
+    "3": "Rendement horaire du Tower Defense : +0,6 %",
+    "4": "Rendement horaire du Tower Defense : +0,8 %",
+    "5": "Rendement horaire du Tower Defense : +1 %",
+    "6": "Rendement horaire du Tower Defense : +1,2 %",
+    "7": "Rendement horaire du Tower Defense : +1,4 %",
+    "8": "Rendement horaire du Tower Defense : +1,6 %",
+    "9": "Rendement horaire du Tower Defense : +1,8 %",
+    "10": "Rendement horaire du Tower Defense : +2 %"
+  },
+  "tokens.yield.bitRate.10": {
+    "0": "Rendement horaire du Tower Defense : +0 %",
+    "1": "Rendement horaire du Tower Defense : +0,2 %",
+    "2": "Rendement horaire du Tower Defense : +0,4 %",
+    "3": "Rendement horaire du Tower Defense : +0,6 %",
+    "4": "Rendement horaire du Tower Defense : +0,8 %",
+    "5": "Rendement horaire du Tower Defense : +1 %",
+    "6": "Rendement horaire du Tower Defense : +1,2 %",
+    "7": "Rendement horaire du Tower Defense : +1,4 %",
+    "8": "Rendement horaire du Tower Defense : +1,6 %",
+    "9": "Rendement horaire du Tower Defense : +1,8 %",
+    "10": "Rendement horaire du Tower Defense : +2 %"
+  },
+  "tokens.yield.idleWindow.8": {
+    "0": "Fenêtre du rendement du Tower Defense : +0 min",
+    "1": "Fenêtre du rendement du Tower Defense : +5 min",
+    "2": "Fenêtre du rendement du Tower Defense : +10 min",
+    "3": "Fenêtre du rendement du Tower Defense : +15 min",
+    "4": "Fenêtre du rendement du Tower Defense : +20 min",
+    "5": "Fenêtre du rendement du Tower Defense : +25 min",
+    "6": "Fenêtre du rendement du Tower Defense : +30 min",
+    "7": "Fenêtre du rendement du Tower Defense : +35 min",
+    "8": "Fenêtre du rendement du Tower Defense : +40 min",
+    "9": "Fenêtre du rendement du Tower Defense : +45 min",
+    "10": "Fenêtre du rendement du Tower Defense : +50 min"
+  },
+  "tokens.yield.idleWindow.9": {
+    "0": "Fenêtre du rendement du Tower Defense : +0 min",
+    "1": "Fenêtre du rendement du Tower Defense : +5 min",
+    "2": "Fenêtre du rendement du Tower Defense : +10 min",
+    "3": "Fenêtre du rendement du Tower Defense : +15 min"
+  },
+  "tokens.yield.idleWindow.10": {
+    "0": "Fenêtre du rendement du Tower Defense : +0 min",
+    "1": "Fenêtre du rendement du Tower Defense : +5 min"
+  },
+  "tokens.yield.bitRate.11": {
+    "0": "Rendement horaire du Tower Defense : +0 %",
+    "1": "Rendement horaire du Tower Defense : +0,2 %",
+    "2": "Rendement horaire du Tower Defense : +0,4 %",
+    "3": "Rendement horaire du Tower Defense : +0,6 %",
+    "4": "Rendement horaire du Tower Defense : +0,8 %",
+    "5": "Rendement horaire du Tower Defense : +1 %",
+    "6": "Rendement horaire du Tower Defense : +1,2 %",
+    "7": "Rendement horaire du Tower Defense : +1,4 %",
+    "8": "Rendement horaire du Tower Defense : +1,6 %",
+    "9": "Rendement horaire du Tower Defense : +1,8 %",
+    "10": "Rendement horaire du Tower Defense : +2 %"
+  },
+  "tokens.yield.bitRate.12": {
+    "0": "Rendement horaire du Tower Defense : +0 %",
+    "1": "Rendement horaire du Tower Defense : +0,2 %",
+    "2": "Rendement horaire du Tower Defense : +0,4 %",
+    "3": "Rendement horaire du Tower Defense : +0,6 %",
+    "4": "Rendement horaire du Tower Defense : +0,8 %",
+    "5": "Rendement horaire du Tower Defense : +1 %",
+    "6": "Rendement horaire du Tower Defense : +1,2 %",
+    "7": "Rendement horaire du Tower Defense : +1,4 %",
+    "8": "Rendement horaire du Tower Defense : +1,6 %",
+    "9": "Rendement horaire du Tower Defense : +1,8 %",
+    "10": "Rendement horaire du Tower Defense : +2 %"
+  },
+  "tokens.yield.bitRate.13": {
+    "0": "Rendement horaire du Tower Defense : +0 %",
+    "1": "Rendement horaire du Tower Defense : +0,2 %",
+    "2": "Rendement horaire du Tower Defense : +0,4 %",
+    "3": "Rendement horaire du Tower Defense : +0,6 %",
+    "4": "Rendement horaire du Tower Defense : +0,8 %",
+    "5": "Rendement horaire du Tower Defense : +1 %",
+    "6": "Rendement horaire du Tower Defense : +1,2 %",
+    "7": "Rendement horaire du Tower Defense : +1,4 %",
+    "8": "Rendement horaire du Tower Defense : +1,6 %",
+    "9": "Rendement horaire du Tower Defense : +1,8 %",
+    "10": "Rendement horaire du Tower Defense : +2 %"
+  },
+  "tokens.yield.bitRate.14": {
+    "0": "Rendement horaire du Tower Defense : +0 %",
+    "1": "Rendement horaire du Tower Defense : +0,2 %",
+    "2": "Rendement horaire du Tower Defense : +0,4 %",
+    "3": "Rendement horaire du Tower Defense : +0,6 %",
+    "4": "Rendement horaire du Tower Defense : +0,8 %",
+    "5": "Rendement horaire du Tower Defense : +1 %"
+  },
+  "tokens.yield.bitRate.15": {
+    "0": "Rendement horaire du Tower Defense : +0 %",
+    "1": "Rendement horaire du Tower Defense : +0,2 %"
+  },
+  "tokens.bugs.bitsPerBug.0": {
+    "0": "Bits par Bug vaincu : +0 %",
+    "1": "Bits par Bug vaincu : +0,2 %",
+    "2": "Bits par Bug vaincu : +0,4 %",
+    "3": "Bits par Bug vaincu : +0,6 %"
+  },
+  "tokens.bugs.killCap.0": {
+    "0": "Plafond du jour des bits des Bugs : +0 bit(s) au plein tarif",
+    "1": "Plafond du jour des bits des Bugs : +1 bit(s) au plein tarif",
+    "2": "Plafond du jour des bits des Bugs : +2 bit(s) au plein tarif",
+    "3": "Plafond du jour des bits des Bugs : +3 bit(s) au plein tarif"
+  },
+  "tokens.bugs.bitsPerBug.1": {
+    "0": "Bits par Bug vaincu : +0 %",
+    "1": "Bits par Bug vaincu : +0,2 %",
+    "2": "Bits par Bug vaincu : +0,4 %",
+    "3": "Bits par Bug vaincu : +0,6 %"
+  },
+  "tokens.bugs.bitsPerBug.2": {
+    "0": "Bits par Bug vaincu : +0 %",
+    "1": "Bits par Bug vaincu : +0,2 %",
+    "2": "Bits par Bug vaincu : +0,4 %",
+    "3": "Bits par Bug vaincu : +0,6 %"
+  },
+  "tokens.bugs.killCap.1": {
+    "0": "Plafond du jour des bits des Bugs : +0 bit(s) au plein tarif",
+    "1": "Plafond du jour des bits des Bugs : +1 bit(s) au plein tarif",
+    "2": "Plafond du jour des bits des Bugs : +2 bit(s) au plein tarif",
+    "3": "Plafond du jour des bits des Bugs : +3 bit(s) au plein tarif"
+  },
+  "tokens.bugs.bitsPerBug.3": {
+    "0": "Bits par Bug vaincu : +0 %",
+    "1": "Bits par Bug vaincu : +0,2 %",
+    "2": "Bits par Bug vaincu : +0,4 %",
+    "3": "Bits par Bug vaincu : +0,6 %",
+    "4": "Bits par Bug vaincu : +0,8 %",
+    "5": "Bits par Bug vaincu : +1 %"
+  },
+  "tokens.bugs.killCap.2": {
+    "0": "Plafond du jour des bits des Bugs : +0 bit(s) au plein tarif",
+    "1": "Plafond du jour des bits des Bugs : +1 bit(s) au plein tarif",
+    "2": "Plafond du jour des bits des Bugs : +2 bit(s) au plein tarif",
+    "3": "Plafond du jour des bits des Bugs : +3 bit(s) au plein tarif"
+  },
+  "tokens.bugs.killCap.3": {
+    "0": "Plafond du jour des bits des Bugs : +0 bit(s) au plein tarif",
+    "1": "Plafond du jour des bits des Bugs : +1 bit(s) au plein tarif",
+    "2": "Plafond du jour des bits des Bugs : +2 bit(s) au plein tarif",
+    "3": "Plafond du jour des bits des Bugs : +3 bit(s) au plein tarif",
+    "4": "Plafond du jour des bits des Bugs : +4 bit(s) au plein tarif",
+    "5": "Plafond du jour des bits des Bugs : +5 bit(s) au plein tarif"
+  },
+  "tokens.bugs.permanentExtension": {
+    "0": "+10 bits au plafond du jour des Bugs vaincus.",
+    "1": "+10 bits au plafond du jour des Bugs vaincus."
+  },
+  "tokens.bugs.bitsPerBug.4": {
+    "0": "Bits par Bug vaincu : +0 %",
+    "1": "Bits par Bug vaincu : +0,2 %",
+    "2": "Bits par Bug vaincu : +0,4 %",
+    "3": "Bits par Bug vaincu : +0,6 %",
+    "4": "Bits par Bug vaincu : +0,8 %",
+    "5": "Bits par Bug vaincu : +1 %"
+  },
+  "tokens.bugs.bitsPerBug.5": {
+    "0": "Bits par Bug vaincu : +0 %",
+    "1": "Bits par Bug vaincu : +0,2 %",
+    "2": "Bits par Bug vaincu : +0,4 %",
+    "3": "Bits par Bug vaincu : +0,6 %",
+    "4": "Bits par Bug vaincu : +0,8 %",
+    "5": "Bits par Bug vaincu : +1 %"
+  },
+  "tokens.bugs.killCap.4": {
+    "0": "Plafond du jour des bits des Bugs : +0 bit(s) au plein tarif",
+    "1": "Plafond du jour des bits des Bugs : +1 bit(s) au plein tarif",
+    "2": "Plafond du jour des bits des Bugs : +2 bit(s) au plein tarif",
+    "3": "Plafond du jour des bits des Bugs : +3 bit(s) au plein tarif",
+    "4": "Plafond du jour des bits des Bugs : +4 bit(s) au plein tarif",
+    "5": "Plafond du jour des bits des Bugs : +5 bit(s) au plein tarif"
+  },
+  "tokens.bugs.bitsPerBug.6": {
+    "0": "Bits par Bug vaincu : +0 %",
+    "1": "Bits par Bug vaincu : +0,2 %",
+    "2": "Bits par Bug vaincu : +0,4 %",
+    "3": "Bits par Bug vaincu : +0,6 %",
+    "4": "Bits par Bug vaincu : +0,8 %",
+    "5": "Bits par Bug vaincu : +1 %"
+  },
+  "tokens.bugs.killCap.5": {
+    "0": "Plafond du jour des bits des Bugs : +0 bit(s) au plein tarif",
+    "1": "Plafond du jour des bits des Bugs : +1 bit(s) au plein tarif",
+    "2": "Plafond du jour des bits des Bugs : +2 bit(s) au plein tarif",
+    "3": "Plafond du jour des bits des Bugs : +3 bit(s) au plein tarif",
+    "4": "Plafond du jour des bits des Bugs : +4 bit(s) au plein tarif",
+    "5": "Plafond du jour des bits des Bugs : +5 bit(s) au plein tarif"
+  },
+  "tokens.bugs.killCap.6": {
+    "0": "Plafond du jour des bits des Bugs : +0 bit(s) au plein tarif",
+    "1": "Plafond du jour des bits des Bugs : +1 bit(s) au plein tarif"
+  },
+  "tokens.bugs.bitsPerBug.7": {
+    "0": "Bits par Bug vaincu : +0 %",
+    "1": "Bits par Bug vaincu : +0,2 %",
+    "2": "Bits par Bug vaincu : +0,4 %",
+    "3": "Bits par Bug vaincu : +0,6 %",
+    "4": "Bits par Bug vaincu : +0,8 %",
+    "5": "Bits par Bug vaincu : +1 %"
+  },
+  "tokens.bugs.bitsPerBug.8": {
+    "0": "Bits par Bug vaincu : +0 %",
+    "1": "Bits par Bug vaincu : +0,2 %",
+    "2": "Bits par Bug vaincu : +0,4 %",
+    "3": "Bits par Bug vaincu : +0,6 %",
+    "4": "Bits par Bug vaincu : +0,8 %",
+    "5": "Bits par Bug vaincu : +1 %",
+    "6": "Bits par Bug vaincu : +1,2 %",
+    "7": "Bits par Bug vaincu : +1,4 %",
+    "8": "Bits par Bug vaincu : +1,6 %",
+    "9": "Bits par Bug vaincu : +1,8 %",
+    "10": "Bits par Bug vaincu : +2 %"
+  },
+  "tokens.bugs.bitsPerBug.9": {
+    "0": "Bits par Bug vaincu : +0 %",
+    "1": "Bits par Bug vaincu : +0,2 %",
+    "2": "Bits par Bug vaincu : +0,4 %",
+    "3": "Bits par Bug vaincu : +0,6 %",
+    "4": "Bits par Bug vaincu : +0,8 %",
+    "5": "Bits par Bug vaincu : +1 %"
+  },
+  "tokens.bugs.bitsPerBug.10": {
+    "0": "Bits par Bug vaincu : +0 %",
+    "1": "Bits par Bug vaincu : +0,2 %"
+  },
+  "tokens.canvas.creditRate.0": {
+    "0": "Rythme du gain passif de crédits : +0 %",
+    "1": "Rythme du gain passif de crédits : +0,3 %",
+    "2": "Rythme du gain passif de crédits : +0,6 %",
+    "3": "Rythme du gain passif de crédits : +0,9 %"
+  },
+  "tokens.canvas.creditCapacity.0": {
+    "0": "Plafond du gain passif de crédits : +0",
+    "1": "Plafond du gain passif de crédits : +2",
+    "2": "Plafond du gain passif de crédits : +4",
+    "3": "Plafond du gain passif de crédits : +6"
+  },
+  "tokens.canvas.creditAmount.0": {
+    "0": "Crédits gagnés par le gain passif : +0 %",
+    "1": "Crédits gagnés par le gain passif : +0,3 %",
+    "2": "Crédits gagnés par le gain passif : +0,6 %",
+    "3": "Crédits gagnés par le gain passif : +0,9 %"
+  },
+  "tokens.canvas.protectionBoost.0": {
+    "0": "Protection renforcée : 0 % de chance d'un niveau de plus par protection achetée",
+    "1": "Protection renforcée : 1 % de chance d'un niveau de plus par protection achetée",
+    "2": "Protection renforcée : 2 % de chance d'un niveau de plus par protection achetée",
+    "3": "Protection renforcée : 3 % de chance d'un niveau de plus par protection achetée"
+  },
+  "tokens.canvas.creditRate.1": {
+    "0": "Rythme du gain passif de crédits : +0 %",
+    "1": "Rythme du gain passif de crédits : +0,3 %",
+    "2": "Rythme du gain passif de crédits : +0,6 %",
+    "3": "Rythme du gain passif de crédits : +0,9 %"
+  },
+  "tokens.canvas.creditCapacity.1": {
+    "0": "Plafond du gain passif de crédits : +0",
+    "1": "Plafond du gain passif de crédits : +2",
+    "2": "Plafond du gain passif de crédits : +4",
+    "3": "Plafond du gain passif de crédits : +6"
+  },
+  "tokens.canvas.toolResistance.0": {
+    "0": "Résistance aux outils : vos pixels perdent 0 % de niveaux en moins",
+    "1": "Résistance aux outils : vos pixels perdent 1 % de niveaux en moins",
+    "2": "Résistance aux outils : vos pixels perdent 2 % de niveaux en moins",
+    "3": "Résistance aux outils : vos pixels perdent 3 % de niveaux en moins"
+  },
+  "tokens.canvas.creditRate.2": {
+    "0": "Rythme du gain passif de crédits : +0 %",
+    "1": "Rythme du gain passif de crédits : +0,3 %",
+    "2": "Rythme du gain passif de crédits : +0,6 %",
+    "3": "Rythme du gain passif de crédits : +0,9 %"
+  },
+  "tokens.canvas.creditAmount.1": {
+    "0": "Crédits gagnés par le gain passif : +0 %",
+    "1": "Crédits gagnés par le gain passif : +0,3 %",
+    "2": "Crédits gagnés par le gain passif : +0,6 %",
+    "3": "Crédits gagnés par le gain passif : +0,9 %"
+  },
+  "tokens.canvas.protectionBoost.1": {
+    "0": "Protection renforcée : 0 % de chance d'un niveau de plus par protection achetée",
+    "1": "Protection renforcée : 1 % de chance d'un niveau de plus par protection achetée",
+    "2": "Protection renforcée : 2 % de chance d'un niveau de plus par protection achetée",
+    "3": "Protection renforcée : 3 % de chance d'un niveau de plus par protection achetée"
+  },
+  "tokens.canvas.toolResistance.1": {
+    "0": "Résistance aux outils : vos pixels perdent 0 % de niveaux en moins",
+    "1": "Résistance aux outils : vos pixels perdent 1 % de niveaux en moins",
+    "2": "Résistance aux outils : vos pixels perdent 2 % de niveaux en moins",
+    "3": "Résistance aux outils : vos pixels perdent 3 % de niveaux en moins"
+  },
+  "tokens.canvas.creditCapacity.2": {
+    "0": "Plafond du gain passif de crédits : +0",
+    "1": "Plafond du gain passif de crédits : +2",
+    "2": "Plafond du gain passif de crédits : +4",
+    "3": "Plafond du gain passif de crédits : +6"
+  },
+  "tokens.canvas.creditAmount.2": {
+    "0": "Crédits gagnés par le gain passif : +0 %",
+    "1": "Crédits gagnés par le gain passif : +0,3 %",
+    "2": "Crédits gagnés par le gain passif : +0,6 %",
+    "3": "Crédits gagnés par le gain passif : +0,9 %"
+  },
+  "tokens.canvas.protectionBoost.2": {
+    "0": "Protection renforcée : 0 % de chance d'un niveau de plus par protection achetée",
+    "1": "Protection renforcée : 1 % de chance d'un niveau de plus par protection achetée",
+    "2": "Protection renforcée : 2 % de chance d'un niveau de plus par protection achetée",
+    "3": "Protection renforcée : 3 % de chance d'un niveau de plus par protection achetée"
+  },
+  "tokens.canvas.toolResistance.2": {
+    "0": "Résistance aux outils : vos pixels perdent 0 % de niveaux en moins",
+    "1": "Résistance aux outils : vos pixels perdent 1 % de niveaux en moins",
+    "2": "Résistance aux outils : vos pixels perdent 2 % de niveaux en moins",
+    "3": "Résistance aux outils : vos pixels perdent 3 % de niveaux en moins"
+  },
+  "tokens.canvas.headStart": {
+    "0": "30 crédits au lieu de 20 sur chaque nouveau canvas de la saison.",
+    "1": "30 crédits au lieu de 20 sur chaque nouveau canvas de la saison."
+  },
+  "tokens.canvas.creditRate.3": {
+    "0": "Rythme du gain passif de crédits : +0 %",
+    "1": "Rythme du gain passif de crédits : +0,3 %",
+    "2": "Rythme du gain passif de crédits : +0,6 %",
+    "3": "Rythme du gain passif de crédits : +0,9 %",
+    "4": "Rythme du gain passif de crédits : +1,2 %",
+    "5": "Rythme du gain passif de crédits : +1,5 %"
+  },
+  "tokens.canvas.creditRate.4": {
+    "0": "Rythme du gain passif de crédits : +0 %",
+    "1": "Rythme du gain passif de crédits : +0,3 %",
+    "2": "Rythme du gain passif de crédits : +0,6 %",
+    "3": "Rythme du gain passif de crédits : +0,9 %",
+    "4": "Rythme du gain passif de crédits : +1,2 %",
+    "5": "Rythme du gain passif de crédits : +1,5 %"
+  },
+  "tokens.canvas.creditCapacity.3": {
+    "0": "Plafond du gain passif de crédits : +0",
+    "1": "Plafond du gain passif de crédits : +2",
+    "2": "Plafond du gain passif de crédits : +4",
+    "3": "Plafond du gain passif de crédits : +6",
+    "4": "Plafond du gain passif de crédits : +8",
+    "5": "Plafond du gain passif de crédits : +10"
+  },
+  "tokens.canvas.creditAmount.3": {
+    "0": "Crédits gagnés par le gain passif : +0 %",
+    "1": "Crédits gagnés par le gain passif : +0,3 %",
+    "2": "Crédits gagnés par le gain passif : +0,6 %",
+    "3": "Crédits gagnés par le gain passif : +0,9 %",
+    "4": "Crédits gagnés par le gain passif : +1,2 %",
+    "5": "Crédits gagnés par le gain passif : +1,5 %"
+  },
+  "tokens.canvas.protectionBoost.3": {
+    "0": "Protection renforcée : 0 % de chance d'un niveau de plus par protection achetée",
+    "1": "Protection renforcée : 1 % de chance d'un niveau de plus par protection achetée",
+    "2": "Protection renforcée : 2 % de chance d'un niveau de plus par protection achetée",
+    "3": "Protection renforcée : 3 % de chance d'un niveau de plus par protection achetée",
+    "4": "Protection renforcée : 4 % de chance d'un niveau de plus par protection achetée",
+    "5": "Protection renforcée : 5 % de chance d'un niveau de plus par protection achetée"
+  },
+  "tokens.canvas.toolResistance.3": {
+    "0": "Résistance aux outils : vos pixels perdent 0 % de niveaux en moins",
+    "1": "Résistance aux outils : vos pixels perdent 1 % de niveaux en moins",
+    "2": "Résistance aux outils : vos pixels perdent 2 % de niveaux en moins",
+    "3": "Résistance aux outils : vos pixels perdent 3 % de niveaux en moins",
+    "4": "Résistance aux outils : vos pixels perdent 4 % de niveaux en moins",
+    "5": "Résistance aux outils : vos pixels perdent 5 % de niveaux en moins"
+  },
+  "tokens.canvas.creditRate.5": {
+    "0": "Rythme du gain passif de crédits : +0 %",
+    "1": "Rythme du gain passif de crédits : +0,3 %",
+    "2": "Rythme du gain passif de crédits : +0,6 %",
+    "3": "Rythme du gain passif de crédits : +0,9 %",
+    "4": "Rythme du gain passif de crédits : +1,2 %",
+    "5": "Rythme du gain passif de crédits : +1,5 %"
+  },
+  "tokens.canvas.creditCapacity.4": {
+    "0": "Plafond du gain passif de crédits : +0",
+    "1": "Plafond du gain passif de crédits : +2",
+    "2": "Plafond du gain passif de crédits : +4",
+    "3": "Plafond du gain passif de crédits : +6",
+    "4": "Plafond du gain passif de crédits : +8",
+    "5": "Plafond du gain passif de crédits : +10"
+  },
+  "tokens.canvas.creditCapacity.5": {
+    "0": "Plafond du gain passif de crédits : +0",
+    "1": "Plafond du gain passif de crédits : +2",
+    "2": "Plafond du gain passif de crédits : +4",
+    "3": "Plafond du gain passif de crédits : +6",
+    "4": "Plafond du gain passif de crédits : +8",
+    "5": "Plafond du gain passif de crédits : +10"
+  },
+  "tokens.canvas.creditAmount.4": {
+    "0": "Crédits gagnés par le gain passif : +0 %",
+    "1": "Crédits gagnés par le gain passif : +0,3 %",
+    "2": "Crédits gagnés par le gain passif : +0,6 %",
+    "3": "Crédits gagnés par le gain passif : +0,9 %",
+    "4": "Crédits gagnés par le gain passif : +1,2 %",
+    "5": "Crédits gagnés par le gain passif : +1,5 %"
+  },
+  "tokens.canvas.creditAmount.5": {
+    "0": "Crédits gagnés par le gain passif : +0 %",
+    "1": "Crédits gagnés par le gain passif : +0,3 %",
+    "2": "Crédits gagnés par le gain passif : +0,6 %",
+    "3": "Crédits gagnés par le gain passif : +0,9 %",
+    "4": "Crédits gagnés par le gain passif : +1,2 %",
+    "5": "Crédits gagnés par le gain passif : +1,5 %"
+  },
+  "tokens.canvas.protectionBoost.4": {
+    "0": "Protection renforcée : 0 % de chance d'un niveau de plus par protection achetée",
+    "1": "Protection renforcée : 1 % de chance d'un niveau de plus par protection achetée",
+    "2": "Protection renforcée : 2 % de chance d'un niveau de plus par protection achetée",
+    "3": "Protection renforcée : 3 % de chance d'un niveau de plus par protection achetée",
+    "4": "Protection renforcée : 4 % de chance d'un niveau de plus par protection achetée",
+    "5": "Protection renforcée : 5 % de chance d'un niveau de plus par protection achetée"
+  },
+  "tokens.canvas.toolResistance.4": {
+    "0": "Résistance aux outils : vos pixels perdent 0 % de niveaux en moins",
+    "1": "Résistance aux outils : vos pixels perdent 1 % de niveaux en moins",
+    "2": "Résistance aux outils : vos pixels perdent 2 % de niveaux en moins",
+    "3": "Résistance aux outils : vos pixels perdent 3 % de niveaux en moins",
+    "4": "Résistance aux outils : vos pixels perdent 4 % de niveaux en moins",
+    "5": "Résistance aux outils : vos pixels perdent 5 % de niveaux en moins"
+  },
+  "tokens.canvas.creditRate.6": {
+    "0": "Rythme du gain passif de crédits : +0 %",
+    "1": "Rythme du gain passif de crédits : +0,3 %",
+    "2": "Rythme du gain passif de crédits : +0,6 %",
+    "3": "Rythme du gain passif de crédits : +0,9 %",
+    "4": "Rythme du gain passif de crédits : +1,2 %",
+    "5": "Rythme du gain passif de crédits : +1,5 %"
+  },
+  "tokens.canvas.creditRate.7": {
+    "0": "Rythme du gain passif de crédits : +0 %",
+    "1": "Rythme du gain passif de crédits : +0,3 %",
+    "2": "Rythme du gain passif de crédits : +0,6 %",
+    "3": "Rythme du gain passif de crédits : +0,9 %",
+    "4": "Rythme du gain passif de crédits : +1,2 %",
+    "5": "Rythme du gain passif de crédits : +1,5 %"
+  },
+  "tokens.canvas.creditRate.8": {
+    "0": "Rythme du gain passif de crédits : +0 %",
+    "1": "Rythme du gain passif de crédits : +0,3 %",
+    "2": "Rythme du gain passif de crédits : +0,6 %",
+    "3": "Rythme du gain passif de crédits : +0,9 %",
+    "4": "Rythme du gain passif de crédits : +1,2 %",
+    "5": "Rythme du gain passif de crédits : +1,5 %",
+    "6": "Rythme du gain passif de crédits : +1,8 %",
+    "7": "Rythme du gain passif de crédits : +2,1 %",
+    "8": "Rythme du gain passif de crédits : +2,4 %",
+    "9": "Rythme du gain passif de crédits : +2,7 %",
+    "10": "Rythme du gain passif de crédits : +3 %"
+  },
+  "tokens.canvas.creditCapacity.6": {
+    "0": "Plafond du gain passif de crédits : +0",
+    "1": "Plafond du gain passif de crédits : +2"
+  },
+  "tokens.canvas.creditAmount.6": {
+    "0": "Crédits gagnés par le gain passif : +0 %",
+    "1": "Crédits gagnés par le gain passif : +0,3 %",
+    "2": "Crédits gagnés par le gain passif : +0,6 %",
+    "3": "Crédits gagnés par le gain passif : +0,9 %",
+    "4": "Crédits gagnés par le gain passif : +1,2 %",
+    "5": "Crédits gagnés par le gain passif : +1,5 %"
+  },
+  "tokens.canvas.creditAmount.7": {
+    "0": "Crédits gagnés par le gain passif : +0 %",
+    "1": "Crédits gagnés par le gain passif : +0,3 %",
+    "2": "Crédits gagnés par le gain passif : +0,6 %",
+    "3": "Crédits gagnés par le gain passif : +0,9 %",
+    "4": "Crédits gagnés par le gain passif : +1,2 %",
+    "5": "Crédits gagnés par le gain passif : +1,5 %"
+  },
+  "tokens.canvas.protectionBoost.5": {
+    "0": "Protection renforcée : 0 % de chance d'un niveau de plus par protection achetée",
+    "1": "Protection renforcée : 1 % de chance d'un niveau de plus par protection achetée"
+  },
+  "tokens.canvas.toolResistance.5": {
+    "0": "Résistance aux outils : vos pixels perdent 0 % de niveaux en moins",
+    "1": "Résistance aux outils : vos pixels perdent 1 % de niveaux en moins"
+  },
+  "tokens.canvas.creditRate.9": {
+    "0": "Rythme du gain passif de crédits : +0 %",
+    "1": "Rythme du gain passif de crédits : +0,3 %",
+    "2": "Rythme du gain passif de crédits : +0,6 %",
+    "3": "Rythme du gain passif de crédits : +0,9 %",
+    "4": "Rythme du gain passif de crédits : +1,2 %",
+    "5": "Rythme du gain passif de crédits : +1,5 %"
+  },
+  "tokens.canvas.creditRate.10": {
+    "0": "Rythme du gain passif de crédits : +0 %",
+    "1": "Rythme du gain passif de crédits : +0,3 %"
+  },
+  "tokens.canvas.creditAmount.8": {
+    "0": "Crédits gagnés par le gain passif : +0 %",
+    "1": "Crédits gagnés par le gain passif : +0,3 %",
+    "2": "Crédits gagnés par le gain passif : +0,6 %",
+    "3": "Crédits gagnés par le gain passif : +0,9 %",
+    "4": "Crédits gagnés par le gain passif : +1,2 %",
+    "5": "Crédits gagnés par le gain passif : +1,5 %",
+    "6": "Crédits gagnés par le gain passif : +1,8 %",
+    "7": "Crédits gagnés par le gain passif : +2,1 %",
+    "8": "Crédits gagnés par le gain passif : +2,4 %",
+    "9": "Crédits gagnés par le gain passif : +2,7 %",
+    "10": "Crédits gagnés par le gain passif : +3 %"
+  },
+  "tokens.canvas.creditAmount.9": {
+    "0": "Crédits gagnés par le gain passif : +0 %",
+    "1": "Crédits gagnés par le gain passif : +0,3 %",
+    "2": "Crédits gagnés par le gain passif : +0,6 %",
+    "3": "Crédits gagnés par le gain passif : +0,9 %",
+    "4": "Crédits gagnés par le gain passif : +1,2 %",
+    "5": "Crédits gagnés par le gain passif : +1,5 %"
+  },
+  "tokens.canvas.creditAmount.10": {
+    "0": "Crédits gagnés par le gain passif : +0 %",
+    "1": "Crédits gagnés par le gain passif : +0,3 %"
+  },
+  "tokens.luck.luck.0": {
+    "0": "Chance des lootboxes achetées : +0 point(s) vers Épique et au-dessus",
+    "1": "Chance des lootboxes achetées : +0,1 point(s) vers Épique et au-dessus",
+    "2": "Chance des lootboxes achetées : +0,2 point(s) vers Épique et au-dessus",
+    "3": "Chance des lootboxes achetées : +0,3 point(s) vers Épique et au-dessus"
+  },
+  "tokens.luck.upgradeChance.0": {
+    "0": "Chance de montée au coffre suivant : +0 point(s)",
+    "1": "Chance de montée au coffre suivant : +0,1 point(s)",
+    "2": "Chance de montée au coffre suivant : +0,2 point(s)",
+    "3": "Chance de montée au coffre suivant : +0,3 point(s)"
+  },
+  "tokens.luck.freeChestBits.0": {
+    "0": "Bits des coffres gratuits : +0 %",
+    "1": "Bits des coffres gratuits : +5 %",
+    "2": "Bits des coffres gratuits : +10 %",
+    "3": "Bits des coffres gratuits : +15 %"
+  },
+  "tokens.luck.timeSkipChance.0": {
+    "0": "Fréquence des Sauts dans le temps tirés : +0 %",
+    "1": "Fréquence des Sauts dans le temps tirés : +10 %",
+    "2": "Fréquence des Sauts dans le temps tirés : +20 %",
+    "3": "Fréquence des Sauts dans le temps tirés : +30 %"
+  },
+  "tokens.luck.luck.1": {
+    "0": "Chance des lootboxes achetées : +0 point(s) vers Épique et au-dessus",
+    "1": "Chance des lootboxes achetées : +0,1 point(s) vers Épique et au-dessus",
+    "2": "Chance des lootboxes achetées : +0,2 point(s) vers Épique et au-dessus",
+    "3": "Chance des lootboxes achetées : +0,3 point(s) vers Épique et au-dessus"
+  },
+  "tokens.luck.consolation": {
+    "0": "Lot de consolation des lootboxes : +0 %",
+    "1": "Lot de consolation des lootboxes : +5 %"
+  },
+  "tokens.luck.upgradeChance.1": {
+    "0": "Chance de montée au coffre suivant : +0 point(s)",
+    "1": "Chance de montée au coffre suivant : +0,1 point(s)",
+    "2": "Chance de montée au coffre suivant : +0,2 point(s)",
+    "3": "Chance de montée au coffre suivant : +0,3 point(s)"
+  },
+  "tokens.luck.freeChestBits.1": {
+    "0": "Bits des coffres gratuits : +0 %",
+    "1": "Bits des coffres gratuits : +5 %"
+  },
+  "tokens.luck.timeSkipChance.1": {
+    "0": "Fréquence des Sauts dans le temps tirés : +0 %",
+    "1": "Fréquence des Sauts dans le temps tirés : +10 %"
+  },
+  "tokens.luck.luck.2": {
+    "0": "Chance des lootboxes achetées : +0 point(s) vers Épique et au-dessus",
+    "1": "Chance des lootboxes achetées : +0,1 point(s) vers Épique et au-dessus",
+    "2": "Chance des lootboxes achetées : +0,2 point(s) vers Épique et au-dessus",
+    "3": "Chance des lootboxes achetées : +0,3 point(s) vers Épique et au-dessus"
+  },
+  "tokens.luck.upgradeChance.2": {
+    "0": "Chance de montée au coffre suivant : +0 point(s)",
+    "1": "Chance de montée au coffre suivant : +0,1 point(s)",
+    "2": "Chance de montée au coffre suivant : +0,2 point(s)",
+    "3": "Chance de montée au coffre suivant : +0,3 point(s)"
+  },
+  "tokens.luck.freeChestBits.2": {
+    "0": "Bits des coffres gratuits : +0 %",
+    "1": "Bits des coffres gratuits : +5 %"
+  },
+  "tokens.luck.luck.3": {
+    "0": "Chance des lootboxes achetées : +0 point(s) vers Épique et au-dessus",
+    "1": "Chance des lootboxes achetées : +0,1 point(s) vers Épique et au-dessus",
+    "2": "Chance des lootboxes achetées : +0,2 point(s) vers Épique et au-dessus",
+    "3": "Chance des lootboxes achetées : +0,3 point(s) vers Épique et au-dessus",
+    "4": "Chance des lootboxes achetées : +0,4 point(s) vers Épique et au-dessus",
+    "5": "Chance des lootboxes achetées : +0,5 point(s) vers Épique et au-dessus"
+  },
+  "tokens.luck.upgradeChance.3": {
+    "0": "Chance de montée au coffre suivant : +0 point(s)",
+    "1": "Chance de montée au coffre suivant : +0,1 point(s)",
+    "2": "Chance de montée au coffre suivant : +0,2 point(s)",
+    "3": "Chance de montée au coffre suivant : +0,3 point(s)",
+    "4": "Chance de montée au coffre suivant : +0,4 point(s)",
+    "5": "Chance de montée au coffre suivant : +0,5 point(s)"
+  },
+  "tokens.luck.timeSkipChance.2": {
+    "0": "Fréquence des Sauts dans le temps tirés : +0 %",
+    "1": "Fréquence des Sauts dans le temps tirés : +10 %"
+  },
+  "tokens.luck.generousChest": {
+    "0": "Un objet de plus dans le coffre du jour.",
+    "1": "Un objet de plus dans le coffre du jour."
+  },
+  "tokens.luck.luck.4": {
+    "0": "Chance des lootboxes achetées : +0 point(s) vers Épique et au-dessus",
+    "1": "Chance des lootboxes achetées : +0,1 point(s) vers Épique et au-dessus",
+    "2": "Chance des lootboxes achetées : +0,2 point(s) vers Épique et au-dessus",
+    "3": "Chance des lootboxes achetées : +0,3 point(s) vers Épique et au-dessus",
+    "4": "Chance des lootboxes achetées : +0,4 point(s) vers Épique et au-dessus",
+    "5": "Chance des lootboxes achetées : +0,5 point(s) vers Épique et au-dessus"
+  },
+  "tokens.luck.luck.5": {
+    "0": "Chance des lootboxes achetées : +0 point(s) vers Épique et au-dessus",
+    "1": "Chance des lootboxes achetées : +0,1 point(s) vers Épique et au-dessus",
+    "2": "Chance des lootboxes achetées : +0,2 point(s) vers Épique et au-dessus",
+    "3": "Chance des lootboxes achetées : +0,3 point(s) vers Épique et au-dessus",
+    "4": "Chance des lootboxes achetées : +0,4 point(s) vers Épique et au-dessus",
+    "5": "Chance des lootboxes achetées : +0,5 point(s) vers Épique et au-dessus"
+  },
+  "tokens.luck.upgradeChance.4": {
+    "0": "Chance de montée au coffre suivant : +0 point(s)",
+    "1": "Chance de montée au coffre suivant : +0,1 point(s)",
+    "2": "Chance de montée au coffre suivant : +0,2 point(s)",
+    "3": "Chance de montée au coffre suivant : +0,3 point(s)",
+    "4": "Chance de montée au coffre suivant : +0,4 point(s)",
+    "5": "Chance de montée au coffre suivant : +0,5 point(s)"
+  },
+  "tokens.luck.upgradeChance.5": {
+    "0": "Chance de montée au coffre suivant : +0 point(s)",
+    "1": "Chance de montée au coffre suivant : +0,1 point(s)"
+  },
+  "tokens.luck.luck.6": {
+    "0": "Chance des lootboxes achetées : +0 point(s) vers Épique et au-dessus",
+    "1": "Chance des lootboxes achetées : +0,1 point(s) vers Épique et au-dessus",
+    "2": "Chance des lootboxes achetées : +0,2 point(s) vers Épique et au-dessus",
+    "3": "Chance des lootboxes achetées : +0,3 point(s) vers Épique et au-dessus",
+    "4": "Chance des lootboxes achetées : +0,4 point(s) vers Épique et au-dessus",
+    "5": "Chance des lootboxes achetées : +0,5 point(s) vers Épique et au-dessus"
+  },
+  "tokens.luck.luck.7": {
+    "0": "Chance des lootboxes achetées : +0 point(s) vers Épique et au-dessus",
+    "1": "Chance des lootboxes achetées : +0,1 point(s) vers Épique et au-dessus",
+    "2": "Chance des lootboxes achetées : +0,2 point(s) vers Épique et au-dessus",
+    "3": "Chance des lootboxes achetées : +0,3 point(s) vers Épique et au-dessus",
+    "4": "Chance des lootboxes achetées : +0,4 point(s) vers Épique et au-dessus",
+    "5": "Chance des lootboxes achetées : +0,5 point(s) vers Épique et au-dessus"
+  },
+  "tokens.luck.luck.8": {
+    "0": "Chance des lootboxes achetées : +0 point(s) vers Épique et au-dessus",
+    "1": "Chance des lootboxes achetées : +0,1 point(s) vers Épique et au-dessus",
+    "2": "Chance des lootboxes achetées : +0,2 point(s) vers Épique et au-dessus",
+    "3": "Chance des lootboxes achetées : +0,3 point(s) vers Épique et au-dessus",
+    "4": "Chance des lootboxes achetées : +0,4 point(s) vers Épique et au-dessus",
+    "5": "Chance des lootboxes achetées : +0,5 point(s) vers Épique et au-dessus",
+    "6": "Chance des lootboxes achetées : +0,6 point(s) vers Épique et au-dessus",
+    "7": "Chance des lootboxes achetées : +0,7 point(s) vers Épique et au-dessus",
+    "8": "Chance des lootboxes achetées : +0,8 point(s) vers Épique et au-dessus",
+    "9": "Chance des lootboxes achetées : +0,9 point(s) vers Épique et au-dessus",
+    "10": "Chance des lootboxes achetées : +1 point(s) vers Épique et au-dessus"
+  },
+  "tokens.luck.luck.9": {
+    "0": "Chance des lootboxes achetées : +0 point(s) vers Épique et au-dessus",
+    "1": "Chance des lootboxes achetées : +0,1 point(s) vers Épique et au-dessus",
+    "2": "Chance des lootboxes achetées : +0,2 point(s) vers Épique et au-dessus",
+    "3": "Chance des lootboxes achetées : +0,3 point(s) vers Épique et au-dessus",
+    "4": "Chance des lootboxes achetées : +0,4 point(s) vers Épique et au-dessus",
+    "5": "Chance des lootboxes achetées : +0,5 point(s) vers Épique et au-dessus"
+  },
+  "tokens.luck.luck.10": {
+    "0": "Chance des lootboxes achetées : +0 point(s) vers Épique et au-dessus",
+    "1": "Chance des lootboxes achetées : +0,1 point(s) vers Épique et au-dessus"
+  },
+  "tokens.challenges.dailyReroll": {
+    "0": "Un second changement de défi du jour, chaque jour.",
+    "1": "Un second changement de défi du jour, chaque jour."
+  },
+  "tokens.challenges.assiduity": {
+    "0": "+1 token par défi de la semaine réclamé.",
+    "1": "+1 token par défi de la semaine réclamé."
+  },
+  "tokens.alliance.allianceXp.0": {
+    "0": "Expérience apportée à votre alliance : +0 %",
+    "1": "Expérience apportée à votre alliance : +1 %",
+    "2": "Expérience apportée à votre alliance : +2 %",
+    "3": "Expérience apportée à votre alliance : +3 %"
+  },
+  "tokens.alliance.missionCommits.0": {
+    "0": "Commits de vos missions d'alliance : +0 %",
+    "1": "Commits de vos missions d'alliance : +1 %",
+    "2": "Commits de vos missions d'alliance : +2 %",
+    "3": "Commits de vos missions d'alliance : +3 %"
+  },
+  "tokens.alliance.allianceXp.1": {
+    "0": "Expérience apportée à votre alliance : +0 %",
+    "1": "Expérience apportée à votre alliance : +1 %",
+    "2": "Expérience apportée à votre alliance : +2 %",
+    "3": "Expérience apportée à votre alliance : +3 %"
+  },
+  "tokens.alliance.missionCommits.1": {
+    "0": "Commits de vos missions d'alliance : +0 %",
+    "1": "Commits de vos missions d'alliance : +1 %",
+    "2": "Commits de vos missions d'alliance : +2 %",
+    "3": "Commits de vos missions d'alliance : +3 %"
+  },
+  "tokens.alliance.allianceXp.2": {
+    "0": "Expérience apportée à votre alliance : +0 %",
+    "1": "Expérience apportée à votre alliance : +1 %",
+    "2": "Expérience apportée à votre alliance : +2 %",
+    "3": "Expérience apportée à votre alliance : +3 %"
+  },
+  "tokens.alliance.missionCommits.2": {
+    "0": "Commits de vos missions d'alliance : +0 %",
+    "1": "Commits de vos missions d'alliance : +1 %",
+    "2": "Commits de vos missions d'alliance : +2 %",
+    "3": "Commits de vos missions d'alliance : +3 %"
+  },
+  "tokens.alliance.allianceXp.3": {
+    "0": "Expérience apportée à votre alliance : +0 %",
+    "1": "Expérience apportée à votre alliance : +1 %",
+    "2": "Expérience apportée à votre alliance : +2 %",
+    "3": "Expérience apportée à votre alliance : +3 %",
+    "4": "Expérience apportée à votre alliance : +4 %",
+    "5": "Expérience apportée à votre alliance : +5 %"
+  },
+  "tokens.alliance.missionCommits.3": {
+    "0": "Commits de vos missions d'alliance : +0 %",
+    "1": "Commits de vos missions d'alliance : +1 %",
+    "2": "Commits de vos missions d'alliance : +2 %",
+    "3": "Commits de vos missions d'alliance : +3 %",
+    "4": "Commits de vos missions d'alliance : +4 %",
+    "5": "Commits de vos missions d'alliance : +5 %"
+  },
+  "tokens.alliance.allianceXp.4": {
+    "0": "Expérience apportée à votre alliance : +0 %",
+    "1": "Expérience apportée à votre alliance : +1 %",
+    "2": "Expérience apportée à votre alliance : +2 %",
+    "3": "Expérience apportée à votre alliance : +3 %",
+    "4": "Expérience apportée à votre alliance : +4 %",
+    "5": "Expérience apportée à votre alliance : +5 %"
+  },
+  "tokens.alliance.missionCommits.4": {
+    "0": "Commits de vos missions d'alliance : +0 %",
+    "1": "Commits de vos missions d'alliance : +1 %",
+    "2": "Commits de vos missions d'alliance : +2 %",
+    "3": "Commits de vos missions d'alliance : +3 %",
+    "4": "Commits de vos missions d'alliance : +4 %",
+    "5": "Commits de vos missions d'alliance : +5 %"
+  },
+  "tokens.alliance.allianceXp.5": {
+    "0": "Expérience apportée à votre alliance : +0 %",
+    "1": "Expérience apportée à votre alliance : +1 %"
+  },
+  "tokens.alliance.missionCommits.5": {
+    "0": "Commits de vos missions d'alliance : +0 %",
+    "1": "Commits de vos missions d'alliance : +1 %"
+  },
+  "bits.special.specialCharges": {
+    "0": "12 charges au lieu de 10 par pixel spécial tiré.",
+    "1": "12 charges au lieu de 10 par pixel spécial tiré."
+  },
+  "bits.workshop.upgradeDiscount.0": {
+    "0": "Remise sur les améliorations de tourelles : −0 %",
+    "1": "Remise sur les améliorations de tourelles : −0,2 %",
+    "2": "Remise sur les améliorations de tourelles : −0,4 %",
+    "3": "Remise sur les améliorations de tourelles : −0,6 %"
+  },
+  "bits.workshop.upgradeDiscount.1": {
+    "0": "Remise sur les améliorations de tourelles : −0 %",
+    "1": "Remise sur les améliorations de tourelles : −0,2 %",
+    "2": "Remise sur les améliorations de tourelles : −0,4 %",
+    "3": "Remise sur les améliorations de tourelles : −0,6 %"
+  },
+  "bits.workshop.fusionDiscount.0": {
+    "0": "Remise sur les fusions de tourelles : −0 %",
+    "1": "Remise sur les fusions de tourelles : −0,2 %",
+    "2": "Remise sur les fusions de tourelles : −0,4 %",
+    "3": "Remise sur les fusions de tourelles : −0,6 %"
+  },
+  "bits.workshop.slotDiscount.0": {
+    "0": "Prix des slots du Tower Defense : −0 %",
+    "1": "Prix des slots du Tower Defense : −1,5 %",
+    "2": "Prix des slots du Tower Defense : −3 %",
+    "3": "Prix des slots du Tower Defense : −4,5 %"
+  },
+  "bits.workshop.upgradeDiscount.2": {
+    "0": "Remise sur les améliorations de tourelles : −0 %",
+    "1": "Remise sur les améliorations de tourelles : −0,2 %",
+    "2": "Remise sur les améliorations de tourelles : −0,4 %",
+    "3": "Remise sur les améliorations de tourelles : −0,6 %"
+  },
+  "bits.workshop.fusionDiscount.1": {
+    "0": "Remise sur les fusions de tourelles : −0 %",
+    "1": "Remise sur les fusions de tourelles : −0,2 %",
+    "2": "Remise sur les fusions de tourelles : −0,4 %",
+    "3": "Remise sur les fusions de tourelles : −0,6 %"
+  },
+  "bits.workshop.fusionDiscount.2": {
+    "0": "Remise sur les fusions de tourelles : −0 %",
+    "1": "Remise sur les fusions de tourelles : −0,2 %",
+    "2": "Remise sur les fusions de tourelles : −0,4 %",
+    "3": "Remise sur les fusions de tourelles : −0,6 %"
+  },
+  "bits.workshop.slotDiscount.1": {
+    "0": "Prix des slots du Tower Defense : −0 %",
+    "1": "Prix des slots du Tower Defense : −1,5 %",
+    "2": "Prix des slots du Tower Defense : −3 %",
+    "3": "Prix des slots du Tower Defense : −4,5 %"
+  },
+  "bits.workshop.slotDiscount.2": {
+    "0": "Prix des slots du Tower Defense : −0 %",
+    "1": "Prix des slots du Tower Defense : −1,5 %",
+    "2": "Prix des slots du Tower Defense : −3 %",
+    "3": "Prix des slots du Tower Defense : −4,5 %"
+  },
+  "bits.workshop.upgradeDiscount.3": {
+    "0": "Remise sur les améliorations de tourelles : −0 %",
+    "1": "Remise sur les améliorations de tourelles : −0,2 %",
+    "2": "Remise sur les améliorations de tourelles : −0,4 %",
+    "3": "Remise sur les améliorations de tourelles : −0,6 %",
+    "4": "Remise sur les améliorations de tourelles : −0,8 %",
+    "5": "Remise sur les améliorations de tourelles : −1 %"
+  },
+  "bits.workshop.upgradeDiscount.4": {
+    "0": "Remise sur les améliorations de tourelles : −0 %",
+    "1": "Remise sur les améliorations de tourelles : −0,2 %",
+    "2": "Remise sur les améliorations de tourelles : −0,4 %",
+    "3": "Remise sur les améliorations de tourelles : −0,6 %",
+    "4": "Remise sur les améliorations de tourelles : −0,8 %",
+    "5": "Remise sur les améliorations de tourelles : −1 %"
+  },
+  "bits.workshop.upgradeDiscount.5": {
+    "0": "Remise sur les améliorations de tourelles : −0 %",
+    "1": "Remise sur les améliorations de tourelles : −0,2 %",
+    "2": "Remise sur les améliorations de tourelles : −0,4 %",
+    "3": "Remise sur les améliorations de tourelles : −0,6 %",
+    "4": "Remise sur les améliorations de tourelles : −0,8 %",
+    "5": "Remise sur les améliorations de tourelles : −1 %"
+  },
+  "bits.workshop.fusionDiscount.3": {
+    "0": "Remise sur les fusions de tourelles : −0 %",
+    "1": "Remise sur les fusions de tourelles : −0,2 %",
+    "2": "Remise sur les fusions de tourelles : −0,4 %",
+    "3": "Remise sur les fusions de tourelles : −0,6 %",
+    "4": "Remise sur les fusions de tourelles : −0,8 %",
+    "5": "Remise sur les fusions de tourelles : −1 %"
+  },
+  "bits.workshop.fusionDiscount.4": {
+    "0": "Remise sur les fusions de tourelles : −0 %",
+    "1": "Remise sur les fusions de tourelles : −0,2 %",
+    "2": "Remise sur les fusions de tourelles : −0,4 %",
+    "3": "Remise sur les fusions de tourelles : −0,6 %",
+    "4": "Remise sur les fusions de tourelles : −0,8 %",
+    "5": "Remise sur les fusions de tourelles : −1 %"
+  },
+  "bits.workshop.slotDiscount.3": {
+    "0": "Prix des slots du Tower Defense : −0 %",
+    "1": "Prix des slots du Tower Defense : −1,5 %",
+    "2": "Prix des slots du Tower Defense : −3 %",
+    "3": "Prix des slots du Tower Defense : −4,5 %",
+    "4": "Prix des slots du Tower Defense : −6 %",
+    "5": "Prix des slots du Tower Defense : −7,5 %"
+  },
+  "bits.workshop.slotDiscount.4": {
+    "0": "Prix des slots du Tower Defense : −0 %",
+    "1": "Prix des slots du Tower Defense : −1,5 %"
+  },
+  "bits.workshop.upgradeDiscount.6": {
+    "0": "Remise sur les améliorations de tourelles : −0 %",
+    "1": "Remise sur les améliorations de tourelles : −0,2 %",
+    "2": "Remise sur les améliorations de tourelles : −0,4 %",
+    "3": "Remise sur les améliorations de tourelles : −0,6 %",
+    "4": "Remise sur les améliorations de tourelles : −0,8 %",
+    "5": "Remise sur les améliorations de tourelles : −1 %"
+  },
+  "bits.workshop.upgradeDiscount.7": {
+    "0": "Remise sur les améliorations de tourelles : −0 %",
+    "1": "Remise sur les améliorations de tourelles : −0,2 %",
+    "2": "Remise sur les améliorations de tourelles : −0,4 %",
+    "3": "Remise sur les améliorations de tourelles : −0,6 %",
+    "4": "Remise sur les améliorations de tourelles : −0,8 %",
+    "5": "Remise sur les améliorations de tourelles : −1 %"
+  },
+  "bits.workshop.upgradeDiscount.8": {
+    "0": "Remise sur les améliorations de tourelles : −0 %",
+    "1": "Remise sur les améliorations de tourelles : −0,2 %",
+    "2": "Remise sur les améliorations de tourelles : −0,4 %",
+    "3": "Remise sur les améliorations de tourelles : −0,6 %",
+    "4": "Remise sur les améliorations de tourelles : −0,8 %",
+    "5": "Remise sur les améliorations de tourelles : −1 %",
+    "6": "Remise sur les améliorations de tourelles : −1,2 %",
+    "7": "Remise sur les améliorations de tourelles : −1,4 %",
+    "8": "Remise sur les améliorations de tourelles : −1,6 %",
+    "9": "Remise sur les améliorations de tourelles : −1,8 %",
+    "10": "Remise sur les améliorations de tourelles : −2 %"
+  },
+  "bits.workshop.upgradeDiscount.9": {
+    "0": "Remise sur les améliorations de tourelles : −0 %",
+    "1": "Remise sur les améliorations de tourelles : −0,2 %",
+    "2": "Remise sur les améliorations de tourelles : −0,4 %",
+    "3": "Remise sur les améliorations de tourelles : −0,6 %",
+    "4": "Remise sur les améliorations de tourelles : −0,8 %",
+    "5": "Remise sur les améliorations de tourelles : −1 %"
+  },
+  "bits.workshop.fusionDiscount.5": {
+    "0": "Remise sur les fusions de tourelles : −0 %",
+    "1": "Remise sur les fusions de tourelles : −0,2 %",
+    "2": "Remise sur les fusions de tourelles : −0,4 %",
+    "3": "Remise sur les fusions de tourelles : −0,6 %",
+    "4": "Remise sur les fusions de tourelles : −0,8 %",
+    "5": "Remise sur les fusions de tourelles : −1 %"
+  },
+  "bits.workshop.fusionDiscount.6": {
+    "0": "Remise sur les fusions de tourelles : −0 %",
+    "1": "Remise sur les fusions de tourelles : −0,2 %",
+    "2": "Remise sur les fusions de tourelles : −0,4 %",
+    "3": "Remise sur les fusions de tourelles : −0,6 %",
+    "4": "Remise sur les fusions de tourelles : −0,8 %",
+    "5": "Remise sur les fusions de tourelles : −1 %"
+  },
+  "bits.workshop.fusionDiscount.7": {
+    "0": "Remise sur les fusions de tourelles : −0 %",
+    "1": "Remise sur les fusions de tourelles : −0,2 %",
+    "2": "Remise sur les fusions de tourelles : −0,4 %",
+    "3": "Remise sur les fusions de tourelles : −0,6 %",
+    "4": "Remise sur les fusions de tourelles : −0,8 %",
+    "5": "Remise sur les fusions de tourelles : −1 %"
+  },
+  "bits.workshop.fusionDiscount.8": {
+    "0": "Remise sur les fusions de tourelles : −0 %",
+    "1": "Remise sur les fusions de tourelles : −0,2 %",
+    "2": "Remise sur les fusions de tourelles : −0,4 %",
+    "3": "Remise sur les fusions de tourelles : −0,6 %",
+    "4": "Remise sur les fusions de tourelles : −0,8 %",
+    "5": "Remise sur les fusions de tourelles : −1 %",
+    "6": "Remise sur les fusions de tourelles : −1,2 %",
+    "7": "Remise sur les fusions de tourelles : −1,4 %",
+    "8": "Remise sur les fusions de tourelles : −1,6 %",
+    "9": "Remise sur les fusions de tourelles : −1,8 %",
+    "10": "Remise sur les fusions de tourelles : −2 %"
+  },
+  "bits.workshop.fusionDiscount.9": {
+    "0": "Remise sur les fusions de tourelles : −0 %",
+    "1": "Remise sur les fusions de tourelles : −0,2 %",
+    "2": "Remise sur les fusions de tourelles : −0,4 %",
+    "3": "Remise sur les fusions de tourelles : −0,6 %",
+    "4": "Remise sur les fusions de tourelles : −0,8 %",
+    "5": "Remise sur les fusions de tourelles : −1 %"
+  },
+  "bits.workshop.upgradeDiscount.10": {
+    "0": "Remise sur les améliorations de tourelles : −0 %",
+    "1": "Remise sur les améliorations de tourelles : −0,2 %"
+  },
+  "bits.workshop.fusionDiscount.10": {
+    "0": "Remise sur les fusions de tourelles : −0 %",
+    "1": "Remise sur les fusions de tourelles : −0,2 %"
+  },
+  "bits.workshop.freeSlot": {
+    "0": "Un slot du Tower Defense offert à chaque saison, sur l'emplacement de votre choix, sans changer le prix des suivants.",
+    "1": "Un slot du Tower Defense offert à chaque saison, sur l'emplacement de votre choix, sans changer le prix des suivants."
+  },
+  "bits.workshop.keptSpeed": {
+    "0": "Une Vitesse x2 gardée à la fin de chaque saison (et une Vitesse x3 si vous en avez une).",
+    "1": "Une Vitesse x2 gardée à la fin de chaque saison (et une Vitesse x3 si vous en avez une)."
+  },
+  "bits.shop.consolation.0": {
+    "0": "Lot de consolation des lootboxes : +0 %",
+    "1": "Lot de consolation des lootboxes : +0,2 %",
+    "2": "Lot de consolation des lootboxes : +0,4 %",
+    "3": "Lot de consolation des lootboxes : +0,6 %"
+  },
+  "bits.shop.consolation.1": {
+    "0": "Lot de consolation des lootboxes : +0 %",
+    "1": "Lot de consolation des lootboxes : +0,2 %",
+    "2": "Lot de consolation des lootboxes : +0,4 %",
+    "3": "Lot de consolation des lootboxes : +0,6 %"
+  },
+  "bits.shop.consolation.2": {
+    "0": "Lot de consolation des lootboxes : +0 %",
+    "1": "Lot de consolation des lootboxes : +0,2 %",
+    "2": "Lot de consolation des lootboxes : +0,4 %",
+    "3": "Lot de consolation des lootboxes : +0,6 %"
+  },
+  "bits.shop.consolation.3": {
+    "0": "Lot de consolation des lootboxes : +0 %",
+    "1": "Lot de consolation des lootboxes : +0,2 %",
+    "2": "Lot de consolation des lootboxes : +0,4 %",
+    "3": "Lot de consolation des lootboxes : +0,6 %",
+    "4": "Lot de consolation des lootboxes : +0,8 %",
+    "5": "Lot de consolation des lootboxes : +1 %"
+  },
+  "bits.shop.consolation.4": {
+    "0": "Lot de consolation des lootboxes : +0 %",
+    "1": "Lot de consolation des lootboxes : +0,2 %",
+    "2": "Lot de consolation des lootboxes : +0,4 %",
+    "3": "Lot de consolation des lootboxes : +0,6 %",
+    "4": "Lot de consolation des lootboxes : +0,8 %",
+    "5": "Lot de consolation des lootboxes : +1 %"
+  },
+  "bits.shop.consolation.5": {
+    "0": "Lot de consolation des lootboxes : +0 %",
+    "1": "Lot de consolation des lootboxes : +0,2 %",
+    "2": "Lot de consolation des lootboxes : +0,4 %",
+    "3": "Lot de consolation des lootboxes : +0,6 %",
+    "4": "Lot de consolation des lootboxes : +0,8 %",
+    "5": "Lot de consolation des lootboxes : +1 %"
+  },
+  "bits.shop.consolation.6": {
+    "0": "Lot de consolation des lootboxes : +0 %",
+    "1": "Lot de consolation des lootboxes : +0,2 %",
+    "2": "Lot de consolation des lootboxes : +0,4 %",
+    "3": "Lot de consolation des lootboxes : +0,6 %",
+    "4": "Lot de consolation des lootboxes : +0,8 %",
+    "5": "Lot de consolation des lootboxes : +1 %"
+  },
+  "bits.shop.consolation.7": {
+    "0": "Lot de consolation des lootboxes : +0 %",
+    "1": "Lot de consolation des lootboxes : +0,2 %",
+    "2": "Lot de consolation des lootboxes : +0,4 %",
+    "3": "Lot de consolation des lootboxes : +0,6 %",
+    "4": "Lot de consolation des lootboxes : +0,8 %",
+    "5": "Lot de consolation des lootboxes : +1 %"
+  },
+  "bits.shop.consolation.8": {
+    "0": "Lot de consolation des lootboxes : +0 %",
+    "1": "Lot de consolation des lootboxes : +0,2 %",
+    "2": "Lot de consolation des lootboxes : +0,4 %",
+    "3": "Lot de consolation des lootboxes : +0,6 %",
+    "4": "Lot de consolation des lootboxes : +0,8 %",
+    "5": "Lot de consolation des lootboxes : +1 %",
+    "6": "Lot de consolation des lootboxes : +1,2 %",
+    "7": "Lot de consolation des lootboxes : +1,4 %",
+    "8": "Lot de consolation des lootboxes : +1,6 %",
+    "9": "Lot de consolation des lootboxes : +1,8 %",
+    "10": "Lot de consolation des lootboxes : +2 %"
+  },
+  "bits.shop.consolation.9": {
+    "0": "Lot de consolation des lootboxes : +0 %",
+    "1": "Lot de consolation des lootboxes : +0,2 %",
+    "2": "Lot de consolation des lootboxes : +0,4 %",
+    "3": "Lot de consolation des lootboxes : +0,6 %",
+    "4": "Lot de consolation des lootboxes : +0,8 %",
+    "5": "Lot de consolation des lootboxes : +1 %",
+    "6": "Lot de consolation des lootboxes : +1,2 %",
+    "7": "Lot de consolation des lootboxes : +1,4 %",
+    "8": "Lot de consolation des lootboxes : +1,6 %",
+    "9": "Lot de consolation des lootboxes : +1,8 %",
+    "10": "Lot de consolation des lootboxes : +2 %"
+  },
+  "bits.shop.consolation.10": {
+    "0": "Lot de consolation des lootboxes : +0 %",
+    "1": "Lot de consolation des lootboxes : +0,2 %",
+    "2": "Lot de consolation des lootboxes : +0,4 %",
+    "3": "Lot de consolation des lootboxes : +0,6 %",
+    "4": "Lot de consolation des lootboxes : +0,8 %",
+    "5": "Lot de consolation des lootboxes : +1 %"
+  },
+  "bits.shop.consolation.11": {
+    "0": "Lot de consolation des lootboxes : +0 %",
+    "1": "Lot de consolation des lootboxes : +0,2 %"
+  },
+  "bits.shop.doubledPurse": {
+    "0": "La Bourse de crédits rend 60 crédits au lieu de 50.",
+    "1": "La Bourse de crédits rend 60 crédits au lieu de 50."
+  },
+  "bits.tools.pickaxe": {
+    "0": "Toujours acquis : ouvre les améliorations de cet outil.",
+    "1": "Toujours acquis : ouvre les améliorations de cet outil."
+  },
+  "bits.tools.pickaxe.signature": {
+    "0": "La Pioche frappe deux fois la case visée.",
+    "1": "La Pioche frappe deux fois la case visée."
+  },
+  "bits.tools.pickaxe.power.1": {
+    "0": "Pioche : 12 niveaux retirés par pixel touché, au lieu de 10.",
+    "1": "Pioche : 12 niveaux retirés par pixel touché, au lieu de 10."
+  },
+  "bits.tools.pickaxe.power.2": {
+    "0": "Pioche : 15 niveaux retirés par pixel touché, au lieu de 12.",
+    "1": "Pioche : 15 niveaux retirés par pixel touché, au lieu de 12."
+  },
+  "bits.tools.pickaxe.power.3": {
+    "0": "Pioche : 20 niveaux retirés par pixel touché, au lieu de 15.",
+    "1": "Pioche : 20 niveaux retirés par pixel touché, au lieu de 15."
+  },
+  "bits.tools.pickaxe.zone.1": {
+    "0": "Pioche : touche 2 cases (la voisine, dans la direction choisie), au lieu de 1 case.",
+    "1": "Pioche : touche 2 cases (la voisine, dans la direction choisie), au lieu de 1 case."
+  },
+  "bits.tools.pickaxe.zone.2": {
+    "0": "Pioche : touche 3 cases en ligne, au lieu de 2 cases (la voisine, dans la direction choisie).",
+    "1": "Pioche : touche 3 cases en ligne, au lieu de 2 cases (la voisine, dans la direction choisie)."
+  },
+  "bits.tools.pickaxe.zone.3": {
+    "0": "Pioche : touche une croix de 5 cases, au lieu de 3 cases en ligne.",
+    "1": "Pioche : touche une croix de 5 cases, au lieu de 3 cases en ligne."
+  },
+  "bits.tools.pickaxe.economy.1": {
+    "0": "Pioche : 10 % de chances que l'outil ne soit pas consommé, au lieu de 0 %.",
+    "1": "Pioche : 10 % de chances que l'outil ne soit pas consommé, au lieu de 0 %."
+  },
+  "bits.tools.pickaxe.economy.2": {
+    "0": "Pioche : 20 % de chances que l'outil ne soit pas consommé, au lieu de 10 %.",
+    "1": "Pioche : 20 % de chances que l'outil ne soit pas consommé, au lieu de 10 %."
+  },
+  "bits.tools.pickaxe.economy.3": {
+    "0": "Pioche : 30 % de chances que l'outil ne soit pas consommé, au lieu de 20 %.",
+    "1": "Pioche : 30 % de chances que l'outil ne soit pas consommé, au lieu de 20 %."
+  },
+  "bits.tools.pickaxe.loot.1": {
+    "0": "Pioche : 2 bits par pixel d'autrui détruit, au lieu de 1 (plafond par victime inchangé).",
+    "1": "Pioche : 2 bits par pixel d'autrui détruit, au lieu de 1 (plafond par victime inchangé)."
+  },
+  "bits.tools.pickaxe.loot.2": {
+    "0": "Pioche : 3 bits par pixel d'autrui détruit, au lieu de 2 (plafond par victime inchangé).",
+    "1": "Pioche : 3 bits par pixel d'autrui détruit, au lieu de 2 (plafond par victime inchangé)."
+  },
+  "bits.tools.pickaxe.loot.3": {
+    "0": "Pioche : 4 bits par pixel d'autrui détruit, au lieu de 3 (plafond par victime inchangé).",
+    "1": "Pioche : 4 bits par pixel d'autrui détruit, au lieu de 3 (plafond par victime inchangé)."
+  },
+  "bits.tools.dynamite": {
+    "0": "Toujours acquis : ouvre les améliorations de cet outil.",
+    "1": "Toujours acquis : ouvre les améliorations de cet outil."
+  },
+  "bits.tools.dynamite.signature": {
+    "0": "Une seconde explosion de 5 cases au centre de la zone.",
+    "1": "Une seconde explosion de 5 cases au centre de la zone."
+  },
+  "bits.tools.dynamite.power.1": {
+    "0": "Dynamite : 12 niveaux retirés par pixel touché, au lieu de 10.",
+    "1": "Dynamite : 12 niveaux retirés par pixel touché, au lieu de 10."
+  },
+  "bits.tools.dynamite.power.2": {
+    "0": "Dynamite : 15 niveaux retirés par pixel touché, au lieu de 12.",
+    "1": "Dynamite : 15 niveaux retirés par pixel touché, au lieu de 12."
+  },
+  "bits.tools.dynamite.power.3": {
+    "0": "Dynamite : 20 niveaux retirés par pixel touché, au lieu de 15.",
+    "1": "Dynamite : 20 niveaux retirés par pixel touché, au lieu de 15."
+  },
+  "bits.tools.dynamite.zone.1": {
+    "0": "Dynamite : touche un carré de 3 × 3, au lieu d'un losange de 5 cases.",
+    "1": "Dynamite : touche un carré de 3 × 3, au lieu d'un losange de 5 cases."
+  },
+  "bits.tools.dynamite.zone.2": {
+    "0": "Dynamite : touche un losange de 13 cases, au lieu d'un carré de 3 × 3.",
+    "1": "Dynamite : touche un losange de 13 cases, au lieu d'un carré de 3 × 3."
+  },
+  "bits.tools.dynamite.zone.3": {
+    "0": "Dynamite : touche un carré de 5 × 5 sans ses coins, au lieu d'un losange de 13 cases.",
+    "1": "Dynamite : touche un carré de 5 × 5 sans ses coins, au lieu d'un losange de 13 cases."
+  },
+  "bits.tools.dynamite.economy.1": {
+    "0": "Dynamite : 8 % de chances que l'outil ne soit pas consommé, au lieu de 0 %.",
+    "1": "Dynamite : 8 % de chances que l'outil ne soit pas consommé, au lieu de 0 %."
+  },
+  "bits.tools.dynamite.economy.2": {
+    "0": "Dynamite : 15 % de chances que l'outil ne soit pas consommé, au lieu de 8 %.",
+    "1": "Dynamite : 15 % de chances que l'outil ne soit pas consommé, au lieu de 8 %."
+  },
+  "bits.tools.dynamite.economy.3": {
+    "0": "Dynamite : 25 % de chances que l'outil ne soit pas consommé, au lieu de 15 %.",
+    "1": "Dynamite : 25 % de chances que l'outil ne soit pas consommé, au lieu de 15 %."
+  },
+  "bits.tools.dynamite.loot.1": {
+    "0": "Dynamite : 2 bits par pixel d'autrui détruit, au lieu de 1 (plafond par victime inchangé).",
+    "1": "Dynamite : 2 bits par pixel d'autrui détruit, au lieu de 1 (plafond par victime inchangé)."
+  },
+  "bits.tools.dynamite.loot.2": {
+    "0": "Dynamite : 3 bits par pixel d'autrui détruit, au lieu de 2 (plafond par victime inchangé).",
+    "1": "Dynamite : 3 bits par pixel d'autrui détruit, au lieu de 2 (plafond par victime inchangé)."
+  },
+  "bits.tools.dynamite.loot.3": {
+    "0": "Dynamite : 4 bits par pixel d'autrui détruit, au lieu de 3 (plafond par victime inchangé).",
+    "1": "Dynamite : 4 bits par pixel d'autrui détruit, au lieu de 3 (plafond par victime inchangé)."
+  },
+  "bits.tools.bomb": {
+    "0": "Toujours acquis : ouvre les améliorations de cet outil.",
+    "1": "Toujours acquis : ouvre les améliorations de cet outil."
+  },
+  "bits.tools.bomb.signature": {
+    "0": "3 éclats frappent des cases voisines de la zone, tirées au hasard.",
+    "1": "3 éclats frappent des cases voisines de la zone, tirées au hasard."
+  },
+  "bits.tools.bomb.power.1": {
+    "0": "Bombe : 12 niveaux retirés par pixel touché, au lieu de 10.",
+    "1": "Bombe : 12 niveaux retirés par pixel touché, au lieu de 10."
+  },
+  "bits.tools.bomb.power.2": {
+    "0": "Bombe : 15 niveaux retirés par pixel touché, au lieu de 12.",
+    "1": "Bombe : 15 niveaux retirés par pixel touché, au lieu de 12."
+  },
+  "bits.tools.bomb.power.3": {
+    "0": "Bombe : 20 niveaux retirés par pixel touché, au lieu de 15.",
+    "1": "Bombe : 20 niveaux retirés par pixel touché, au lieu de 15."
+  },
+  "bits.tools.bomb.zone.1": {
+    "0": "Bombe : touche un carré de 5 × 5 sans ses coins, au lieu d'un losange de 13 cases.",
+    "1": "Bombe : touche un carré de 5 × 5 sans ses coins, au lieu d'un losange de 13 cases."
+  },
+  "bits.tools.bomb.zone.2": {
+    "0": "Bombe : touche un losange de 25 cases, au lieu d'un carré de 5 × 5 sans ses coins.",
+    "1": "Bombe : touche un losange de 25 cases, au lieu d'un carré de 5 × 5 sans ses coins."
+  },
+  "bits.tools.bomb.zone.3": {
+    "0": "Bombe : touche un losange de 41 cases, au lieu d'un losange de 25 cases.",
+    "1": "Bombe : touche un losange de 41 cases, au lieu d'un losange de 25 cases."
+  },
+  "bits.tools.bomb.economy.1": {
+    "0": "Bombe : 6 % de chances que l'outil ne soit pas consommé, au lieu de 0 %.",
+    "1": "Bombe : 6 % de chances que l'outil ne soit pas consommé, au lieu de 0 %."
+  },
+  "bits.tools.bomb.economy.2": {
+    "0": "Bombe : 12 % de chances que l'outil ne soit pas consommé, au lieu de 6 %.",
+    "1": "Bombe : 12 % de chances que l'outil ne soit pas consommé, au lieu de 6 %."
+  },
+  "bits.tools.bomb.economy.3": {
+    "0": "Bombe : 20 % de chances que l'outil ne soit pas consommé, au lieu de 12 %.",
+    "1": "Bombe : 20 % de chances que l'outil ne soit pas consommé, au lieu de 12 %."
+  },
+  "bits.tools.bomb.loot.1": {
+    "0": "Bombe : 2 bits par pixel d'autrui détruit, au lieu de 1 (plafond par victime inchangé).",
+    "1": "Bombe : 2 bits par pixel d'autrui détruit, au lieu de 1 (plafond par victime inchangé)."
+  },
+  "bits.tools.bomb.loot.2": {
+    "0": "Bombe : 3 bits par pixel d'autrui détruit, au lieu de 2 (plafond par victime inchangé).",
+    "1": "Bombe : 3 bits par pixel d'autrui détruit, au lieu de 2 (plafond par victime inchangé)."
+  },
+  "bits.tools.bomb.loot.3": {
+    "0": "Bombe : 4 bits par pixel d'autrui détruit, au lieu de 3 (plafond par victime inchangé).",
+    "1": "Bombe : 4 bits par pixel d'autrui détruit, au lieu de 3 (plafond par victime inchangé)."
+  },
+  "bits.tools.napalm": {
+    "0": "Toujours acquis : ouvre les améliorations de cet outil.",
+    "1": "Toujours acquis : ouvre les améliorations de cet outil."
+  },
+  "bits.tools.napalm.signature": {
+    "0": "Le Napalm touche plus de cases dans son carré.",
+    "1": "Le Napalm touche plus de cases dans son carré."
+  },
+  "bits.tools.napalm.power.1": {
+    "0": "Napalm : 12 niveaux retirés par pixel touché, au lieu de 10.",
+    "1": "Napalm : 12 niveaux retirés par pixel touché, au lieu de 10."
+  },
+  "bits.tools.napalm.power.2": {
+    "0": "Napalm : 15 niveaux retirés par pixel touché, au lieu de 12.",
+    "1": "Napalm : 15 niveaux retirés par pixel touché, au lieu de 12."
+  },
+  "bits.tools.napalm.power.3": {
+    "0": "Napalm : 20 niveaux retirés par pixel touché, au lieu de 15.",
+    "1": "Napalm : 20 niveaux retirés par pixel touché, au lieu de 15."
+  },
+  "bits.tools.napalm.zone.1": {
+    "0": "Napalm : touche un carré de 11 × 11, au lieu d'un carré de 10 × 10.",
+    "1": "Napalm : touche un carré de 11 × 11, au lieu d'un carré de 10 × 10."
+  },
+  "bits.tools.napalm.zone.2": {
+    "0": "Napalm : touche un carré de 12 × 12, au lieu d'un carré de 11 × 11.",
+    "1": "Napalm : touche un carré de 12 × 12, au lieu d'un carré de 11 × 11."
+  },
+  "bits.tools.napalm.zone.3": {
+    "0": "Napalm : touche un carré de 14 × 14, au lieu d'un carré de 12 × 12.",
+    "1": "Napalm : touche un carré de 14 × 14, au lieu d'un carré de 12 × 12."
+  },
+  "bits.tools.napalm.economy.1": {
+    "0": "Napalm : 5 % de chances que l'outil ne soit pas consommé, au lieu de 0 %.",
+    "1": "Napalm : 5 % de chances que l'outil ne soit pas consommé, au lieu de 0 %."
+  },
+  "bits.tools.napalm.economy.2": {
+    "0": "Napalm : 10 % de chances que l'outil ne soit pas consommé, au lieu de 5 %.",
+    "1": "Napalm : 10 % de chances que l'outil ne soit pas consommé, au lieu de 5 %."
+  },
+  "bits.tools.napalm.economy.3": {
+    "0": "Napalm : 15 % de chances que l'outil ne soit pas consommé, au lieu de 10 %.",
+    "1": "Napalm : 15 % de chances que l'outil ne soit pas consommé, au lieu de 10 %."
+  },
+  "bits.tools.napalm.loot.1": {
+    "0": "Napalm : 2 bits par pixel d'autrui détruit, au lieu de 1 (plafond par victime inchangé).",
+    "1": "Napalm : 2 bits par pixel d'autrui détruit, au lieu de 1 (plafond par victime inchangé)."
+  },
+  "bits.tools.napalm.loot.2": {
+    "0": "Napalm : 3 bits par pixel d'autrui détruit, au lieu de 2 (plafond par victime inchangé).",
+    "1": "Napalm : 3 bits par pixel d'autrui détruit, au lieu de 2 (plafond par victime inchangé)."
+  },
+  "bits.tools.napalm.loot.3": {
+    "0": "Napalm : 4 bits par pixel d'autrui détruit, au lieu de 3 (plafond par victime inchangé).",
+    "1": "Napalm : 4 bits par pixel d'autrui détruit, au lieu de 3 (plafond par victime inchangé)."
+  },
+  "bits.tools.nuke": {
+    "0": "Toujours acquis : ouvre les améliorations de cet outil.",
+    "1": "Toujours acquis : ouvre les améliorations de cet outil."
+  },
+  "bits.tools.nuke.signature": {
+    "0": "Un anneau de cases autour de la zone perd 5 niveaux.",
+    "1": "Un anneau de cases autour de la zone perd 5 niveaux."
+  },
+  "bits.tools.nuke.power.1": {
+    "0": "Nuke : 12 niveaux retirés par pixel touché, au lieu de 10.",
+    "1": "Nuke : 12 niveaux retirés par pixel touché, au lieu de 10."
+  },
+  "bits.tools.nuke.power.2": {
+    "0": "Nuke : 15 niveaux retirés par pixel touché, au lieu de 12.",
+    "1": "Nuke : 15 niveaux retirés par pixel touché, au lieu de 12."
+  },
+  "bits.tools.nuke.power.3": {
+    "0": "Nuke : 20 niveaux retirés par pixel touché, au lieu de 15.",
+    "1": "Nuke : 20 niveaux retirés par pixel touché, au lieu de 15."
+  },
+  "bits.tools.nuke.zone.1": {
+    "0": "Nuke : touche un losange de 85 cases, au lieu d'un losange de 61 cases.",
+    "1": "Nuke : touche un losange de 85 cases, au lieu d'un losange de 61 cases."
+  },
+  "bits.tools.nuke.zone.2": {
+    "0": "Nuke : touche un losange de 113 cases, au lieu d'un losange de 85 cases.",
+    "1": "Nuke : touche un losange de 113 cases, au lieu d'un losange de 85 cases."
+  },
+  "bits.tools.nuke.zone.3": {
+    "0": "Nuke : touche un losange de 145 cases, au lieu d'un losange de 113 cases.",
+    "1": "Nuke : touche un losange de 145 cases, au lieu d'un losange de 113 cases."
+  },
+  "bits.tools.nuke.economy.1": {
+    "0": "Nuke : 5 % de chances que l'outil ne soit pas consommé, au lieu de 0 %.",
+    "1": "Nuke : 5 % de chances que l'outil ne soit pas consommé, au lieu de 0 %."
+  },
+  "bits.tools.nuke.economy.2": {
+    "0": "Nuke : 10 % de chances que l'outil ne soit pas consommé, au lieu de 5 %.",
+    "1": "Nuke : 10 % de chances que l'outil ne soit pas consommé, au lieu de 5 %."
+  },
+  "bits.tools.nuke.economy.3": {
+    "0": "Nuke : 15 % de chances que l'outil ne soit pas consommé, au lieu de 10 %.",
+    "1": "Nuke : 15 % de chances que l'outil ne soit pas consommé, au lieu de 10 %."
+  },
+  "bits.tools.nuke.loot.1": {
+    "0": "Nuke : 2 bits par pixel d'autrui détruit, au lieu de 1 (plafond par victime inchangé).",
+    "1": "Nuke : 2 bits par pixel d'autrui détruit, au lieu de 1 (plafond par victime inchangé)."
+  },
+  "bits.tools.nuke.loot.2": {
+    "0": "Nuke : 3 bits par pixel d'autrui détruit, au lieu de 2 (plafond par victime inchangé).",
+    "1": "Nuke : 3 bits par pixel d'autrui détruit, au lieu de 2 (plafond par victime inchangé)."
+  },
+  "bits.tools.nuke.loot.3": {
+    "0": "Nuke : 4 bits par pixel d'autrui détruit, au lieu de 3 (plafond par victime inchangé).",
+    "1": "Nuke : 4 bits par pixel d'autrui détruit, au lieu de 3 (plafond par victime inchangé)."
+  },
+  "bits.tools.game-of-death": {
+    "0": "Toujours acquis : ouvre les améliorations de cet outil.",
+    "1": "Toujours acquis : ouvre les améliorations de cet outil."
+  },
+  "bits.tools.game-of-death.signature": {
+    "0": "La réaction en chaîne épargne les pixels de vos alliés.",
+    "1": "La réaction en chaîne épargne les pixels de vos alliés."
+  },
+  "bits.tools.game-of-death.power.1": {
+    "0": "Jeu de la mort : 12 niveaux retirés par pixel touché, au lieu de 10.",
+    "1": "Jeu de la mort : 12 niveaux retirés par pixel touché, au lieu de 10."
+  },
+  "bits.tools.game-of-death.power.2": {
+    "0": "Jeu de la mort : 15 niveaux retirés par pixel touché, au lieu de 12.",
+    "1": "Jeu de la mort : 15 niveaux retirés par pixel touché, au lieu de 12."
+  },
+  "bits.tools.game-of-death.power.3": {
+    "0": "Jeu de la mort : 20 niveaux retirés par pixel touché, au lieu de 15.",
+    "1": "Jeu de la mort : 20 niveaux retirés par pixel touché, au lieu de 15."
+  },
+  "bits.tools.game-of-death.zone.1": {
+    "0": "Jeu de la mort : touche 650 cases au plus, 42 % vers chaque voisine, au lieu de 500 cases au plus, 40 % vers chaque voisine.",
+    "1": "Jeu de la mort : touche 650 cases au plus, 42 % vers chaque voisine, au lieu de 500 cases au plus, 40 % vers chaque voisine."
+  },
+  "bits.tools.game-of-death.zone.2": {
+    "0": "Jeu de la mort : touche 800 cases au plus, 44 % vers chaque voisine, au lieu de 650 cases au plus, 42 % vers chaque voisine.",
+    "1": "Jeu de la mort : touche 800 cases au plus, 44 % vers chaque voisine, au lieu de 650 cases au plus, 42 % vers chaque voisine."
+  },
+  "bits.tools.game-of-death.zone.3": {
+    "0": "Jeu de la mort : touche 1 000 cases au plus, 46 % vers chaque voisine, au lieu de 800 cases au plus, 44 % vers chaque voisine.",
+    "1": "Jeu de la mort : touche 1 000 cases au plus, 46 % vers chaque voisine, au lieu de 800 cases au plus, 44 % vers chaque voisine."
+  },
+  "bits.tools.game-of-death.economy.1": {
+    "0": "Jeu de la mort : 5 % de chances que l'outil ne soit pas consommé, au lieu de 0 %.",
+    "1": "Jeu de la mort : 5 % de chances que l'outil ne soit pas consommé, au lieu de 0 %."
+  },
+  "bits.tools.game-of-death.economy.2": {
+    "0": "Jeu de la mort : 10 % de chances que l'outil ne soit pas consommé, au lieu de 5 %.",
+    "1": "Jeu de la mort : 10 % de chances que l'outil ne soit pas consommé, au lieu de 5 %."
+  },
+  "bits.tools.game-of-death.economy.3": {
+    "0": "Jeu de la mort : 15 % de chances que l'outil ne soit pas consommé, au lieu de 10 %.",
+    "1": "Jeu de la mort : 15 % de chances que l'outil ne soit pas consommé, au lieu de 10 %."
+  },
+  "bits.tools.game-of-death.loot.1": {
+    "0": "Jeu de la mort : 2 bits par pixel d'autrui détruit, au lieu de 1 (plafond par victime inchangé).",
+    "1": "Jeu de la mort : 2 bits par pixel d'autrui détruit, au lieu de 1 (plafond par victime inchangé)."
+  },
+  "bits.tools.game-of-death.loot.2": {
+    "0": "Jeu de la mort : 3 bits par pixel d'autrui détruit, au lieu de 2 (plafond par victime inchangé).",
+    "1": "Jeu de la mort : 3 bits par pixel d'autrui détruit, au lieu de 2 (plafond par victime inchangé)."
+  },
+  "bits.tools.game-of-death.loot.3": {
+    "0": "Jeu de la mort : 4 bits par pixel d'autrui détruit, au lieu de 3 (plafond par victime inchangé).",
+    "1": "Jeu de la mort : 4 bits par pixel d'autrui détruit, au lieu de 3 (plafond par victime inchangé)."
+  },
+  "bits.tools.barricade": {
+    "0": "Toujours acquis : ouvre les améliorations de cet outil.",
+    "1": "Toujours acquis : ouvre les améliorations de cet outil."
+  },
+  "bits.tools.barricade.signature": {
+    "0": "+5 niveaux de plus sur les pixels de vos alliés.",
+    "1": "+5 niveaux de plus sur les pixels de vos alliés."
+  },
+  "bits.tools.barricade.lock": {
+    "0": "Vos pixels et ceux de vos alliés dans la zone sont verrouillés 2 h de plus (24 h restantes au plus) : seuls leur propriétaire et son alliance peuvent y toucher.",
+    "1": "Vos pixels et ceux de vos alliés dans la zone sont verrouillés 2 h de plus (24 h restantes au plus) : seuls leur propriétaire et son alliance peuvent y toucher."
+  },
+  "bits.tools.barricade.power.1": {
+    "0": "Barricade : +12 niveaux de protection par pixel, au lieu de +10.",
+    "1": "Barricade : +12 niveaux de protection par pixel, au lieu de +10."
+  },
+  "bits.tools.barricade.power.2": {
+    "0": "Barricade : +15 niveaux de protection par pixel, au lieu de +12.",
+    "1": "Barricade : +15 niveaux de protection par pixel, au lieu de +12."
+  },
+  "bits.tools.barricade.power.3": {
+    "0": "Barricade : +20 niveaux de protection par pixel, au lieu de +15.",
+    "1": "Barricade : +20 niveaux de protection par pixel, au lieu de +15."
+  },
+  "bits.tools.barricade.zone.1": {
+    "0": "Barricade : touche 13 cases (le carré de 3 × 3 et une case de chaque côté), au lieu d'un carré de 3 × 3.",
+    "1": "Barricade : touche 13 cases (le carré de 3 × 3 et une case de chaque côté), au lieu d'un carré de 3 × 3."
+  },
+  "bits.tools.barricade.zone.2": {
+    "0": "Barricade : touche un carré de 5 × 5 sans ses coins, au lieu de 13 cases (le carré de 3 × 3 et une case de chaque côté).",
+    "1": "Barricade : touche un carré de 5 × 5 sans ses coins, au lieu de 13 cases (le carré de 3 × 3 et une case de chaque côté)."
+  },
+  "bits.tools.barricade.zone.3": {
+    "0": "Barricade : touche un carré de 5 × 5, au lieu d'un carré de 5 × 5 sans ses coins.",
+    "1": "Barricade : touche un carré de 5 × 5, au lieu d'un carré de 5 × 5 sans ses coins."
+  },
+  "bits.tools.barricade.economy.1": {
+    "0": "Barricade : 8 % de chances que l'outil ne soit pas consommé, au lieu de 0 %.",
+    "1": "Barricade : 8 % de chances que l'outil ne soit pas consommé, au lieu de 0 %."
+  },
+  "bits.tools.barricade.economy.2": {
+    "0": "Barricade : 15 % de chances que l'outil ne soit pas consommé, au lieu de 8 %.",
+    "1": "Barricade : 15 % de chances que l'outil ne soit pas consommé, au lieu de 8 %."
+  },
+  "bits.tools.barricade.economy.3": {
+    "0": "Barricade : 25 % de chances que l'outil ne soit pas consommé, au lieu de 15 %.",
+    "1": "Barricade : 25 % de chances que l'outil ne soit pas consommé, au lieu de 15 %."
+  },
+  "bits.tools.barricade.loot.1": {
+    "0": "Barricade : +2 niveaux de plus sur vos propres pixels, au lieu de +0.",
+    "1": "Barricade : +2 niveaux de plus sur vos propres pixels, au lieu de +0."
+  },
+  "bits.tools.barricade.loot.2": {
+    "0": "Barricade : +4 niveaux de plus sur vos propres pixels, au lieu de +2.",
+    "1": "Barricade : +4 niveaux de plus sur vos propres pixels, au lieu de +2."
+  },
+  "bits.tools.barricade.loot.3": {
+    "0": "Barricade : +6 niveaux de plus sur vos propres pixels, au lieu de +4.",
+    "1": "Barricade : +6 niveaux de plus sur vos propres pixels, au lieu de +4."
+  }
+}

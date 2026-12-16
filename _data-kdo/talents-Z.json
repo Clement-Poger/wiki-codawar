@@ -1,0 +1,409 @@
+{
+  "page": {
+    "title": "Talents",
+    "description": "Dépensez vos tokens et vos bits dans l'arbre de talents. Vos talents vous suivent d'une saison à l'autre.",
+    "closed": "L'arbre de talents s'ouvre avec la première saison.",
+    "teamReadOnly": "L'équipe consulte l'arbre sans rien acheter : elle n'a que la racine, son cadenas de tourelle.",
+    "timedOut": "Vous êtes exclu temporairement : vos talents restent actifs, mais l'arbre attend la fin de l'exclusion.",
+    "loading": "Chargement…",
+    "tokens": "{{count}} tokens",
+    "bits": "{{count}} bits",
+    "priceBoth": "{{first}} et {{second}}",
+    "locks": "Cadenas de tourelle : {{count}}",
+    "branchLevels": "Niveaux achetés dans les branches : {{count}}",
+    "treeLabel": "Arbre de talents",
+    "resetUnavailable": "Réinitialisation déjà utilisée cette saison.",
+    "humanCheck": "Une vérification humaine vous attend : vos talents restent actifs, mais l'arbre attend qu'elle soit faite.",
+    "mapTitle": "Arbre de talents"
+  },
+  "nodes": {
+    "root": "Cadenas de départ",
+    "lock": "Cadenas supplémentaire",
+    "lockEffect": "Un cadenas de tourelle de plus : une tourelle de plus gardée à la fin de chaque saison.",
+    "rootEffect": "Un cadenas de tourelle, offert : une tourelle gardée à la fin de chaque saison.",
+    "upcoming": {
+      "enchantment": {
+        "name": "Enchantement des tourelles",
+        "description": "Un emplacement d'enchantement de plus sur chaque tourelle."
+      }
+    },
+    "lockRequirement": "S'ouvre après {{count}} niveaux achetés dans les branches.",
+    "position": "{{name}}, anneau {{ring}}",
+    "positionIndexed": "{{name}}, anneau {{ring}}, n° {{index}}",
+    "rules": {
+      "riposte": {
+        "name": "Riposte",
+        "description": "Quand un Bug prend un cœur, les autres Bugs vont deux fois moins vite pendant 1 s (sauf les boss). Niveau 2 : ils s'arrêtent pendant 2 s (sauf les boss et leur escorte), et les Bugs à venir attendent d'autant."
+      },
+      "refactorMemory": {
+        "name": "Mémoire du refactor",
+        "description": "Vos tourelles gardées par un cadenas gardent leur note de refactor à la fin de chaque saison."
+      },
+      "nightWatch": {
+        "name": "Veille de nuit",
+        "description": "+12 h à la fenêtre du rendement du Tower Defense (48 h au plus)."
+      },
+      "permanentExtension": {
+        "name": "Extension permanente",
+        "description": "+10 bits au plafond du jour des Bugs vaincus."
+      },
+      "headStart": {
+        "name": "Départ lancé",
+        "description": "30 crédits au lieu de 20 sur chaque nouveau canvas de la saison."
+      },
+      "generousChest": {
+        "name": "Coffre généreux",
+        "description": "Un objet de plus dans le coffre du jour."
+      },
+      "dailyReroll": {
+        "name": "Changement supplémentaire",
+        "description": "Un second changement de défi du jour, chaque jour."
+      },
+      "assiduity": {
+        "name": "Assiduité",
+        "description": "+1 token par défi de la semaine réclamé."
+      },
+      "specialCharges": {
+        "name": "Charges en plus",
+        "description": "12 charges au lieu de 10 par pixel spécial tiré."
+      },
+      "freeSlot": {
+        "name": "Slot offert",
+        "description": "Un slot du Tower Defense offert à chaque saison, sur l'emplacement de votre choix, sans changer le prix des suivants."
+      },
+      "keptSpeed": {
+        "name": "Vitesse retrouvée",
+        "description": "Une Vitesse x2 gardée à la fin de chaque saison (et une Vitesse x3 si vous en avez une)."
+      },
+      "doubledPurse": {
+        "name": "Bourse doublée",
+        "description": "La Bourse de crédits rend 60 crédits au lieu de 50."
+      },
+      "undo": {
+        "name": "Ctrl+Z",
+        "description": "Compétence du Tower Defense, une fois par vague : rend un cœur perdu pendant la vague."
+      },
+      "overclocking": {
+        "name": "Overclocking",
+        "description": "Compétence du Tower Defense, une fois par vague, prête après 30 s de combat : vos tourelles tirent 25 % plus vite et font 25 % de dégâts en plus pendant 3 s, puis plus rien ne tire ni ne frappe pendant 5 s."
+      },
+      "sigkill": {
+        "name": "kill -9",
+        "description": "Compétence du Tower Defense, une fois par vague : achève tous les Bugs visables sous 15 % de leurs PV (jamais les boss)."
+      },
+      "extraHearts": {
+        "name": "Cœurs en plus",
+        "description": "+1 cœur au départ de chaque vague du Tower Defense par niveau : jusqu'à 5 cœurs, 3 en Hardcore."
+      }
+    },
+    "tools": {
+      "hubEffect": "Toujours acquis : ouvre les améliorations de cet outil.",
+      "stepName": "{{tool}} : {{track}}, palier {{step}}",
+      "tracks": {
+        "power": "puissance",
+        "zone": "zone",
+        "economy": "économie",
+        "loot": "butin",
+        "fortify": "fortification"
+      },
+      "effects": {
+        "power": "{{tool}} : {{value}} niveaux retirés par pixel touché, au lieu de {{previous}}.",
+        "barricadePower": "{{tool}} : +{{value}} niveaux de protection par pixel, au lieu de +{{previous}}.",
+        "zone": "{{tool}} : touche {{value}}, au lieu {{previous}}.",
+        "economy": "{{tool}} : {{value}} % de chances que l'outil ne soit pas consommé, au lieu de {{previous}} %.",
+        "loot": "{{tool}} : {{value}} bits par pixel d'autrui détruit, au lieu de {{previous}} (plafond par victime inchangé).",
+        "fortify": "{{tool}} : +{{value}} niveaux de plus sur vos propres pixels, au lieu de +{{previous}}."
+      },
+      "zones": {
+        "pickaxe": [
+          "1 case",
+          "2 cases (la voisine, dans la direction choisie)",
+          "3 cases en ligne",
+          "une croix de 5 cases"
+        ],
+        "dynamite": [
+          "un losange de 5 cases",
+          "un carré de 3 × 3",
+          "un losange de 13 cases",
+          "un carré de 5 × 5 sans ses coins"
+        ],
+        "bomb": [
+          "un losange de 13 cases",
+          "un carré de 5 × 5 sans ses coins",
+          "un losange de 25 cases",
+          "un losange de 41 cases"
+        ],
+        "napalm": [
+          "un carré de 10 × 10",
+          "un carré de 11 × 11",
+          "un carré de 12 × 12",
+          "un carré de 14 × 14"
+        ],
+        "nuke": [
+          "un losange de 61 cases",
+          "un losange de 85 cases",
+          "un losange de 113 cases",
+          "un losange de 145 cases"
+        ],
+        "game-of-death": [
+          "500 cases au plus, 40 % vers chaque voisine",
+          "650 cases au plus, 42 % vers chaque voisine",
+          "800 cases au plus, 44 % vers chaque voisine",
+          "1 000 cases au plus, 46 % vers chaque voisine"
+        ],
+        "barricade": [
+          "un carré de 3 × 3",
+          "13 cases (le carré de 3 × 3 et une case de chaque côté)",
+          "un carré de 5 × 5 sans ses coins",
+          "un carré de 5 × 5"
+        ]
+      },
+      "signatures": {
+        "pickaxe": {
+          "name": "Coup double",
+          "description": "La Pioche frappe deux fois la case visée."
+        },
+        "dynamite": {
+          "name": "Double détonation",
+          "description": "Une seconde explosion de 5 cases au centre de la zone."
+        },
+        "bomb": {
+          "name": "Fragmentation",
+          "description": "3 éclats frappent des cases voisines de la zone, tirées au hasard."
+        },
+        "napalm": {
+          "name": "Nappe dense",
+          "description": "Le Napalm touche plus de cases dans son carré."
+        },
+        "nuke": {
+          "name": "Onde de choc",
+          "description": "Un anneau de cases autour de la zone perd 5 niveaux."
+        },
+        "game-of-death": {
+          "name": "Immunité",
+          "description": "La réaction en chaîne épargne les pixels de vos alliés."
+        },
+        "barricade": {
+          "name": "Solidarité",
+          "description": "+5 niveaux de plus sur les pixels de vos alliés."
+        }
+      },
+      "lock": {
+        "name": "Verrou",
+        "description": "Vos pixels et ceux de vos alliés dans la zone sont verrouillés 2 h de plus (24 h restantes au plus) : seuls leur propriétaire et son alliance peuvent y toucher."
+      }
+    },
+    "specialties": {
+      "duckRange": {
+        "name": "Rubber Duck : entraide",
+        "effect": "Le Rubber Duck aide les tourelles jusqu'à {{value}} tuiles (au lieu de {{base}})."
+      },
+      "clusterOverheat": {
+        "name": "Cluster : refroidissement",
+        "effect": "Le Cluster tire {{value}} s avant de surchauffer (au lieu de {{base}} s)."
+      },
+      "clusterRecovery": {
+        "name": "Cluster : redémarrage",
+        "effect": "La panne du Cluster dure {{value}} s (au lieu de {{base}} s)."
+      },
+      "proxyDamage": {
+        "name": "Proxy : dégâts",
+        "effect": "Les Proxy, tourelle de base comprise, font {{value}} % de leurs dégâts (au lieu de {{base}} %)."
+      },
+      "curlDamage": {
+        "name": "Curl : dégâts",
+        "effect": "Le Curl fait {{value}} % de ses dégâts (au lieu de {{base}} %)."
+      },
+      "timeoutSleep": {
+        "name": "Timeout : sommeil",
+        "effect": "Le Timeout endort un Bug {{value}} s (au lieu de {{base}} s)."
+      },
+      "mutexLock": {
+        "name": "Mutex : verrou",
+        "effect": "Le Mutex verrouille un Bug {{value}} s (au lieu de {{base}} s), le double contre un Rapide."
+      },
+      "hotfixFront": {
+        "name": "Hotfix : urgence",
+        "effect": "Le Hotfix fait ×{{value}} contre le Bug le plus avancé (au lieu de ×{{base}})."
+      },
+      "broadcastWave": {
+        "name": "Broadcast : onde",
+        "effect": "L'onde du Broadcast fait {{value}} % d'un tir (au lieu de {{base}} %)."
+      },
+      "collectorExecute": {
+        "name": "Garbage Collector : ramassage",
+        "effect": "Le Garbage Collector achève les Bugs sous {{value}} % de leurs PV (au lieu de {{base}} %)."
+      },
+      "antivirusIsolated": {
+        "name": "Antivirus : quarantaine",
+        "effect": "L'Antivirus fait ×{{value}} contre un Bug isolé (au lieu de ×{{base}})."
+      },
+      "scannerMark": {
+        "name": "Scanner : marque",
+        "effect": "La marque du Scanner dure {{value}} s (au lieu de {{base}} s)."
+      },
+      "pipelineTough": {
+        "name": "CI/CD Pipeline : déploiement",
+        "effect": "Le CI/CD Pipeline fait ×{{value}} contre les Résistants (au lieu de ×{{base}})."
+      },
+      "rollbackPeriod": {
+        "name": "Rollback : retour arrière",
+        "effect": "Le Rollback fait reculer les Bugs toutes les {{value}} s (au lieu de {{base}} s)."
+      },
+      "erasePeriod": {
+        "name": "Rm -rf : effacement",
+        "effect": "Le Rm -rf frappe sa zone toutes les {{value}} s (au lieu de {{base}} s)."
+      },
+      "oracleTough": {
+        "name": "Oracle : perce-armure",
+        "effect": "L'Oracle fait ×{{value}} contre les Résistants (au lieu de ×{{base}})."
+      }
+    },
+    "weaknesses": {
+      "horde": {
+        "name": "Horde : effectifs",
+        "effect": "Un lot de Horde compte {{value}} Bugs (au lieu de {{base}}) : les autres comptent comme tués à son arrivée."
+      },
+      "heisenbug": {
+        "name": "Heisenbug : observation",
+        "effect": "Le Heisenbug reste déphasé {{value}} s après un coup (au lieu de {{base}} s)."
+      },
+      "encrypted": {
+        "name": "Chiffré : déchiffrement",
+        "effect": "Le bouclier du Chiffré absorbe {{value}} coups (au lieu de {{base}})."
+      },
+      "daemon": {
+        "name": "Daemon : arrêt",
+        "effect": "Le Daemon se régénère de {{value}} % de ses PV par seconde (au lieu de {{base}} %)."
+      },
+      "memoryLeak": {
+        "name": "Memory Leak : libération",
+        "effect": "Le Memory Leak grossit de {{value}} % de ses PV par seconde (au lieu de {{base}} %)."
+      },
+      "raceCondition": {
+        "name": "Race Condition : verrouillage",
+        "effect": "L'aura de la Race Condition fait aller ses voisins à {{value}} % de leur vitesse (au lieu de {{base}} %)."
+      },
+      "monkeyPatch": {
+        "name": "Monkey Patch : revue",
+        "effect": "Le Monkey Patch soigne ses voisins de {{value}} % de leurs PV par seconde (au lieu de {{base}} %)."
+      },
+      "spam": {
+        "name": "Spam : filtre",
+        "effect": "Un Spam pond {{value}} Larves au plus (au lieu de {{base}})."
+      },
+      "segfault": {
+        "name": "Segfault : relance",
+        "effect": "À sa mort, un Segfault coupe les tourelles proches {{value}} s (au lieu de {{base}} s)."
+      },
+      "rootkit": {
+        "name": "Rootkit : détection",
+        "effect": "Un Rootkit devient visable à {{value}} tuiles d'une tourelle (au lieu de {{base}})."
+      },
+      "fork": {
+        "name": "Fork : nettoyage",
+        "effect": "Les Fragments d'un Fork ont {{value}} % de leurs PV (au lieu de {{base}} %)."
+      }
+    },
+    "undiscovered": {
+      "name": "???",
+      "effect": "Découvrez-le d'abord pour lire ce talent.",
+      "label": "Talent à découvrir"
+    }
+  },
+  "bonuses": {
+    "towerPower": "Puissance des tourelles : +{{value}} %",
+    "towerCadence": "Vitesse d'attaque des tourelles : +{{value}} %",
+    "bitRate": "Rendement horaire du Tower Defense : +{{value}} %",
+    "creditRate": "Rythme du gain passif de crédits : +{{value}} %",
+    "creditCapacity": "Plafond du gain passif de crédits : +{{value}}",
+    "luck": "Chance des lootboxes achetées : +{{value}} point(s) vers Épique et au-dessus",
+    "consolation": "Lot de consolation des lootboxes : +{{value}} %",
+    "upgradeDiscount": "Remise sur les améliorations de tourelles : −{{value}} %",
+    "towerCritical": "Chance de coup critique des tourelles : +{{value}} point(s)",
+    "idleWindow": "Fenêtre du rendement du Tower Defense : +{{value}} min",
+    "bitsPerBug": "Bits par Bug vaincu : +{{value}} %",
+    "fusionDiscount": "Remise sur les fusions de tourelles : −{{value}} %",
+    "towerRange": "Portée des tourelles : +{{value}} %",
+    "towerZone": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf) : +{{value}} %",
+    "criticalDamage": "Dégâts des coups critiques : +{{value}} %",
+    "bossDamage": "Dégâts des tourelles contre les boss : +{{value}} %",
+    "bugSlow": "Vitesse des Bugs (sauf les boss et leur escorte) : −{{value}} %",
+    "creditAmount": "Crédits gagnés par le gain passif : +{{value}} %",
+    "killCap": "Plafond du jour des bits des Bugs : +{{value}} bit(s) au plein tarif",
+    "upgradeChance": "Chance de montée au coffre suivant : +{{value}} point(s)",
+    "freeChestBits": "Bits des coffres gratuits : +{{value}} %",
+    "timeSkipChance": "Fréquence des Sauts dans le temps tirés : +{{value}} %",
+    "protectionBoost": "Protection renforcée : {{value}} % de chance d'un niveau de plus par protection achetée",
+    "toolResistance": "Résistance aux outils : vos pixels perdent {{value}} % de niveaux en moins",
+    "allianceXp": "Expérience apportée à votre alliance : +{{value}} %",
+    "missionCommits": "Commits de vos missions d'alliance : +{{value}} %",
+    "slotDiscount": "Prix des slots du Tower Defense : −{{value}} %"
+  },
+  "sheet": {
+    "level": "Niveau {{level}} / {{maximum}}",
+    "next": "Au niveau suivant",
+    "none": "Aucun effet tant qu'aucun niveau n'est acheté.",
+    "price": "Prix : {{price}}",
+    "confirmTitle": "Acheter ce talent ?",
+    "confirmDescription": "{{talent}}, niveau {{level}}, pour {{price}}.",
+    "confirm": "Acheter",
+    "cancel": "Annuler",
+    "bought": "Talent acheté : {{talent}}, niveau {{level}}.",
+    "maximum": "Niveau maximal atteint.",
+    "cappedDetail": "Plafonné aujourd'hui (alliance, tag et talents au plafond total) : vos talents de ce bonus donnent « {{effective}} » au lieu de « {{raw}} ».",
+    "clickToBuy": "Cliquez ou appuyez sur Entrée pour acheter un niveau.",
+    "combo": "Combo",
+    "comboTowers": "{{count}} tourelles Rares",
+    "comboCharges": "{{count}} charges de {{item}}",
+    "comboCredits": "{{count}} crédits",
+    "priceSeparator": " et ",
+    "priceLabel": "Prix",
+    "currencies": {
+      "tokens": "tokens",
+      "bits": "bits"
+    },
+    "comboOwned": "(vous en avez {{count}})",
+    "confirmCombo": "{{talent}}, niveau {{level}}, pour {{price}} et {{items}} (consommés pour toujours).",
+    "comboTower": "{{tower}} niveau {{level}}",
+    "comboCreditsChosen": "{{count}} crédits du canvas choisi",
+    "comboCanvasLabel": "Canvas qui paie les {{count}} crédits",
+    "comboCanvasOption": "{{canvas}} ({{credits}} crédits)"
+  },
+  "states": {
+    "locked": "verrouillé",
+    "available": "achetable",
+    "owned": "acquis, niveau {{level}} sur {{maximum}}",
+    "maximum": "au maximum",
+    "capped": "plafonné aujourd'hui",
+    "notEnough": "solde insuffisant",
+    "notEnoughItems": "exemplaires manquants",
+    "notEnoughCredits": "crédits manquants",
+    "notEnoughTowers": "tourelles manquantes",
+    "notDiscovered": "à découvrir"
+  },
+  "refusals": {
+    "unknown": "Ce talent n'existe pas.",
+    "maxLevel": "Niveau maximal atteint.",
+    "notConnected": "Achetez d'abord un talent voisin, relié à la racine.",
+    "levelsRequired": "S'ouvre après plus de niveaux achetés dans les branches.",
+    "notEnough": "Solde insuffisant.",
+    "notEnoughItems": "Il vous manque des exemplaires de l'objet demandé par le combo.",
+    "notEnoughCredits": "Aucun de vos canvas aux crédits comptés n'a les crédits demandés par le combo.",
+    "notEnoughTowers": "Il vous manque des tourelles Rares dans la réserve (ni posées, ni permanentes) pour le combo.",
+    "notDiscovered": "Découvrez d'abord ce qu'il améliore.",
+    "upcoming": "Bientôt : ce talent ne s'achète pas encore."
+  },
+  "reset": {
+    "button": "Réinitialiser",
+    "title": "Réinitialiser vos talents ?",
+    "description": "Tout l'arbre se vide, sauf le tronc et les améliorations d'outils. Seuls les tokens dépensés vous sont rendus ({{tokens}}) : les bits, objets, tourelles et crédits dépensés sont perdus. Une réinitialisation gratuite par saison.",
+    "confirm": "Réinitialiser",
+    "cancel": "Annuler",
+    "done": "Talents réinitialisés : {{tokens}} tokens rendus."
+  },
+  "navigation": {
+    "label": "Talents",
+    "detail": "Votre arbre de talents permanent"
+  }
+}
