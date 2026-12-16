@@ -1,5 +1,5 @@
 Nathan:
-Doc sur Foundry
+Doc sur les talents
 
 Clément:
 Rework graphisme
