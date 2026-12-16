@@ -1,0 +1,257 @@
+{
+  "quotidien": {
+    "Commun": {
+      "Global": 58,
+      "Pioche": 46.4,
+      "Curl": 3.9,
+      "Proxy": 3.9,
+      "Timeout": 3.9
+    },
+    "Peu commun": {
+      "Global": 26.4,
+      "Dynamite": 9.2,
+      "Barricade": 9.2,
+      "Broadcast": 2.6,
+      "Hotfix": 2.6,
+      "Rubber Duck": 2.6
+    },
+    "Rare": {
+      "Global": 12.7,
+      "Bombe": 4.2,
+      "Pierre d'alliance": 2.1,
+      "Pixel scintillant": 1.1,
+      "Pixel arc-en-ciel": 1.1,
+      "Antivirus": 1.4,
+      "Garbage Collector": 1.4,
+      "Mutex": 1.4
+    },
+    "Saut dans le temps": {
+      "Global": 3,
+      "Saut dans le temps (2 h)": 1.5,
+      "Saut dans le temps (6 h)": 0.8,
+      "Saut dans le temps (12 h)": 0.45,
+      "Saut dans le temps (1 jour)": 0.25
+    }
+  },
+  "1h": {
+    "Commun": {
+      "Global": 66.7,
+      "Pioche": 53.4,
+      "Curl": 4.4,
+      "Proxy": 4.4,
+      "Timeout": 4.4
+    },
+    "Peu commun": {
+      "Global": 30.3,
+      "Dynamite": 10.6,
+      "Barricade": 10.6,
+      "Broadcast": 3,
+      "Hotfix": 3,
+      "Rubber Duck": 3
+    },
+    "Saut dans le temps": {
+      "Global": 3,
+      "Saut dans le temps (2 h)": 1.5,
+      "Saut dans le temps (6 h)": 0.8,
+      "Saut dans le temps (12 h)": 0.45,
+      "Saut dans le temps (1 jour)": 0.25
+    }
+  },
+  "Petite lootbox": {
+    "Coffre supérieur": {
+      "Global": 5
+    },
+    "Lot de consolation (8 à 15 bits)": {
+      "Global": 30
+    },
+    "Commun": {
+      "Global": 37,
+      "Pioche": 29.6,
+      "Curl": 2.5,
+      "Proxy": 2.5,
+      "Timeout": 2.5
+    },
+    "Peu commun": {
+      "Global": 18.2,
+      "Dynamite": 6.4,
+      "Barricade": 6.4,
+      "Broadcast": 1.8,
+      "Hotfix": 1.8,
+      "Rubber Duck": 1.8
+    },
+    "Rare": {
+      "Global": 9.8,
+      "Bombe": 3.3,
+      "Pierre d'alliance": 1.6,
+      "Pixel scintillant": 0.82,
+      "Pixel arc-en-ciel": 0.82,
+      "Antivirus": 1.1,
+      "Garbage Collector": 1.1,
+      "Mutex": 1.1
+    }
+  },
+  "Lootbox standard": {
+    "Garantie": {
+      "Épique": 40
+    },
+    "Coffre supérieur": {
+      "Global": 5
+    },
+    "Lot de consolation (16 à 30 bits)": {
+      "Global": 30
+    },
+    "Commun": {
+      "Global": 31.5,
+      "Pioche": 25.2,
+      "Curl": 2.1,
+      "Proxy": 2.1,
+      "Timeout": 2.1
+    },
+    "Peu commun": {
+      "Global": 15.8,
+      "Dynamite": 5.5,
+      "Barricade": 5.5,
+      "Broadcast": 1.6,
+      "Hotfix": 1.6,
+      "Rubber Duck": 1.6
+    },
+    "Rare": {
+      "Global": 8.2,
+      "Bombe": 2.7,
+      "Pierre d'alliance": 1.4,
+      "Pixel scintillant": 0.68,
+      "Pixel arc-en-ciel": 0.68,
+      "Antivirus": 0.91,
+      "Garbage Collector": 0.91,
+      "Mutex": 0.91
+    },
+    "Épique": {
+      "Global": 7.6,
+      "Napalm": 1,
+      "Nuke": 1,
+      "Jeu de la mort": 1,
+      "CI/CD Pipeline": 1.5,
+      "Rollback": 1.5,
+      "Scanner": 1.5
+    },
+    "Saut dans le temps": {
+      "Global": 2,
+      "Saut dans le temps (2 h)": 0.97,
+      "Saut dans le temps (6 h)": 0.52,
+      "Saut dans le temps (12 h)": 0.29,
+      "Saut dans le temps (1 jour)": 0.16
+    }
+  },
+  "Grande lootbox": {
+    "Garantie": {
+      "Épique": 40,
+      "Légendaire": 300
+    },
+    "Coffre supérieur": {
+      "Global": 5
+    },
+    "Lot de consolation (40 à 75 bits)": {
+      "Global": 30
+    },
+    "Peu commun": {
+      "Global": 22.6,
+      "Dynamite": 7.9,
+      "Barricade": 7.9,
+      "Broadcast": 2.3,
+      "Hotfix": 2.3,
+      "Rubber Duck": 2.3
+    },
+    "Rare": {
+      "Global": 22.6,
+      "Bombe": 7.5,
+      "Pierre d'alliance": 3.8,
+      "Pixel scintillant": 1.9,
+      "Pixel arc-en-ciel": 1.9,
+      "Antivirus": 2.5,
+      "Garbage Collector": 2.5,
+      "Mutex": 2.5
+    },
+    "Épique": {
+      "Global": 14.3,
+      "Napalm": 1.9,
+      "Nuke": 1.9,
+      "Jeu de la mort": 1.9,
+      "CI/CD Pipeline": 2.9,
+      "Rollback": 2.9,
+      "Scanner": 2.9
+    },
+    "Légendaire": {
+      "Global": 3.6,
+      "Auto (masque)": 0.28,
+      "Ouverture rapide": 0.28,
+      "Multi ouvertures": 0.28,
+      "Crayon": 0.28,
+      "Pinceau": 0.28,
+      "Trait": 0.28,
+      "Texte": 0.28,
+      "Vitesse x2": 0.28,
+      "Cluster": 0.67,
+      "Rm -rf": 0.67
+    },
+    "Saut dans le temps": {
+      "Global": 2,
+      "Saut dans le temps (2 h)": 0.97,
+      "Saut dans le temps (6 h)": 0.52,
+      "Saut dans le temps (12 h)": 0.29,
+      "Saut dans le temps (1 jour)": 0.16
+    }
+  },
+  "Lootbox ultime": {
+    "Garantie": {
+      "Épique": 40,
+      "Légendaire": 300,
+      "Mythique": 600
+    },
+    "Lot de consolation (108 à 200 bits)": {
+      "Global": 35
+    },
+    "Rare": {
+      "Global": 27.7,
+      "Bombe": 9.2,
+      "Pierre d'alliance": 4.6,
+      "Pixel scintillant": 2.3,
+      "Pixel arc-en-ciel": 2.3,
+      "Antivirus": 3.1,
+      "Garbage Collector": 3.1,
+      "Mutex": 3.1
+    },
+    "Épique": {
+      "Global": 25.4,
+      "Napalm": 3.4,
+      "Nuke": 3.4,
+      "Jeu de la mort": 3.4,
+      "CI/CD Pipeline": 5.1,
+      "Rollback": 5.1,
+      "Scanner": 5.1
+    },
+    "Légendaire": {
+      "Global": 8.4,
+      "Auto (masque)": 0.65,
+      "Ouverture rapide": 0.65,
+      "Multi ouvertures": 0.65,
+      "Crayon": 0.65,
+      "Pinceau": 0.65,
+      "Trait": 0.65,
+      "Texte": 0.65,
+      "Vitesse x2": 0.65,
+      "Cluster": 1.6,
+      "Rm -rf": 1.6
+    },
+    "Mythique": {
+      "Global": 1.5,
+      "Oracle": 1.5
+    },
+    "Saut dans le temps": {
+      "Global": 2,
+      "Saut dans le temps (2 h)": 0.97,
+      "Saut dans le temps (6 h)": 0.52,
+      "Saut dans le temps (12 h)": 0.29,
+      "Saut dans le temps (1 jour)": 0.16
+    }
+  }
+}
