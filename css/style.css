@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap");
 
+/* 01. Thème, palette et fondations */
 :root {
     color-scheme: dark;
     --bg: #191916;
@@ -11,6 +12,7 @@
     --bg-accent: #302a4b;
     --border: rgba(184, 180, 255, 0.28);
     --shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+    --card-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.32), 0 8px 0 rgba(0, 0, 0, 0.42);
     --display-font: "Orbitron", "Arial Black", Impact, sans-serif;
     --body-font: "Rajdhani", "Trebuchet MS", Arial, sans-serif;
 
@@ -83,6 +85,67 @@ body.light-theme {
     box-sizing: border-box;
 }
 
+a {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--tower-accent, var(--accent));
+    outline-offset: 4px;
+}
+
+@keyframes header-pop-in {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -14px) scale(0.97);
+    }
+
+    72% {
+        opacity: 1;
+        transform: translate(-50%, 2px) scale(1.01);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+}
+
+@keyframes cartoon-panel-in {
+    0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+    }
+
+    72% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.005);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes status-pop-in {
+    0% {
+        opacity: 0;
+        transform: translateY(6px) scale(0.98);
+    }
+
+    75% {
+        opacity: 1;
+        transform: translateY(-1px) scale(1.005);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
 .grid-2,
 .grid-3,
 .grid-4,
@@ -106,6 +169,7 @@ body.light-theme {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
 }
 
+/* 02. Structure générale et navigation */
 body {
     --tower-accent: var(--tower-accent-dark, var(--accent));
     --tower-accent-ink: var(--tower-accent-dark-ink, #191916);
@@ -159,13 +223,14 @@ main {
     min-height: 60px;
     padding: 10px 20px;
     transform: translateX(-50%);
-    border: 1px solid var(--border);
-    border-radius: 3px;
+    border: 3px solid var(--border);
+    border-radius: 0;
     background: rgba(25, 25, 22, 0.94);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.42);
+    box-shadow: var(--card-shadow), 0 14px 30px rgba(0, 0, 0, 0.3);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    animation: header-pop-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .home-page .site-header {
@@ -176,7 +241,7 @@ main {
 .site-header:focus-within {
     border-color: var(--tower-accent, var(--accent));
     background: rgba(25, 25, 22, 0.98);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.48);
+    box-shadow: var(--card-shadow), 0 16px 34px rgba(0, 0, 0, 0.36);
 }
 
 body.light-theme .site-header {
@@ -202,7 +267,7 @@ body.light-theme .site-header:focus-within {
     width: 25px;
     height: 25px;
     place-items: center;
-    border: 1px solid var(--accent);
+    border: 2px solid var(--accent);
     border-radius: 3px;
     color: var(--accent);
     font: 800 0.62rem var(--display-font);
@@ -238,20 +303,26 @@ body.light-theme .site-header:focus-within {
 }
 
 .site-nav a {
+    display: inline-flex;
+    align-items: center;
     padding: 8px 12px;
-    border-radius: 2px;
+    border: 2px solid transparent;
+    border-radius: 0;
     color: var(--muted);
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-decoration: none;
-    transition: color 0.2s ease, background-color 0.2s ease;
+    transition: transform 0.18s ease, color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .site-nav a:hover:not(.active),
 .site-nav a:focus-visible:not(.active) {
+    transform: translateY(3px);
+    border-color: var(--tower-accent, var(--accent));
     color: var(--tower-accent-ink, #191916);
     background: var(--tower-accent, var(--accent));
+    box-shadow: none;
 }
 
 .site-nav a.active {
@@ -267,27 +338,32 @@ body.light-theme .site-header:focus-within {
 
 .theme-toggle {
     padding: 8px 12px;
-    border: 1px solid var(--border);
-    border-radius: 2px;
+    border: 3px solid var(--border);
+    border-radius: 0;
     color: var(--muted);
-    background: transparent;
+    background: var(--surface);
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.36);
     cursor: pointer;
     font: 700 0.68rem var(--display-font);
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    transition: transform 0.18s ease, color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .theme-toggle:hover,
 .theme-toggle:focus-visible {
+    transform: translateY(5px);
     border-color: var(--tower-accent, var(--accent));
     color: var(--tower-accent-ink, #191916);
     background: var(--tower-accent, var(--accent));
+    box-shadow: none;
 }
 
 .site-brand:hover .site-logo {
+    transform: rotate(-6deg) scale(1.08);
     color: var(--tower-accent-ink, #191916);
     background: var(--tower-accent, var(--accent));
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
 }
 
 .alliance-war-page main.alliance-war-map {
@@ -297,6 +373,7 @@ body.light-theme .site-header:focus-within {
     padding: clamp(32px, 6vw, 72px) 16px;
 }
 
+/* 03. Carte de guerre d’alliance */
 .alliance-war-header {
     margin-bottom: 28px;
 }
@@ -350,24 +427,26 @@ body.light-theme .site-header:focus-within {
     place-items: center;
     padding: 2px;
     border-radius: 1px;
-    border: 1px solid color-mix(in srgb, var(--alliance-color, var(--border)), transparent 25%);
+    border: 2px solid color-mix(in srgb, var(--alliance-color, var(--border)), transparent 25%);
     background: var(--surface-light);
     color: var(--text);
     font: 700 clamp(0.42rem, 0.8vw, 0.58rem)/1 var(--display-font);
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .alliance-war-zone:hover,
 .alliance-war-zone:focus-visible,
 .alliance-war-zone-related {
     z-index: 1;
+    transform: translateY(2px);
     background-color: color-mix(in srgb, var(--alliance-color, var(--surface)) 52%, var(--surface));
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.36);
 }
 
 .alliance-war-zone:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 3px solid var(--accent);
     outline-offset: 3px;
 }
 
@@ -383,6 +462,7 @@ body.light-theme .site-header:focus-within {
     cursor: default;
 }
 
+/* 04. Accueil, introductions et composants communs */
 .wiki-hero,
 .wiki-page-intro,
 .wiki-section,
@@ -401,11 +481,12 @@ body.light-theme .site-header:focus-within {
     margin-top: 20px;
     padding: clamp(28px, 6vw, 72px);
     overflow: hidden;
-    border: 1px solid var(--border);
+    border: 4px solid var(--border);
     background:
         linear-gradient(110deg, rgba(25, 25, 22, 0.96) 12%, rgba(25, 25, 22, 0.68) 68%, rgba(83, 47, 134, 0.42)),
         repeating-linear-gradient(135deg, transparent 0 24px, rgba(255, 255, 255, 0.025) 25px 26px);
-    box-shadow: var(--shadow);
+    box-shadow: var(--card-shadow), var(--shadow);
+    animation: cartoon-panel-in 0.58s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 body.light-theme .wiki-hero {
@@ -451,20 +532,28 @@ body.light-theme .wiki-hero {
     gap: 18px;
     margin-top: 28px;
     padding: 13px 17px;
-    border: 1px solid var(--accent);
+    border: 3px solid var(--accent);
     color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 7px 0 color-mix(in srgb, var(--accent), #191916 42%);
     font: 700 0.7rem var(--display-font);
     letter-spacing: 0.05em;
     text-decoration: none;
     text-transform: uppercase;
-    transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .wiki-button:hover,
 .wiki-button:focus-visible {
-    transform: translateY(-2px);
-    color: #191916;
+    transform: translateY(7px);
+    color: var(--tower-accent-ink, #191916);
     background: var(--accent);
+    box-shadow: none;
+}
+
+.wiki-button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
 }
 
 .wiki-hero-mark {
@@ -496,7 +585,9 @@ body.light-theme .wiki-hero {
     align-items: flex-end;
     justify-content: space-between;
     gap: 20px;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--border);
 }
 
 .wiki-section-heading h2,
@@ -509,18 +600,23 @@ body.light-theme .wiki-hero {
 }
 
 .wiki-text-link {
+    display: inline-flex;
+    align-items: center;
     color: var(--accent);
     font: 700 0.68rem var(--display-font);
     letter-spacing: 0.04em;
     text-decoration: none;
     text-transform: uppercase;
+    transition: color 0.18s ease, transform 0.18s ease;
 }
 
 .wiki-text-link:hover,
 .wiki-text-link:focus-visible {
+    transform: translateX(4px);
     color: var(--text);
 }
 
+/* 05. Grille Tours et cartes de référence */
 .tower-grid {
     display: grid;
     max-width: 1000px;
@@ -596,8 +692,11 @@ body.light-theme .wiki-hero {
 
 .tower-card-art img {
     display: block;
-    width: 72%;
-    height: 72%;
+    height: 80%;
+    width: auto;
+    max-width: 80%;
+    max-height: 80%;
+    place-self: center;
     object-fit: contain;
     image-rendering: pixelated;
     transition: transform 0.25s ease;
@@ -669,8 +768,10 @@ body.light-theme .wiki-hero {
 .wiki-empty {
     margin: 18px 0 0;
     padding: 18px;
-    border: 1px solid var(--border);
+    border: 3px dashed var(--border);
     color: var(--muted);
+    background: var(--surface);
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.24);
 }
 
 .wiki-note {
@@ -680,8 +781,10 @@ body.light-theme .wiki-hero {
     margin-top: 56px;
     margin-bottom: 64px;
     padding: 24px;
-    border-left: 3px solid var(--accent);
-    background: rgba(255, 255, 255, 0.035);
+    border: 3px solid var(--border);
+    border-left: 7px solid var(--accent);
+    background: linear-gradient(145deg, var(--surface-light), var(--surface));
+    box-shadow: var(--card-shadow);
 }
 
 .wiki-note-index {
@@ -700,17 +803,27 @@ body.light-theme .wiki-hero {
     line-height: 1.6;
 }
 
+/* 06. Catalogue et filtres Tours / Bugs */
 .wiki-page {
     width: min(100%, 1120px);
     margin: 104px auto 64px;
 }
 
 .wiki-page-intro {
-    padding: 20px 0 30px;
+    position: relative;
+    overflow: hidden;
+    padding: clamp(24px, 4vw, 40px);
+    border: 4px solid var(--border);
+    border-left: 10px solid var(--accent);
+    background:
+        radial-gradient(circle at 100% 0, color-mix(in srgb, var(--accent), transparent 91%), transparent 36%),
+        linear-gradient(145deg, var(--surface-light), var(--surface));
+    box-shadow: var(--card-shadow);
+    animation: cartoon-panel-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .wiki-page-intro h2 {
-    margin-top: 14px;
+    margin-top: 10px;
     font-size: clamp(2rem, 5vw, 3.6rem);
 }
 
@@ -745,7 +858,7 @@ body.light-theme .wiki-hero {
     gap: 10px;
     min-height: 44px;
     padding: 6px 12px;
-    border: 1px solid var(--border);
+    border: 3px solid var(--border);
     background: var(--surface);
     color: var(--muted);
     font: 700 0.62rem var(--display-font);
@@ -753,13 +866,16 @@ body.light-theme .wiki-hero {
     text-transform: uppercase;
     white-space: nowrap;
     cursor: pointer;
-    transition: border-color 0.16s ease, background-color 0.16s ease;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.32);
+    transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .bug-separation-toggle:hover,
 .bug-separation-toggle:focus-within {
+    transform: translateY(3px);
     border-color: var(--accent);
     background: var(--surface-light);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.32);
 }
 
 .bug-separation-label {
@@ -780,7 +896,7 @@ body.light-theme .wiki-hero {
     margin: 0;
     appearance: none;
     place-content: center;
-    border: 1px solid var(--border);
+    border: 2px solid var(--border);
     border-radius: 2px;
     background: var(--surface);
     cursor: pointer;
@@ -808,8 +924,8 @@ body.light-theme .wiki-hero {
 
 .bug-separation-toggle input:focus-visible,
 .tower-star-inputs label:focus-within svg {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
 }
 
 .catalog-heading h2 {
@@ -833,16 +949,37 @@ body.light-theme .wiki-hero {
     width: 100%;
     min-height: 44px;
     padding: 10px 12px;
-    border: 1px solid var(--border);
+    border: 3px solid var(--border);
     outline: none;
     background: var(--surface);
     color: var(--text);
     font: 600 1rem var(--body-font);
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.32);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
 }
 
 .tower-search input:focus, .tower-search input:hover,
 .tower-sort select:focus, .tower-sort select:hover {
+    transform: translateY(3px);
     border-color: var(--accent);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.32);
+}
+
+.tower-search input:focus-visible,
+.tower-sort select:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.catalog-section,
+.topic-section {
+    padding: clamp(18px, 3vw, 30px);
+    border: 4px solid var(--border);
+    background:
+        linear-gradient(145deg, color-mix(in srgb, var(--surface-light), transparent 28%), var(--surface) 58%),
+        var(--surface);
+    box-shadow: var(--card-shadow), 0 12px 32px rgba(0, 0, 0, 0.18);
+    animation: cartoon-panel-in 0.5s 0.08s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .catalog-section {
@@ -856,13 +993,15 @@ body.light-theme .wiki-hero {
 .wiki-data-placeholder {
     margin: 0;
     padding: 20px 22px;
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
+    border: 3px solid var(--border);
+    border-left: 8px solid var(--accent);
     background: linear-gradient(145deg, var(--surface-light), var(--surface));
     color: var(--muted);
     line-height: 1.6;
+    box-shadow: 0 7px 0 rgba(0, 0, 0, 0.32);
 }
 
+/* 07. Fiches détaillées et statistiques */
 .tower-page {
     --tower-accent: var(--color-rarity-epic);
 }
@@ -871,21 +1010,29 @@ body.light-theme .wiki-hero {
     display: grid;
     grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.2fr);
     min-height: 380px;
-    border: 1px solid var(--border);
+    border: 4px solid var(--border);
+    box-shadow: var(--card-shadow);
     background:
         linear-gradient(130deg, #17151c, #24202b 58%, color-mix(in srgb, var(--tower-accent), #17151c 82%));
 }
 
 .tower-detail-art {
     display: grid;
+    min-width: 0;
     min-height: 320px;
+    overflow: hidden;
     place-items: center;
     background: radial-gradient(circle, color-mix(in srgb, var(--tower-accent), transparent 76%), transparent 70%);
 }
 
 .tower-detail-art img {
-    width: min(100%, 380px);
-    max-height: 380px;
+    display: block;
+    width: auto;
+    height: min(100%, 320px);
+    max-width: 100%;
+    max-height: 320px;
+    justify-self: center;
+    align-self: center;
     object-fit: contain;
     image-rendering: pixelated;
 }
@@ -941,8 +1088,7 @@ body.light-theme .wiki-hero {
 
 .tower-stats-panel {
     padding: clamp(24px, 5vw, 54px);
-    border: 1px solid var(--border);
-    border-top: 0;
+    border: 4px solid var(--border);
     background: rgba(25, 25, 22, 0.92);
 }
 
@@ -958,8 +1104,16 @@ body.light-theme .tower-stats-panel {
 .tower-stats>div {
     min-height: 74px;
     padding: 17px;
-    border: 1px solid var(--border);
+    border: 3px solid var(--border);
     background: var(--surface);
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.3);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tower-stats>div:hover {
+    transform: translateY(4px);
+    border-color: var(--tower-accent, var(--accent));
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
 }
 
 .tower-stats dt {
@@ -981,16 +1135,18 @@ body.light-theme .tower-stats-panel {
     font-size: 0.55em;
 }
 
+/* 08. Lobby Tower-Defense et vagues */
 .td-lobby-intro {
     display: flex;
     align-items: flex-end;
     gap: 24px;
     margin-bottom: 24px;
     padding: clamp(24px, 5vw, 48px);
-    border: 1px solid var(--border);
+    border: 4px solid var(--border);
     background:
         radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--accent), transparent 88%), transparent 34%),
         linear-gradient(135deg, var(--surface-light), var(--surface));
+    box-shadow: var(--card-shadow);
 }
 
 .td-lobby-intro h2 {
@@ -1021,13 +1177,14 @@ body.light-theme .tower-stats-panel {
     align-items: flex-start;
     overflow: hidden;
     padding: 28px;
-    border: 1px solid var(--border);
+    border: 4px solid var(--border);
     background:
         radial-gradient(circle at 100% 0, color-mix(in srgb, var(--lobby-accent), transparent 84%), transparent 42%),
         linear-gradient(145deg, var(--surface-light), var(--surface));
     color: var(--text);
     text-decoration: none;
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
 }
 
 .td-lobby-card-towers {
@@ -1048,9 +1205,15 @@ body.light-theme .tower-stats-panel {
 
 .td-lobby-card:hover,
 .td-lobby-card:focus-visible {
-    transform: translateY(-4px);
+    transform: translateY(8px);
     border-color: var(--lobby-accent);
-    box-shadow: var(--shadow);
+    box-shadow: none;
+    filter: saturate(1.12);
+}
+
+.td-lobby-card:focus-visible {
+    outline: 3px solid var(--lobby-accent);
+    outline-offset: 4px;
 }
 
 .td-lobby-card-index {
@@ -1117,8 +1280,17 @@ body.light-theme .tower-stats-panel {
 
 .wave-entry {
     padding: 18px;
-    border: 1px solid var(--border);
+    border: 3px solid var(--border);
     background: var(--surface);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.32);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.wave-entry:hover,
+.wave-entry:focus-within {
+    transform: translateY(5px);
+    border-color: var(--accent);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.32);
 }
 
 .wave-entry h3 {
@@ -1171,12 +1343,13 @@ body.light-theme .tower-stats-panel {
     min-height: 280px;
     padding: 24px;
     place-content: center;
-    border: 1px dashed var(--border);
+    border: 3px dashed var(--border);
     background:
         linear-gradient(45deg, transparent 49.5%, var(--border) 49.5%, var(--border) 50.5%, transparent 50.5%),
         linear-gradient(-45deg, transparent 49.5%, var(--border) 49.5%, var(--border) 50.5%, transparent 50.5%),
         var(--surface);
     text-align: center;
+    box-shadow: 0 7px 0 rgba(0, 0, 0, 0.32);
 }
 
 .wave-map-placeholder span {
@@ -1200,8 +1373,9 @@ body.light-theme .tower-stats-panel {
 .tower-stars {
     min-width: 0;
     padding: 16px;
-    border: 1px solid var(--border);
+    border: 3px solid var(--border);
     background: var(--surface);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.32);
 }
 
 .tower-stars legend {
@@ -1209,9 +1383,6 @@ body.light-theme .tower-stats-panel {
     font: 700 0.65rem var(--display-font);
     letter-spacing: 0.06em;
     text-transform: uppercase;
-}
-
-.tower-stars legend {
     padding: 0 6px;
 }
 
@@ -1273,6 +1444,11 @@ body.light-theme .tower-stats-panel {
     line-height: 1.5;
 }
 
+.tower-stat-controls input[type="range"] {
+    accent-color: var(--tower-accent, var(--accent));
+    cursor: pointer;
+}
+
 @media (max-width: 700px) {
     .wiki-section-heading {
         align-items: flex-start;
@@ -1307,10 +1483,6 @@ body.light-theme .tower-stats-panel {
 
     .wiki-page {
         margin-top: 96px;
-    }
-
-    .wiki-page-intro {
-        padding-inline: 8px;
     }
 
     .tower-detail-hero {
@@ -1354,18 +1526,24 @@ body.light-theme .tower-stats-panel {
     }
 }
 
+/* 09. Pied de page */
 .site-footer {
     display: grid;
-    grid-template-columns: 2fr 1fr 1.5fr;
-    gap: 40px;
-    padding: 32px max(24px, calc((100% - 1100px) / 2));
-    border-top: 1px solid var(--border);
-    background: rgba(12, 13, 17, 0.84);
+    width: min(calc(100% - 48px), 1120px);
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(20px, 4vw, 48px);
+    margin: 0 auto 24px;
+    padding: clamp(20px, 4vw, 36px);
+    border: 4px solid var(--border);
+    border-top: 8px solid var(--accent);
+    background: linear-gradient(145deg, var(--surface-light), var(--surface));
     color: var(--muted);
+    box-shadow: var(--card-shadow);
+    animation: cartoon-panel-in 0.5s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 body.light-theme .site-footer {
-    background: rgba(255, 255, 255, 0.86);
+    background: linear-gradient(145deg, var(--surface-light), var(--surface));
 }
 
 .site-footer>section {
@@ -1376,11 +1554,36 @@ body.light-theme .site-footer {
 }
 
 .site-footer h2 {
-    margin: 0.83em 0;
+    margin: 0 0 4px;
     color: var(--tower-accent, var(--accent));
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    font: 800 0.68rem var(--display-font);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.site-footer h2::after {
+    display: block;
+    width: 2.5rem;
+    height: 3px;
+    margin-top: 8px;
+    background: var(--tower-accent, var(--accent));
+    content: "";
+    transition: width 0.2s ease;
+}
+
+.site-footer>section:focus-within h2::after {
+    width: 100%;
+}
+
+.site-footer>section[aria-label] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 10px;
+}
+
+.site-footer>section[aria-label] h2 {
+    grid-column: 1 / -1;
 }
 
 .site-footer p {
@@ -1391,14 +1594,16 @@ body.light-theme .site-footer {
 }
 
 .site-footer a {
+    display: inline-block;
     color: var(--muted);
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .site-footer a:hover,
 .site-footer a:focus-visible {
     color: var(--tower-accent, var(--accent));
+    transform: translateX(3px);
 }
 
 .site-footer a::after {
@@ -1412,20 +1617,63 @@ body.light-theme .site-footer {
     transition: transform 0.2s ease;
 }
 
-.site-footer a:hover::after {
-    transform: scaleX(1);
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+    border: 3px solid var(--border);
+    background: var(--surface);
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.32);
+    color: var(--text) !important;
+    font-size: 1.25rem;
+    font-weight: 700;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.footer-brand {
-    color: var(--text) !important;
-    font-size: 22px;
-    font-weight: 600;
+.site-footer .footer-brand:hover,
+.site-footer .footer-brand:focus-visible {
+    transform: translateY(5px);
+    border-color: var(--tower-accent, var(--accent));
+    box-shadow: none;
+}
+
+.site-footer .footer-brand::after {
+    display: none;
 }
 
 .footer-brand b {
     color: var(--tower-accent, var(--accent));
 }
 
+.site-footer>section[aria-label] a {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    padding: 8px 10px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font: 700 0.62rem var(--display-font);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28);
+    transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.site-footer>section[aria-label] a:hover,
+.site-footer>section[aria-label] a:focus-visible {
+    transform: translateY(4px);
+    border-color: var(--tower-accent, var(--accent));
+    background: var(--tower-accent, var(--accent));
+    color: var(--tower-accent-ink, #191916);
+    box-shadow: none;
+}
+
+.site-footer>section[aria-label] a::after {
+    display: none;
+}
+
+/* 10. États de page et utilitaires */
 .tower-detail-page {
     width: min(100%, 1000px);
     margin: 0 auto;
@@ -1437,8 +1685,9 @@ body.light-theme .site-footer {
     width: min(100%, 780px);
     margin: 104px auto 72px;
     padding: 22px;
-    border: 1px solid var(--border);
+    border: 4px solid var(--border);
     background: var(--surface);
+    box-shadow: var(--card-shadow);
 }
 
 .wiki-page-status a {

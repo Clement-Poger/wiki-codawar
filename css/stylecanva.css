@@ -1,8 +1,6 @@
-/* ==========================================================================
-   Styles spécifiques à la page Canvas (Codawar Wiki)
-   À charger après style.css : <link rel="stylesheet" href="../css/stylecanva.css">
-   ========================================================================== */
+/* Styles Canvas et masque ; à charger après style.css. */
 
+/* 01. Grilles Items / Palette */
 .item-grid {
   display: grid;
   max-width: 1000px;
@@ -55,7 +53,7 @@
   }
 }
 
-/* Carte item au format carré 1:1 */
+/* 02. Cartes d’items et couleurs */
 .item-card {
   position: relative;
   display: block;
@@ -206,7 +204,7 @@
   transition-delay: 0s;
 }
 
-/* Affichage permanent du texte sur écrans tactiles */
+/* Réinitialisation du survol persistant sur les écrans tactiles */
 @media (hover: none), (pointer: coarse) {
   .item-card-content {
     transform: translateX(-12px);
@@ -238,10 +236,10 @@
   color: rgba(255, 255, 255, 0.78);
 }
 
-/* ==========================================================================
-   Encart de téléchargement
-   ========================================================================== */
+/* 03. Téléchargements */
 .download-box {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -249,13 +247,17 @@
   gap: 16px 24px;
   margin-top: 16px;
   padding: 20px 22px;
-  border: 1px solid var(--border, rgba(184, 180, 255, 0.28));
-  border-left: 3px solid var(--accent, #eafb45);
-  background: linear-gradient(
-    145deg,
-    var(--surface-light, #302f2a),
-    var(--surface, #252522)
-  );
+  border: 3px solid var(--border, rgba(184, 180, 255, 0.28));
+  border-left: 8px solid var(--accent, #eafb45);
+  background:
+    radial-gradient(
+      circle at 100% 0,
+      color-mix(in srgb, var(--accent, #eafb45), transparent 91%),
+      transparent 38%
+    ),
+    linear-gradient(145deg, var(--surface-light, #302f2a), var(--surface, #252522));
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.2), 0 7px 0 rgba(0, 0, 0, 0.32);
+  animation: cartoon-panel-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .download-box-info h3 {
@@ -277,9 +279,10 @@
   align-items: center;
   gap: 10px;
   padding: 11px 16px;
-  border: 1px solid var(--accent, #eafb45);
+  border: 3px solid var(--accent, #eafb45);
   background: var(--surface, #252522);
   color: var(--accent, #eafb45);
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--accent, #eafb45), #191916 42%);
   font: 700 0.68rem
     var(--display-font, "Orbitron", "Arial Black", Impact, sans-serif);
   letter-spacing: 0.05em;
@@ -288,7 +291,8 @@
   transition:
     transform 0.2s ease,
     background-color 0.2s ease,
-    color 0.2s ease;
+    color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .download-btn svg {
@@ -299,14 +303,15 @@
 
 .download-btn:hover,
 .download-btn:focus-visible {
-  transform: translateY(-2px);
+  transform: translateY(6px);
   background: var(--accent, #eafb45);
-  color: #191916;
+  color: var(--tower-accent-ink, #191916);
+  box-shadow: none;
 }
 
 .download-btn:focus-visible {
-  outline: 2px solid var(--accent, #eafb45);
-  outline-offset: 3px;
+  outline: 3px solid var(--accent, #eafb45);
+  outline-offset: 4px;
 }
 
 @media (hover: none), (pointer: coarse) {
@@ -315,7 +320,7 @@
   }
 }
 
-/* Convertisseur d’image */
+/* 04. Convertisseur de masque */
 .converter-previews {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -330,7 +335,10 @@
   gap: 12px 16px;
   margin: 20px 0 0;
   padding: 16px;
-  border: 1px solid var(--border, rgba(184, 180, 255, 0.28));
+  border: 3px solid var(--border, rgba(184, 180, 255, 0.28));
+  background: var(--surface, #252522);
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.32);
+  animation: cartoon-panel-in 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .converter-size-controls[hidden] {
@@ -356,15 +364,20 @@
   width: 130px;
   min-height: 40px;
   padding: 8px 10px;
-  border: 1px solid var(--border, rgba(184, 180, 255, 0.28));
+  border: 3px solid var(--border, rgba(184, 180, 255, 0.28));
   background: var(--surface, #252522);
   color: var(--text, #fff);
   font: inherit;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .converter-size-controls input:focus-visible {
-  outline: 2px solid var(--accent, #eafb45);
-  outline-offset: 2px;
+  transform: translateY(3px);
+  border-color: var(--accent, #eafb45);
+  outline: 3px solid var(--accent, #eafb45);
+  outline-offset: 3px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.28);
 }
 
 .converter-aspect-ratio {
@@ -376,6 +389,11 @@
   font-size: 0.85rem;
 }
 
+.converter-aspect-ratio input {
+  accent-color: var(--accent, #eafb45);
+  cursor: pointer;
+}
+
 .converter-size-controls > p {
   flex-basis: 100%;
   margin: 0;
@@ -385,10 +403,21 @@
 
 .converter-panel {
   min-width: 0;
+  padding: 16px;
+  border: 3px solid var(--border, rgba(184, 180, 255, 0.28));
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface-light, #302f2a), transparent 28%),
+    var(--surface, #252522) 58%
+  );
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.32);
+  animation: cartoon-panel-in 0.5s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .converter-panel h3 {
-  margin: 0 0 10px;
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border, rgba(184, 180, 255, 0.28));
   color: var(--text, #fff);
   font: 800 0.85rem/1.3
     var(--display-font, "Orbitron", "Arial Black", Impact, sans-serif);
@@ -404,7 +433,7 @@
   aspect-ratio: var(--converter-frame-ratio, 4 / 3);
   place-items: center;
   overflow: hidden;
-  border: 1px solid var(--border, rgba(184, 180, 255, 0.28));
+  border: 4px solid var(--border, rgba(184, 180, 255, 0.28));
   background-color: var(--surface, #252522);
   background-image:
     linear-gradient(45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
@@ -413,6 +442,7 @@
     linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.035) 75%);
   background-position: 0 0, 0 8px, 8px -8px, -8px 0;
   background-size: 16px 16px;
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.28), 0 7px 0 rgba(0, 0, 0, 0.32);
 }
 
 .converter-image-frame img,
@@ -427,6 +457,8 @@
 }
 
 .converter-empty {
+  border: 2px dashed var(--border, rgba(184, 180, 255, 0.28));
+  background: color-mix(in srgb, var(--surface, #252522), transparent 12%);
   margin: 0;
   padding: 28px 16px;
   color: var(--muted, rgba(255, 255, 255, 0.68));
@@ -449,31 +481,54 @@
 }
 
 .converter-status {
-  min-height: 1.5em;
+  min-height: 0;
   margin: 18px 0 0;
   color: var(--muted, rgba(255, 255, 255, 0.68));
 }
 
+.converter-status[data-state] {
+  padding: 12px 16px;
+  border: 3px solid var(--border, rgba(184, 180, 255, 0.28));
+  border-left: 8px solid var(--accent, #eafb45);
+  background: var(--surface, #252522);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.28);
+  animation: status-pop-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
 .converter-status[data-state="error"] {
+  border-left-color: #ff6b6b;
+  background: color-mix(in srgb, #ff6b6b, var(--surface, #252522) 92%);
   color: #ff8b8b;
 }
 
 .converter-note {
   margin: 10px 0 0;
+  padding: 14px 16px;
+  border: 2px solid var(--border, rgba(184, 180, 255, 0.28));
+  border-left: 6px solid var(--accent, #eafb45);
+  background: var(--surface, #252522);
   color: var(--muted, rgba(255, 255, 255, 0.68));
   font-size: 0.9rem;
   line-height: 1.5;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.24);
 }
 
 .converter-back-link {
   display: inline-block;
   margin-top: 18px;
   color: var(--accent, #eafb45);
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.converter-back-link:hover,
+.converter-back-link:focus-visible {
+  transform: translateX(4px);
+  color: var(--text, #fff);
 }
 
 .converter-back-link:focus-visible {
-  outline: 2px solid var(--accent, #eafb45);
-  outline-offset: 3px;
+  outline: 3px solid var(--accent, #eafb45);
+  outline-offset: 4px;
 }
 
 @media (max-width: 700px) {

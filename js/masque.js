@@ -2,6 +2,7 @@ import { loadPaletteData } from "./shared/site.js";
 
 const storageKey = "codawar-converter-image";
 const maxCanvasDimension = 1600;
+const opaqueAlphaThreshold = 128;
 const fileInput = document.querySelector("[data-image-input]");
 const sourcePreview = document.querySelector("[data-source-preview]");
 const sourceEmpty = document.querySelector("[data-source-empty]");
@@ -86,18 +87,18 @@ function convertImage(image, width, height) {
   const pixels = imageData.data;
 
   for (let index = 0; index < pixels.length; index += 4) {
-    if (pixels[index + 3] === 0) {
+    const alphaByte = pixels[index + 3];
+    if (alphaByte < opaqueAlphaThreshold) {
+      pixels[index + 3] = 0;
       continue;
     }
 
-    const [red, green, blue] = findNearestColor(
+    [pixels[index], pixels[index + 1], pixels[index + 2]] = findNearestColor(
       pixels[index],
       pixels[index + 1],
       pixels[index + 2]
     );
-    pixels[index] = red;
-    pixels[index + 1] = green;
-    pixels[index + 2] = blue;
+    pixels[index + 3] = 255;
   }
 
   context.putImageData(imageData, 0, 0);

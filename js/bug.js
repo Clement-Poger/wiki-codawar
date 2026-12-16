@@ -1,5 +1,6 @@
 import {
   formatBugArrival,
+  getRarityKey,
   loadBugsData,
   resolveSiteAsset,
   showPageStatus
@@ -27,12 +28,13 @@ async function renderBugPage() {
   const image = document.querySelector("[data-bug-image]");
   const imageFallback = document.querySelector("[data-bug-image-fallback]");
   const name = document.querySelector("[data-bug-name]");
+  const rarity = document.querySelector("[data-bug-rarity]");
   const health = document.querySelector("[data-bug-health]");
   const speed = document.querySelector("[data-bug-speed]");
   const value = document.querySelector("[data-bug-value]");
   const arrival = document.querySelector("[data-bug-arrival]");
   const drop = document.querySelector("[data-bug-drop]");
-  if (!image || !imageFallback || !name || !health || !speed || !value || !arrival || !drop) {
+  if (!image || !imageFallback || !name || !rarity || !health || !speed || !value || !arrival || !drop) {
     throw new Error("Le modèle de fiche bug ne contient pas tous les champs attendus.");
   }
 
@@ -44,6 +46,8 @@ async function renderBugPage() {
     imageFallback.hidden = false;
   }, { once: true });
   name.textContent = bug.name;
+  rarity.textContent = bug["glint-color"];
+  page.dataset.rarity = getRarityKey(bug["glint-color"]);
   health.textContent = bug.health.join(" / ");
   speed.textContent = bug.speed.join(" / ");
   value.textContent = `${bug.valueQuarters} quarts`;

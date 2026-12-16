@@ -1,3 +1,4 @@
+/* 01. Colonnes des grilles selon la largeur d’écran */
 @media (min-width: 1400px) {
     .home-page [data-enemies-list] {
         grid-template-columns: repeat(10, minmax(0, 1fr));
@@ -29,10 +30,12 @@
     }
 }
 
+/* 02. Navigation mobile et tablettes */
 @media (max-width: 700px) {
     .catalog-section .wiki-section-heading {
         align-items: stretch;
         flex-direction: column;
+        gap: 14px;
     }
 
     .tower-catalog-controls {
@@ -65,6 +68,15 @@
         flex-wrap: wrap;
     }
 
+    .wiki-page-intro {
+        padding: 22px 18px;
+    }
+
+    .catalog-section,
+    .topic-section {
+        padding: 18px;
+    }
+
     .menu-toggle {
         display: inline-flex;
         width: 44px;
@@ -74,19 +86,23 @@
         margin-left: auto;
         padding: 0;
         order: 1;
-        border: 1px solid var(--border);
-        border-radius: 3px;
+        border: 3px solid var(--border);
+        border-radius: 0;
         color: var(--text);
-        background: transparent;
+        background: var(--surface);
+        box-shadow: 0 5px 0 rgba(0, 0, 0, 0.36);
         cursor: pointer;
+        transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .menu-toggle:hover,
     .menu-toggle:focus-visible,
     .menu-toggle[aria-expanded="true"] {
+        transform: translateY(5px);
         border-color: var(--tower-accent, var(--accent));
         color: var(--tower-accent-ink, #191916);
         background: var(--tower-accent, var(--accent));
+        box-shadow: none;
     }
 
     .menu-toggle-icon,
@@ -143,10 +159,10 @@
         align-items: stretch;
         gap: 4px;
         padding: 8px;
-        border: 1px solid var(--border);
-        border-radius: 3px;
+        border: 3px solid var(--border);
+        border-radius: 0;
         background: rgba(25, 25, 22, 0.98);
-        box-shadow: var(--shadow);
+        box-shadow: var(--card-shadow), var(--shadow);
     }
 
     body.light-theme .site-nav {
@@ -195,19 +211,22 @@
     }
 }
 
+/* 03. Ajustements pour petits écrans */
 @media (max-width: 600px) {
     .home-page [data-enemies-list] {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .site-footer {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px 14px;
-        padding: 24px 20px;
+        width: calc(100% - 24px);
+        grid-template-columns: 1fr;
+        gap: 22px;
+        margin-bottom: 12px;
+        padding: 18px;
     }
 
     .site-footer>section:first-child {
-        grid-column: 1 / -1;
+        grid-column: auto;
     }
 
     .tower-carousel-viewport {
@@ -288,12 +307,33 @@
         padding: 20px;
     }
 
+    .alliance-war-page main.alliance-war-map {
+        padding: 32px 16px;
+    }
+
+    .alliance-war-header {
+        margin-bottom: 20px;
+    }
+
+    .alliance-war-grid {
+        --alliance-war-zone-size: clamp(1.5rem, 7vw, 2rem);
+    }
 }
 
+/* 04. Téléphones étroits */
 @media (max-width: 480px) {
     .tower-catalog-controls {
         flex-direction: column;
         align-items: stretch;
+    }
+
+    .wiki-page-intro {
+        padding: 20px 16px;
+    }
+
+    .catalog-section,
+    .topic-section {
+        padding: 16px 12px;
     }
 
     .tower-search,
@@ -335,25 +375,15 @@
     }
 }
 
-@media (max-width: 600px) {
-    .alliance-war-page main.alliance-war-map {
-        padding: 32px 16px;
-    }
-
-    .alliance-war-header {
-        margin-bottom: 20px;
-    }
-
-    .alliance-war-grid {
-        --alliance-war-zone-size: clamp(1.5rem, 7vw, 2rem);
-    }
-}
-
+/* 05. Accessibilité : réduire les mouvements */
 @media (prefers-reduced-motion: reduce) {
 
     *,
     *::before,
     *::after {
         transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
     }
 }
