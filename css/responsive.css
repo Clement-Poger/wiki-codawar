@@ -373,6 +373,18 @@
     .enemy-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .wave-creature-results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wave-creature-result {
+        min-width: 0;
+    }
+
+    .wave-creature-content {
+        padding: 10px;
+    }
 }
 
 /* 05. Accessibilité : réduire les mouvements */
