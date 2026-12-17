@@ -1,0 +1,345 @@
+.talent-map-page {
+  width: min(100% - 32px, 1600px);
+  max-width: 1600px;
+}
+
+.talent-map-standalone {
+  margin: 24px auto;
+}
+
+.talent-map-heading {
+  margin: 0 0 18px;
+  color: var(--text);
+  font: 800 clamp(1.7rem, 4vw, 2.8rem) var(--display-font);
+}
+
+.talent-map-page .wiki-page-intro {
+  margin-bottom: 24px;
+}
+
+.talent-explorer {
+  display: grid;
+  gap: 14px;
+}
+
+.talent-toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto auto;
+  align-items: end;
+  gap: 16px;
+}
+
+.talent-search {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font: 700 0.9rem var(--body-font);
+}
+
+.talent-search input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: 600 1rem var(--body-font);
+}
+
+.talent-map-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.talent-map-controls button,
+.talent-search-result {
+  min-height: 42px;
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: 700 0.95rem var(--body-font);
+  cursor: pointer;
+}
+
+.talent-map-controls button:hover,
+.talent-search-result:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.talent-map-controls button:focus-visible,
+.talent-search-result:focus-visible,
+.talent-search input:focus-visible,
+.talent-map-viewport:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.talent-map-controls button[data-zoom-in],
+.talent-map-controls button[data-zoom-out] {
+  width: 42px;
+  padding: 0;
+  font-size: 1.4rem;
+}
+
+.talent-count {
+  margin: 0;
+  color: var(--muted);
+  font: 700 0.9rem var(--body-font);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.talent-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: var(--muted);
+  font: 700 0.85rem var(--body-font);
+}
+
+.talent-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.talent-legend i {
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+}
+
+.legend-root {
+  background: #ffe26b;
+}
+
+.legend-trunk {
+  background: #ffc857;
+}
+
+.legend-tokens {
+  background: #8e8bff;
+}
+
+.legend-bits {
+  background: #6fe3ae;
+}
+
+.talent-search-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 8px;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.talent-search-results[hidden] {
+  display: none;
+}
+
+.talent-search-result {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+}
+
+.talent-search-result small {
+  color: var(--muted);
+  font: 600 0.8rem var(--body-font);
+}
+
+.talent-map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 310px);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.talent-map-viewport {
+  position: relative;
+  min-width: 0;
+  height: min(72vh, 840px);
+  min-height: 480px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at center, rgba(91, 83, 129, 0.14), transparent 68%),
+    var(--bg);
+  touch-action: none;
+}
+
+.talent-map-canvas-page {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(52, 74, 128, 0.3), transparent 58%),
+    radial-gradient(ellipse at 14% 12%, rgba(54, 37, 100, 0.18), transparent 42%),
+    #070a12;
+}
+
+.talent-map-only {
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(52, 74, 128, 0.3), transparent 58%),
+    radial-gradient(ellipse at 14% 12%, rgba(54, 37, 100, 0.18), transparent 42%),
+    #070a12;
+  cursor: grab;
+}
+
+.talent-map-only:active {
+  cursor: grabbing;
+}
+
+.talent-map-viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.talent-map-status {
+  position: absolute;
+  z-index: 1;
+  inset: 50% auto auto 50%;
+  width: min(80%, 420px);
+  padding: 14px 18px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+  font: 700 1rem var(--body-font);
+}
+
+.talent-map-status[data-state="error"] {
+  border-color: #e86b6b;
+}
+
+.talent-map-hint {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  z-index: 1;
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(25, 25, 22, 0.78);
+  color: #fff;
+  font: 600 0.8rem var(--body-font);
+  pointer-events: none;
+}
+
+.talent-detail {
+  align-self: start;
+  min-height: 280px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.talent-detail .wiki-eyebrow {
+  margin: 0 0 8px;
+}
+
+.talent-detail h3 {
+  margin: 0 0 10px;
+  color: var(--text);
+  font: 800 1.25rem var(--display-font);
+  overflow-wrap: anywhere;
+}
+
+.talent-detail-description {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font: 600 1rem/1.45 var(--body-font);
+}
+
+.talent-detail-meta {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.talent-detail-meta > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.talent-detail-meta dt {
+  color: var(--muted);
+  font: 700 0.9rem var(--body-font);
+}
+
+.talent-detail-meta dd {
+  margin: 0;
+  color: var(--text);
+  font: 700 0.9rem var(--body-font);
+  text-align: right;
+}
+
+.talent-detail-id {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font: 500 0.75rem/1.4 monospace;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .talent-map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .talent-detail {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 650px) {
+  .talent-map-page {
+    width: min(100% - 20px, 1600px);
+  }
+
+  .talent-toolbar {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .talent-search {
+    grid-column: 1 / -1;
+  }
+
+  .talent-count {
+    text-align: right;
+  }
+
+  .talent-map-viewport {
+    height: 65vh;
+    min-height: 390px;
+  }
+
+  .talent-map-hint {
+    right: 6px;
+    bottom: 6px;
+    max-width: calc(100% - 12px);
+    font-size: 0.7rem;
+  }
+}
