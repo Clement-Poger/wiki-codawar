@@ -1,78 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="description" content="Codawar Wiki, le guide des tours, du Canvas et de la Fonderie de CodaWar.">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#191916">
-  <title>Codawar Wiki — Guide de CodaWar</title>
-  <link rel="stylesheet" href="./css/style.css">
-  <link rel="stylesheet" href="./css/responsive.css">
-</head>
-<body class="home-page">
-  <header class="site-header">
-    <a class="site-brand" href="./index.html" aria-label="Codawar Wiki, accueil">
-      <span class="site-logo" aria-hidden="true">CW</span>
-      <h1>Codawar Wiki</h1>
-    </a>
-    <nav class="site-nav" aria-label="Navigation principale">
-      <a href="./tower-defense/">Tower-Defense</a>
-      <a href="./canvas/">Canvas</a>
-      <a href="./fonderie/">Fonderie</a>
-      <a href="./misc/">Items</a>
-    </nav>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Explorez la carte de progression des talents de CodaWar." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#191916" />
+    <title>Carte des talents — Codawar Wiki</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+    <link rel="stylesheet" href="./talents-map/map.css" />
+  </head>
 
-  <main id="home-content">
-    <section class="wiki-hero" aria-labelledby="home-title">
-      <p class="wiki-eyebrow">CODAWAR // BASE DE CONNAISSANCES</p>
-      <h2 id="home-title">Préparez votre <span>défense.</span></h2>
-      <p>Retrouvez les tours et les ennemis, les outils de dessin du Canvas, ainsi que les blocs et recettes de la Fonderie.</p>
-      <a class="wiki-button" href="./tower-defense/">Explorer les tours <span aria-hidden="true">↗</span></a>
-      <div class="wiki-hero-mark" aria-hidden="true">CW<span>02</span></div>
-    </section>
-
-    <section class="wiki-section" aria-labelledby="featured-title">
-      <header class="wiki-section-heading">
-        <div>
-          <p class="wiki-eyebrow">UNITÉS // INDEX</p>
-          <h2 id="featured-title">Tour à découvrir</h2>
+  <body>
+    <main class="talent-map-page talent-map-standalone">
+      <h1 class="talent-map-heading">Carte des talents</h1>
+      <section class="talent-explorer" aria-label="Explorateur de la carte des talents">
+        <div class="talent-toolbar">
+          <label class="talent-search">
+            <span>Rechercher un talent</span>
+            <input type="search" data-talent-search placeholder="Nom ou effet…" autocomplete="off" />
+          </label>
+          <div class="talent-map-controls" aria-label="Contrôles de la carte">
+            <button type="button" data-zoom-out aria-label="Dézoomer">−</button>
+            <button type="button" data-zoom-in aria-label="Zoomer">+</button>
+            <button type="button" data-fit-map>Vue d’ensemble</button>
+          </div>
+          <p class="talent-count" data-talent-count aria-live="polite">Chargement de la carte…</p>
         </div>
-        <a class="wiki-text-link" href="./tower-defense/">Tower-Defense <span aria-hidden="true">→</span></a>
-      </header>
-      <div class="tower-grid grid-auto" data-featured-towers aria-live="polite"></div>
-      <p class="wiki-empty" data-towers-empty hidden>Aucune tour n’est encore répertoriée.</p>
-    </section>
 
-    <section class="wiki-note" aria-labelledby="wiki-note-title">
-      <span class="wiki-note-index" aria-hidden="true">01</span>
-      <div>
-        <h2 id="wiki-note-title">Une fiche, les infos essentielles.</h2>
-        <p>Consultez la rareté, les dégâts par seconde, la vitesse d’attaque, les chances de critique et la portée de chaque tour documentée.</p>
-      </div>
-    </section>
-  </main>
+        <div class="talent-legend" aria-label="Légende des branches">
+          <span><i class="legend-root" aria-hidden="true"></i>Racine</span>
+          <span><i class="legend-trunk" aria-hidden="true"></i>Tronc</span>
+          <span><i class="legend-tokens" aria-hidden="true"></i>Tokens</span>
+          <span><i class="legend-bits" aria-hidden="true"></i>Bits</span>
+        </div>
 
-  <footer class="site-footer">
-    <section>
-      <a class="brand footer-brand" href="./index.html"><span>Codawar <b>Wiki</b></span></a>
-      <p>Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie de CodaWar.</p>
-      <p>Projet par Nathan Pautrat & Clément Poger.</p>
-    </section>
-    <section aria-label="Liens utiles">
-      <h2>Navigation</h2>
-      <a href="./">Accueil</a>
-      <a href="./tower-defense/">Tower-Defense</a>
-      <a href="./canvas/">Canvas</a>
-      <a href="./fonderie/">Fonderie</a>
-    </section>
-    <section>
-      <h2>Données</h2>
-      <p>Les fiches se complètent au fur et à mesure que les données du jeu sont ajoutées.</p>
-    </section>
-  </footer>
+        <div class="talent-search-results" data-search-results hidden></div>
 
-  <script src="./js/shared/menu.js" defer></script>
-  <script type="module" src="./js/home.js"></script>
-</body>
+        <div class="talent-map-layout">
+          <div class="talent-map-viewport" data-map-viewport tabindex="0" role="application" aria-label="Carte interactive des talents">
+            <div class="talent-map-status" data-map-status role="status">Chargement de la carte…</div>
+            <p class="talent-map-hint" aria-hidden="true">Glisser pour parcourir · Molette pour zoomer · Cliquer sur un talent pour le détailler</p>
+          </div>
+
+          <aside class="talent-detail" data-talent-detail aria-live="polite">
+            <p class="wiki-eyebrow">FICHE DU TALENT</p>
+            <h2 data-detail-name>Sélectionnez un talent</h2>
+            <p class="talent-detail-description" data-detail-description>Chaque nœud de la carte est explorable.</p>
+            <dl class="talent-detail-meta">
+              <div><dt>Branche</dt><dd data-detail-branch>—</dd></div>
+              <div><dt>Progression</dt><dd data-detail-level>—</dd></div>
+              <div><dt>Anneau</dt><dd data-detail-ring>—</dd></div>
+              <div><dt>Coût suivant</dt><dd data-detail-price>—</dd></div>
+              <div><dt>Prérequis</dt><dd data-detail-requirement>—</dd></div>
+            </dl>
+            <p class="talent-detail-id" data-detail-id></p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./talents-map/map.js"></script>
+  </body>
 </html>
