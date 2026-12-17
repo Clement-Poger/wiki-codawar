@@ -2,3111 +2,1667 @@
   "root": {
     "name": "Cadenas de départ",
     "level": 1,
-    "maxLevel": 1,
-    "currencies": [],
-    "nextPrice": null,
-    "isAffordable": false,
-    "refusal": "maxLevel"
+    "nextPrice": null
   },
   "trunk.lock.4": {
     "name": "Cadenas supplémentaire",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 1000
-    },
-    "isAffordable": false,
-    "refusal": "levelsRequired"
+    }
   },
   "trunk.lock.8": {
     "name": "Cadenas supplémentaire",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 8000
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerPower.0": {
     "name": "Puissance des tourelles",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 48
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCadence.0": {
     "name": "Vitesse d'attaque des tourelles",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 17
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCritical.0": {
     "name": "Chance de coup critique des tourelles",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 48
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerPower.1": {
     "name": "Puissance des tourelles",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 63
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCadence.1": {
     "name": "Vitesse d'attaque des tourelles",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 22
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCritical.1": {
     "name": "Chance de coup critique des tourelles",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 48
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerPower.2": {
     "name": "Puissance des tourelles",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 13,
       "bits": 113
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "tokens.towers.towerPower.3": {
     "name": "Puissance des tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 60,
       "bits": 543
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCadence.2": {
     "name": "Vitesse d'attaque des tourelles",
     "level": 3,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
-    "nextPrice": null,
-    "isAffordable": false,
-    "refusal": "maxLevel"
+    "nextPrice": null
   },
   "tokens.towers.towerCritical.2": {
     "name": "Chance de coup critique des tourelles",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 428
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerPower.4": {
     "name": "Puissance des tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 330
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCadence.3": {
     "name": "Vitesse d'attaque des tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 78,
       "bits": 706
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCadence.4": {
     "name": "Vitesse d'attaque des tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 254
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCritical.3": {
     "name": "Chance de coup critique des tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 1224
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCritical.4": {
     "name": "Chance de coup critique des tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 60,
       "bits": 543
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerPower.5": {
     "name": "Puissance des tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 82
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerPower.6": {
     "name": "Puissance des tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 21,
       "bits": 190
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCadence.5": {
     "name": "Vitesse d'attaque des tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 21,
       "bits": 190
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCadence.6": {
     "name": "Vitesse d'attaque des tourelles",
     "level": 3,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 25
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "tokens.towers.towerCritical.5": {
     "name": "Chance de coup critique des tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 16,
       "bits": 146
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "tokens.towers.riposte": {
     "name": "Riposte",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 60,
       "bits": 543
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerPower.7": {
     "name": "Puissance des tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 46,
       "bits": 418
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerPower.8": {
     "name": "Puissance des tourelles",
     "level": 0,
-    "maxLevel": 10,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 724
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCadence.7": {
     "name": "Vitesse d'attaque des tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 21,
       "bits": 190
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCritical.6": {
     "name": "Chance de coup critique des tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 724
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCritical.7": {
     "name": "Chance de coup critique des tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 941
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.undo": {
     "name": "Ctrl+Z",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 63
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerPower.9": {
     "name": "Puissance des tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 37
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerPower.10": {
     "name": "Puissance des tourelles",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 17
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCadence.8": {
     "name": "Vitesse d'attaque des tourelles",
     "level": 0,
-    "maxLevel": 10,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 37
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCadence.9": {
     "name": "Vitesse d'attaque des tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 36,
       "bits": 321
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCritical.8": {
     "name": "Chance de coup critique des tourelles",
     "level": 0,
-    "maxLevel": 10,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 330
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCritical.9": {
     "name": "Chance de coup critique des tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 330
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.overclocking": {
     "name": "Overclocking",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 102,
       "bits": 918
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCadence.10": {
     "name": "Vitesse d'attaque des tourelles",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 21,
       "bits": 190
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.towerCritical.10": {
     "name": "Chance de coup critique des tourelles",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 27,
       "bits": 247
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.refactorMemory": {
     "name": "Mémoire du refactor",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 78,
       "bits": 706
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.sigkill": {
     "name": "kill -9",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 941
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.towers.enchantment": {
     "name": "Enchantement des tourelles",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 48
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.towerRange.0": {
     "name": "Portée des tourelles",
     "level": 1,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 13,
       "bits": 118
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "tokens.specialties.towerZone.0": {
     "name": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf)",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 254
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.proxyDamage": {
     "name": "Proxy : dégâts",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 106
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.towerRange.1": {
     "name": "Portée des tourelles",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 17
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.curlDamage": {
     "name": "Curl : dégâts",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 22
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.towerRange.2": {
     "name": "Portée des tourelles",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 195
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "tokens.specialties.towerZone.1": {
     "name": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf)",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 22
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.timeoutSleep": {
     "name": "Timeout : sommeil",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 724
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.towerZone.2": {
     "name": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf)",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 78,
       "bits": 706
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.duckRange": {
     "name": "Rubber Duck : entraide",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 1224
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.mutexLock": {
     "name": "Mutex : verrou",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 48
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.towerRange.3": {
     "name": "Portée des tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 22
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.towerZone.3": {
     "name": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf)",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 195
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "tokens.specialties.hotfixFront": {
     "name": "Hotfix : urgence",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 48
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.broadcastWave": {
     "name": "Broadcast : onde",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 37
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.towerRange.4": {
     "name": "Portée des tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 37
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.towerRange.5": {
     "name": "Portée des tourelles",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 36,
       "bits": 321
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.towerZone.4": {
     "name": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf)",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 36,
       "bits": 321
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.clusterOverheat": {
     "name": "Cluster : refroidissement",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 46,
       "bits": 418
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.clusterRecovery": {
     "name": "Cluster : redémarrage",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 330
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.towerZone.5": {
     "name": "Zone des tourelles à dégâts de zone (Broadcast, Rm -rf)",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 27,
       "bits": 247
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "tokens.specialties.collectorExecute": {
     "name": "Garbage Collector : ramassage",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 78,
       "bits": 706
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.antivirusIsolated": {
     "name": "Antivirus : quarantaine",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 27,
       "bits": 247
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.scannerMark": {
     "name": "Scanner : marque",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 60,
       "bits": 543
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.pipelineTough": {
     "name": "CI/CD Pipeline : déploiement",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 37
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.rollbackPeriod": {
     "name": "Rollback : retour arrière",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 63
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.erasePeriod": {
     "name": "Rm -rf : effacement",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 48
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.oracleTough": {
     "name": "Oracle : perce-armure",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 254
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.specialties.kernelEntry": {
     "name": "???",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 78,
       "bits": 706
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.bugSlow.0": {
     "name": "Vitesse des Bugs (sauf les boss et leur escorte)",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 27,
       "bits": 247
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.bossDamage.0": {
     "name": "Dégâts des tourelles contre les boss",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 46,
       "bits": 418
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.horde": {
     "name": "Horde : effectifs",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 46,
       "bits": 418
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.criticalDamage.0": {
     "name": "Dégâts des coups critiques",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 195
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "tokens.foes.heisenbug": {
     "name": "Heisenbug : observation",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 37
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.bugSlow.1": {
     "name": "Vitesse des Bugs (sauf les boss et leur escorte)",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 254
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.bossDamage.1": {
     "name": "Dégâts des tourelles contre les boss",
     "level": 3,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
-    "nextPrice": null,
-    "isAffordable": false,
-    "refusal": "maxLevel"
+    "nextPrice": null
   },
   "tokens.foes.encrypted": {
     "name": "Chiffré : déchiffrement",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 195
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "tokens.foes.bugSlow.2": {
     "name": "Vitesse des Bugs (sauf les boss et leur escorte)",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 330
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.criticalDamage.1": {
     "name": "Dégâts des coups critiques",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 428
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.daemon": {
     "name": "Daemon : arrêt",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 17
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.bugSlow.3": {
     "name": "Vitesse des Bugs (sauf les boss et leur escorte)",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 22
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.bossDamage.2": {
     "name": "Dégâts des tourelles contre les boss",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 1224
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.criticalDamage.2": {
     "name": "Dégâts des coups critiques",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 48
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.memoryLeak": {
     "name": "Memory Leak : libération",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 1224
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.bugSlow.4": {
     "name": "Vitesse des Bugs (sauf les boss et leur escorte)",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 724
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.bossDamage.3": {
     "name": "Dégâts des tourelles contre les boss",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 102,
       "bits": 918
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.criticalDamage.3": {
     "name": "Dégâts des coups critiques",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 21,
       "bits": 190
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.raceCondition": {
     "name": "Race Condition : verrouillage",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 60,
       "bits": 543
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.monkeyPatch": {
     "name": "Monkey Patch : revue",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 102,
       "bits": 918
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.bugSlow.5": {
     "name": "Vitesse des Bugs (sauf les boss et leur escorte)",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 37
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.bossDamage.4": {
     "name": "Dégâts des tourelles contre les boss",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 63
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.criticalDamage.4": {
     "name": "Dégâts des coups critiques",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 428
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.criticalDamage.5": {
     "name": "Dégâts des coups critiques",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 557
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.spam": {
     "name": "Spam : filtre",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 941
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.segfault": {
     "name": "Segfault : relance",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 78,
       "bits": 706
-    },
-    "isAffordable": false,
-    "refusal": "notDiscovered"
+    }
   },
   "tokens.foes.rootkit": {
     "name": "Rootkit : détection",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 557
-    },
-    "isAffordable": false,
-    "refusal": "notDiscovered"
+    }
   },
   "tokens.foes.fork": {
     "name": "Fork : nettoyage",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 102,
       "bits": 918
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.foes.extraHearts": {
     "name": "Cœurs en plus",
     "level": 0,
-    "maxLevel": 2,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 102,
       "bits": 918
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.bitRate.0": {
     "name": "Rendement horaire du Tower Defense",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 78,
       "bits": 706
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.idleWindow.0": {
     "name": "Fenêtre du rendement du Tower Defense",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 48
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.bitRate.1": {
     "name": "Rendement horaire du Tower Defense",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 17
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.idleWindow.1": {
     "name": "Fenêtre du rendement du Tower Defense",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 557
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.bitRate.2": {
     "name": "Rendement horaire du Tower Defense",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 13,
       "bits": 113
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.bitRate.3": {
     "name": "Rendement horaire du Tower Defense",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 254
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.idleWindow.2": {
     "name": "Fenêtre du rendement du Tower Defense",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 330
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.bitRate.4": {
     "name": "Rendement horaire du Tower Defense",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 16,
       "bits": 146
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "tokens.yield.idleWindow.3": {
     "name": "Fenêtre du rendement du Tower Defense",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 78,
       "bits": 706
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.idleWindow.4": {
     "name": "Fenêtre du rendement du Tower Defense",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 17
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.bitRate.5": {
     "name": "Rendement horaire du Tower Defense",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 82
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.bitRate.6": {
     "name": "Rendement horaire du Tower Defense",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 21,
       "bits": 190
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.idleWindow.5": {
     "name": "Fenêtre du rendement du Tower Defense",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 13
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.idleWindow.6": {
     "name": "Fenêtre du rendement du Tower Defense",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 941
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.bitRate.7": {
     "name": "Rendement horaire du Tower Defense",
     "level": 3,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 25
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "tokens.yield.bitRate.8": {
     "name": "Rendement horaire du Tower Defense",
     "level": 0,
-    "maxLevel": 10,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 82
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.idleWindow.7": {
     "name": "Fenêtre du rendement du Tower Defense",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 22
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.nightWatch": {
     "name": "Veille de nuit",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 428
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.bitRate.9": {
     "name": "Rendement horaire du Tower Defense",
     "level": 0,
-    "maxLevel": 10,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 78,
       "bits": 706
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.bitRate.10": {
     "name": "Rendement horaire du Tower Defense",
     "level": 0,
-    "maxLevel": 10,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 78,
       "bits": 706
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.idleWindow.8": {
     "name": "Fenêtre du rendement du Tower Defense",
     "level": 0,
-    "maxLevel": 10,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 133,
       "bits": 1193
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.idleWindow.9": {
     "name": "Fenêtre du rendement du Tower Defense",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 557
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.idleWindow.10": {
     "name": "Fenêtre du rendement du Tower Defense",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 29
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.bitRate.11": {
     "name": "Rendement horaire du Tower Defense",
     "level": 0,
-    "maxLevel": 10,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 428
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.bitRate.12": {
     "name": "Rendement horaire du Tower Defense",
     "level": 0,
-    "maxLevel": 10,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 36,
       "bits": 321
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.bitRate.13": {
     "name": "Rendement horaire du Tower Defense",
     "level": 0,
-    "maxLevel": 10,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 428
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.bitRate.14": {
     "name": "Rendement horaire du Tower Defense",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 60,
       "bits": 543
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.yield.bitRate.15": {
     "name": "Rendement horaire du Tower Defense",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 29
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.bugs.bitsPerBug.0": {
     "name": "Bits par Bug vaincu",
     "level": 3,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
-    "nextPrice": null,
-    "isAffordable": false,
-    "refusal": "maxLevel"
+    "nextPrice": null
   },
   "tokens.bugs.killCap.0": {
     "name": "Plafond du jour des bits des Bugs",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 21,
       "bits": 190
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.bugs.bitsPerBug.1": {
     "name": "Bits par Bug vaincu",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 724
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.bugs.bitsPerBug.2": {
     "name": "Bits par Bug vaincu",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 330
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.bugs.killCap.1": {
     "name": "Plafond du jour des bits des Bugs",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 195
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.bugs.bitsPerBug.3": {
     "name": "Bits par Bug vaincu",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 37
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.bugs.killCap.2": {
     "name": "Plafond du jour des bits des Bugs",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 1591
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.bugs.killCap.3": {
     "name": "Plafond du jour des bits des Bugs",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 150
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.bugs.permanentExtension": {
     "name": "Extension permanente",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 63
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.bugs.bitsPerBug.4": {
     "name": "Bits par Bug vaincu",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 82
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.bugs.bitsPerBug.5": {
     "name": "Bits par Bug vaincu",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 557
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.bugs.killCap.4": {
     "name": "Plafond du jour des bits des Bugs",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 78,
       "bits": 706
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.bugs.bitsPerBug.6": {
     "name": "Bits par Bug vaincu",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 46,
       "bits": 418
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.bugs.killCap.5": {
     "name": "Plafond du jour des bits des Bugs",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 27,
       "bits": 247
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.bugs.killCap.6": {
     "name": "Plafond du jour des bits des Bugs",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 22
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.bugs.bitsPerBug.7": {
     "name": "Bits par Bug vaincu",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 29
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.bugs.bitsPerBug.8": {
     "name": "Bits par Bug vaincu",
     "level": 0,
-    "maxLevel": 10,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 428
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.bugs.bitsPerBug.9": {
     "name": "Bits par Bug vaincu",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 63
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.bugs.bitsPerBug.10": {
     "name": "Bits par Bug vaincu",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 29
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditRate.0": {
     "name": "Rythme du gain passif de crédits",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 63
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditCapacity.0": {
     "name": "Plafond du gain passif de crédits",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 1224
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditAmount.0": {
     "name": "Crédits gagnés par le gain passif",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 941
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.protectionBoost.0": {
     "name": "Protection renforcée",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 1224
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditRate.1": {
     "name": "Rythme du gain passif de crédits",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 63
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditCapacity.1": {
     "name": "Plafond du gain passif de crédits",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 330
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.toolResistance.0": {
     "name": "Résistance aux outils",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 27,
       "bits": 247
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditRate.2": {
     "name": "Rythme du gain passif de crédits",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 13
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditAmount.1": {
     "name": "Crédits gagnés par le gain passif",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 150
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.protectionBoost.1": {
     "name": "Protection renforcée",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 63
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.toolResistance.1": {
     "name": "Résistance aux outils",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 150
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "tokens.canvas.creditCapacity.2": {
     "name": "Plafond du gain passif de crédits",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 27,
       "bits": 247
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditAmount.2": {
     "name": "Crédits gagnés par le gain passif",
     "level": 3,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
-    "nextPrice": null,
-    "isAffordable": false,
-    "refusal": "maxLevel"
+    "nextPrice": null
   },
   "tokens.canvas.protectionBoost.2": {
     "name": "Protection renforcée",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 941
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.toolResistance.2": {
     "name": "Résistance aux outils",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 330
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.headStart": {
     "name": "Départ lancé",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 133,
       "bits": 1193
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditRate.3": {
     "name": "Rythme du gain passif de crédits",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 21,
       "bits": 190
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditRate.4": {
     "name": "Rythme du gain passif de crédits",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 46,
       "bits": 418
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditCapacity.3": {
     "name": "Plafond du gain passif de crédits",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 82
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditAmount.3": {
     "name": "Crédits gagnés par le gain passif",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 17
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.protectionBoost.3": {
     "name": "Protection renforcée",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 27,
       "bits": 247
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.toolResistance.3": {
     "name": "Résistance aux outils",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 63
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditRate.5": {
     "name": "Rythme du gain passif de crédits",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 46,
       "bits": 418
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditCapacity.4": {
     "name": "Plafond du gain passif de crédits",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 724
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditCapacity.5": {
     "name": "Plafond du gain passif de crédits",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 46,
       "bits": 418
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditAmount.4": {
     "name": "Crédits gagnés par le gain passif",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 22
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditAmount.5": {
     "name": "Crédits gagnés par le gain passif",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 48
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.protectionBoost.4": {
     "name": "Protection renforcée",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 22
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.toolResistance.4": {
     "name": "Résistance aux outils",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 36,
       "bits": 321
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditRate.6": {
     "name": "Rythme du gain passif de crédits",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 428
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditRate.7": {
     "name": "Rythme du gain passif de crédits",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 941
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditRate.8": {
     "name": "Rythme du gain passif de crédits",
     "level": 0,
-    "maxLevel": 10,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 60,
       "bits": 543
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditCapacity.6": {
     "name": "Plafond du gain passif de crédits",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 133,
       "bits": 1193
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditAmount.6": {
     "name": "Crédits gagnés par le gain passif",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 63
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditAmount.7": {
     "name": "Crédits gagnés par le gain passif",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 60,
       "bits": 543
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.protectionBoost.5": {
     "name": "Protection renforcée",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 37
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.toolResistance.5": {
     "name": "Résistance aux outils",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 428
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditRate.9": {
     "name": "Rythme du gain passif de crédits",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 428
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditRate.10": {
     "name": "Rythme du gain passif de crédits",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 60,
       "bits": 543
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditAmount.8": {
     "name": "Crédits gagnés par le gain passif",
     "level": 0,
-    "maxLevel": 10,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 724
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditAmount.9": {
     "name": "Crédits gagnés par le gain passif",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 330
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.canvas.creditAmount.10": {
     "name": "Crédits gagnés par le gain passif",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 330
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.luck.0": {
     "name": "Chance des lootboxes achetées",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 150
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "tokens.luck.upgradeChance.0": {
     "name": "Chance de montée au coffre suivant",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 13,
       "bits": 113
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "tokens.luck.freeChestBits.0": {
     "name": "Bits des coffres gratuits",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 29
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.timeSkipChance.0": {
     "name": "Fréquence des Sauts dans le temps tirés",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 941
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.luck.1": {
     "name": "Chance des lootboxes achetées",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 29
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.consolation": {
     "name": "Lot de consolation des lootboxes",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 1224
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.upgradeChance.1": {
     "name": "Chance de montée au coffre suivant",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 27,
       "bits": 247
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.freeChestBits.1": {
     "name": "Bits des coffres gratuits",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 13
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.timeSkipChance.1": {
     "name": "Fréquence des Sauts dans le temps tirés",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 557
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.luck.2": {
     "name": "Chance des lootboxes achetées",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 22
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.upgradeChance.2": {
     "name": "Chance de montée au coffre suivant",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 941
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.freeChestBits.2": {
     "name": "Bits des coffres gratuits",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 330
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.luck.3": {
     "name": "Chance des lootboxes achetées",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 428
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.upgradeChance.3": {
     "name": "Chance de montée au coffre suivant",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 1224
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.timeSkipChance.2": {
     "name": "Fréquence des Sauts dans le temps tirés",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 102,
       "bits": 918
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.generousChest": {
     "name": "Coffre généreux",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 1224
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.luck.4": {
     "name": "Chance des lootboxes achetées",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 21,
       "bits": 190
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.luck.5": {
     "name": "Chance des lootboxes achetées",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 37
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.upgradeChance.4": {
     "name": "Chance de montée au coffre suivant",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 29
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.upgradeChance.5": {
     "name": "Chance de montée au coffre suivant",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 29
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.luck.6": {
     "name": "Chance des lootboxes achetées",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 724
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.luck.7": {
     "name": "Chance des lootboxes achetées",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 78,
       "bits": 706
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.luck.8": {
     "name": "Chance des lootboxes achetées",
     "level": 0,
-    "maxLevel": 10,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 48
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.luck.9": {
     "name": "Chance des lootboxes achetées",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 37
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.luck.luck.10": {
     "name": "Chance des lootboxes achetées",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 37
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.challenges.dailyReroll": {
     "name": "Changement supplémentaire",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 78,
       "bits": 706
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.challenges.assiduity": {
     "name": "Assiduité",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 82
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.alliance.allianceXp.0": {
     "name": "Expérience apportée à votre alliance",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 195
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.alliance.missionCommits.0": {
     "name": "Commits de vos missions d'alliance",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 195
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.alliance.allianceXp.1": {
     "name": "Expérience apportée à votre alliance",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 13,
       "bits": 113
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "tokens.alliance.missionCommits.1": {
     "name": "Commits de vos missions d'alliance",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 102,
       "bits": 918
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.alliance.allianceXp.2": {
     "name": "Expérience apportée à votre alliance",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 37
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.alliance.missionCommits.2": {
     "name": "Commits de vos missions d'alliance",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 48
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.alliance.allianceXp.3": {
     "name": "Expérience apportée à votre alliance",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 13,
       "bits": 113
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.alliance.missionCommits.3": {
     "name": "Commits de vos missions d'alliance",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 37
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.alliance.allianceXp.4": {
     "name": "Expérience apportée à votre alliance",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 1224
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.alliance.missionCommits.4": {
     "name": "Commits de vos missions d'alliance",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 557
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.alliance.allianceXp.5": {
     "name": "Expérience apportée à votre alliance",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 60,
       "bits": 543
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "tokens.alliance.missionCommits.5": {
     "name": "Commits de vos missions d'alliance",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 428
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.special.specialCharges": {
     "name": "Charges en plus",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 63
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -3119,392 +1675,211 @@
   "bits.workshop.upgradeDiscount.0": {
     "name": "Remise sur les améliorations de tourelles",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 60,
       "bits": 543
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.upgradeDiscount.1": {
     "name": "Remise sur les améliorations de tourelles",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 29
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.fusionDiscount.0": {
     "name": "Remise sur les fusions de tourelles",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 428
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.slotDiscount.0": {
     "name": "Prix des slots du Tower Defense",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 195
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "bits.workshop.upgradeDiscount.2": {
     "name": "Remise sur les améliorations de tourelles",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 60,
       "bits": 543
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.fusionDiscount.1": {
     "name": "Remise sur les fusions de tourelles",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 724
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.fusionDiscount.2": {
     "name": "Remise sur les fusions de tourelles",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 21,
       "bits": 190
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.slotDiscount.1": {
     "name": "Prix des slots du Tower Defense",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 254
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.slotDiscount.2": {
     "name": "Prix des slots du Tower Defense",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 102,
       "bits": 918
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.upgradeDiscount.3": {
     "name": "Remise sur les améliorations de tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 195
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "bits.workshop.upgradeDiscount.4": {
     "name": "Remise sur les améliorations de tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 29
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.upgradeDiscount.5": {
     "name": "Remise sur les améliorations de tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 36,
       "bits": 321
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.fusionDiscount.3": {
     "name": "Remise sur les fusions de tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 78,
       "bits": 706
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.fusionDiscount.4": {
     "name": "Remise sur les fusions de tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 36,
       "bits": 321
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.slotDiscount.3": {
     "name": "Prix des slots du Tower Defense",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 557
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.slotDiscount.4": {
     "name": "Prix des slots du Tower Defense",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 46,
       "bits": 418
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.upgradeDiscount.6": {
     "name": "Remise sur les améliorations de tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 1224
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.upgradeDiscount.7": {
     "name": "Remise sur les améliorations de tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 46,
       "bits": 418
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.upgradeDiscount.8": {
     "name": "Remise sur les améliorations de tourelles",
     "level": 0,
-    "maxLevel": 10,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 29
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.upgradeDiscount.9": {
     "name": "Remise sur les améliorations de tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 48
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.fusionDiscount.5": {
     "name": "Remise sur les fusions de tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 133,
       "bits": 1193
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.fusionDiscount.6": {
     "name": "Remise sur les fusions de tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 254
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.fusionDiscount.7": {
     "name": "Remise sur les fusions de tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 195
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "bits.workshop.fusionDiscount.8": {
     "name": "Remise sur les fusions de tourelles",
     "level": 0,
-    "maxLevel": 10,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 13,
       "bits": 113
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "bits.workshop.fusionDiscount.9": {
     "name": "Remise sur les fusions de tourelles",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 102,
       "bits": 918
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.upgradeDiscount.10": {
     "name": "Remise sur les améliorations de tourelles",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 102,
       "bits": 918
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.fusionDiscount.10": {
     "name": "Remise sur les fusions de tourelles",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 63
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.workshop.freeSlot": {
     "name": "Slot offert",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 724
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "towers": {
         "rarity": "rare",
@@ -3515,17 +1890,10 @@
   "bits.workshop.keptSpeed": {
     "name": "Vitesse retrouvée",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 102,
       "bits": 918
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -3538,177 +1906,96 @@
   "bits.shop.consolation.0": {
     "name": "Lot de consolation des lootboxes",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 17
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.shop.consolation.1": {
     "name": "Lot de consolation des lootboxes",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 13
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.shop.consolation.2": {
     "name": "Lot de consolation des lootboxes",
     "level": 0,
-    "maxLevel": 3,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 60,
       "bits": 543
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.shop.consolation.3": {
     "name": "Lot de consolation des lootboxes",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 22
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.shop.consolation.4": {
     "name": "Lot de consolation des lootboxes",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 330
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.shop.consolation.5": {
     "name": "Lot de consolation des lootboxes",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 17
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.shop.consolation.6": {
     "name": "Lot de consolation des lootboxes",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 195
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "bits.shop.consolation.7": {
     "name": "Lot de consolation des lootboxes",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 941
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.shop.consolation.8": {
     "name": "Lot de consolation des lootboxes",
     "level": 0,
-    "maxLevel": 10,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 941
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.shop.consolation.9": {
     "name": "Lot de consolation des lootboxes",
     "level": 0,
-    "maxLevel": 10,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 78,
       "bits": 706
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.shop.consolation.10": {
     "name": "Lot de consolation des lootboxes",
     "level": 0,
-    "maxLevel": 5,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 17
-    },
-    "isAffordable": false,
-    "refusal": "notConnected"
+    }
   },
   "bits.shop.consolation.11": {
     "name": "Lot de consolation des lootboxes",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens",
-      "bits"
-    ],
     "nextPrice": {
       "tokens": 16,
       "bits": 146
-    },
-    "isAffordable": true,
-    "refusal": null
+    }
   },
   "bits.shop.doubledPurse": {
     "name": "Bourse doublée",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "tokens"
-    ],
     "nextPrice": {
       "tokens": 82
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "credits": 100
     }
@@ -3716,24 +2003,14 @@
   "bits.tools.pickaxe": {
     "name": "Pioche",
     "level": 1,
-    "maxLevel": 1,
-    "currencies": [],
-    "nextPrice": null,
-    "isAffordable": false,
-    "refusal": "maxLevel"
+    "nextPrice": null
   },
   "bits.tools.pickaxe.signature": {
     "name": "Coup double",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": true,
-    "refusal": null,
     "combo": {
       "items": [
         {
@@ -3746,15 +2023,9 @@
   "bits.tools.pickaxe.power.1": {
     "name": "Pioche : puissance, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 20
     },
-    "isAffordable": true,
-    "refusal": null,
     "combo": {
       "items": [
         {
@@ -3767,15 +2038,9 @@
   "bits.tools.pickaxe.power.2": {
     "name": "Pioche : puissance, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 26
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -3788,15 +2053,9 @@
   "bits.tools.pickaxe.power.3": {
     "name": "Pioche : puissance, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 34
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -3809,15 +2068,9 @@
   "bits.tools.pickaxe.zone.1": {
     "name": "Pioche : zone, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 20
     },
-    "isAffordable": true,
-    "refusal": null,
     "combo": {
       "items": [
         {
@@ -3830,15 +2083,9 @@
   "bits.tools.pickaxe.zone.2": {
     "name": "Pioche : zone, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 26
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -3851,15 +2098,9 @@
   "bits.tools.pickaxe.zone.3": {
     "name": "Pioche : zone, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 34
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -3872,15 +2113,9 @@
   "bits.tools.pickaxe.economy.1": {
     "name": "Pioche : économie, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 20
     },
-    "isAffordable": true,
-    "refusal": null,
     "combo": {
       "items": [
         {
@@ -3893,15 +2128,9 @@
   "bits.tools.pickaxe.economy.2": {
     "name": "Pioche : économie, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 26
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -3914,15 +2143,9 @@
   "bits.tools.pickaxe.economy.3": {
     "name": "Pioche : économie, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 34
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -3935,15 +2158,9 @@
   "bits.tools.pickaxe.loot.1": {
     "name": "Pioche : butin, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 20
     },
-    "isAffordable": true,
-    "refusal": null,
     "combo": {
       "items": [
         {
@@ -3956,15 +2173,9 @@
   "bits.tools.pickaxe.loot.2": {
     "name": "Pioche : butin, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 26
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -3977,15 +2188,9 @@
   "bits.tools.pickaxe.loot.3": {
     "name": "Pioche : butin, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 34
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -3998,24 +2203,14 @@
   "bits.tools.dynamite": {
     "name": "Dynamite",
     "level": 1,
-    "maxLevel": 1,
-    "currencies": [],
-    "nextPrice": null,
-    "isAffordable": false,
-    "refusal": "maxLevel"
+    "nextPrice": null
   },
   "bits.tools.dynamite.signature": {
     "name": "Double détonation",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 57
     },
-    "isAffordable": false,
-    "refusal": "notEnoughItems",
     "combo": {
       "items": [
         {
@@ -4028,15 +2223,9 @@
   "bits.tools.dynamite.power.1": {
     "name": "Dynamite : puissance, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 26
     },
-    "isAffordable": true,
-    "refusal": null,
     "combo": {
       "items": [
         {
@@ -4049,15 +2238,9 @@
   "bits.tools.dynamite.power.2": {
     "name": "Dynamite : puissance, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 34
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4070,15 +2253,9 @@
   "bits.tools.dynamite.power.3": {
     "name": "Dynamite : puissance, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4091,15 +2268,9 @@
   "bits.tools.dynamite.zone.1": {
     "name": "Dynamite : zone, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 26
     },
-    "isAffordable": true,
-    "refusal": null,
     "combo": {
       "items": [
         {
@@ -4112,15 +2283,9 @@
   "bits.tools.dynamite.zone.2": {
     "name": "Dynamite : zone, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 34
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4133,15 +2298,9 @@
   "bits.tools.dynamite.zone.3": {
     "name": "Dynamite : zone, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4154,15 +2313,9 @@
   "bits.tools.dynamite.economy.1": {
     "name": "Dynamite : économie, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 26
     },
-    "isAffordable": true,
-    "refusal": null,
     "combo": {
       "items": [
         {
@@ -4175,15 +2328,9 @@
   "bits.tools.dynamite.economy.2": {
     "name": "Dynamite : économie, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 34
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4196,15 +2343,9 @@
   "bits.tools.dynamite.economy.3": {
     "name": "Dynamite : économie, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4217,15 +2358,9 @@
   "bits.tools.dynamite.loot.1": {
     "name": "Dynamite : butin, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 26
     },
-    "isAffordable": true,
-    "refusal": null,
     "combo": {
       "items": [
         {
@@ -4238,15 +2373,9 @@
   "bits.tools.dynamite.loot.2": {
     "name": "Dynamite : butin, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 34
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4259,15 +2388,9 @@
   "bits.tools.dynamite.loot.3": {
     "name": "Dynamite : butin, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4280,24 +2403,14 @@
   "bits.tools.bomb": {
     "name": "Bombe",
     "level": 1,
-    "maxLevel": 1,
-    "currencies": [],
-    "nextPrice": null,
-    "isAffordable": false,
-    "refusal": "maxLevel"
+    "nextPrice": null
   },
   "bits.tools.bomb.signature": {
     "name": "Fragmentation",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 74
     },
-    "isAffordable": false,
-    "refusal": "notEnoughItems",
     "combo": {
       "items": [
         {
@@ -4310,15 +2423,9 @@
   "bits.tools.bomb.power.1": {
     "name": "Bombe : puissance, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 34
     },
-    "isAffordable": true,
-    "refusal": null,
     "combo": {
       "items": [
         {
@@ -4331,15 +2438,9 @@
   "bits.tools.bomb.power.2": {
     "name": "Bombe : puissance, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4352,15 +2453,9 @@
   "bits.tools.bomb.power.3": {
     "name": "Bombe : puissance, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 57
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4373,15 +2468,9 @@
   "bits.tools.bomb.zone.1": {
     "name": "Bombe : zone, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 34
     },
-    "isAffordable": true,
-    "refusal": null,
     "combo": {
       "items": [
         {
@@ -4394,15 +2483,9 @@
   "bits.tools.bomb.zone.2": {
     "name": "Bombe : zone, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4415,15 +2498,9 @@
   "bits.tools.bomb.zone.3": {
     "name": "Bombe : zone, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 57
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4436,15 +2513,9 @@
   "bits.tools.bomb.economy.1": {
     "name": "Bombe : économie, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 34
     },
-    "isAffordable": true,
-    "refusal": null,
     "combo": {
       "items": [
         {
@@ -4457,15 +2528,9 @@
   "bits.tools.bomb.economy.2": {
     "name": "Bombe : économie, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4478,15 +2543,9 @@
   "bits.tools.bomb.economy.3": {
     "name": "Bombe : économie, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 57
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4499,15 +2558,9 @@
   "bits.tools.bomb.loot.1": {
     "name": "Bombe : butin, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 34
     },
-    "isAffordable": true,
-    "refusal": null,
     "combo": {
       "items": [
         {
@@ -4520,15 +2573,9 @@
   "bits.tools.bomb.loot.2": {
     "name": "Bombe : butin, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4541,15 +2588,9 @@
   "bits.tools.bomb.loot.3": {
     "name": "Bombe : butin, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 57
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4562,24 +2603,14 @@
   "bits.tools.napalm": {
     "name": "Napalm",
     "level": 1,
-    "maxLevel": 1,
-    "currencies": [],
-    "nextPrice": null,
-    "isAffordable": false,
-    "refusal": "maxLevel"
+    "nextPrice": null
   },
   "bits.tools.napalm.signature": {
     "name": "Nappe dense",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 97
     },
-    "isAffordable": false,
-    "refusal": "notEnoughItems",
     "combo": {
       "items": [
         {
@@ -4592,15 +2623,9 @@
   "bits.tools.napalm.power.1": {
     "name": "Napalm : puissance, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notEnoughItems",
     "combo": {
       "items": [
         {
@@ -4613,15 +2638,9 @@
   "bits.tools.napalm.power.2": {
     "name": "Napalm : puissance, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 57
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4634,15 +2653,9 @@
   "bits.tools.napalm.power.3": {
     "name": "Napalm : puissance, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 74
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4655,15 +2668,9 @@
   "bits.tools.napalm.zone.1": {
     "name": "Napalm : zone, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notEnoughItems",
     "combo": {
       "items": [
         {
@@ -4676,15 +2683,9 @@
   "bits.tools.napalm.zone.2": {
     "name": "Napalm : zone, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 57
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4697,15 +2698,9 @@
   "bits.tools.napalm.zone.3": {
     "name": "Napalm : zone, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 74
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4718,15 +2713,9 @@
   "bits.tools.napalm.economy.1": {
     "name": "Napalm : économie, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notEnoughItems",
     "combo": {
       "items": [
         {
@@ -4739,15 +2728,9 @@
   "bits.tools.napalm.economy.2": {
     "name": "Napalm : économie, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 57
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4760,15 +2743,9 @@
   "bits.tools.napalm.economy.3": {
     "name": "Napalm : économie, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 74
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4781,15 +2758,9 @@
   "bits.tools.napalm.loot.1": {
     "name": "Napalm : butin, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notEnoughItems",
     "combo": {
       "items": [
         {
@@ -4802,15 +2773,9 @@
   "bits.tools.napalm.loot.2": {
     "name": "Napalm : butin, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 57
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4823,15 +2788,9 @@
   "bits.tools.napalm.loot.3": {
     "name": "Napalm : butin, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 74
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4844,24 +2803,14 @@
   "bits.tools.nuke": {
     "name": "Nuke",
     "level": 1,
-    "maxLevel": 1,
-    "currencies": [],
-    "nextPrice": null,
-    "isAffordable": false,
-    "refusal": "maxLevel"
+    "nextPrice": null
   },
   "bits.tools.nuke.signature": {
     "name": "Onde de choc",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 97
     },
-    "isAffordable": false,
-    "refusal": "notEnoughItems",
     "combo": {
       "items": [
         {
@@ -4874,15 +2823,9 @@
   "bits.tools.nuke.power.1": {
     "name": "Nuke : puissance, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notEnoughItems",
     "combo": {
       "items": [
         {
@@ -4895,15 +2838,9 @@
   "bits.tools.nuke.power.2": {
     "name": "Nuke : puissance, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 57
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4916,15 +2853,9 @@
   "bits.tools.nuke.power.3": {
     "name": "Nuke : puissance, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 74
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4937,15 +2868,9 @@
   "bits.tools.nuke.zone.1": {
     "name": "Nuke : zone, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notEnoughItems",
     "combo": {
       "items": [
         {
@@ -4958,15 +2883,9 @@
   "bits.tools.nuke.zone.2": {
     "name": "Nuke : zone, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 57
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -4979,15 +2898,9 @@
   "bits.tools.nuke.zone.3": {
     "name": "Nuke : zone, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 74
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5000,15 +2913,9 @@
   "bits.tools.nuke.economy.1": {
     "name": "Nuke : économie, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notEnoughItems",
     "combo": {
       "items": [
         {
@@ -5021,15 +2928,9 @@
   "bits.tools.nuke.economy.2": {
     "name": "Nuke : économie, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 57
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5042,15 +2943,9 @@
   "bits.tools.nuke.economy.3": {
     "name": "Nuke : économie, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 74
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5063,15 +2958,9 @@
   "bits.tools.nuke.loot.1": {
     "name": "Nuke : butin, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notEnoughItems",
     "combo": {
       "items": [
         {
@@ -5084,15 +2973,9 @@
   "bits.tools.nuke.loot.2": {
     "name": "Nuke : butin, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 57
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5105,15 +2988,9 @@
   "bits.tools.nuke.loot.3": {
     "name": "Nuke : butin, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 74
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5126,24 +3003,14 @@
   "bits.tools.game-of-death": {
     "name": "Jeu de la mort",
     "level": 1,
-    "maxLevel": 1,
-    "currencies": [],
-    "nextPrice": null,
-    "isAffordable": false,
-    "refusal": "maxLevel"
+    "nextPrice": null
   },
   "bits.tools.game-of-death.signature": {
     "name": "Immunité",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 97
     },
-    "isAffordable": false,
-    "refusal": "notEnoughItems",
     "combo": {
       "items": [
         {
@@ -5156,15 +3023,9 @@
   "bits.tools.game-of-death.power.1": {
     "name": "Jeu de la mort : puissance, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notEnoughItems",
     "combo": {
       "items": [
         {
@@ -5177,15 +3038,9 @@
   "bits.tools.game-of-death.power.2": {
     "name": "Jeu de la mort : puissance, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 57
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5198,15 +3053,9 @@
   "bits.tools.game-of-death.power.3": {
     "name": "Jeu de la mort : puissance, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 74
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5219,15 +3068,9 @@
   "bits.tools.game-of-death.zone.1": {
     "name": "Jeu de la mort : zone, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notEnoughItems",
     "combo": {
       "items": [
         {
@@ -5240,15 +3083,9 @@
   "bits.tools.game-of-death.zone.2": {
     "name": "Jeu de la mort : zone, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 57
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5261,15 +3098,9 @@
   "bits.tools.game-of-death.zone.3": {
     "name": "Jeu de la mort : zone, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 74
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5282,15 +3113,9 @@
   "bits.tools.game-of-death.economy.1": {
     "name": "Jeu de la mort : économie, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notEnoughItems",
     "combo": {
       "items": [
         {
@@ -5303,15 +3128,9 @@
   "bits.tools.game-of-death.economy.2": {
     "name": "Jeu de la mort : économie, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 57
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5324,15 +3143,9 @@
   "bits.tools.game-of-death.economy.3": {
     "name": "Jeu de la mort : économie, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 74
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5345,15 +3158,9 @@
   "bits.tools.game-of-death.loot.1": {
     "name": "Jeu de la mort : butin, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notEnoughItems",
     "combo": {
       "items": [
         {
@@ -5366,15 +3173,9 @@
   "bits.tools.game-of-death.loot.2": {
     "name": "Jeu de la mort : butin, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 57
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5387,15 +3188,9 @@
   "bits.tools.game-of-death.loot.3": {
     "name": "Jeu de la mort : butin, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 74
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5408,24 +3203,14 @@
   "bits.tools.barricade": {
     "name": "Barricade",
     "level": 1,
-    "maxLevel": 1,
-    "currencies": [],
-    "nextPrice": null,
-    "isAffordable": false,
-    "refusal": "maxLevel"
+    "nextPrice": null
   },
   "bits.tools.barricade.signature": {
     "name": "Solidarité",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 57
     },
-    "isAffordable": false,
-    "refusal": "notEnoughItems",
     "combo": {
       "items": [
         {
@@ -5438,15 +3223,9 @@
   "bits.tools.barricade.lock": {
     "name": "Verrou",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 57
     },
-    "isAffordable": false,
-    "refusal": "notEnoughItems",
     "combo": {
       "items": [
         {
@@ -5459,15 +3238,9 @@
   "bits.tools.barricade.power.1": {
     "name": "Barricade : puissance, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 26
     },
-    "isAffordable": true,
-    "refusal": null,
     "combo": {
       "items": [
         {
@@ -5480,15 +3253,9 @@
   "bits.tools.barricade.power.2": {
     "name": "Barricade : puissance, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 34
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5501,15 +3268,9 @@
   "bits.tools.barricade.power.3": {
     "name": "Barricade : puissance, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5522,15 +3283,9 @@
   "bits.tools.barricade.zone.1": {
     "name": "Barricade : zone, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 26
     },
-    "isAffordable": true,
-    "refusal": null,
     "combo": {
       "items": [
         {
@@ -5543,15 +3298,9 @@
   "bits.tools.barricade.zone.2": {
     "name": "Barricade : zone, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 34
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5564,15 +3313,9 @@
   "bits.tools.barricade.zone.3": {
     "name": "Barricade : zone, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5585,15 +3328,9 @@
   "bits.tools.barricade.economy.1": {
     "name": "Barricade : économie, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 26
     },
-    "isAffordable": true,
-    "refusal": null,
     "combo": {
       "items": [
         {
@@ -5606,15 +3343,9 @@
   "bits.tools.barricade.economy.2": {
     "name": "Barricade : économie, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 34
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5627,15 +3358,9 @@
   "bits.tools.barricade.economy.3": {
     "name": "Barricade : économie, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5648,15 +3373,9 @@
   "bits.tools.barricade.loot.1": {
     "name": "Barricade : fortification, palier 1",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 26
     },
-    "isAffordable": true,
-    "refusal": null,
     "combo": {
       "items": [
         {
@@ -5669,15 +3388,9 @@
   "bits.tools.barricade.loot.2": {
     "name": "Barricade : fortification, palier 2",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 34
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
@@ -5690,15 +3403,9 @@
   "bits.tools.barricade.loot.3": {
     "name": "Barricade : fortification, palier 3",
     "level": 0,
-    "maxLevel": 1,
-    "currencies": [
-      "bits"
-    ],
     "nextPrice": {
       "bits": 44
     },
-    "isAffordable": false,
-    "refusal": "notConnected",
     "combo": {
       "items": [
         {
