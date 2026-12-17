@@ -8,7 +8,7 @@
     --surface-light: #302f2a;
     --text: #fff;
     --muted: rgba(255, 255, 255, 0.68);
-    --accent: #eafb45;
+    --accent: #eab308;
     --bg-accent: #302a4b;
     --border: rgba(184, 180, 255, 0.28);
     --shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
@@ -264,15 +264,33 @@ body.light-theme .site-header:focus-within {
 
 .site-brand .site-logo {
     display: grid;
-    width: 25px;
-    height: 25px;
-    place-items: center;
-    border: 2px solid var(--accent);
-    border-radius: 3px;
-    color: var(--accent);
-    font: 800 0.62rem var(--display-font);
-    letter-spacing: -0.08em;
-    transition: all 0.2s ease;
+    grid-template-columns: repeat(2, 13px);
+    grid-template-rows: repeat(2, 13px);
+    gap: 1px;
+    width: 27px;
+    height: 27px;
+    place-content: center;
+}
+
+.site-logo-square {
+    display: block;
+    width: 13px;
+    height: 13px;
+    -webkit-mask: url("../img/square-small.svg") center / contain no-repeat;
+    mask: url("../img/square-small.svg") center / contain no-repeat;
+    transition: all ease 0.25s;
+}
+
+.site-logo-square--upper-left {
+    background: #d97706;
+}
+
+.site-logo-square--upper-right, .site-logo-square--bottom-left {
+    background: #eab308;
+}
+
+.site-logo-square--bottom-right {
+    background: #78350f;
 }
 
 .site-brand h1,
@@ -359,11 +377,9 @@ body.light-theme .site-header:focus-within {
     box-shadow: none;
 }
 
-.site-brand:hover .site-logo {
-    transform: rotate(-6deg) scale(1.08);
-    color: var(--tower-accent-ink, #191916);
-    background: var(--tower-accent, var(--accent));
-    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+.site-brand:hover .site-logo-square--upper-right,
+.site-brand:focus-visible .site-logo-square--upper-right {
+    transform: translate(3px, -3px) rotate(30deg);
 }
 
 .alliance-war-page main.alliance-war-map {
@@ -657,12 +673,12 @@ body.light-theme .wiki-hero {
 .tower-card:hover,
 .tower-card:focus-visible {
     transform: translateY(8px);
-    border-color: var(--item-accent, var(--accent, #eafb45));
+    border-color: var(--item-accent, var(--accent, #eab308));
     box-shadow: none;
 }
 
 .tower-card:focus-visible {
-    outline: 2px solid var(--item-accent, var(--accent, #eafb45));
+    outline: 2px solid var(--item-accent, var(--accent, #eab308));
     outline-offset: 2px;
 }
 
@@ -734,7 +750,7 @@ body.light-theme .wiki-hero {
 
 .tower-card-rarity {
     margin-top: 3px;
-    color: var(--item-accent, var(--accent, #eafb45));
+    color: var(--item-accent, var(--accent, #eab308));
     font: 800 0.54rem var(--display-font, "Orbitron", "Arial Black", Impact, sans-serif);
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -742,7 +758,7 @@ body.light-theme .wiki-hero {
 
 .tower-card-action {
     margin-top: 3px;
-    color: var(--item-accent, var(--accent, #eafb45));
+    color: var(--item-accent, var(--accent, #eab308));
     font: 800 0.54rem var(--display-font, "Orbitron", "Arial Black", Impact, sans-serif);
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -1681,7 +1697,7 @@ body.light-theme .site-footer {
 }
 
 .wiki-page-status {
-    --tower-accent: #eafb45;
+    --tower-accent: #eab308;
     width: min(100%, 780px);
     margin: 104px auto 72px;
     padding: 22px;

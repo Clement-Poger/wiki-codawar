@@ -1,43 +1,43 @@
 [
   {
     "name": "Bombe",
-    "image": "../img/canva/bombe.png",
+    "image": "../img/canvas/bombe.png",
     "rarity": "uncommon",
     "rarityLabel": "Peu Commun"
   },
   {
     "name": "Dynamite",
-    "image": "../img/canva/dynamite.png",
+    "image": "../img/canvas/dynamite.png",
     "rarity": "uncommon",
     "rarityLabel": "Peu Commun"
   },
   {
     "name": "Napalm",
-    "image": "../img/canva/napalm.png",
+    "image": "../img/canvas/napalm.png",
     "rarity": "epic",
     "rarityLabel": "Épique"
   },
   {
     "name": "Jeu de la Mort",
-    "image": "../img/canva/jeu_de_la_mort.png",
+    "image": "../img/canvas/jeu_de_la_mort.png",
     "rarity": "epic",
     "rarityLabel": "Épique"
   },
   {
     "name": "Nuke",
-    "image": "../img/canva/nuke.png",
+    "image": "../img/canvas/nuke.png",
     "rarity": "legendary",
     "rarityLabel": "Légendaire"
   },
   {
     "name": "Pioche",
-    "image": "../img/canva/pioche.png",
+    "image": "../img/canvas/pioche.png",
     "rarity": "common",
     "rarityLabel": "Commun"
   },
   {
     "name": "Barricade",
-    "image": "../img/canva/barricade.png",
+    "image": "../img/canvas/barricade.png",
     "rarity": "common",
     "rarityLabel": "Commun"
   }

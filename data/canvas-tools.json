@@ -1,43 +1,43 @@
 [
   {
     "name": "Auto Masque",
-    "image": "../img/canva/auto_masque.png",
+    "image": "../img/canvas/auto_masque.png",
     "rarity": "legendary",
     "rarityLabel": "Légendaire"
   },
   {
     "name": "Crayon",
-    "image": "../img/canva/crayon.png",
+    "image": "../img/canvas/crayon.png",
     "rarity": "legendary",
     "rarityLabel": "Légendaire"
   },
   {
     "name": "Lettre",
-    "image": "./img/canva/lettre.png",
+    "image": "./img/canvas/lettre.png",
     "rarity": "legendary",
     "rarityLabel": "Légendaire"
   },
   {
     "name": "Pinceau",
-    "image": "../img/canva/pinceau.png",
+    "image": "../img/canvas/pinceau.png",
     "rarity": "legendary",
     "rarityLabel": "Légendaire"
   },
   {
     "name": "Pixel Rainbow",
-    "image": "../img/canva/pixel_rainbow.png",
+    "image": "../img/canvas/pixel_rainbow.png",
     "rarity": "rare",
     "rarityLabel": "Rare"
   },
   {
     "name": "Pixel Shiny",
-    "image": "../img/canva/pixel_shiny.png",
+    "image": "../img/canvas/pixel_shiny.png",
     "rarity": "rare",
     "rarityLabel": "Rare"
   },
   {
     "name": "Trait",
-    "image": "../img/canva/trait.png",
+    "image": "../img/canvas/trait.png",
     "rarity": "legendary",
     "rarityLabel": "Légendaire"
   }
