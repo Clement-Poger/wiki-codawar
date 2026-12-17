@@ -336,7 +336,7 @@ body.light-theme .site-header:focus-within {
 
 .site-nav a:hover:not(.active),
 .site-nav a:focus-visible:not(.active) {
-    transform: translateY(3px);
+    transform: translateY(5px);
     border-color: var(--tower-accent, var(--accent));
     color: var(--tower-accent-ink, #191916);
     background: var(--tower-accent, var(--accent));
@@ -551,17 +551,17 @@ body.light-theme .wiki-hero {
     border: 3px solid var(--accent);
     color: var(--accent);
     background: var(--surface);
-    box-shadow: 0 7px 0 color-mix(in srgb, var(--accent), #191916 42%);
+    box-shadow: 0 5px 0 color-mix(in srgb, var(--accent), #191916 42%);
     font: 700 0.7rem var(--display-font);
     letter-spacing: 0.05em;
     text-decoration: none;
     text-transform: uppercase;
-    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    transition: all 0.2s ease;
 }
 
 .wiki-button:hover,
 .wiki-button:focus-visible {
-    transform: translateY(7px);
+    transform: translateY(5px);
     color: var(--tower-accent-ink, #191916);
     background: var(--accent);
     box-shadow: none;
@@ -888,10 +888,10 @@ body.light-theme .wiki-hero {
 
 .bug-separation-toggle:hover,
 .bug-separation-toggle:focus-within {
-    transform: translateY(3px);
+    transform: translateY(5px);
     border-color: var(--accent);
     background: var(--surface-light);
-    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.32);
+    box-shadow: none;
 }
 
 .bug-separation-label {
@@ -976,9 +976,9 @@ body.light-theme .wiki-hero {
 
 .tower-search input:focus, .tower-search input:hover,
 .tower-sort select:focus, .tower-sort select:hover {
-    transform: translateY(3px);
+    transform: translateY(5px);
     border-color: var(--accent);
-    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.32);
+    box-shadow: none;
 }
 
 .tower-search input:focus-visible,
@@ -1296,24 +1296,65 @@ body.light-theme .tower-stats-panel {
 }
 
 .wave-query-form label {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 8px;
     color: var(--muted);
-    font: 700 0.72rem var(--display-font);
-    letter-spacing: 0.04em;
+    font: 700 0.62rem var(--display-font);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
 }
 
 .wave-query-form select,
 .wave-query-form input {
     width: 100%;
-    min-height: 46px;
+    min-height: 44px;
     padding: 10px 12px;
     border: 3px solid var(--border);
-    border-radius: 0;
-    color: var(--text);
+    outline: none;
     background: var(--surface);
-    font: 700 1rem var(--body-font);
+    color: var(--text);
+    font: 600 1rem var(--body-font);
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.32);
+    transition: all 0.16s ease;
+}
+
+.wave-query-form select, .tower-sort select {
+    padding-right: 44px;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23a8a8a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+}
+
+.wave-query-form input[type="number"] {
+    appearance: textfield;
+}
+
+.wave-query-form input[type="number"]::-webkit-inner-spin-button,
+.wave-query-form input[type="number"]::-webkit-outer-spin-button {
+    width: 28px;
+    height: 38px;
+    margin: 0;
+    opacity: 1;
+    appearance: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='32' viewBox='0 0 16 32'%3E%3Cpath d='M4 11l4-4 4 4M4 21l4 4 4-4' fill='none' stroke='%23a8a8a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px 32px no-repeat;
+    cursor: pointer;
+}
+
+.wave-query-form select:focus,
+.wave-query-form select:hover,
+.wave-query-form input:focus,
+.wave-query-form input:hover {
+    transform: translateY(5px);
+    border-color: var(--accent);
+    box-shadow: none;
+}
+
+.wave-query-form select:focus-visible,
+.wave-query-form input:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
 }
 
 .wave-query-form .wiki-button {
