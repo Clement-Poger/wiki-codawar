@@ -34,5 +34,11 @@
     "image": "../img/canva/pioche.png",
     "rarity": "common",
     "rarityLabel": "Commun"
+  },
+  {
+    "name": "Barricade",
+    "image": "../img/canva/barricade.png",
+    "rarity": "common",
+    "rarityLabel": "Commun"
   }
 ]

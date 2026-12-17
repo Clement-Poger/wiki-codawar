@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Consultez les recettes, ingrédients et temps de fabrication de la Fonderie."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#191916" />
+    <title>Recettes de la Fonderie — Codawar Wiki</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+    <link rel="stylesheet" href="../css/fonderie.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a
+        class="site-brand"
+        href="../index.html"
+        aria-label="Codawar Wiki, accueil"
+      >
+        <span class="site-logo" aria-hidden="true">CW</span>
+        <h1>Codawar Wiki</h1>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="../tower-defense/">Tower-Defense</a>
+        <a href="../canvas/">Canvas</a>
+        <a href="./">Fonderie</a>
+      </nav>
+    </header>
+
+    <main class="wiki-page">
+      <section class="wiki-page-intro" aria-labelledby="recipes-title">
+        <h2 id="recipes-title">Recettes de la Fonderie</h2>
+        <p>
+          Consultez les objets fabriqués, les ingrédients requis et les temps de
+          production par machine.
+        </p>
+        <p class="recipe-meta-note" data-recipe-meta hidden></p>
+      </section>
+
+      <section
+        class="wiki-section catalog-section"
+        aria-labelledby="recipe-list-title"
+      >
+        <header class="wiki-section-heading">
+          <div class="catalog-heading">
+            <h2 id="recipe-list-title">Recettes</h2>
+          </div>
+          <div class="tower-catalog-controls" data-mode="recipes">
+            <label class="bug-separation-toggle">
+              <input type="checkbox" data-recipe-separation checked />
+              <span class="bug-separation-label">
+                <span>Séparer</span>
+                <span>par machine</span>
+              </span>
+            </label>
+            <label class="tower-search">
+              <span>Rechercher</span>
+              <input
+                type="search"
+                placeholder="Objet, machine ou ingrédient"
+                aria-label="Rechercher une recette"
+                data-recipe-search
+              />
+            </label>
+            <label class="tower-sort">
+              <span>Trier par</span>
+              <select aria-label="Trier les recettes" data-recipe-sort>
+                <option value="machine-asc" selected>Ordre des machines</option>
+                <option value="name-asc">Nom (A à Z)</option>
+                <option value="name-desc">Nom (Z à A)</option>
+                <option value="time-asc">Temps croissant</option>
+                <option value="time-desc">Temps décroissant</option>
+                <option value="ingredients-asc">Ingrédients croissants</option>
+                <option value="ingredients-desc">
+                  Ingrédients décroissants
+                </option>
+              </select>
+            </label>
+          </div>
+        </header>
+        <div
+          class="bug-categories"
+          data-recipe-list
+          data-recipe-source="../data/foundry-stats.json"
+          aria-live="polite"
+        ></div>
+        <p class="wiki-empty" data-recipe-empty hidden>
+          Aucune recette ne correspond à cette recherche.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <section>
+        <a class="brand footer-brand" href="../index.html"
+          ><span>Codawar <b>Wiki</b></span></a
+        >
+        <p>
+          Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie
+          de CodaWar.
+        </p>
+        <p>Projet par Nathan Pautrat & Clément Poger.</p>
+      </section>
+      <section aria-label="Liens utiles">
+        <h2>Navigation</h2>
+        <a href="../index.html">Accueil</a>
+        <a href="../tower-defense/">Tower-Defense</a>
+        <a href="../canvas/">Canvas</a>
+        <a href="./">Fonderie</a>
+      </section>
+    </footer>
+
+    <script src="../js/shared/menu.js" defer></script>
+    <script type="module" src="../js/fonderie_recettes.js"></script>
+  </body>
+</html>

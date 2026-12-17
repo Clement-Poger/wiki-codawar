@@ -4,14 +4,16 @@
     "note": "Le temps est calculé après déblocage."
   },
   "machines": {
-    "Compilo-Fourneau": {
+    "Goulotte": {
       "scrap": {
         "ingredients": [],
         "result": { "item": "scrap", "quantity": 1 },
         "steps": 4,
         "unlock": null,
         "time_seconds": 0.5
-      },
+      }
+    },
+    "Compilo-Fourneau": {
       "ingot": {
         "ingredients": [{ "item": "scrap", "quantity": 10 }],
         "result": { "item": "ingot", "quantity": 1 },
