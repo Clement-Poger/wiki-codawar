@@ -1,62 +1,38 @@
 [
   {
     "name": "Bombe",
-    "image": "canvas/img/bombe.png",
+    "image": "../img/canva/bombe.png",
     "rarity": "uncommon",
     "rarityLabel": "Peu Commun"
   },
   {
     "name": "Dynamite",
-    "image": "canvas/img/dynamite.png",
+    "image": "../img/canva/dynamite.png",
     "rarity": "uncommon",
     "rarityLabel": "Peu Commun"
   },
   {
     "name": "Napalm",
-    "image": "canvas/img/napalm.png",
+    "image": "../img/canva/napalm.png",
     "rarity": "epic",
     "rarityLabel": "Épique"
   },
   {
     "name": "Jeu de la Mort",
-    "image": "canvas/img/jeu_de_la_mort.png",
+    "image": "../img/canva/jeu_de_la_mort.png",
     "rarity": "epic",
     "rarityLabel": "Épique"
   },
   {
     "name": "Nuke",
-    "image": "canvas/img/nuke.png",
+    "image": "../img/canva/nuke.png",
     "rarity": "legendary",
     "rarityLabel": "Légendaire"
   },
   {
     "name": "Pioche",
-    "image": "canvas/img/pioche.png",
+    "image": "../img/canva/pioche.png",
     "rarity": "common",
     "rarityLabel": "Commun"
-  },
-  {
-    "name": "Saut dans le temps 2h",
-    "image": "canvas/img/saut_dans_le_temps_2h.png",
-    "rarity": "rare",
-    "rarityLabel": "Rare"
-  },
-  {
-    "name": "Saut dans le temps 6h",
-    "image": "canvas/img/saut_dans_le_temps_6h.png",
-    "rarity": "rare",
-    "rarityLabel": "Rare"
-  },
-  {
-    "name": "Saut dans le temps 12h",
-    "image": "canvas/img/saut_dans_le_temps_12h.png",
-    "rarity": "rare",
-    "rarityLabel": "Rare"
-  },
-  {
-    "name": "Saut dans le temps 24h",
-    "image": "canvas/img/saut_dans_le_temps_24h.png",
-    "rarity": "epic",
-    "rarityLabel": "Épique"
   }
 ]

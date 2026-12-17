@@ -1,5 +1,5 @@
 Nathan:
-Doc sur les talents
+Doc sur la forge
 
 Clément:
 Rework graphisme
