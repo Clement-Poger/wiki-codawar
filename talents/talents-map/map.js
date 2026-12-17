@@ -43,6 +43,7 @@ let linkGeometryByKey;
 let mapRecords;
 let mapBounds;
 let latestSelectionPayload;
+let pendingSearchQuery = "";
 let activePathGraphics;
 let routePulseGraphics;
 let beamPulseGraphics;
@@ -324,17 +325,44 @@ function findPathFromRoot(targetId) {
 }
 
 window.addEventListener("message", event => {
-  if (
-    event.source !== window.parent
-    || event.origin !== window.location.origin
-    || event.data?.type !== "codawar-talent-parent-ready"
-  ) {
+  if (event.source !== window.parent || event.origin !== window.location.origin) {
     return;
   }
-  if (latestSelectionPayload) {
-    window.parent.postMessage(latestSelectionPayload, window.location.origin);
+  if (event.data?.type === "codawar-talent-parent-ready") {
+    if (latestSelectionPayload) {
+      window.parent.postMessage(latestSelectionPayload, window.location.origin);
+    }
+  } else if (event.data?.type === "codawar-talent-search") {
+    pendingSearchQuery = event.data.query;
+    postSearchResults();
+  } else if (event.data?.type === "codawar-talent-select") {
+    const record = recordsById?.get(event.data.id);
+    if (record) {
+      showSelection(record);
+      centerOn(record);
+    }
   }
 });
+
+function postSearchResults() {
+  if (!mapRecords) {
+    return;
+  }
+  const normalizedQuery = pendingSearchQuery.trim().toLocaleLowerCase("fr");
+  const matches = normalizedQuery
+    ? mapRecords
+      .filter(record => `${record.name} ${record.description} ${record.node.id}`.toLocaleLowerCase("fr").includes(normalizedQuery))
+      .map(record => ({
+        id: record.node.id,
+        name: record.name,
+        meta: `${record.node.part} · anneau ${record.node.ring}`
+      }))
+    : [];
+  window.parent.postMessage({
+    type: "codawar-talent-search-results",
+    matches
+  }, window.location.origin);
+}
 
 function buildRouteAdjacency(nodes) {
   const adjacency = new Map(nodes.map(({ id }) => [id, new Set()]));
@@ -852,6 +880,9 @@ async function initialize() {
     const data = { names, effects, locale, prices };
     mapRecords = talents.map(node => makeRecord(node, data));
     recordsById = new Map(mapRecords.map(record => [record.node.id, record]));
+    if (pendingSearchQuery) {
+      postSearchResults();
+    }
     nodesById = new Map();
     if (elements.count) {
       elements.count.textContent = `${talents.length} talents · Tous affichés`;

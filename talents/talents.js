@@ -1,5 +1,7 @@
 const mapFrame = document.querySelector("[data-talent-map]");
 const stepsList = document.querySelector("[data-talent-steps]");
+const searchInput = document.querySelector("[data-talent-search]");
+const searchResults = document.querySelector("[data-talent-search-results]");
 
 const fields = {
   dot: document.querySelector("[data-selected-dot]"),
@@ -75,8 +77,33 @@ function updateSelectedTalent(message) {
   renderSteps(path, talent.id);
 }
 
-if (!mapFrame || !stepsList || Object.values(fields).some(field => !field)) {
+if (!mapFrame || !stepsList || !searchInput || !searchResults || Object.values(fields).some(field => !field)) {
   throw new Error("La page Talents ne contient pas les éléments de sélection requis.");
+}
+
+function postToMap(message) {
+  mapFrame.contentWindow.postMessage(message, window.location.origin);
+}
+
+function renderSearchResults(matches) {
+  searchResults.replaceChildren();
+  searchResults.hidden = matches.length === 0;
+  matches.forEach(match => {
+    const button = document.createElement("button");
+    button.className = "talent-map-search-result";
+    button.type = "button";
+    const title = document.createElement("span");
+    title.textContent = match.name;
+    const meta = document.createElement("small");
+    meta.textContent = match.meta;
+    button.append(title, meta);
+    button.addEventListener("click", () => {
+      postToMap({ type: "codawar-talent-select", id: match.id });
+      searchInput.value = match.name;
+      searchResults.hidden = true;
+    });
+    searchResults.append(button);
+  });
 }
 
 window.addEventListener("message", event => {
@@ -85,9 +112,21 @@ window.addEventListener("message", event => {
   }
   if (event.data?.type === "codawar-talent-selected") {
     updateSelectedTalent(event.data);
+  } else if (event.data?.type === "codawar-talent-search-results") {
+    renderSearchResults(event.data.matches);
   }
 });
 
 mapFrame.addEventListener("load", () => {
-  mapFrame.contentWindow.postMessage({ type: "codawar-talent-parent-ready" }, window.location.origin);
+  postToMap({ type: "codawar-talent-parent-ready" });
+});
+
+searchInput.addEventListener("input", () => {
+  const query = searchInput.value.trim();
+  if (!query) {
+    searchResults.hidden = true;
+    searchResults.replaceChildren();
+    return;
+  }
+  postToMap({ type: "codawar-talent-search", query });
 });

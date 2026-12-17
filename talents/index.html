@@ -34,6 +34,14 @@
 
       <section class="talents-explorer" aria-label="Carte et progression des talents">
         <div class="talent-map-frame">
+          <header class="talent-map-header">
+            <div class="talent-map-search">
+              <input id="talent-map-search" type="search" placeholder="Nom ou effet…" autocomplete="off"
+                aria-controls="talent-map-search-results" data-talent-search>
+              <div id="talent-map-search-results" class="talent-map-search-results"
+                data-talent-search-results aria-label="Résultats de recherche" hidden></div>
+            </div>
+          </header>
           <iframe src="./talents-map/index.html" class="talent-map" title="Carte interactive des talents"
             data-talent-map></iframe>
         </div>
