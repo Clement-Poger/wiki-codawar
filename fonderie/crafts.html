@@ -34,8 +34,8 @@
       <section class="wiki-page-intro" aria-labelledby="recipes-title">
         <h2 id="recipes-title">Recettes de la Fonderie</h2>
         <p>
-          Consultez les objets fabriqués, les ingrédients requis et les temps de
-          production par machine.
+          Retrouvez toutes les machines et leurs recettes alignées, ou utilisez
+          la recherche pour filtrer par objet, machine ou ingrédient.
         </p>
         <p class="recipe-meta-note" data-recipe-meta hidden></p>
       </section>
@@ -46,10 +46,10 @@
       >
         <header class="wiki-section-heading">
           <div class="catalog-heading">
-            <h2 id="recipe-list-title">Recettes</h2>
+            <h2 id="recipe-list-title" data-recipe-section-title>Recettes</h2>
           </div>
           <div class="tower-catalog-controls" data-mode="recipes">
-            <label class="bug-separation-toggle">
+            <label class="bug-separation-toggle" data-recipe-separation-wrap>
               <input type="checkbox" data-recipe-separation checked />
               <span class="bug-separation-label">
                 <span>Séparer</span>
@@ -65,7 +65,7 @@
                 data-recipe-search
               />
             </label>
-            <label class="tower-sort">
+            <label class="tower-sort" data-recipe-sort-wrap>
               <span>Trier par</span>
               <select aria-label="Trier les recettes" data-recipe-sort>
                 <option value="machine-asc" selected>Ordre des machines</option>
@@ -82,7 +82,7 @@
           </div>
         </header>
         <div
-          class="bug-categories"
+          class="recipe-view-container"
           data-recipe-list
           data-recipe-source="../data/foundry-stats.json"
           aria-live="polite"

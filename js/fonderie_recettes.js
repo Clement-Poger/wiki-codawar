@@ -3,13 +3,35 @@ const nameCollator = new Intl.Collator("fr", { sensitivity: "base" });
 const numberFormatter = new Intl.NumberFormat("fr-FR", {
   maximumFractionDigits: 3,
 });
+const rateFormatter = new Intl.NumberFormat("fr-FR", {
+  maximumFractionDigits: 2,
+});
 
 const MACHINE_LABELS = {
+  Goulotte: "Goulotte",
   "Compilo-Fourneau": "Compilo-Fourneau",
   Alambic: "Alambic",
   "Banc de Test": "Banc de Test",
   Presse: "Presse",
   Etabli: "Établi",
+};
+
+const MACHINE_DESCRIPTIONS = {
+  Goulotte: "Production autonome de ferraille sans ingrédient requis.",
+  "Compilo-Fourneau": "Fusionne la ferraille en lingots pour les assemblages.",
+  Alambic: "Transforme les débris d’affinité en alliages spécialisés.",
+  "Banc de Test": "Analyse les core dumps pour générer des rapports.",
+  Presse: "Comprime les cœurs de boss en éclats exploitables.",
+  Etabli: "Assemble composants, modules et modèles avancés.",
+};
+
+const MACHINE_ACCENTS = {
+  Goulotte: "#B8ABA2",
+  "Compilo-Fourneau": "#FF5722",
+  Alambic: "#FFB300",
+  "Banc de Test": "#45D4C8",
+  Presse: "#FF6B6B",
+  Etabli: "#FFA43C",
 };
 
 const VARIANT_LABELS = {
@@ -107,6 +129,21 @@ function formatDuration(seconds) {
   return `${numberFormatter.format(seconds)} s`;
 }
 
+function formatRatePerMinute(quantity, seconds) {
+  if (!seconds || seconds <= 0) {
+    return "—";
+  }
+  return `${rateFormatter.format((60 / seconds) * quantity)} / min`;
+}
+
+function formatRecipeCount(count, total = count) {
+  if (count !== total) {
+    const label = total > 1 ? "recettes" : "recette";
+    return `${count} / ${total} ${label}`;
+  }
+  return count > 1 ? `${count} recettes` : `${count} recette`;
+}
+
 function applyFoundryPalette(palette) {
   if (!palette || typeof palette !== "object") {
     return;
@@ -130,6 +167,64 @@ async function loadFoundryData(url) {
   return response.json();
 }
 
+function resolveImageUrl(rawPath, basePath = "") {
+  if (typeof rawPath !== "string") {
+    return "";
+  }
+  const trimmed = rawPath.trim();
+  if (!trimmed) {
+    return "";
+  }
+  if (/^(https?:|data:|\/|\.\.?\/)/i.test(trimmed)) {
+    return trimmed;
+  }
+  const prefix = typeof basePath === "string" ? basePath.trim() : "";
+  if (!prefix) {
+    return trimmed;
+  }
+  return prefix.endsWith("/") ? `${prefix}${trimmed}` : `${prefix}/${trimmed}`;
+}
+
+function buildImageConfig(data) {
+  const images =
+    data.images && typeof data.images === "object" ? data.images : {};
+  const basePath =
+    typeof images.base_path === "string" ? images.base_path.trim() : "";
+  const machineImages = {};
+  const itemImages = {};
+
+  if (images.machines && typeof images.machines === "object") {
+    for (const [machineKey, rawUrl] of Object.entries(images.machines)) {
+      const resolved = resolveImageUrl(rawUrl, basePath);
+      if (resolved) {
+        machineImages[machineKey] = resolved;
+      }
+    }
+  }
+
+  if (images.items && typeof images.items === "object") {
+    for (const [itemId, rawUrl] of Object.entries(images.items)) {
+      const resolved = resolveImageUrl(rawUrl, basePath);
+      if (resolved) {
+        itemImages[itemId] = resolved;
+      }
+    }
+  }
+
+  return { basePath, machineImages, itemImages };
+}
+
+function getItemImage(itemId, variant, imageConfig) {
+  const { itemImages } = imageConfig;
+  if (variant) {
+    const variantKey = `${itemId}-${variant}`;
+    if (itemImages[variantKey]) {
+      return itemImages[variantKey];
+    }
+  }
+  return itemImages[itemId] || "";
+}
+
 function normalizeRecipes(data) {
   const recipes = [];
   const machines = data.machines || {};
@@ -137,8 +232,11 @@ function normalizeRecipes(data) {
 
   machineNames.forEach((machineKey, machineIndex) => {
     const machineRecipes = machines[machineKey] || {};
-    Object.entries(machineRecipes).forEach(
-      ([recipeId, recipe], recipeIndex) => {
+    Object.entries(machineRecipes)
+      .filter(
+        ([key, value]) => key !== "image" && value && typeof value === "object",
+      )
+      .forEach(([recipeId, recipe], recipeIndex) => {
         const resultItem = recipe.result?.item || recipeId;
         const resultQuantity = recipe.result?.quantity ?? 1;
         const ingredients = Array.isArray(recipe.ingredients)
@@ -164,11 +262,29 @@ function normalizeRecipes(data) {
           },
           timeSeconds: recipe.time_seconds ?? 0,
         });
-      },
-    );
+      });
   });
 
   return recipes;
+}
+
+function buildMachineSummaries(data, recipes) {
+  const machineKeys = Object.keys(data.machines || {});
+  return machineKeys.map((machineKey, index) => {
+    const machineRecipes = recipes.filter(
+      (recipe) => recipe.machineKey === machineKey,
+    );
+    return {
+      key: machineKey,
+      indexLabel: String(index + 1).padStart(2, "0"),
+      label: formatMachineName(machineKey),
+      description:
+        MACHINE_DESCRIPTIONS[machineKey] ||
+        "Consultez les fabrications de cette machine.",
+      accent: MACHINE_ACCENTS[machineKey] || "#FF5722",
+      count: machineRecipes.length,
+    };
+  });
 }
 
 function buildSearchText(recipe) {
@@ -199,36 +315,145 @@ function buildSearchText(recipe) {
     .toLocaleLowerCase("fr");
 }
 
-function createRecipeCard(recipe, { craftableSet, recipeIds, onSelectItem }) {
+function createImageElement(src, alt, className) {
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = alt;
+  img.className = className;
+  img.loading = "lazy";
+  img.decoding = "async";
+  if (alt === "") {
+    img.setAttribute("aria-hidden", "true");
+  }
+  return img;
+}
+
+function createMachineBanner(machine, visibleCount, imageConfig) {
+  const banner = document.createElement("header");
+  banner.className = "recipe-machine-banner";
+  banner.style.setProperty("--lobby-accent", machine.accent);
+
+  const machineImage = imageConfig.machineImages[machine.key];
+  if (machineImage) {
+    const media = document.createElement("div");
+    media.className = "recipe-machine-banner-media";
+    media.append(
+      createImageElement(
+        machineImage,
+        machine.label,
+        "recipe-machine-banner-icon",
+      ),
+    );
+    banner.append(media);
+  }
+
+  const info = document.createElement("div");
+  info.className = "recipe-machine-banner-info";
+
+  const eyebrow = document.createElement("p");
+  eyebrow.className = "fonderie-lobby-card-eyebrow";
+  eyebrow.textContent = formatRecipeCount(visibleCount, machine.count);
+
+  const title = document.createElement("h3");
+  title.className = "recipe-machine-banner-title";
+  title.textContent = machine.label;
+
+  const description = document.createElement("p");
+  description.className = "recipe-machine-banner-description";
+  description.textContent = machine.description;
+
+  info.append(eyebrow, title, description);
+  banner.append(info);
+
+  return banner;
+}
+
+function createSearchBanner(query, count, onResetSearch) {
+  const bar = document.createElement("div");
+  bar.className = "recipe-search-bar-info";
+
+  const text = document.createElement("p");
+  text.className = "recipe-search-summary";
+  const resultLabel =
+    count > 1 ? `${count} recettes trouvées` : `${count} recette trouvée`;
+  text.textContent = `${resultLabel} pour « ${query} »`;
+
+  const resetButton = document.createElement("button");
+  resetButton.type = "button";
+  resetButton.className = "recipe-back-button";
+  resetButton.textContent = "× Effacer la recherche";
+  resetButton.addEventListener("click", onResetSearch);
+
+  bar.append(resetButton, text);
+  return bar;
+}
+
+function createRecipeCard(
+  recipe,
+  { craftableSet, recipeIds, imageConfig, onSelectItem },
+) {
   const card = document.createElement("article");
   card.className = "recipe-card";
   card.dataset.machine = recipe.machineKey;
+  card.style.setProperty(
+    "--lobby-accent",
+    MACHINE_ACCENTS[recipe.machineKey] || "#FF5722",
+  );
 
   const header = document.createElement("header");
   header.className = "recipe-card-header";
 
-  const titleWrap = document.createElement("div");
+  const topRow = document.createElement("div");
+  topRow.className = "recipe-card-top";
+
   const eyebrow = document.createElement("p");
   eyebrow.className = "recipe-card-machine";
-  eyebrow.textContent = recipe.machineLabel;
 
-  const title = document.createElement("h4");
-  title.className = "recipe-card-title";
-  title.textContent = recipe.name;
-
-  titleWrap.append(eyebrow, title);
+  const machineImage = imageConfig.machineImages[recipe.machineKey];
+  if (machineImage) {
+    eyebrow.append(
+      createImageElement(machineImage, "", "recipe-card-machine-icon"),
+    );
+  }
+  eyebrow.append(document.createTextNode(recipe.machineLabel));
 
   const outputBadge = document.createElement("span");
   outputBadge.className = "recipe-card-output";
   outputBadge.textContent = `×${recipe.result.quantity}`;
   outputBadge.title = `Quantité produite : ${recipe.result.quantity}`;
 
-  header.append(titleWrap, outputBadge);
+  topRow.append(eyebrow, outputBadge);
+
+  const identity = document.createElement("div");
+  identity.className = "recipe-card-identity";
+
+  const recipeImage = getItemImage(recipe.result.item, null, imageConfig);
+  if (recipeImage) {
+    const media = document.createElement("div");
+    media.className = "recipe-card-image-box";
+    media.append(
+      createImageElement(recipeImage, recipe.name, "recipe-card-image"),
+    );
+    identity.append(media);
+  }
+
+  const title = document.createElement("h4");
+  title.className = "recipe-card-title";
+  title.textContent = recipe.name;
+  identity.append(title);
+
+  header.append(topRow, identity);
 
   const stats = document.createElement("dl");
   stats.className = "recipe-card-stats";
 
-  const statItems = [["Temps", formatDuration(recipe.timeSeconds)]];
+  const statItems = [
+    ["Temps", formatDuration(recipe.timeSeconds)],
+    [
+      "Cadence (base)",
+      formatRatePerMinute(recipe.result.quantity, recipe.timeSeconds),
+    ],
+  ];
 
   for (const [label, value] of statItems) {
     const item = document.createElement("div");
@@ -268,6 +493,18 @@ function createRecipeCard(recipe, { craftableSet, recipeIds, onSelectItem }) {
       const qty = document.createElement("span");
       qty.className = "recipe-ingredient-qty";
       qty.textContent = `${ingredient.quantity}×`;
+      row.append(qty);
+
+      const ingredientImage = getItemImage(
+        ingredient.item,
+        ingredient.variant,
+        imageConfig,
+      );
+      if (ingredientImage) {
+        row.append(
+          createImageElement(ingredientImage, "", "recipe-ingredient-icon"),
+        );
+      }
 
       const labelText = formatItemLabel(ingredient.item, ingredient.variant);
       const isCraftable =
@@ -280,12 +517,12 @@ function createRecipeCard(recipe, { craftableSet, recipeIds, onSelectItem }) {
         button.textContent = labelText;
         button.title = `Filtrer sur la recette : ${labelText}`;
         button.addEventListener("click", () => onSelectItem(labelText));
-        row.append(qty, button);
+        row.append(button);
       } else {
         const nameSpan = document.createElement("span");
         nameSpan.className = "recipe-ingredient-name";
         nameSpan.textContent = labelText;
-        row.append(qty, nameSpan);
+        row.append(nameSpan);
       }
 
       if (isCraftable) {
@@ -309,6 +546,13 @@ function createRecipeCard(recipe, { craftableSet, recipeIds, onSelectItem }) {
 
         for (const optionId of ingredient.options) {
           const optionItem = document.createElement("li");
+          const optionImage = getItemImage(optionId, null, imageConfig);
+          if (optionImage) {
+            optionItem.append(
+              createImageElement(optionImage, "", "recipe-option-icon"),
+            );
+          }
+
           const optionLabel = formatItemLabel(optionId);
           if (recipeIds.has(optionId)) {
             const optionButton = document.createElement("button");
@@ -320,7 +564,9 @@ function createRecipeCard(recipe, { craftableSet, recipeIds, onSelectItem }) {
             );
             optionItem.append(optionButton);
           } else {
-            optionItem.textContent = optionLabel;
+            const optionSpan = document.createElement("span");
+            optionSpan.textContent = optionLabel;
+            optionItem.append(optionSpan);
           }
           optionsList.append(optionItem);
         }
@@ -360,7 +606,9 @@ async function renderRecipeCatalog() {
     metaNote.hidden = false;
   }
 
+  const imageConfig = buildImageConfig(data);
   const recipes = normalizeRecipes(data);
+  const machineSummaries = buildMachineSummaries(data, recipes);
   const craftableSet = new Set(
     Array.isArray(data.craftable_items) ? data.craftable_items : [],
   );
@@ -369,86 +617,106 @@ async function renderRecipeCatalog() {
     recipes.map((recipe) => [recipe, buildSearchText(recipe)]),
   );
 
+  const compareRecipes = (first, second) => {
+    const [sortBy, direction] = sort.value.split("-");
+    const multiplier = direction === "desc" ? -1 : 1;
+    let comparison = 0;
+
+    if (sortBy === "machine") {
+      comparison =
+        first.machineIndex - second.machineIndex ||
+        first.recipeIndex - second.recipeIndex;
+    } else if (sortBy === "name") {
+      comparison = nameCollator.compare(first.name, second.name);
+    } else if (sortBy === "time") {
+      comparison = first.timeSeconds - second.timeSeconds;
+    } else if (sortBy === "ingredients") {
+      comparison = first.ingredientCount - second.ingredientCount;
+    }
+
+    return comparison === 0
+      ? nameCollator.compare(first.name, second.name)
+      : comparison * multiplier;
+  };
+
   const onSelectItem = (queryText) => {
     search.value = queryText;
     search.focus();
     render();
   };
 
+  const onResetSearch = () => {
+    search.value = "";
+    search.focus();
+    render();
+  };
+
   const render = () => {
-    const query = search.value.trim().toLocaleLowerCase("fr");
-    const [sortBy, direction] = sort.value.split("-");
-    const multiplier = direction === "desc" ? -1 : 1;
+    const rawQuery = search.value.trim();
+    const query = rawQuery.toLocaleLowerCase("fr");
+    const visibleRecipes =
+      query.length > 0
+        ? recipes.filter((recipe) => searchIndex.get(recipe).includes(query))
+        : recipes;
 
-    const visibleRecipes = recipes.filter((recipe) =>
-      searchIndex.get(recipe).includes(query),
-    );
+    const cardContext = { craftableSet, recipeIds, imageConfig, onSelectItem };
+    const content = [];
 
-    const compareRecipes = (first, second) => {
-      let comparison = 0;
-      if (sortBy === "machine") {
-        comparison =
-          first.machineIndex - second.machineIndex ||
-          first.recipeIndex - second.recipeIndex;
-      } else if (sortBy === "name") {
-        comparison = nameCollator.compare(first.name, second.name);
-      } else if (sortBy === "time") {
-        comparison = first.timeSeconds - second.timeSeconds;
-      } else if (sortBy === "ingredients") {
-        comparison = first.ingredientCount - second.ingredientCount;
-      }
-
-      return comparison === 0
-        ? nameCollator.compare(first.name, second.name)
-        : comparison * multiplier;
-    };
-
-    const cardContext = { craftableSet, recipeIds, onSelectItem };
-    let content;
-
-    if (separationToggle.checked) {
-      const machines = [...new Set(recipes.map((recipe) => recipe.machineKey))];
-      content = machines
-        .map((machineKey) => {
-          const machineRecipes = visibleRecipes
-            .filter((recipe) => recipe.machineKey === machineKey)
-            .sort(compareRecipes);
-
-          if (machineRecipes.length === 0) {
-            return null;
-          }
-
-          const category = document.createElement("section");
-          category.className = "bug-category recipe-category";
-
-          const heading = document.createElement("h3");
-          heading.className = "bug-category-title recipe-category-title";
-          heading.textContent = `${formatMachineName(machineKey)} (${machineRecipes.length})`;
-
-          const grid = document.createElement("div");
-          grid.className = "tower-grid grid-auto";
-          grid.append(
-            ...machineRecipes.map((recipe) =>
-              createRecipeCard(recipe, cardContext),
-            ),
-          );
-
-          category.append(heading, grid);
-          return category;
-        })
-        .filter(Boolean);
-
-      recipeList.classList.add("bug-categories");
-    } else {
-      const grid = document.createElement("div");
-      grid.className = "tower-grid grid-auto";
-      grid.append(
-        ...visibleRecipes
-          .sort(compareRecipes)
-          .map((recipe) => createRecipeCard(recipe, cardContext)),
+    if (query.length > 0) {
+      content.push(
+        createSearchBanner(rawQuery, visibleRecipes.length, onResetSearch),
       );
-      content = [grid];
-      recipeList.classList.remove("bug-categories");
+    }
+
+    if (visibleRecipes.length > 0) {
+      if (separationToggle.checked) {
+        const sections = machineSummaries
+          .map((machine) => {
+            const machineRecipes = visibleRecipes
+              .filter((recipe) => recipe.machineKey === machine.key)
+              .sort(compareRecipes);
+
+            if (machineRecipes.length === 0) {
+              return null;
+            }
+
+            const section = document.createElement("section");
+            section.className = "recipe-machine-section";
+            section.dataset.machine = machine.key;
+
+            const banner = createMachineBanner(
+              machine,
+              machineRecipes.length,
+              imageConfig,
+            );
+            const grid = document.createElement("div");
+            grid.className = "recipe-card-grid";
+            grid.append(
+              ...machineRecipes.map((recipe) =>
+                createRecipeCard(recipe, cardContext),
+              ),
+            );
+
+            section.append(banner, grid);
+            return section;
+          })
+          .filter(Boolean);
+
+        const sectionsWrap = document.createElement("div");
+        sectionsWrap.className = "recipe-machine-sections";
+        sectionsWrap.append(...sections);
+        content.push(sectionsWrap);
+      } else {
+        const grid = document.createElement("div");
+        grid.className = "recipe-card-grid";
+        grid.append(
+          ...visibleRecipes
+            .slice()
+            .sort(compareRecipes)
+            .map((recipe) => createRecipeCard(recipe, cardContext)),
+        );
+        content.push(grid);
+      }
     }
 
     recipeList.replaceChildren(...content);

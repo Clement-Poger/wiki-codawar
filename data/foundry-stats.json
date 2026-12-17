@@ -3,11 +3,72 @@
     "step_duration_seconds": 0.125,
     "note": "Le temps est calculé après déblocage."
   },
+  "images": {
+    "base_path": "./img/Machine/",
+    "machines": {
+      "Goulotte": "../img/Machine/Asset_machine/Asset_gif/goulotte.gif",
+      "Compilo-Fourneau": "../img/Machine/Asset_machine/Asset_gif/compilo_fourneau.gif",
+      "Alambic": "../img/Machine/Asset_machine/Asset_gif/alambic.gif",
+      "Banc de Test": "../img/Machine/Asset_machine/Asset_gif/banc_de_test.gif",
+      "Presse": "../img/Machine/Asset_machine/Asset_gif/presse.gif",
+      "Etabli": "../img/Machine/Asset_machine/Asset_gif/etablie.gif"
+    },
+    "items": {
+      "scrap": "",
+      "ingot": "",
+      "affinity-debris": "",
+      "alloy-power": "",
+      "alloy-cadence": "",
+      "alloy-range": "",
+      "alloy-critical": "",
+      "alloy-control": "",
+      "alloy-area": "",
+      "refined-alloy-power": "",
+      "refined-alloy-cadence": "",
+      "refined-alloy-range": "",
+      "refined-alloy-critical": "",
+      "refined-alloy-control": "",
+      "refined-alloy-area": "",
+      "core-dump": "",
+      "report": "",
+      "core-legacy-code": "",
+      "core-spaghetti-code": "",
+      "core-blue-screen": "",
+      "core-zero-day": "",
+      "core-backlog-queen": "",
+      "core-end-of-life": "",
+      "shards-legacy-code": "",
+      "shards-spaghetti-code": "",
+      "shards-blue-screen": "",
+      "shards-zero-day": "",
+      "shards-backlog-queen": "",
+      "shards-end-of-life": "",
+      "flux": "",
+      "rivet": "",
+      "master-rivet": "",
+      "patch": "",
+      "script": "",
+      "library": "",
+      "microservice": "",
+      "release-candidate": "",
+      "template-ricochet": "",
+      "template-overcharge": "",
+      "template-burn": "",
+      "template-echo": "",
+      "template-momentum": "",
+      "template-freeze": "",
+      "template-fracture": "",
+      "template-plunder": ""
+    }
+  },
   "machines": {
     "Goulotte": {
       "scrap": {
         "ingredients": [],
-        "result": { "item": "scrap", "quantity": 1 },
+        "result": {
+          "item": "scrap",
+          "quantity": 1
+        },
         "steps": 4,
         "unlock": null,
         "time_seconds": 0.5
@@ -15,8 +76,16 @@
     },
     "Compilo-Fourneau": {
       "ingot": {
-        "ingredients": [{ "item": "scrap", "quantity": 10 }],
-        "result": { "item": "ingot", "quantity": 1 },
+        "ingredients": [
+          {
+            "item": "scrap",
+            "quantity": 10
+          }
+        ],
+        "result": {
+          "item": "ingot",
+          "quantity": 1
+        },
         "steps": 32,
         "unlock": null,
         "time_seconds": 4
@@ -25,54 +94,96 @@
     "Alambic": {
       "alloy-power": {
         "ingredients": [
-          { "item": "affinity-debris", "variant": "power", "quantity": 4 }
+          {
+            "item": "affinity-debris",
+            "variant": "power",
+            "quantity": 4
+          }
         ],
-        "result": { "item": "alloy-power", "quantity": 1 },
+        "result": {
+          "item": "alloy-power",
+          "quantity": 1
+        },
         "steps": 48,
         "unlock": null,
         "time_seconds": 6
       },
       "alloy-cadence": {
         "ingredients": [
-          { "item": "affinity-debris", "variant": "cadence", "quantity": 4 }
+          {
+            "item": "affinity-debris",
+            "variant": "cadence",
+            "quantity": 4
+          }
         ],
-        "result": { "item": "alloy-cadence", "quantity": 1 },
+        "result": {
+          "item": "alloy-cadence",
+          "quantity": 1
+        },
         "steps": 48,
         "unlock": null,
         "time_seconds": 6
       },
       "alloy-range": {
         "ingredients": [
-          { "item": "affinity-debris", "variant": "range", "quantity": 4 }
+          {
+            "item": "affinity-debris",
+            "variant": "range",
+            "quantity": 4
+          }
         ],
-        "result": { "item": "alloy-range", "quantity": 1 },
+        "result": {
+          "item": "alloy-range",
+          "quantity": 1
+        },
         "steps": 48,
         "unlock": null,
         "time_seconds": 6
       },
       "alloy-critical": {
         "ingredients": [
-          { "item": "affinity-debris", "variant": "critical", "quantity": 4 }
+          {
+            "item": "affinity-debris",
+            "variant": "critical",
+            "quantity": 4
+          }
         ],
-        "result": { "item": "alloy-critical", "quantity": 1 },
+        "result": {
+          "item": "alloy-critical",
+          "quantity": 1
+        },
         "steps": 48,
         "unlock": null,
         "time_seconds": 6
       },
       "alloy-control": {
         "ingredients": [
-          { "item": "affinity-debris", "variant": "control", "quantity": 4 }
+          {
+            "item": "affinity-debris",
+            "variant": "control",
+            "quantity": 4
+          }
         ],
-        "result": { "item": "alloy-control", "quantity": 1 },
+        "result": {
+          "item": "alloy-control",
+          "quantity": 1
+        },
         "steps": 48,
         "unlock": null,
         "time_seconds": 6
       },
       "alloy-area": {
         "ingredients": [
-          { "item": "affinity-debris", "variant": "area", "quantity": 4 }
+          {
+            "item": "affinity-debris",
+            "variant": "area",
+            "quantity": 4
+          }
         ],
-        "result": { "item": "alloy-area", "quantity": 1 },
+        "result": {
+          "item": "alloy-area",
+          "quantity": 1
+        },
         "steps": 48,
         "unlock": null,
         "time_seconds": 6
@@ -81,10 +192,19 @@
     "Banc de Test": {
       "report": {
         "ingredients": [
-          { "item": "core-dump", "quantity": 1 },
-          { "item": "ingot", "quantity": 5 }
+          {
+            "item": "core-dump",
+            "quantity": 1
+          },
+          {
+            "item": "ingot",
+            "quantity": 5
+          }
         ],
-        "result": { "item": "report", "quantity": 1 },
+        "result": {
+          "item": "report",
+          "quantity": 1
+        },
         "steps": 160,
         "unlock": "unlock-test-bench",
         "time_seconds": 20
@@ -92,43 +212,91 @@
     },
     "Presse": {
       "shards-legacy-code": {
-        "ingredients": [{ "item": "core-legacy-code", "quantity": 1 }],
-        "result": { "item": "shards-legacy-code", "quantity": 5 },
+        "ingredients": [
+          {
+            "item": "core-legacy-code",
+            "quantity": 1
+          }
+        ],
+        "result": {
+          "item": "shards-legacy-code",
+          "quantity": 5
+        },
         "steps": 240,
         "unlock": "unlock-press",
         "time_seconds": 30
       },
       "shards-spaghetti-code": {
-        "ingredients": [{ "item": "core-spaghetti-code", "quantity": 1 }],
-        "result": { "item": "shards-spaghetti-code", "quantity": 5 },
+        "ingredients": [
+          {
+            "item": "core-spaghetti-code",
+            "quantity": 1
+          }
+        ],
+        "result": {
+          "item": "shards-spaghetti-code",
+          "quantity": 5
+        },
         "steps": 240,
         "unlock": "unlock-press",
         "time_seconds": 30
       },
       "shards-blue-screen": {
-        "ingredients": [{ "item": "core-blue-screen", "quantity": 1 }],
-        "result": { "item": "shards-blue-screen", "quantity": 5 },
+        "ingredients": [
+          {
+            "item": "core-blue-screen",
+            "quantity": 1
+          }
+        ],
+        "result": {
+          "item": "shards-blue-screen",
+          "quantity": 5
+        },
         "steps": 240,
         "unlock": "unlock-press",
         "time_seconds": 30
       },
       "shards-zero-day": {
-        "ingredients": [{ "item": "core-zero-day", "quantity": 1 }],
-        "result": { "item": "shards-zero-day", "quantity": 5 },
+        "ingredients": [
+          {
+            "item": "core-zero-day",
+            "quantity": 1
+          }
+        ],
+        "result": {
+          "item": "shards-zero-day",
+          "quantity": 5
+        },
         "steps": 240,
         "unlock": "unlock-press",
         "time_seconds": 30
       },
       "shards-backlog-queen": {
-        "ingredients": [{ "item": "core-backlog-queen", "quantity": 1 }],
-        "result": { "item": "shards-backlog-queen", "quantity": 5 },
+        "ingredients": [
+          {
+            "item": "core-backlog-queen",
+            "quantity": 1
+          }
+        ],
+        "result": {
+          "item": "shards-backlog-queen",
+          "quantity": 5
+        },
         "steps": 240,
         "unlock": "unlock-press",
         "time_seconds": 30
       },
       "shards-end-of-life": {
-        "ingredients": [{ "item": "core-end-of-life", "quantity": 1 }],
-        "result": { "item": "shards-end-of-life", "quantity": 5 },
+        "ingredients": [
+          {
+            "item": "core-end-of-life",
+            "quantity": 1
+          }
+        ],
+        "result": {
+          "item": "shards-end-of-life",
+          "quantity": 5
+        },
         "steps": 240,
         "unlock": "unlock-press",
         "time_seconds": 30
@@ -137,7 +305,10 @@
     "Etabli": {
       "flux": {
         "ingredients": [
-          { "item": "ingot", "quantity": 4 },
+          {
+            "item": "ingot",
+            "quantity": 4
+          },
           {
             "item": "alloy-*",
             "quantity": 2,
@@ -151,24 +322,39 @@
             ]
           }
         ],
-        "result": { "item": "flux", "quantity": 1 },
+        "result": {
+          "item": "flux",
+          "quantity": 1
+        },
         "steps": 64,
         "unlock": "unlock-workbench",
         "time_seconds": 8
       },
       "rivet": {
         "ingredients": [
-          { "item": "report", "quantity": 1 },
-          { "item": "flux", "quantity": 2 }
+          {
+            "item": "report",
+            "quantity": 1
+          },
+          {
+            "item": "flux",
+            "quantity": 2
+          }
         ],
-        "result": { "item": "rivet", "quantity": 1 },
+        "result": {
+          "item": "rivet",
+          "quantity": 1
+        },
         "steps": 120,
         "unlock": "unlock-workbench",
         "time_seconds": 15
       },
       "master-rivet": {
         "ingredients": [
-          { "item": "rivet", "quantity": 1 },
+          {
+            "item": "rivet",
+            "quantity": 1
+          },
           {
             "item": "shards-*",
             "quantity": 2,
@@ -182,35 +368,62 @@
             ]
           }
         ],
-        "result": { "item": "master-rivet", "quantity": 1 },
+        "result": {
+          "item": "master-rivet",
+          "quantity": 1
+        },
         "steps": 200,
         "unlock": "unlock-workbench",
         "time_seconds": 25
       },
       "patch": {
         "ingredients": [
-          { "item": "ingot", "quantity": 2 },
-          { "item": "alloy-power", "quantity": 1 }
+          {
+            "item": "ingot",
+            "quantity": 2
+          },
+          {
+            "item": "alloy-power",
+            "quantity": 1
+          }
         ],
-        "result": { "item": "patch", "quantity": 1 },
+        "result": {
+          "item": "patch",
+          "quantity": 1
+        },
         "steps": 48,
         "unlock": "unlock-workbench",
         "time_seconds": 6
       },
       "script": {
         "ingredients": [
-          { "item": "ingot", "quantity": 2 },
-          { "item": "alloy-cadence", "quantity": 1 },
-          { "item": "alloy-range", "quantity": 1 }
+          {
+            "item": "ingot",
+            "quantity": 2
+          },
+          {
+            "item": "alloy-cadence",
+            "quantity": 1
+          },
+          {
+            "item": "alloy-range",
+            "quantity": 1
+          }
         ],
-        "result": { "item": "script", "quantity": 1 },
+        "result": {
+          "item": "script",
+          "quantity": 1
+        },
         "steps": 64,
         "unlock": "unlock-workbench",
         "time_seconds": 8
       },
       "library": {
         "ingredients": [
-          { "item": "ingot", "quantity": 3 },
+          {
+            "item": "ingot",
+            "quantity": 3
+          },
           {
             "item": "refined-alloy-*",
             "quantity": 2,
@@ -224,26 +437,47 @@
             ]
           }
         ],
-        "result": { "item": "library", "quantity": 1 },
+        "result": {
+          "item": "library",
+          "quantity": 1
+        },
         "steps": 120,
         "unlock": "unlock-workbench",
         "time_seconds": 15
       },
       "microservice": {
         "ingredients": [
-          { "item": "library", "quantity": 1 },
-          { "item": "report", "quantity": 1 },
-          { "item": "alloy-control", "quantity": 2 }
+          {
+            "item": "library",
+            "quantity": 1
+          },
+          {
+            "item": "report",
+            "quantity": 1
+          },
+          {
+            "item": "alloy-control",
+            "quantity": 2
+          }
         ],
-        "result": { "item": "microservice", "quantity": 1 },
+        "result": {
+          "item": "microservice",
+          "quantity": 1
+        },
         "steps": 200,
         "unlock": "unlock-workbench",
         "time_seconds": 25
       },
       "release-candidate": {
         "ingredients": [
-          { "item": "microservice", "quantity": 1 },
-          { "item": "library", "quantity": 1 },
+          {
+            "item": "microservice",
+            "quantity": 1
+          },
+          {
+            "item": "library",
+            "quantity": 1
+          },
           {
             "item": "shards-*",
             "quantity": 2,
@@ -257,7 +491,10 @@
             ]
           }
         ],
-        "result": { "item": "release-candidate", "quantity": 1 },
+        "result": {
+          "item": "release-candidate",
+          "quantity": 1
+        },
         "steps": 320,
         "unlock": "unlock-workbench",
         "time_seconds": 40
@@ -276,9 +513,15 @@
               "shards-end-of-life"
             ]
           },
-          { "item": "master-rivet", "quantity": 1 }
+          {
+            "item": "master-rivet",
+            "quantity": 1
+          }
         ],
-        "result": { "item": "template-ricochet", "quantity": 1 },
+        "result": {
+          "item": "template-ricochet",
+          "quantity": 1
+        },
         "steps": 200,
         "unlock": "unlock-workbench",
         "time_seconds": 25
@@ -297,9 +540,15 @@
               "shards-end-of-life"
             ]
           },
-          { "item": "master-rivet", "quantity": 1 }
+          {
+            "item": "master-rivet",
+            "quantity": 1
+          }
         ],
-        "result": { "item": "template-overcharge", "quantity": 1 },
+        "result": {
+          "item": "template-overcharge",
+          "quantity": 1
+        },
         "steps": 200,
         "unlock": "unlock-workbench",
         "time_seconds": 25
@@ -318,9 +567,15 @@
               "shards-end-of-life"
             ]
           },
-          { "item": "master-rivet", "quantity": 1 }
+          {
+            "item": "master-rivet",
+            "quantity": 1
+          }
         ],
-        "result": { "item": "template-burn", "quantity": 1 },
+        "result": {
+          "item": "template-burn",
+          "quantity": 1
+        },
         "steps": 200,
         "unlock": "unlock-workbench",
         "time_seconds": 25
@@ -339,9 +594,15 @@
               "shards-end-of-life"
             ]
           },
-          { "item": "master-rivet", "quantity": 1 }
+          {
+            "item": "master-rivet",
+            "quantity": 1
+          }
         ],
-        "result": { "item": "template-echo", "quantity": 1 },
+        "result": {
+          "item": "template-echo",
+          "quantity": 1
+        },
         "steps": 200,
         "unlock": "unlock-workbench",
         "time_seconds": 25
@@ -360,9 +621,15 @@
               "shards-end-of-life"
             ]
           },
-          { "item": "master-rivet", "quantity": 1 }
+          {
+            "item": "master-rivet",
+            "quantity": 1
+          }
         ],
-        "result": { "item": "template-momentum", "quantity": 1 },
+        "result": {
+          "item": "template-momentum",
+          "quantity": 1
+        },
         "steps": 200,
         "unlock": "unlock-workbench",
         "time_seconds": 25
@@ -381,9 +648,15 @@
               "shards-end-of-life"
             ]
           },
-          { "item": "master-rivet", "quantity": 1 }
+          {
+            "item": "master-rivet",
+            "quantity": 1
+          }
         ],
-        "result": { "item": "template-freeze", "quantity": 1 },
+        "result": {
+          "item": "template-freeze",
+          "quantity": 1
+        },
         "steps": 200,
         "unlock": "unlock-workbench",
         "time_seconds": 25
@@ -402,9 +675,15 @@
               "shards-end-of-life"
             ]
           },
-          { "item": "master-rivet", "quantity": 1 }
+          {
+            "item": "master-rivet",
+            "quantity": 1
+          }
         ],
-        "result": { "item": "template-fracture", "quantity": 1 },
+        "result": {
+          "item": "template-fracture",
+          "quantity": 1
+        },
         "steps": 200,
         "unlock": "unlock-workbench",
         "time_seconds": 25
@@ -423,9 +702,15 @@
               "shards-end-of-life"
             ]
           },
-          { "item": "master-rivet", "quantity": 1 }
+          {
+            "item": "master-rivet",
+            "quantity": 1
+          }
         ],
-        "result": { "item": "template-plunder", "quantity": 1 },
+        "result": {
+          "item": "template-plunder",
+          "quantity": 1
+        },
         "steps": 200,
         "unlock": "unlock-workbench",
         "time_seconds": 25
