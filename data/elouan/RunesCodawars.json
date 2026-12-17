@@ -1,0 +1,305 @@
+{
+  "runes": [
+    {
+      "id": "burn",
+      "name": "Burn",
+      "name_fr": "Brûlure",
+      "rarity": "common",
+      "max_level": 5,
+      "effect": {
+        "summary": "The hit deals additional damage over 3 seconds.",
+        "explanation": "The rune adds damage equal to the listed percentage of the triggering hit's damage, dealt over a 3-second period.",
+        "value_by_level": [10, 20, 30, 40, 50],
+        "unit": "percent_of_hit_damage_over_3_seconds"
+      }
+    },
+    {
+      "id": "momentum",
+      "name": "Momentum",
+      "name_fr": "Élan",
+      "rarity": "common",
+      "max_level": 5,
+      "effect": {
+        "summary": "Attack speed increases while the tower fires continuously.",
+        "explanation": "The tower gains 2% attack speed for every second of continuous firing, up to the maximum bonus specified by the rune's level.",
+        "increase_per_second": 2,
+        "value_by_level": [10, 15, 20, 25, 30],
+        "unit": "maximum_attack_speed_percent"
+      }
+    },
+    {
+      "id": "plunder",
+      "name": "Plunder",
+      "name_fr": "Pillage",
+      "rarity": "common",
+      "max_level": 5,
+      "effect": {
+        "summary": "Each Bug killed has a chance to produce an additional scrap roll.",
+        "explanation": "When a Bug is defeated, this rune gives the listed percentage chance of receiving one additional scrap roll.",
+        "value_by_level": [10, 20, 30, 40, 50],
+        "unit": "chance_percent_for_one_additional_scrap_roll_per_bug_killed"
+      }
+    },
+    {
+      "id": "ricochet",
+      "name": "Ricochet",
+      "name_fr": "Ricochet",
+      "rarity": "rare",
+      "max_level": 5,
+      "effect": {
+        "summary": "Every fifth shot can bounce between other Bugs in range.",
+        "explanation": "Every 5 shots, the projectile bounces the listed number of times to other Bugs within range. Each bounce deals 50% of the projectile's damage.",
+        "value_by_level": [1, 2, 3, 4, 5],
+        "unit": "number_of_bounces",
+        "trigger_every_n_shots": 5,
+        "bounce_damage_percent": 50
+      }
+    },
+    {
+      "id": "echo",
+      "name": "Echo",
+      "name_fr": "Écho",
+      "rarity": "rare",
+      "max_level": 5,
+      "effect": {
+        "summary": "A shot has a chance to repeat immediately.",
+        "explanation": "Each shot has the listed percentage chance to be fired a second time immediately.",
+        "value_by_level": [5, 10, 15, 20, 25],
+        "unit": "chance_percent_for_immediate_repeat_shot"
+      }
+    },
+    {
+      "id": "freeze",
+      "name": "Freeze",
+      "name_fr": "Gel",
+      "rarity": "rare",
+      "max_level": 5,
+      "effect": {
+        "summary": "A hit has a chance to freeze the affected Bug for half a second.",
+        "explanation": "The rune gives the listed percentage chance to freeze the Bug that is hit for 0.5 seconds. It never freezes bosses.",
+        "value_by_level": [2, 4, 6, 8, 10],
+        "unit": "chance_percent_to_freeze",
+        "freeze_duration_seconds": 0.5,
+        "affects_bosses": false
+      }
+    },
+    {
+      "id": "overcharge",
+      "name": "Overcharge",
+      "name_fr": "Surcharge",
+      "rarity": "epic",
+      "max_level": 5,
+      "effect": {
+        "summary": "Every 10 seconds, the next shot deals multiplied damage.",
+        "explanation": "Every 10 seconds, the tower's next shot deals the listed damage multiplier.",
+        "value_by_level": [2, 2.5, 3, 3.5, 4],
+        "unit": "damage_multiplier",
+        "trigger_interval_seconds": 10
+      }
+    },
+    {
+      "id": "fracture",
+      "name": "Fracture",
+      "name_fr": "Fracture",
+      "rarity": "epic",
+      "max_level": 5,
+      "effect": {
+        "summary": "Repeated hits against the same Bug increase subsequent damage.",
+        "explanation": "Each hit against the same Bug increases subsequent damage by 2%, up to the maximum bonus specified by the rune's level.",
+        "increase_per_hit_percent": 2,
+        "value_by_level": [10, 20, 30, 40, 50],
+        "unit": "maximum_damage_bonus_percent"
+      }
+    }
+  ],
+  "rune_rarities": {
+    "common": ["burn", "momentum", "plunder"],
+    "rare": ["ricochet", "echo", "freeze"],
+    "epic": ["overcharge", "fracture"]
+  },
+  "engravings": [
+    {
+      "id": "damage",
+      "name": "Damage",
+      "effect": "Increases the damage dealt by the enchanted tower.",
+      "value_by_level": [5, 10, 15, 20, 25],
+      "unit": "bonus_percent"
+    },
+    {
+      "id": "boss-damage",
+      "name": "Boss Damage",
+      "effect": "Increases damage dealt by the enchanted tower against bosses.",
+      "value_by_level": [10, 20, 30, 40, 50],
+      "unit": "bonus_percent"
+    },
+    {
+      "id": "attack-speed",
+      "name": "Attack Speed",
+      "effect": "Increases the enchanted tower's attack speed.",
+      "value_by_level": [4, 8, 12, 16, 20],
+      "unit": "bonus_percent"
+    },
+    {
+      "id": "projectile-speed",
+      "name": "Projectile Speed",
+      "effect": "Increases the speed of the enchanted tower's projectiles.",
+      "value_by_level": [10, 20, 30, 40, 50],
+      "unit": "bonus_percent"
+    },
+    {
+      "id": "range",
+      "name": "Range",
+      "effect": "Increases the range of the enchanted tower.",
+      "value_by_level": [5, 10, 15, 20],
+      "unit": "bonus_percent",
+      "levels_defined": 4,
+      "level_v_defined": false
+    },
+    {
+      "id": "pierce",
+      "name": "Pierce",
+      "effect": "Gives the projectile a chance to hit a second Bug behind the first target.",
+      "value_by_level": [10, 20, 30, 40, 50],
+      "unit": "chance_percent_to_hit_second_bug"
+    },
+    {
+      "id": "critical-chance",
+      "name": "Critical Chance",
+      "effect": "Adds points to the tower's critical-hit chance.",
+      "value_by_level": [2, 4, 6, 8, 10],
+      "unit": "points"
+    },
+    {
+      "id": "critical-damage",
+      "name": "Critical Damage",
+      "effect": "Increases the damage dealt by critical hits.",
+      "value_by_level": [10, 20, 30, 40, 50],
+      "unit": "bonus_percent"
+    },
+    {
+      "id": "slow-on-hit",
+      "name": "Slow on Hit",
+      "effect": "Gives a chance to slow a Bug hit by 30% for 1 second. It does not affect bosses.",
+      "value_by_level": [5, 10, 15, 20, 25],
+      "unit": "chance_percent_to_apply_slow",
+      "slow_percent": 30,
+      "slow_duration_seconds": 1,
+      "affects_bosses": false
+    },
+    {
+      "id": "damage-vs-slowed",
+      "name": "Damage vs. Slowed",
+      "effect": "Increases damage against Bugs that are slowed or frozen.",
+      "value_by_level": [10, 20, 30, 40, 50],
+      "unit": "bonus_percent"
+    },
+    {
+      "id": "splash",
+      "name": "Splash",
+      "effect": "Deals splash damage equal to the listed percentage of the tower's damage within 0.75 tiles.",
+      "value_by_level": [10, 15, 20, 25, 30],
+      "unit": "splash_damage_percent",
+      "radius_tiles": 0.75
+    },
+    {
+      "id": "damage-vs-swarms",
+      "name": "Damage vs. Swarms",
+      "effect": "Increases damage against Hordes and Fragments.",
+      "value_by_level": [10, 20, 30, 40, 50],
+      "unit": "bonus_percent"
+    },
+    {
+      "id": "harvest",
+      "name": "Harvest",
+      "effect": "Gives a chance to obtain one additional scrap roll.",
+      "value_by_level": [10, 20, 30, 40, 50],
+      "unit": "chance_percent_for_additional_scrap_roll"
+    }
+  ],
+  "resonances": [
+    {
+      "id": "damage",
+      "name": "Damage",
+      "effect": "Increases the damage of all placed towers.",
+      "value_by_level": [3, 6, 10],
+      "unit": "bonus_percent"
+    },
+    {
+      "id": "boss-damage",
+      "name": "Boss Damage",
+      "effect": "Increases the damage all placed towers deal against bosses.",
+      "value_by_level": [5, 10, 15],
+      "unit": "bonus_percent"
+    },
+    {
+      "id": "attack-speed",
+      "name": "Attack Speed",
+      "effect": "Increases the attack speed of all placed towers.",
+      "value_by_level": [2, 4, 6],
+      "unit": "bonus_percent"
+    },
+    {
+      "id": "range",
+      "name": "Range",
+      "effect": "Increases the range of all placed towers.",
+      "value_by_level": [3, 6, 10],
+      "unit": "bonus_percent"
+    },
+    {
+      "id": "critical-chance",
+      "name": "Critical Chance",
+      "effect": "Adds points to the critical-hit chance of all placed towers.",
+      "value_by_level": [1, 2, 3],
+      "unit": "points"
+    },
+    {
+      "id": "critical-damage",
+      "name": "Critical Damage",
+      "effect": "Increases critical-hit damage for all placed towers.",
+      "value_by_level": [5, 10, 15],
+      "unit": "bonus_percent"
+    },
+    {
+      "id": "control-duration",
+      "name": "Control Duration",
+      "effect": "Increases the duration of control effects.",
+      "value_by_level": [5, 10, 15],
+      "unit": "bonus_percent"
+    },
+    {
+      "id": "zone-radius",
+      "name": "Zone Radius",
+      "effect": "Increases the radius of area zones.",
+      "value_by_level": [3, 6, 10],
+      "unit": "bonus_percent"
+    },
+    {
+      "id": "harvest",
+      "name": "Harvest",
+      "effect": "Gives a chance to obtain one additional scrap roll from wave debris.",
+      "value_by_level": [5, 10, 15],
+      "unit": "chance_percent_for_additional_wave_scrap_roll"
+    },
+
+    {
+      "moldCasting": {
+        "baseSuccessChance": {
+          "common": 50,
+          "rare": 35,
+          "epic": 20
+        },
+        "levelPenalty": 8,
+        "expertise": {
+          "castsPerPoint": 10,
+          "maximumBonus": 15,
+          "formula": "min(15, floor(totalForgeCasts / 10))"
+        },
+        "minimumSuccessChance": 5,
+        "successChanceFormula": "max(5, baseSuccessChance - 8 * (targetLevel - 1) + expertiseBonus)",
+        "notes": "These values represent the success probability of targeted Rune Mold casting. They are NOT normal random Forge rune drop probabilities."
+      }
+    }
+  ]
+}
+
+
