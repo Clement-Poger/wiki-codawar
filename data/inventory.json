@@ -1,0 +1,107 @@
+[
+  {
+    "id": "ouverture-rapide",
+    "name": "Ouverture rapide",
+    "image": "../img/TowerDefense/Asset_item/ouverture_rapide.png",
+    "fallback": ">>",
+    "rarity": "legendary",
+    "rarityLabel": "Légendaire",
+    "kind": "Boutique",
+    "price": "",
+    "desc": "Ouvre les lootboxes instantanément, sans animation de roulette."
+  },
+  {
+    "id": "multi-ouvertures",
+    "name": "Multi-ouvertures",
+    "image": "../img/TowerDefense/Asset_item/triple_open.png",
+    "fallback": "x10",
+    "rarity": "legendary",
+    "rarityLabel": "Légendaire",
+    "kind": "Boutique",
+    "price": "",
+    "desc": "Ouvre 10 lootboxes d'un coup."
+  },
+  {
+    "id": "vitesse-x2",
+    "name": "Vitesse x2",
+    "image": "../img/TowerDefense/Asset_item/vitesse_X2.png",
+    "fallback": "2x",
+    "rarity": "legendary",
+    "rarityLabel": "Légendaire",
+    "kind": "Boutique",
+    "price": "",
+    "desc": "Débloque la vitesse ×2 en Tower Defense."
+  },
+  {
+    "id": "vitesse-x3",
+    "name": "Vitesse x3",
+    "image": "../img/TowerDefense/Asset_item/vitesse_X3.png",
+    "fallback": "3x",
+    "rarity": "mythic",
+    "rarityLabel": "Mythique",
+    "kind": "Fusion",
+    "price": "",
+    "desc": "Débloque la vitesse ×3 en Tower Defense. (Nécessite Vitesse x2)",
+    "obtain": "Fusion",
+    "obtainNote": "Disponible en boutique (nécessite Vitesse x2). Non disponible dans les coffres."
+  },
+  {
+    "id": "pierre-alliance",
+    "name": "Pierre d'alliance",
+    "image": "../img/TowerDefense/Asset_item/pierre_alliance.png",
+    "fallback": "PA",
+    "rarity": "rare",
+    "rarityLabel": "Rare",
+    "kind": "Boutique",
+    "price": "",
+    "desc": "Permet de créer une alliance ou d'agrandir sa capacité de membres."
+  },
+  {
+    "id": "saut-temps-2h",
+    "name": "Saut dans le temps (2h)",
+    "image": "../img/TowerDefense/Asset_item/saut_dans_le_temps_2h.png",
+    "fallback": "2H",
+    "rarity": "time-skip",
+    "rarityLabel": "Saut dans le temps",
+    "shopRarity": "Épique",
+    "kind": "Saut dans le temps",
+    "price": "",
+    "desc": "Avance le temps de 2 heures pour votre production de bits, vos coffres et vos cookies."
+  },
+  {
+    "id": "saut-temps-6h",
+    "name": "Saut dans le temps (6h)",
+    "image": "../img/TowerDefense/Asset_item/saut_dans_le_temps_6h.png",
+    "fallback": "6H",
+    "rarity": "time-skip",
+    "rarityLabel": "Saut dans le temps",
+    "shopRarity": "Épique",
+    "kind": "Saut dans le temps",
+    "price": "",
+    "desc": "Avance le temps de 6 heures pour votre production de bits, vos coffres et vos cookies."
+  },
+  {
+    "id": "saut-temps-12h",
+    "name": "Saut dans le temps (12h)",
+    "image": "../img/TowerDefense/Asset_item/saut_dans_le_temps_12h.png",
+    "fallback": "12H",
+    "rarity": "time-skip",
+    "rarityLabel": "Saut dans le temps",
+    "shopRarity": "Légendaire",
+    "kind": "Saut dans le temps",
+    "price": "",
+    "desc": "Avance le temps de 12 heures pour votre production de bits, vos coffres et vos cookies."
+  },
+  {
+    "id": "saut-temps-1j",
+    "name": "Saut dans le temps (1 jour)",
+    "image": "../img/TowerDefense/Asset_item/saut_dans_le_temps_24h.png",
+    "fallback": "1J",
+    "rarity": "time-skip",
+    "rarityLabel": "Saut dans le temps",
+    "shopRarity": "Légendaire",
+    "kind": "Saut dans le temps",
+    "price": "",
+    "desc": "Avance le temps de 1 jour pour votre production de bits, vos coffres et vos cookies."
+  }
+]
