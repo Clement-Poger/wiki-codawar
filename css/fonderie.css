@@ -610,3 +610,277 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   SECTION LA FORGE (à coller à la suite de fonderie.css)
+   ========================================================= */
+
+.forge-header {
+  text-align: center;
+  padding: 2.5rem 1rem 1.5rem;
+  border-bottom: 1px solid #2e3447;
+}
+
+.forge-header h1 {
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+}
+
+.forge-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.forge-nav a {
+  text-decoration: none;
+  border: 1px solid #2e3447;
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  transition:
+    border-color 0.2s,
+    opacity 0.2s;
+}
+
+.forge-nav a:hover {
+  border-color: #f59e0b;
+  opacity: 0.9;
+}
+
+.forge-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.forge-section h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1.25rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid #f59e0b;
+}
+
+/* Grille des Runes */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.rune-card {
+  background: #181b24;
+  border: 1px solid #2e3447;
+  border-top-width: 3px;
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.rune-card.rarity-common {
+  border-top-color: #94a3b8;
+}
+.rune-card.rarity-rare {
+  border-top-color: #38bdf8;
+}
+.rune-card.rarity-epic {
+  border-top-color: #c084fc;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.card-header h3 {
+  font-size: 1.1rem;
+}
+
+.en-name {
+  font-weight: 400;
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-common {
+  background: rgba(148, 163, 184, 0.15);
+  color: #94a3b8;
+}
+.badge-rare {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+}
+.badge-epic {
+  background: rgba(192, 132, 252, 0.15);
+  color: #c084fc;
+}
+
+.summary {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.explanation {
+  opacity: 0.75;
+  font-size: 0.85rem;
+}
+
+.level-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+  margin-top: auto;
+  padding: 0.5rem 0 0;
+}
+
+.level-list li {
+  background: #212533;
+  border: 1px solid #2e3447;
+  border-radius: 6px;
+  padding: 0.4rem 0.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.level-list span {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+.level-list strong {
+  font-size: 0.85rem;
+  color: #f59e0b;
+}
+
+/* Tableaux Gravures & Résonances */
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #2e3447;
+  border-radius: 10px;
+  background: #181b24;
+}
+
+.forge-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+.forge-table th,
+.forge-table td {
+  padding: 0.85rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid #2e3447;
+}
+
+.forge-table th {
+  background: #212533;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.forge-table td.item-name,
+.forge-table td.item-effect {
+  text-align: left;
+}
+
+.forge-table td.item-name {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.forge-table td.item-effect {
+  opacity: 0.8;
+  font-size: 0.9rem;
+}
+
+.forge-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.forge-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Carte Moulage */
+.mold-card {
+  background: #181b24;
+  border: 1px solid #2e3447;
+  border-radius: 10px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mold-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.mold-box {
+  background: #212533;
+  border: 1px solid #2e3447;
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mold-box .label {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.mold-box strong {
+  font-size: 1.15rem;
+  color: #f59e0b;
+}
+
+.formula {
+  font-size: 0.9rem;
+}
+
+.formula code {
+  background: #212533;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  color: #38bdf8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.mold-note {
+  opacity: 0.75;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .level-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
