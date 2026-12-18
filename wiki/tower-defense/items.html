@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Couleurs, modes de dessin et objets utilisables dans le Canvas de CodaWar."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#191916" />
+    <title>Canvas — Codawar Wiki</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+    <link rel="stylesheet" href="../../styles/shared/style.css" />
+    <link rel="stylesheet" href="../../styles/canvas/stylecanva.css" />
+    <link rel="stylesheet" href="../../styles/shared/responsive.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a
+        class="site-brand"
+        href="../../index.html"
+        aria-label="Codawar Wiki, accueil"
+      >
+        <span class="site-logo" aria-hidden="true">
+          <i class="site-logo-square site-logo-square--upper-left"></i>
+          <i class="site-logo-square site-logo-square--upper-right"></i>
+          <i class="site-logo-square site-logo-square--bottom-left"></i>
+          <i class="site-logo-square site-logo-square--bottom-right"></i>
+        </span>
+        <h1>Codawar Wiki</h1>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="./">Tower-Defense</a>
+        <a href="../../wiki/canvas/">Canvas</a>
+        <a href="../../wiki/fonderie/">Fonderie</a>
+      </nav>
+    </header>
+
+    <main class="wiki-page">
+      <section class="wiki-page-intro" aria-labelledby="canvas-title">
+        <p class="wiki-eyebrow">CODAWAR // DEFENSE</p>
+        <h2 id="canvas-title">TOWER DEFENSE</h2>
+        <p>
+          Référence des couleurs disponibles, des modes de dessin et des objets
+          utilisables dans le Canvas.
+        </p>
+      </section>
+
+      <section
+        class="wiki-section topic-section"
+        aria-labelledby="drawing-modes-title"
+      >
+        <header class="wiki-section-heading">
+          <div>
+            <p class="wiki-eyebrow">TOWER DEFENSE // OUTILS</p>
+            <h2 id="drawing-modes-title">OUTILS</h2>
+          </div>
+        </header>
+        <p class="wiki-empty" data-tools-empty hidden>
+          Aucun outil n’est disponible.
+        </p>
+        <div class="item-grid canvas-items-grid" data-canvas-tools></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <section>
+        <a class="brand footer-brand" href="../../index.html"
+          ><span>Codawar <b>Wiki</b></span></a
+        >
+        <p>
+          Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie
+          de CodaWar.
+        </p>
+        <p>Projet par Nathan Pautrat & Clément Poger.</p>
+      </section>
+      <section aria-label="Liens utiles">
+        <h2>Rubriques</h2>
+        <a href="../../wiki/tower-defense/">Tower-Defense</a>
+        <a href="../../wiki/canvas/">Canvas</a>
+        <a href="../../wiki/fonderie/">Fonderie</a>
+        <a href="../../wiki/talents/">Talents</a>
+      </section>
+    </footer>
+    <script src="../../scripts/shared/menu.js" defer></script>
+    <script type="module" src="../../scripts/tower-defense/items.js"></script>
+  </body>
+</html>

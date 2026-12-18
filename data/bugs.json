@@ -2,7 +2,7 @@
   "classic": {
     "id": "classic",
     "name": "Classique",
-    "gif": "./img/Bugs/Asset/Asset_gif/classique.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/classique.gif",
     "health": [1, 1],
     "speed": [1, 1],
     "valueQuarters": 4,
@@ -14,7 +14,7 @@
   "fast": {
     "id": "fast",
     "name": "Rapide",
-    "gif": "./img/Bugs/Asset/Asset_gif/rapide.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/rapide.gif",
     "health": [1, 2],
     "speed": [8, 5],
     "valueQuarters": 2,
@@ -26,7 +26,7 @@
   "tough": {
     "id": "tough",
     "name": "Résistant",
-    "gif": "./img/Bugs/Asset/Asset_gif/resistant.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/resistant.gif",
     "health": [5, 2],
     "speed": [3, 5],
     "valueQuarters": 10,
@@ -38,7 +38,7 @@
   "horde": {
     "id": "horde",
     "name": "Horde",
-    "gif": "./img/Bugs/Asset/Asset_gif/horde.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/horde.gif",
     "health": [1, 4],
     "speed": [1, 1],
     "valueQuarters": 1,
@@ -50,7 +50,7 @@
   "fork": {
     "id": "fork",
     "name": "Fork",
-    "gif": "./img/Bugs/Asset/Asset_gif/fork.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/fork.gif",
     "health": [1, 1],
     "speed": [1, 1],
     "valueQuarters": 4,
@@ -62,7 +62,7 @@
   "fork-fragment": {
     "id": "fork-fragment",
     "name": "Fork-Fragment",
-    "gif": "./img/Bugs/Asset/Asset_gif/fragment.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/fragment.gif",
     "health": [1, 3],
     "speed": [6, 5],
     "valueQuarters": 1,
@@ -74,7 +74,7 @@
   "encrypted": {
     "id": "encrypted",
     "name": "Encrypted",
-    "gif": "./img/Bugs/Asset/Asset_gif/chiffre.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/chiffre.gif",
     "health": [3, 2],
     "speed": [4, 5],
     "valueQuarters": 6,
@@ -86,7 +86,7 @@
   "daemon": {
     "id": "daemon",
     "name": "Daemon",
-    "gif": "./img/Bugs/Asset/Asset_gif/daemon.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/daemon.gif",
     "health": [2, 1],
     "speed": [1, 1],
     "valueQuarters": 8,
@@ -98,7 +98,7 @@
   "heisenbug": {
     "id": "heisenbug",
     "name": "Heisenbug",
-    "gif": "./img/Bugs/Asset/Asset_gif/heisenbug.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/heisenbug.gif",
     "health": [1, 1],
     "speed": [1, 1],
     "valueQuarters": 4,
@@ -110,7 +110,7 @@
   "memory-leak": {
     "id": "memory-leak",
     "name": "Memory-Leak",
-    "gif": "./img/Bugs/Asset/Asset_gif/memory-leak.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/memory-leak.gif",
     "health": [1, 1],
     "speed": [4, 5],
     "valueQuarters": 6,
@@ -122,7 +122,7 @@
   "race-condition": {
     "id": "race-condition",
     "name": "Race-Condition",
-    "gif": "./img/Bugs/Asset/Asset_gif/race-condition.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/race-condition.gif",
     "health": [3, 4],
     "speed": [6, 5],
     "valueQuarters": 3,
@@ -134,7 +134,7 @@
   "monkey-patch": {
     "id": "monkey-patch",
     "name": "Monkey-Patch",
-    "gif": "./img/Bugs/Asset/Asset_gif/monkey-patch.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/monkey-patch.gif",
     "health": [1, 1],
     "speed": [1, 1],
     "valueQuarters": 5,
@@ -146,7 +146,7 @@
   "spam": {
     "id": "spam",
     "name": "Spam",
-    "gif": "./img/Bugs/Asset/Asset_gif/spam.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/spam.gif",
     "health": [3, 2],
     "speed": [4, 5],
     "valueQuarters": 6,
@@ -158,7 +158,7 @@
   "spam-larva": {
     "id": "spam-larva",
     "name": "Larve",
-    "gif": "./img/Bugs/Asset/Asset_gif/larve.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/larve.gif",
     "health": [1, 5],
     "speed": [6, 5],
     "valueQuarters": 1,
@@ -170,7 +170,7 @@
   "segfault": {
     "id": "segfault",
     "name": "Segfault",
-    "gif": "./img/Bugs/Asset/Asset_gif/segfault.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/segfault.gif",
     "health": [1, 1],
     "speed": [1, 1],
     "valueQuarters": 5,
@@ -182,7 +182,7 @@
   "rootkit": {
     "id": "rootkit",
     "name": "Rootkit",
-    "gif": "./img/Bugs/Asset/Asset_gif/rootkit.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/rootkit.gif",
     "health": [3, 2],
     "speed": [1, 1],
     "valueQuarters": 6,
@@ -194,7 +194,7 @@
   "boss-legacy-code": {
     "id": "boss-legacy-code",
     "name": "Legacy Code",
-    "gif": "./img/Bugs/Asset/Asset_gif/boss_legacy_code.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/boss_legacy_code.gif",
     "health": [5, 1],
     "speed": [3, 5],
     "valueQuarters": 20,
@@ -206,7 +206,7 @@
   "boss-spaghetti-code": {
     "id": "boss-spaghetti-code",
     "name": "Spaghetti Code",
-    "gif": "./img/Bugs/Asset/Asset_gif/boss_spaghetti_code.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/boss_spaghetti_code.gif",
     "health": [5, 1],
     "speed": [3, 5],
     "valueQuarters": 20,
@@ -218,7 +218,7 @@
   "boss-blue-screen": {
     "id": "boss-blue-screen",
     "name": "Blue Screen",
-    "gif": "./img/Bugs/Asset/Asset_gif/boss_blue_screen.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/boss_blue_screen.gif",
     "health": [5, 1],
     "speed": [3, 5],
     "valueQuarters": 20,
@@ -230,7 +230,7 @@
   "boss-zero-day": {
     "id": "boss-zero-day",
     "name": "Zero Day",
-    "gif": "./img/Bugs/Asset/Asset_gif/boss_zero_day.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/boss_zero_day.gif",
     "health": [5, 1],
     "speed": [3, 5],
     "valueQuarters": 20,
@@ -242,7 +242,7 @@
   "boss-backlog-queen": {
     "id": "boss-backlog-queen",
     "name": "Backlog Queen",
-    "gif": "./img/Bugs/Asset/Asset_gif/boss_backlog_queen.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/boss_backlog_queen.gif",
     "health": [5, 1],
     "speed": [3, 5],
     "valueQuarters": 20,
@@ -254,7 +254,7 @@
   "boss-end-of-life": {
     "id": "boss-end-of-life",
     "name": "End of Life",
-    "gif": "./img/Bugs/Asset/Asset_gif/boss_end_of_life.gif",
+    "gif": "./assets/img/Bugs/Asset/Asset_gif/boss_end_of_life.gif",
     "health": [10, 1],
     "speed": [1, 2],
     "valueQuarters": 40,

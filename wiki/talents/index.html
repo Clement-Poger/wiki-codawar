@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Explorez la carte et les chemins de progression des talents de CodaWar." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#191916" />
+    <title>Talents — Codawar Wiki</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+    <link rel="stylesheet" href="../../styles/shared/style.css" />
+    <link rel="stylesheet" href="../../styles/shared/responsive.css" />
+    <link rel="stylesheet" href="../../styles/talents/talents.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <a class="site-brand" href="../../index.html" aria-label="Codawar Wiki, accueil">
+        <span class="site-logo" aria-hidden="true">
+          <i class="site-logo-square site-logo-square--upper-left"></i>
+          <i class="site-logo-square site-logo-square--upper-right"></i>
+          <i class="site-logo-square site-logo-square--bottom-left"></i>
+          <i class="site-logo-square site-logo-square--bottom-right"></i>
+        </span>
+        <h1>Codawar Wiki</h1>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="../../wiki/tower-defense/">Tower-Defense</a>
+        <a href="../../wiki/canvas/">Canvas</a>
+        <a href="../../wiki/fonderie/">Fonderie</a>
+        <a href="./" class="active">Talents</a>
+      </nav>
+    </header>
+
+    <main class="wiki-page talents-page">
+      <section class="wiki-page-intro" aria-labelledby="talents-title">
+        <p class="wiki-eyebrow">PROGRESSION // COMPÉTENCES</p>
+        <h2 id="talents-title">Talents</h2>
+        <p>Sélectionnez un talent sur la carte pour consulter ses effets et toutes les étapes de son chemin.</p>
+      </section>
+
+      <section class="talents-explorer" aria-label="Carte et progression des talents">
+        <div class="talent-map-frame">
+          <header class="talent-map-header">
+            <div class="talent-map-search">
+              <input id="talent-map-search" type="search" placeholder="Nom ou effet…" autocomplete="off"
+                aria-controls="talent-map-search-results" data-talent-search>
+              <div id="talent-map-search-results" class="talent-map-search-results"
+                data-talent-search-results aria-label="Résultats de recherche" hidden></div>
+            </div>
+          </header>
+          <iframe src="./talents-map/index.html" class="talent-map" title="Carte interactive des talents"
+            data-talent-map></iframe>
+        </div>
+
+        <aside class="talent-route-panel" aria-live="polite" aria-label="Détails du talent sélectionné">
+          <section class="talent-selected-card">
+            <p class="wiki-eyebrow">TALENT SÉLECTIONNÉ</p>
+            <div class="talent-selected-heading">
+              <span class="talent-selected-dot" data-selected-dot aria-hidden="true"></span>
+              <div>
+                <h2 data-selected-name>Choisissez un talent</h2>
+                <p data-selected-branch class="talent-selected-branch">La carte vous attend.</p>
+              </div>
+            </div>
+            <p data-selected-description class="talent-selected-description">
+              Cliquez sur un nœud pour afficher sa fiche et le chemin qui y mène.
+            </p>
+            <dl class="talent-selected-meta">
+              <div>
+                <dt>Nombre de niveaux</dt>
+                <dd data-selected-level>—</dd>
+              </div>
+              <div>
+                <dt>Coût</dt>
+                <dd data-selected-price>—</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="talent-steps-section" aria-labelledby="talent-steps-title">
+            <div class="talent-steps-heading">
+              <p class="wiki-eyebrow">PROGRESSION</p>
+              <h2 id="talent-steps-title">Étapes pour l’obtenir</h2>
+              <p data-steps-summary class="talent-steps-summary">Le chemin complet apparaîtra ici.</p>
+            </div>
+            <ol class="talent-steps" data-talent-steps
+              aria-label="Étapes de progression, de la racine au talent sélectionné" tabindex="0">
+              <li class="talent-steps-empty">Sélectionnez un talent sur la carte.</li>
+            </ol>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <section>
+        <a class="brand footer-brand" href="../../index.html"><span>Codawar <b>Wiki</b></span></a>
+        <p>Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie de CodaWar.</p>
+        <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
+      </section>
+      <section aria-label="Liens utiles">
+        <h2>Rubriques</h2>
+        <a href="../../wiki/tower-defense/">Tower-Defense</a>
+        <a href="../../wiki/canvas/">Canvas</a>
+        <a href="../../wiki/fonderie/">Fonderie</a>
+        <a href="./">Talents</a>
+      </section>
+    </footer>
+
+    <script src="../../scripts/shared/menu.js" defer></script>
+    <script src="../../scripts/talents/talents.js" defer></script>
+  </body>
+
+</html>

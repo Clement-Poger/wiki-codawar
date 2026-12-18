@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#191916">
   <title>Codawar Wiki — Guide de CodaWar</title>
-  <link rel="icon" type="image/svg+xml" href="./img/favicon.svg">
-  <link rel="stylesheet" href="./css/style.css">
-  <link rel="stylesheet" href="./css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="stylesheet" href="./styles/shared/style.css">
+  <link rel="stylesheet" href="./styles/shared/responsive.css">
 </head>
 <body class="home-page">
   <header class="site-header">
@@ -22,9 +22,10 @@
       <h1>Codawar Wiki</h1>
     </a>
     <nav class="site-nav" aria-label="Navigation principale">
-      <a href="./tower-defense/">Tower-Defense</a>
-      <a href="./canvas/">Canvas</a>
-      <a href="./fonderie/">Fonderie</a>
+      <a href="./wiki/tower-defense/">Tower-Defense</a>
+      <a href="./wiki/canvas/">Canvas</a>
+      <a href="./wiki/fonderie/">Fonderie</a>
+      <a href="./wiki/talents/">Talents</a>
     </nav>
   </header>
 
@@ -33,7 +34,7 @@
       <p class="wiki-eyebrow">CODAWAR // BASE DE CONNAISSANCES</p>
       <h2 id="home-title">Préparez votre <span>défense.</span></h2>
       <p>Retrouvez les tours et les ennemis, les outils de dessin du Canvas, ainsi que les blocs et recettes de la Fonderie.</p>
-      <a class="wiki-button" href="./tower-defense/">Explorer les tours <span aria-hidden="true">↗</span></a>
+      <a class="wiki-button" href="./wiki/tower-defense/">Explorer les tours <span aria-hidden="true">↗</span></a>
       <div class="wiki-hero-mark" aria-hidden="true">CW<span>02</span></div>
     </section>
 
@@ -43,7 +44,7 @@
           <p class="wiki-eyebrow">UNITÉS // INDEX</p>
           <h2 id="featured-title">Tour à découvrir</h2>
         </div>
-        <a class="wiki-text-link" href="./tower-defense/">Tower-Defense <span aria-hidden="true">→</span></a>
+        <a class="wiki-text-link" href="./wiki/tower-defense/">Tower-Defense <span aria-hidden="true">→</span></a>
       </header>
       <div class="tower-grid" data-featured-towers aria-live="polite"></div>
       <p class="wiki-empty" data-towers-empty hidden>Aucune tour n’est encore répertoriée.</p>
@@ -67,9 +68,10 @@
     <section aria-label="Liens utiles">
       <h2>Navigation</h2>
       <a href="./">Accueil</a>
-      <a href="./tower-defense/">Tower-Defense</a>
-      <a href="./canvas/">Canvas</a>
-      <a href="./fonderie/">Fonderie</a>
+      <a href="./wiki/tower-defense/">Tower-Defense</a>
+      <a href="./wiki/canvas/">Canvas</a>
+      <a href="./wiki/fonderie/">Fonderie</a>
+      <a href="./wiki/talents/">Talents</a>
     </section>
     <section>
       <h2>Données</h2>
@@ -77,7 +79,7 @@
     </section>
   </footer>
 
-  <script src="./js/shared/menu.js" defer></script>
-  <script type="module" src="./js/home.js"></script>
+  <script src="./scripts/shared/menu.js" defer></script>
+  <script type="module" src="./scripts/shared/home.js"></script>
 </body>
 </html>

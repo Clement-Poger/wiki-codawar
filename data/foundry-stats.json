@@ -4,14 +4,14 @@
     "note": "Le temps est calculé après déblocage."
   },
   "images": {
-    "base_path": "./img/Machine/",
+    "base_path": "../../assets/img/Machine/",
     "machines": {
-      "Goulotte": "../img/Machine/Asset_machine/Asset_gif/goulotte.gif",
-      "Compilo-Fourneau": "../img/Machine/Asset_machine/Asset_gif/compilo_fourneau.gif",
-      "Alambic": "../img/Machine/Asset_machine/Asset_gif/alambic.gif",
-      "Banc de Test": "../img/Machine/Asset_machine/Asset_gif/banc_de_test.gif",
-      "Presse": "../img/Machine/Asset_machine/Asset_gif/presse.gif",
-      "Etabli": "../img/Machine/Asset_machine/Asset_gif/etablie.gif"
+      "Goulotte": "../../assets/img/Machine/Asset_machine/Asset_gif/goulotte.gif",
+      "Compilo-Fourneau": "../../assets/img/Machine/Asset_machine/Asset_gif/compilo_fourneau.gif",
+      "Alambic": "../../assets/img/Machine/Asset_machine/Asset_gif/alambic.gif",
+      "Banc de Test": "../../assets/img/Machine/Asset_machine/Asset_gif/banc_de_test.gif",
+      "Presse": "../../assets/img/Machine/Asset_machine/Asset_gif/presse.gif",
+      "Etabli": "../../assets/img/Machine/Asset_machine/Asset_gif/etablie.gif"
     },
     "items": {
       "scrap": "",
