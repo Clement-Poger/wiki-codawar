@@ -1,20 +1,20 @@
-const DEFAULT_CHEST_STATS_URL = "../data/chest-stats.json";
-const INVENTORY_URL = "../data/inventory.json";
-const TOWERS_URL = "../data/towers.json";
-const CANVAS_INVENTORY_URL = "../data/canvas-inventory.json";
-const CANVAS_TOOLS_URL = "../data/canvas-tools.json";
-const BUGS_URL = "../data/bugs.json";
-const FOUNDRY_STATS_URL = "../data/foundry-stats.json";
+const DEFAULT_CHEST_STATS_URL = "../../data/chest-stats.json";
+const INVENTORY_URL = "../../data/inventory.json";
+const TOWERS_URL = "../../data/towers.json";
+const CANVAS_INVENTORY_URL = "../../data/canvas-inventory.json";
+const CANVAS_TOOLS_URL = "../../data/canvas-tools.json";
+const BUGS_URL = "../../data/bugs.json";
+const FOUNDRY_STATS_URL = "../../data/foundry-stats.json";
 
-const BIG_ITEM_IMAGE_BASE = "../img/Machine/Asset_items/Asset_big_item/";
+const BIG_ITEM_IMAGE_BASE = "../../assets/img/Machine/Asset_items/Asset_big_item/";
 
 // Liens vers Tower-Defense et vers la future page Fonderie
-const BUG_DETAIL_URL = "../tower-defense/bug-detail.html";
-const BUGS_LIST_URL = "../tower-defense/bugs.html";
+const BUG_DETAIL_URL = "../../wiki/tower-defense/bug-detail.html";
+const BUGS_LIST_URL = "../../wiki/tower-defense/bugs.html";
 
 // Passe à true dès que la page des crafts de la Fonderie sera créée
 const FOUNDRY_CRAFT_PAGE_ENABLED = false;
-const FOUNDRY_CRAFT_URL = "../fonderie/crafts.html";
+const FOUNDRY_CRAFT_URL = "../../wiki/fonderie/crafts.html";
 
 function buildBugDetailUrl(bugId) {
   if (!bugId) return BUGS_LIST_URL;
@@ -159,32 +159,32 @@ const FOUNDRY_ITEM_CATALOG = {
   },
   "refined-alloy-power": {
     name: "Alliage raffiné de braise",
-    file: "big_alliage_raffiné_de_braise_sprite.png",
+    file: "big_alliage_raffine_de_braise_sprite.png",
     kind: "Alliage raffiné · Puissance"
   },
   "refined-alloy-cadence": {
     name: "Alliage raffiné de foudre",
-    file: "big_alliage_raffiné_de_foudre_sprite.png",
+    file: "big_alliage_raffine_de_foudre_sprite.png",
     kind: "Alliage raffiné · Cadence"
   },
   "refined-alloy-range": {
     name: "Alliage raffiné de verre",
-    file: "big_alliage_raffiné_de_verre_sprite.png",
+    file: "big_alliage_raffine_de_verre_sprite.png",
     kind: "Alliage raffiné · Portée"
   },
   "refined-alloy-critical": {
     name: "Alliage raffiné de cristal",
-    file: "big_alliage_raffiné_de_cristal_sprite.png",
+    file: "big_alliage_raffine_de_cristal_sprite.png",
     kind: "Alliage raffiné · Critique"
   },
   "refined-alloy-control": {
     name: "Alliage raffiné de givre",
-    file: "big_alliage_raffiné_de_givre_sprite.png",
+    file: "big_alliage_raffine_de_givre_sprite.png",
     kind: "Alliage raffiné · Contrôle"
   },
   "refined-alloy-area": {
     name: "Alliage raffiné de soufre",
-    file: "big_alliage_rafiné_de_souffre_sprite.png",
+    file: "big_alliage_raffine_de_souffre_sprite.png",
     kind: "Alliage raffiné · Zone"
   },
   "report": {
@@ -1919,7 +1919,7 @@ async function initItemsPage() {
   const modalBody = document.querySelector("[data-item-modal-body]");
   const modalClose = document.querySelector("[data-item-modal-close]");
 
-  const dataUrl = listContainer.dataset.itemsSource || DEFAULT_CHEST_STATS_URL;
+  const dataUrl = DEFAULT_CHEST_STATS_URL;
 
   const [
     chestStats,

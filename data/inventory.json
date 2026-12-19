@@ -2,7 +2,7 @@
   {
     "id": "ouverture-rapide",
     "name": "Ouverture rapide",
-    "image": "../img/TowerDefense/Asset_item/ouverture_rapide.png",
+    "image": "../../assets/img/TowerDefense/Asset_item/ouverture_rapide.png",
     "fallback": ">>",
     "rarity": "legendary",
     "rarityLabel": "Légendaire",
@@ -13,7 +13,7 @@
   {
     "id": "multi-ouvertures",
     "name": "Multi-ouvertures",
-    "image": "../img/TowerDefense/Asset_item/triple_open.png",
+    "image": "../../assets/img/TowerDefense/Asset_item/triple_open.png",
     "fallback": "x10",
     "rarity": "legendary",
     "rarityLabel": "Légendaire",
@@ -24,7 +24,7 @@
   {
     "id": "vitesse-x2",
     "name": "Vitesse x2",
-    "image": "../img/TowerDefense/Asset_item/vitesse_X2.png",
+    "image": "../../assets/img/TowerDefense/Asset_item/vitesse_X2.png",
     "fallback": "2x",
     "rarity": "legendary",
     "rarityLabel": "Légendaire",
@@ -35,7 +35,7 @@
   {
     "id": "vitesse-x3",
     "name": "Vitesse x3",
-    "image": "../img/TowerDefense/Asset_item/vitesse_X3.png",
+    "image": "../../assets/img/TowerDefense/Asset_item/vitesse_X3.png",
     "fallback": "3x",
     "rarity": "mythic",
     "rarityLabel": "Mythique",
@@ -48,7 +48,7 @@
   {
     "id": "pierre-alliance",
     "name": "Pierre d'alliance",
-    "image": "../img/TowerDefense/Asset_item/pierre_alliance.png",
+    "image": "../../assets/img/TowerDefense/Asset_item/pierre_alliance.png",
     "fallback": "PA",
     "rarity": "rare",
     "rarityLabel": "Rare",
@@ -59,7 +59,7 @@
   {
     "id": "saut-temps-2h",
     "name": "Saut dans le temps (2h)",
-    "image": "../img/TowerDefense/Asset_item/saut_dans_le_temps_2h.png",
+    "image": "../../assets/img/TowerDefense/Asset_item/saut_dans_le_temps_2h.png",
     "fallback": "2H",
     "rarity": "time-skip",
     "rarityLabel": "Saut dans le temps",
@@ -71,7 +71,7 @@
   {
     "id": "saut-temps-6h",
     "name": "Saut dans le temps (6h)",
-    "image": "../img/TowerDefense/Asset_item/saut_dans_le_temps_6h.png",
+    "image": "../../assets/img/TowerDefense/Asset_item/saut_dans_le_temps_6h.png",
     "fallback": "6H",
     "rarity": "time-skip",
     "rarityLabel": "Saut dans le temps",
@@ -83,7 +83,7 @@
   {
     "id": "saut-temps-12h",
     "name": "Saut dans le temps (12h)",
-    "image": "../img/TowerDefense/Asset_item/saut_dans_le_temps_12h.png",
+    "image": "../../assets/img/TowerDefense/Asset_item/saut_dans_le_temps_12h.png",
     "fallback": "12H",
     "rarity": "time-skip",
     "rarityLabel": "Saut dans le temps",
@@ -95,7 +95,7 @@
   {
     "id": "saut-temps-1j",
     "name": "Saut dans le temps (1 jour)",
-    "image": "../img/TowerDefense/Asset_item/saut_dans_le_temps_24h.png",
+    "image": "../../assets/img/TowerDefense/Asset_item/saut_dans_le_temps_24h.png",
     "fallback": "1J",
     "rarity": "time-skip",
     "rarityLabel": "Saut dans le temps",
