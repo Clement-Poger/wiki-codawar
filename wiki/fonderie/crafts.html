@@ -9,11 +9,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#191916" />
     <title>Recettes de la Fonderie — Codawar Wiki</title>
-    <link rel="icon" type="image/svg+xml" href="../img/favicon.svg" />
-    <link rel="stylesheet" href="../css/style.css" />
-    <link rel="stylesheet" href="../css/responsive.css" />
-    <link rel="stylesheet" href="../css/fonderie.css" />
-    <link rel="stylesheet" href="../css/items.css">
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+    <link rel="stylesheet" href="../../styles/shared/style.css" />
+    <link rel="stylesheet" href="../../styles/shared/responsive.css" />
+    <link rel="stylesheet" href="../../styles/fonderie/fonderie.css" />
+    <link rel="stylesheet" href="../../styles/items/items.css" />
   </head>
   <body>
     <header class="site-header">
@@ -38,12 +38,13 @@
       </nav>
     </header>
 
-    <main class="wiki-page">
+    <main class="wiki-page items-page crafts-page">
       <section class="wiki-page-intro" aria-labelledby="recipes-title">
         <h2 id="recipes-title">Recettes de la Fonderie</h2>
         <p>
-          Retrouvez toutes les machines et leurs recettes alignées, ou utilisez
-          la recherche pour filtrer par objet, machine ou ingrédient.
+          Retrouvez toutes les machines et leurs crafts alignés. Cliquez sur un
+          objet pour afficher sa recette détaillée, ses ingrédients et ses
+          utilisations.
         </p>
         <p class="recipe-meta-note" data-recipe-meta hidden></p>
       </section>
@@ -101,6 +102,24 @@
       </section>
     </main>
 
+    <dialog
+      class="item-modal"
+      data-item-modal
+      aria-labelledby="item-modal-title"
+    >
+      <div class="item-modal-panel" data-item-modal-panel>
+        <button
+          type="button"
+          class="item-modal-close"
+          data-item-modal-close
+          aria-label="Fermer la fenêtre"
+        >
+          &times;
+        </button>
+        <div class="item-modal-body" data-item-modal-body></div>
+      </div>
+    </dialog>
+
     <footer class="site-footer">
       <section>
         <a class="brand footer-brand" href="../../index.html"
@@ -110,7 +129,7 @@
           Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie
           de CodaWar.
         </p>
-        <p>Projet par Nathan Pautrat & Clément Poger.</p>
+        <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
       </section>
       <section aria-label="Liens utiles">
         <h2>Navigation</h2>
@@ -122,6 +141,9 @@
     </footer>
 
     <script src="../../scripts/shared/menu.js" defer></script>
-    <script type="module" src="../../scripts/fonderie/fonderie_recettes.js"></script>
+    <script
+      type="module"
+      src="../../scripts/fonderie/fonderie_recettes.js"
+    ></script>
   </body>
 </html>

@@ -1,0 +1,749 @@
+/* =========================================================
+   PAGE FORGE — DA DU SITE (ANGLES DROITS, ENCADRÉS GRIS)
+   Autonome : aucune modification des autres fichiers CSS.
+   ========================================================= */
+
+.forge-page,
+.forge-modal {
+  --forge-box-bg: var(--surface, #21211e);
+  --forge-card-bg: var(--surface-alt, #282824);
+  --forge-slot-bg: #191916;
+  --forge-border: var(--border, #383832);
+  --forge-border-strong: #4e4e46;
+  --forge-accent: var(--accent, #e5a93c);
+  --forge-text: var(--text, #f2f2ed);
+  --forge-muted: var(--muted, #a7a79e);
+
+  --item-slot-bg: #191916;
+  --item-rarity-common: var(--color-rarity-common, #b5b5ac);
+  --item-rarity-rare: var(--color-rarity-rare, #4ea8de);
+  --item-rarity-epic: var(--color-rarity-epic, #c77dff);
+  --item-rarity-forge: var(--forge-accent);
+}
+
+/* Suppression stricte de tout border-radius sur la page et la modale */
+.forge-page *,
+.forge-page *::before,
+.forge-page *::after,
+.forge-modal,
+.forge-modal *,
+.forge-modal *::before,
+.forge-modal *::after {
+  border-radius: 0 !important;
+}
+
+/* ---------- Encadrés gris principaux ---------- */
+
+.forge-box {
+  background: var(--forge-box-bg);
+  border: 1px solid var(--forge-border);
+  padding: 1.35rem 1.5rem;
+}
+
+.forge-section {
+  scroll-margin-top: 5.5rem;
+}
+
+.forge-section-sub {
+  margin: 0.25rem 0 0;
+  color: var(--forge-muted);
+  font-size: 0.92rem;
+}
+
+/* ---------- Filtres de rareté ---------- */
+
+.forge-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.forge-rarity-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.forge-filter-pill {
+  --pill-color: var(--forge-accent);
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--forge-border);
+  background: var(--forge-slot-bg);
+  color: var(--forge-muted);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.forge-filter-pill[data-rarity="common"] {
+  --pill-color: var(--item-rarity-common);
+}
+
+.forge-filter-pill[data-rarity="rare"] {
+  --pill-color: var(--item-rarity-rare);
+}
+
+.forge-filter-pill[data-rarity="epic"] {
+  --pill-color: var(--item-rarity-epic);
+}
+
+.forge-filter-pill:hover,
+.forge-filter-pill:focus-visible {
+  border-color: var(--pill-color);
+  color: var(--forge-text);
+  outline: none;
+}
+
+.forge-filter-pill.is-active {
+  border-color: var(--pill-color);
+  background: color-mix(in srgb, var(--pill-color) 16%, var(--forge-card-bg));
+  color: var(--forge-text);
+}
+
+/* ---------- Grille de petits carrés (Runes) ---------- */
+
+.rune-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+  gap: 0.85rem;
+}
+
+.rune-tile {
+  --tile-accent: var(--item-rarity-common);
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.65rem 0.75rem;
+  border: 1px solid var(--forge-border);
+  border-top: 3px solid var(--tile-accent);
+  background: var(--forge-card-bg);
+  color: var(--forge-text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.rune-tile[data-rarity="common"] {
+  --tile-accent: var(--item-rarity-common);
+}
+
+.rune-tile[data-rarity="rare"] {
+  --tile-accent: var(--item-rarity-rare);
+}
+
+.rune-tile[data-rarity="epic"] {
+  --tile-accent: var(--item-rarity-epic);
+}
+
+.rune-tile:hover,
+.rune-tile:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--tile-accent);
+  background: color-mix(in srgb, var(--tile-accent) 9%, var(--forge-card-bg));
+  outline: none;
+}
+
+.rune-tile-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.rune-tile-rarity {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.38rem;
+  color: var(--tile-accent);
+  background: var(--forge-slot-bg);
+  border: 1px solid color-mix(in srgb, var(--tile-accent) 45%, var(--forge-border));
+}
+
+.rune-tile-max {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--forge-accent);
+}
+
+.rune-tile-art {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  background: var(--forge-slot-bg);
+  border: 1px solid var(--forge-border);
+  padding: 0.35rem;
+}
+
+.rune-tile-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.rune-tile-fallback {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--tile-accent);
+}
+
+.rune-tile-name {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--forge-text);
+}
+
+/* ---------- Modale d'une rune ---------- */
+
+.forge-modal .item-modal-panel {
+  background: var(--forge-box-bg);
+  border: 1px solid var(--forge-border-strong);
+}
+
+.rune-modal-en {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--forge-muted);
+}
+
+.rune-modal-summary {
+  margin: 0.95rem 0 0.65rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--forge-border);
+  border-left: 3px solid var(--forge-accent);
+  background: var(--forge-slot-bg);
+  color: var(--forge-text);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.rune-modal-explanation {
+  margin: 0 0 1rem;
+  color: var(--forge-muted);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.rune-levels-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0.5rem 0 1rem;
+  padding: 0;
+}
+
+.rune-level-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.55rem 0.4rem;
+  border: 1px solid var(--forge-border);
+  background: var(--forge-slot-bg);
+}
+
+.rune-level-pill span {
+  font-size: 0.72rem;
+  color: var(--forge-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.rune-level-pill strong {
+  font-size: 0.95rem;
+  color: var(--forge-accent);
+}
+
+.rune-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.rune-craft-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--forge-accent);
+  background: var(--forge-card-bg);
+  color: var(--forge-text);
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.rune-craft-link:hover,
+.rune-craft-link:focus-visible {
+  background: color-mix(in srgb, var(--forge-accent) 14%, var(--forge-card-bg));
+  outline: none;
+}
+
+.rune-craft-link-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.rune-craft-link-eyebrow {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--forge-accent);
+  font-weight: 700;
+}
+
+.rune-craft-link-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--forge-text);
+}
+
+.rune-craft-link-arrow {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--forge-accent);
+  white-space: nowrap;
+}
+
+.rune-simulate-btn {
+  width: 100%;
+  padding: 0.62rem 0.9rem;
+  border: 1px solid var(--forge-border);
+  background: var(--forge-slot-bg);
+  color: var(--forge-muted);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.rune-simulate-btn:hover,
+.rune-simulate-btn:focus-visible {
+  border-color: var(--forge-accent);
+  background: var(--forge-card-bg);
+  color: var(--forge-text);
+  outline: none;
+}
+
+/* ---------- Tableaux Gravures & Résonances ---------- */
+
+.forge-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--forge-border);
+  background: var(--forge-slot-bg);
+}
+
+.forge-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+  font-size: 0.92rem;
+}
+
+.forge-table thead th {
+  text-align: left;
+  padding: 0.75rem 0.85rem;
+  background: var(--forge-card-bg);
+  color: var(--forge-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--forge-border);
+  white-space: nowrap;
+}
+
+.forge-table thead th:nth-child(n + 3),
+.forge-table tbody td:nth-child(n + 3) {
+  text-align: center;
+}
+
+.forge-table tbody tr {
+  border-bottom: 1px solid var(--forge-border);
+  transition: background-color 0.14s ease;
+}
+
+.forge-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.forge-table tbody tr:hover {
+  background: var(--forge-card-bg);
+}
+
+.forge-table td {
+  padding: 0.72rem 0.85rem;
+  vertical-align: middle;
+}
+
+.forge-table-name {
+  font-weight: 700;
+  color: var(--forge-text);
+  white-space: nowrap;
+}
+
+.forge-table-en {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--forge-muted);
+}
+
+.forge-table-effect {
+  color: var(--forge-muted);
+  line-height: 1.45;
+  min-width: 220px;
+}
+
+.forge-level-val {
+  display: inline-block;
+  padding: 0.2rem 0.48rem;
+  background: var(--forge-card-bg);
+  border: 1px solid var(--forge-border);
+  color: var(--forge-accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.forge-level-val.is-empty {
+  color: var(--forge-muted);
+  opacity: 0.55;
+  font-weight: 500;
+}
+
+/* ---------- Section Moulage & Calculateur (bloc gris unifié) ---------- */
+
+.mold-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  border: 1px solid var(--forge-border);
+  background: var(--forge-card-bg);
+}
+
+.mold-panel {
+  padding: 1.2rem;
+  background: transparent;
+}
+
+.mold-panel + .mold-panel {
+  border-left: 1px solid var(--forge-border);
+}
+
+.mold-panel-title {
+  margin: 0 0 0.9rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--forge-border);
+  font-size: 1rem;
+  color: var(--forge-text);
+}
+
+.mold-calc-group {
+  margin-bottom: 1rem;
+}
+
+.mold-calc-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--forge-muted);
+}
+
+.mold-calc-label strong {
+  color: var(--forge-accent);
+}
+
+.mold-segmented {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  gap: 0.35rem;
+}
+
+.mold-seg-btn {
+  --seg-color: var(--forge-accent);
+  padding: 0.52rem 0.45rem;
+  border: 1px solid var(--forge-border);
+  background: var(--forge-slot-bg);
+  color: var(--forge-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.mold-seg-btn[data-rarity="common"] {
+  --seg-color: var(--item-rarity-common);
+}
+
+.mold-seg-btn[data-rarity="rare"] {
+  --seg-color: var(--item-rarity-rare);
+}
+
+.mold-seg-btn[data-rarity="epic"] {
+  --seg-color: var(--item-rarity-epic);
+}
+
+.mold-seg-btn:hover,
+.mold-seg-btn:focus-visible {
+  border-color: var(--seg-color);
+  color: var(--forge-text);
+  outline: none;
+}
+
+.mold-seg-btn.is-active {
+  border-color: var(--seg-color);
+  background: color-mix(in srgb, var(--seg-color) 18%, var(--forge-slot-bg));
+  color: var(--forge-text);
+}
+
+.mold-casts-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+/* Slider carré assorti à la DA */
+.mold-casts-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  background: var(--forge-slot-bg);
+  border: 1px solid var(--forge-border);
+  cursor: pointer;
+}
+
+.mold-casts-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 18px;
+  background: var(--forge-accent);
+  border: 1px solid var(--forge-slot-bg);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.mold-casts-slider::-moz-range-thumb {
+  width: 14px;
+  height: 18px;
+  background: var(--forge-accent);
+  border: 1px solid var(--forge-slot-bg);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.mold-casts-input {
+  width: 5.2rem;
+  padding: 0.42rem 0.55rem;
+  border: 1px solid var(--forge-border);
+  background: var(--forge-slot-bg);
+  color: var(--forge-text);
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+}
+
+.mold-result-box {
+  margin-top: 1rem;
+  padding: 0.95rem;
+  border: 1px solid var(--forge-border-strong);
+  background: var(--forge-slot-bg);
+}
+
+.mold-result-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.mold-result-eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--forge-muted);
+  font-weight: 700;
+}
+
+.mold-result-value {
+  margin: 0;
+  font-size: 1.95rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--forge-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.mold-result-track {
+  margin: 0.65rem 0;
+  height: 10px;
+  border: 1px solid var(--forge-border);
+  background: var(--forge-card-bg);
+  overflow: hidden;
+}
+
+.mold-result-fill {
+  height: 100%;
+  background: var(--forge-accent);
+  transition: width 0.18s ease;
+}
+
+.mold-result-breakdown {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--forge-muted);
+  line-height: 1.45;
+}
+
+.mold-result-breakdown strong {
+  color: var(--forge-text);
+}
+
+.mold-mini-table {
+  margin-top: 0.85rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.mold-mini-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.45rem 0.25rem;
+  border: 1px solid var(--forge-border);
+  background: var(--forge-card-bg);
+  font-size: 0.82rem;
+}
+
+.mold-mini-cell.is-current {
+  border-color: var(--forge-accent);
+  background: color-mix(in srgb, var(--forge-accent) 14%, var(--forge-card-bg));
+}
+
+.mold-mini-cell span {
+  font-size: 0.7rem;
+  color: var(--forge-muted);
+}
+
+.mold-mini-cell strong {
+  color: var(--forge-text);
+}
+
+.mold-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.mold-stat-box {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--forge-border);
+  background: var(--forge-slot-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.mold-stat-box span {
+  font-size: 0.78rem;
+  color: var(--forge-muted);
+}
+
+.mold-stat-box strong {
+  font-size: 0.96rem;
+  color: var(--forge-text);
+}
+
+.mold-formula {
+  margin: 0.5rem 0;
+  font-size: 0.85rem;
+  color: var(--forge-muted);
+  line-height: 1.5;
+}
+
+.mold-formula code {
+  display: inline-block;
+  margin-top: 0.2rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--forge-slot-bg);
+  border: 1px solid var(--forge-border);
+  color: var(--forge-accent);
+  font-size: 0.82rem;
+  word-break: break-word;
+}
+
+.mold-note {
+  margin: 0.9rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--forge-border);
+  border-left: 3px solid var(--forge-accent);
+  background: var(--forge-slot-bg);
+  color: var(--forge-text);
+  font-size: 0.87rem;
+  line-height: 1.5;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .mold-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mold-panel + .mold-panel {
+    border-left: none;
+    border-top: 1px solid var(--forge-border);
+  }
+}
+
+@media (max-width: 600px) {
+  .forge-box {
+    padding: 1rem;
+  }
+
+  .rune-grid {
+    grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+    gap: 0.65rem;
+  }
+
+  .rune-tile-art {
+    width: 50px;
+    height: 50px;
+  }
+
+  .rune-levels-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mold-rules-grid {
+    grid-template-columns: 1fr;
+  }
+}

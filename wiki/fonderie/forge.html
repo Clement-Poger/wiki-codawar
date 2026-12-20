@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Guide complet de la Forge : runes, gravures, résonances et simulateur de moulage ciblé sur Codawar."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#191916" />
+    <title>La Forge — Runes, Gravures &amp; Résonances — Codawar Wiki</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+    <link rel="stylesheet" href="../../styles/shared/style.css" />
+    <link rel="stylesheet" href="../../styles/shared/responsive.css" />
+    <link rel="stylesheet" href="../../styles/fonderie/fonderie.css" />
+    <link rel="stylesheet" href="../../styles/items/items.css" />
+    <link rel="stylesheet" href="../../styles/fonderie/forge.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a
+        class="site-brand"
+        href="../../index.html"
+        aria-label="Codawar Wiki, accueil"
+      >
+        <span class="site-logo" aria-hidden="true">
+          <i class="site-logo-square site-logo-square--upper-left"></i>
+          <i class="site-logo-square site-logo-square--upper-right"></i>
+          <i class="site-logo-square site-logo-square--bottom-left"></i>
+          <i class="site-logo-square site-logo-square--bottom-right"></i>
+        </span>
+        <h1>Codawar Wiki</h1>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="../tower-defense/">Tower-Defense</a>
+        <a href="../canvas/">Canvas</a>
+        <a href="./" class="active">Fonderie</a>
+        <a href="../items/">Items</a>
+      </nav>
+    </header>
+
+    <main
+      class="wiki-page items-page forge-page"
+      data-forge-root
+      data-runes-source="../../data/RunesCodawars.json"
+    >
+      <section class="wiki-page-intro forge-box" aria-labelledby="forge-title">
+        <h2 id="forge-title">La Forge</h2>
+        <p>
+          Retrouvez toutes les runes, gravures, résonances et règles de moulage
+          ciblé. Cliquez sur une rune pour consulter sa description précise, ses
+          paliers et accéder directement au craft de son gabarit.
+        </p>
+        <p class="recipe-meta-note" data-forge-meta hidden></p>
+      </section>
+
+      <!-- SECTION 1 : RUNES (carrés compacts + modale) -->
+      <section
+        id="runes"
+        class="wiki-section catalog-section forge-box forge-section"
+        aria-labelledby="runes-title"
+      >
+        <header class="wiki-section-heading">
+          <div class="catalog-heading">
+            <h2 id="runes-title">Runes</h2>
+          </div>
+        </header>
+        <div class="rune-grid" data-runes-grid aria-live="polite"></div>
+        <p class="wiki-empty" data-runes-empty hidden>
+          Aucune rune ne correspond à cette recherche.
+        </p>
+      </section>
+
+      <!-- SECTION 2 : GRAVURES -->
+      <section
+        id="engravings"
+        class="wiki-section forge-box forge-section"
+        aria-labelledby="engravings-title"
+      >
+        <header class="wiki-section-heading">
+          <div class="catalog-heading">
+            <h2 id="engravings-title">Gravures</h2>
+            <p class="forge-section-sub">
+              Bonus appliqués individuellement sur la tour enchantée.
+            </p>
+          </div>
+          <div class="tower-catalog-controls forge-controls">
+            <label class="tower-search">
+              <span>Rechercher</span>
+              <input
+                type="search"
+                placeholder="Filtrer une gravure"
+                aria-label="Rechercher une gravure"
+                data-engraving-search
+              />
+            </label>
+          </div>
+        </header>
+
+        <div class="forge-table-wrap">
+          <table class="forge-table" data-engravings-table>
+            <thead>
+              <tr>
+                <th scope="col">Gravure</th>
+                <th scope="col">Effet</th>
+                <th scope="col">Niv. 1</th>
+                <th scope="col">Niv. 2</th>
+                <th scope="col">Niv. 3</th>
+                <th scope="col">Niv. 4</th>
+                <th scope="col">Niv. 5</th>
+              </tr>
+            </thead>
+            <tbody data-engravings-body></tbody>
+          </table>
+        </div>
+        <p class="wiki-empty" data-engravings-empty hidden>
+          Aucune gravure ne correspond à cette recherche.
+        </p>
+      </section>
+
+      <!-- SECTION 3 : RÉSONANCES -->
+      <section
+        id="resonances"
+        class="wiki-section forge-box forge-section"
+        aria-labelledby="resonances-title"
+      >
+        <header class="wiki-section-heading">
+          <div class="catalog-heading">
+            <h2 id="resonances-title">Résonances</h2>
+            <p class="forge-section-sub">
+              Bonus globaux partagés par l’ensemble des tours placées.
+            </p>
+          </div>
+        </header>
+
+        <div class="forge-table-wrap">
+          <table class="forge-table" data-resonances-table>
+            <thead>
+              <tr>
+                <th scope="col">Résonance</th>
+                <th scope="col">Effet</th>
+                <th scope="col">Niv. 1</th>
+                <th scope="col">Niv. 2</th>
+                <th scope="col">Niv. 3</th>
+              </tr>
+            </thead>
+            <tbody data-resonances-body></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 4 : MOULAGE CIBLÉ + CALCULATEUR -->
+      <section
+        id="mold-casting"
+        class="wiki-section forge-box forge-section"
+        aria-labelledby="mold-title"
+      >
+        <header class="wiki-section-heading">
+          <div class="catalog-heading">
+            <h2 id="mold-title">Moulage ciblé de runes</h2>
+            <p class="forge-section-sub">
+              Calculez vos chances exactes de réussite lors de l’utilisation
+              d’un gabarit de rune.
+            </p>
+          </div>
+        </header>
+
+        <div class="mold-layout" data-mold-container></div>
+      </section>
+    </main>
+
+    <!-- MODALE DÉTAILLÉE D'UNE RUNE -->
+    <dialog
+      class="item-modal forge-modal"
+      data-rune-modal
+      aria-labelledby="rune-modal-title"
+    >
+      <div class="item-modal-panel" data-rune-modal-panel>
+        <button
+          type="button"
+          class="item-modal-close"
+          data-rune-modal-close
+          aria-label="Fermer la fenêtre"
+        >
+          &times;
+        </button>
+        <div class="item-modal-body" data-rune-modal-body></div>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <section>
+        <a class="brand footer-brand" href="../../index.html"
+          ><span>Codawar <b>Wiki</b></span></a
+        >
+        <p>
+          Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie
+          de CodaWar.
+        </p>
+        <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
+      </section>
+      <section aria-label="Liens utiles">
+        <h2>Navigation</h2>
+        <a href="../../index.html">Accueil</a>
+        <a href="../../wiki/tower-defense/">Tower-Defense</a>
+        <a href="../../wiki/canvas/">Canvas</a>
+        <a href="./">Fonderie</a>
+      </section>
+    </footer>
+
+    <script src="../../scripts/shared/menu.js" defer></script>
+    <script type="module" src="../../scripts/fonderie/forge.js"></script>
+  </body>
+</html>

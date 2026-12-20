@@ -8,12 +8,9 @@ const FOUNDRY_STATS_URL = "../../data/foundry-stats.json";
 
 const BIG_ITEM_IMAGE_BASE = "../../assets/img/Machine/Asset_items/Asset_big_item/";
 
-// Liens vers Tower-Defense et vers la future page Fonderie
+// Liens vers Tower-Defense et vers la page Fonderie
 const BUG_DETAIL_URL = "../../wiki/tower-defense/bug-detail.html";
 const BUGS_LIST_URL = "../../wiki/tower-defense/bugs.html";
-
-// Passe à true dès que la page des crafts de la Fonderie sera créée
-const FOUNDRY_CRAFT_PAGE_ENABLED = false;
 const FOUNDRY_CRAFT_URL = "../../wiki/fonderie/crafts.html";
 
 function buildBugDetailUrl(bugId) {
@@ -312,21 +309,6 @@ const MACHINE_META = {
   "Banc de Test": { label: "Banc de Test", rank: 5 },
   "Presse": { label: "Presse", rank: 6 },
   "Etabli": { label: "Établi", rank: 7 }
-};
-
-const AFFINITY_VARIANT_LABELS = {
-  power: "Braise (Puissance)",
-  cadence: "Foudre (Cadence)",
-  range: "Verre (Portée)",
-  critical: "Cristal (Critique)",
-  control: "Givre (Contrôle)",
-  area: "Soufre (Zone)"
-};
-
-const WILDCARD_INGREDIENT_LABELS = {
-  "alloy-*": "Alliage au choix",
-  "refined-alloy-*": "Alliage raffiné au choix",
-  "shards-*": "Éclats de boss au choix"
 };
 
 const nameCollator = new Intl.Collator("fr", { sensitivity: "base" });
@@ -1378,10 +1360,14 @@ function getOriginGroup(item, stats) {
 function createItemCard(item, stats, selectedOrigin, onOpenModal) {
   const cardRarity = item.visualRarity || item.rarity;
   const isMobDropLink = Boolean(stats.isMobDrop && item.primaryMob);
+  const isForgeLink = Boolean(stats.isForgeItem && item.forge?.futureUrl);
+  const isDirectLink = isMobDropLink || isForgeLink;
 
-  const card = document.createElement(isMobDropLink ? "a" : "button");
+  const card = document.createElement(isDirectLink ? "a" : "button");
   if (isMobDropLink) {
     card.href = item.primaryMob.url;
+  } else if (isForgeLink) {
+    card.href = item.forge.futureUrl;
   } else {
     card.type = "button";
   }
@@ -1529,15 +1515,15 @@ function createItemCard(item, stats, selectedOrigin, onOpenModal) {
   cta.className = "item-card-cta";
   if (isMobDropLink) {
     cta.textContent = item.primaryMob.id ? "Voir le mob →" : "Voir les mobs →";
-  } else if (stats.isForgeItem) {
-    cta.textContent = "Voir le craft →";
+  } else if (isForgeLink) {
+    cta.textContent = "Voir dans la Fonderie →";
   } else {
     cta.textContent = "Voir le détail →";
   }
 
   card.append(top, showcase, dropsWrap, cta);
 
-  if (!isMobDropLink) {
+  if (!isDirectLink) {
     card.addEventListener("click", () => onOpenModal(item, { pushHistory: false }));
   }
 
@@ -1546,10 +1532,13 @@ function createItemCard(item, stats, selectedOrigin, onOpenModal) {
 
 function createTargetItemControl(targetItem, quantity, onNavigateToItem, compact = false) {
   const isMobLink = Boolean(targetItem.isMobDrop && targetItem.primaryMob);
-  const control = document.createElement(isMobLink ? "a" : "button");
+  const isForgeLink = Boolean(targetItem.isForgeItem && targetItem.forge?.futureUrl);
+  const control = document.createElement(isMobLink || isForgeLink ? "a" : "button");
 
   if (isMobLink) {
     control.href = targetItem.primaryMob.url;
+  } else if (isForgeLink) {
+    control.href = targetItem.forge.futureUrl;
   } else {
     control.type = "button";
     control.addEventListener("click", () => onNavigateToItem(targetItem));
@@ -1577,7 +1566,7 @@ function createTargetItemControl(targetItem, quantity, onNavigateToItem, compact
   if (!compact) {
     const arrow = document.createElement("span");
     arrow.className = "item-ingredient-arrow";
-    arrow.textContent = isMobLink ? "Mob ↗" : "→";
+    arrow.textContent = isMobLink ? "Mob ↗" : isForgeLink ? "Fonderie ↗" : "→";
     control.append(arrow);
   }
 
@@ -1589,7 +1578,7 @@ function renderModalContent(
   modalPanel,
   item,
   stats,
-  { itemsById, history, onNavigateToItem, onNavigateBack }
+  { history, onNavigateToItem, onNavigateBack }
 ) {
   const modalRarity = item.visualRarity || item.rarity;
   modalPanel.dataset.rarity = modalRarity;
@@ -1640,120 +1629,7 @@ function renderModalContent(
     modalBody.append(desc);
   }
 
-  if (stats.isForgeItem) {
-    const forge = item.forge;
-
-    if (forge.ingredients.length > 0) {
-      const recipeTitle = document.createElement("h4");
-      recipeTitle.className = "item-modal-section-title";
-      recipeTitle.textContent = forge.outputQuantity > 1
-        ? `Ingrédients (produit ×${forge.outputQuantity})`
-        : "Ingrédients requis";
-      modalBody.append(recipeTitle);
-
-      const recipeList = document.createElement("div");
-      recipeList.className = "item-recipe-list";
-
-      for (const ingredient of forge.ingredients) {
-        const qty = Number(ingredient.quantity) || 1;
-        const hasOptions = Array.isArray(ingredient.options) && ingredient.options.length > 0;
-
-        if (hasOptions) {
-          const groupBox = document.createElement("div");
-          groupBox.className = "item-ingredient-group";
-
-          const groupHead = document.createElement("div");
-          groupHead.className = "item-ingredient-group-head";
-
-          const groupLabel = document.createElement("span");
-          groupLabel.textContent =
-            WILDCARD_INGREDIENT_LABELS[ingredient.item] || formatSlugName(ingredient.item);
-
-          const groupQty = document.createElement("strong");
-          groupQty.className = "item-ingredient-qty";
-          groupQty.textContent = `×${qty}`;
-
-          groupHead.append(groupLabel, groupQty);
-
-          const optionsGrid = document.createElement("div");
-          optionsGrid.className = "item-ingredient-options";
-
-          for (const optionId of ingredient.options) {
-            const targetItem = itemsById.get(normalizeKey(optionId));
-            if (targetItem) {
-              optionsGrid.append(
-                createTargetItemControl(targetItem, null, onNavigateToItem, true)
-              );
-            }
-          }
-
-          groupBox.append(groupHead, optionsGrid);
-          recipeList.append(groupBox);
-          continue;
-        }
-
-        const targetItem = itemsById.get(normalizeKey(ingredient.item));
-        if (targetItem) {
-          recipeList.append(
-            createTargetItemControl(targetItem, qty, onNavigateToItem, false)
-          );
-          continue;
-        }
-
-        // Ingrédient générique sans fiche dédiée (ex. Débris d'affinité)
-        const staticRow = document.createElement("div");
-        staticRow.className = "item-ingredient-static";
-
-        const label = document.createElement("span");
-        label.className = "item-ingredient-name";
-        if (ingredient.item === "affinity-debris") {
-          const variantLabel = AFFINITY_VARIANT_LABELS[ingredient.variant] || ingredient.variant || "";
-          label.textContent = variantLabel
-            ? `Débris d'affinité · ${variantLabel}`
-            : "Débris d'affinité";
-        } else {
-          label.textContent = formatSlugName(ingredient.item);
-        }
-
-        const qtyEl = document.createElement("strong");
-        qtyEl.className = "item-ingredient-qty";
-        qtyEl.textContent = `×${qty}`;
-
-        staticRow.append(label, qtyEl);
-        recipeList.append(staticRow);
-      }
-
-      modalBody.append(recipeList);
-    } else {
-      const note = document.createElement("p");
-      note.className = "item-modal-note";
-      note.textContent = forge.hasRecipe
-        ? `Produit automatiquement par la machine ${forge.machineLabel} sans ingrédient.`
-        : "Cet objet est fabricable à la Fonderie (détail de la recette à venir).";
-      modalBody.append(note);
-    }
-
-    // Lien préparé vers la future page Fonderie
-    const foundryActionWrap = document.createElement("div");
-    foundryActionWrap.className = "item-foundry-action";
-
-    if (FOUNDRY_CRAFT_PAGE_ENABLED) {
-      const link = document.createElement("a");
-      link.className = "item-foundry-link";
-      link.href = forge.futureUrl;
-      link.textContent = "Voir dans la Fonderie →";
-      foundryActionWrap.append(link);
-    } else {
-      const pending = document.createElement("span");
-      pending.className = "item-foundry-link is-pending";
-      pending.dataset.futureHref = forge.futureUrl;
-      pending.setAttribute("aria-disabled", "true");
-      pending.textContent = "Page Fonderie · Bientôt disponible";
-      foundryActionWrap.append(pending);
-    }
-
-    modalBody.append(foundryActionWrap);
-  } else if (stats.isNonChest) {
+  if (stats.isNonChest) {
     const note = document.createElement("p");
     note.className = "item-modal-note";
     note.textContent = item.obtainNote || "Cet objet ne s'obtient pas dans les coffres ou lootboxes.";
@@ -1836,7 +1712,7 @@ function renderModalContent(
     modalBody.append(list);
   }
 
-  // Section "Utilisé dans" si cet objet sert d'ingrédient à d'autres crafts
+  // Section "Utilisé dans" si cet objet sert d'ingrédient à des crafts de la Fonderie
   if (item.usedIn && item.usedIn.length > 0) {
     const usedTitle = document.createElement("h4");
     usedTitle.className = "item-modal-section-title";
@@ -1858,31 +1734,24 @@ function renderModalContent(
   const metaGrid = document.createElement("dl");
   metaGrid.className = "item-meta-grid";
 
-  const metaEntries = stats.isForgeItem
+  const metaEntries = stats.isNonChest
     ? [
-        { label: "Origine", value: "Fonderie" },
-        { label: "Machine", value: item.forge.machineLabel },
-        { label: "Durée", value: item.forge.timeSeconds > 0 ? formatDuration(item.forge.timeSeconds) : "À venir" },
-        { label: "Quantité produite", value: `×${item.forge.outputQuantity}` }
+        { label: "Rareté", value: item.shopRarity || item.rarityLabel },
+        { label: "Catégorie", value: item.kind },
+        { label: item.price ? "Prix boutique" : "Obtention", value: item.price || item.obtain || "Hors coffres" },
+        { label: "Coffres", value: "Aucun" }
       ]
-    : stats.isNonChest
-      ? [
-          { label: "Rareté", value: item.shopRarity || item.rarityLabel },
-          { label: "Catégorie", value: item.kind },
-          { label: item.price ? "Prix boutique" : "Obtention", value: item.price || item.obtain || "Hors coffres" },
-          { label: "Coffres", value: "Aucun" }
-        ]
-      : [
-          { label: "Rareté", value: item.shopRarity || item.rarityLabel },
-          { label: "Catégorie", value: item.kind },
-          { label: "Meilleur taux", value: formatRate(stats.bestRate) },
-          item.price
-            ? { label: "Prix boutique", value: item.price }
-            : {
-                label: "Coffres actifs",
-                value: `${stats.drops.length} ${stats.drops.length > 1 ? "coffres" : "coffre"}`
-              }
-        ];
+    : [
+        { label: "Rareté", value: item.shopRarity || item.rarityLabel },
+        { label: "Catégorie", value: item.kind },
+        { label: "Meilleur taux", value: formatRate(stats.bestRate) },
+        item.price
+          ? { label: "Prix boutique", value: item.price }
+          : {
+              label: "Coffres actifs",
+              value: `${stats.drops.length} ${stats.drops.length > 1 ? "coffres" : "coffre"}`
+            }
+      ];
 
   for (const entry of metaEntries) {
     const wrap = document.createElement("div");
@@ -2120,7 +1989,6 @@ async function initItemsPage() {
     currentModalItem = item;
 
     renderModalContent(modalBody, modalPanel, item, stats, {
-      itemsById,
       history: modalHistory,
       onNavigateToItem: (targetItem) => openModal(targetItem, { pushHistory: true }),
       onNavigateBack: () => {
@@ -2380,7 +2248,7 @@ async function initItemsPage() {
   const requestedItemId = new URLSearchParams(window.location.search).get("item");
   if (requestedItemId) {
     const requestedItem = itemsById.get(normalizeKey(requestedItemId));
-    if (requestedItem && !requestedItem.isMobDrop) {
+    if (requestedItem && !requestedItem.isMobDrop && !requestedItem.isForgeItem) {
       openModal(requestedItem, { pushHistory: false });
     }
   }
