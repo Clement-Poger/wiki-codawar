@@ -121,7 +121,6 @@
   justify-content: space-between;
   padding: 0.7rem 0.65rem 0.75rem;
   border: 1px solid var(--forge-border);
-  border-top: 3px solid var(--tile-accent);
   background: var(--forge-card-bg);
   color: var(--forge-text);
   font: inherit;
@@ -720,7 +719,6 @@
 
   .mold-panel + .mold-panel {
     border-left: none;
-    border-top: 1px solid var(--forge-border);
   }
 }
 
