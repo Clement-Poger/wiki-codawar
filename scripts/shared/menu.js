@@ -1,8 +1,8 @@
 // Adapte l'en-tête, la navigation et le thème sur chaque partie du site.
 const menuScriptUrl = document.currentScript?.src;
 const sortIconUrls = {
-  asc: menuScriptUrl ? new URL("../../img/icons/sort_up.svg", menuScriptUrl).href : "",
-  desc: menuScriptUrl ? new URL("../../img/icons/sort_down.svg", menuScriptUrl).href : ""
+  asc: menuScriptUrl ? new URL("../../assets/img/icons/sort_up.svg", menuScriptUrl).href : "",
+  desc: menuScriptUrl ? new URL("../../assets/img/icons/sort_down.svg", menuScriptUrl).href : ""
 };
 
 document.querySelectorAll(".site-header").forEach((header) => {

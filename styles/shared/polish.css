@@ -13,31 +13,31 @@
 }
 
 .icon-arrow-right {
-    --icon: url("../../img/icons/arrow-right.svg")
+    --icon: url("../../assets/img/icons/arrow-right.svg")
 }
 
 .icon-arrow-left {
-    --icon: url("../../img/icons/arrow-left.svg")
+    --icon: url("../../assets/img/icons/arrow-left.svg")
 }
 
 .icon-arrow-up-right {
-    --icon: url("../../img/icons/arrow-up-right.svg")
+    --icon: url("../../assets/img/icons/arrow-up-right.svg")
 }
 
 .icon-arrow-down {
-    --icon: url("../../img/icons/arrow-down.svg")
+    --icon: url("../../assets/img/icons/arrow-down.svg")
 }
 
 .icon-download {
-    --icon: url("../../img/icons/download.svg")
+    --icon: url("../../assets/img/icons/download.svg")
 }
 
 .icon-close {
-    --icon: url("../../img/icons/close.svg")
+    --icon: url("../../assets/img/icons/close.svg")
 }
 
 .icon-star {
-    --icon: url("../../img/icons/star.svg")
+    --icon: url("../../assets/img/icons/star.svg")
 }
 
 .tower-star-inputs .icon {

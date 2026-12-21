@@ -2,8 +2,6 @@ FEAT:
 - Fonderie calculator 
 - Finir la béta des talents
 - Blocs et améliorations de l'onglet fonderie
-- Lien canva -> item
-
 
 FIX:
 - Close item: https://clement-poger.github.io/wiki-codawar/wiki/items/
@@ -38,9 +36,6 @@ Fonderie:
     - Corriger le style de la catégorie "Moulage ciblé de runes"
 - Bloc et Amélioration:
     - Faire la page
-
-Items:
-- Ajouter les images de coffres
 
 Talents:
 - Rework.

@@ -312,12 +312,48 @@ const nameCollator = new Intl.Collator("fr", { sensitivity: "base" });
 const rateFormatter = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
 
 const CHEST_DEFINITIONS = [
-  { key: "Petite lootbox", label: "Petite lootbox", temporary: false, accent: "var(--color-rarity-rare)" },
-  { key: "Lootbox standard", label: "Lootbox standard", temporary: false, accent: "var(--color-rarity-epic)" },
-  { key: "Grande lootbox", label: "Grande lootbox", temporary: false, accent: "var(--color-rarity-legendary)" },
-  { key: "Lootbox ultime", label: "Lootbox ultime", temporary: false, accent: "var(--color-rarity-mythic)" },
-  { key: "1h", label: "Coffre 1 h", temporary: true, accent: "var(--color-rarity-uncommon)" },
-  { key: "quotidien", label: "Coffre journalier", temporary: true, accent: "var(--accent)" }
+  {
+    key: "Petite lootbox",
+    label: "Petite lootbox",
+    temporary: false,
+    accent: "var(--color-rarity-rare)",
+    image: "assets/img/Boutique/Asset_boutique/buyable_box_open.png"
+  },
+  {
+    key: "Lootbox standard",
+    label: "Lootbox standard",
+    temporary: false,
+    accent: "var(--color-rarity-epic)",
+    image: "assets/img/Boutique/Asset_boutique/buyable_box_open.png"
+  },
+  {
+    key: "Grande lootbox",
+    label: "Grande lootbox",
+    temporary: false,
+    accent: "var(--color-rarity-legendary)",
+    image: "assets/img/Boutique/Asset_boutique/buyable_box_open.png"
+  },
+  {
+    key: "Lootbox ultime",
+    label: "Lootbox ultime",
+    temporary: false,
+    accent: "var(--color-rarity-mythic)",
+    image: "assets/img/Boutique/Asset_boutique/buyable_box_open.png"
+  },
+  {
+    key: "1h",
+    label: "Coffre 1 h",
+    temporary: true,
+    accent: "var(--color-rarity-uncommon)",
+    image: "assets/img/Boutique/Asset_boutique/hour_box_open.png"
+  },
+  {
+    key: "quotidien",
+    label: "Coffre journalier",
+    temporary: true,
+    accent: "var(--accent)",
+    image: "assets/img/Boutique/Asset_boutique/day_box_open.png"
+  }
 ];
 
 const RARITY_ORDER = [
@@ -856,7 +892,8 @@ function parseCatalog(chestStats, metadataCatalog, bugsData, foundryData) {
         key,
         label: key,
         temporary: false,
-        accent: "var(--accent)"
+        accent: "var(--accent)",
+        image: ""
       });
     }
   }
@@ -1154,6 +1191,28 @@ function createChestStatCard(chest, isSelected, onToggleSelect) {
   const header = document.createElement("div");
   header.className = "chest-stat-head";
 
+  if (chest.image) {
+    const media = document.createElement("div");
+    media.className = "chest-stat-media";
+
+    const img = document.createElement("img");
+    img.className = "chest-stat-img";
+    img.src = resolveAssetPath(chest.image);
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.addEventListener("error", () => {
+      console.warn("Image de coffre introuvable :", img.src);
+      media.remove();
+    }, { once: true });
+
+    media.append(img);
+    header.append(media);
+  }
+
+  const headText = document.createElement("div");
+  headText.className = "chest-stat-head-text";
+
   const tag = document.createElement("span");
   tag.className = "chest-stat-tag";
   tag.textContent = chest.temporary ? "Temporaire" : "Lootbox";
@@ -1162,7 +1221,8 @@ function createChestStatCard(chest, isSelected, onToggleSelect) {
   title.className = "chest-stat-title";
   title.textContent = chest.label;
 
-  header.append(tag, title);
+  headText.append(tag, title);
+  header.append(headText);
   card.append(header);
 
   if (chest.rarities.length > 0) {
@@ -2247,7 +2307,6 @@ async function initItemsPage() {
 
   render();
 
-  // Ouvre automatiquement un item si l'URL contient ?item=<id ou nom>
   const requestedItemId = new URLSearchParams(window.location.search).get("item");
   if (requestedItemId) {
     const key = normalizeKey(requestedItemId);
