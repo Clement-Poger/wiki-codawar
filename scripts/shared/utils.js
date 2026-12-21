@@ -47,11 +47,13 @@ export async function fetchJsonSafe(url) {
 }
 
 export function buildBugDetailUrl(bugId) {
-  if (!bugId) return "../../wiki/tower-defense/bugs.html";
-  return `../../wiki/tower-defense/bug-detail.html?id=${encodeURIComponent(bugId)}`;
+  if (!bugId) return resolveSiteAsset("wiki/tower-defense/bugs/index.html");
+  return `${resolveSiteAsset("wiki/tower-defense/bug-detail/index.html")}?id=${encodeURIComponent(bugId)}`;
 }
 
 export function buildBigItemImageUrl(fileName) {
   if (!fileName) return "";
-  return `../../assets/img/Machine/Asset_items/Asset_big_item/${encodeURIComponent(fileName)}`;
+  return resolveSiteAsset(`assets/img/Machine/Asset_items/Asset_big_item/${encodeURIComponent(fileName)}`);
 }
+import { resolveSiteAsset } from "./site.js";
+

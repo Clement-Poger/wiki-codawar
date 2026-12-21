@@ -1,4 +1,5 @@
 import { setIcons } from "../shared/icons.js";
+import { resolveSiteAsset } from "../shared/site.js";
 import {
   buildBigItemImageUrl,
   buildBugDetailUrl,
@@ -8,8 +9,8 @@ import {
   getInitials,
   normalizeKey
 } from "../shared/utils.js";
-const DEFAULT_FOUNDRY_DATA_URL = "../../data/foundry-stats.json";
-const BUGS_URL = "../../data/bugs.json";
+const DATA_URL = resolveSiteAsset("data/foundry-stats.json");
+const BUGS_URL = resolveSiteAsset("data/bugs.json");
 
 const nameCollator = new Intl.Collator("fr", { sensitivity: "base" });
 const rateFormatter = new Intl.NumberFormat("fr-FR", {
@@ -407,10 +408,18 @@ function resolveImageUrl(rawPath, basePath = "") {
   if (typeof rawPath !== "string") return "";
   const trimmed = rawPath.trim();
   if (!trimmed) return "";
-  if (/^(https?:|data:|\/|\.\.?\/)/i.test(trimmed)) return trimmed;
+  if (/^(https?:|data:|\/)/i.test(trimmed)) return trimmed;
+  if (/^\.\.?\//.test(trimmed)) {
+    return resolveSiteAsset(trimmed.replace(/^(\.{0,2}\/)+/, ""));
+  }
   const prefix = typeof basePath === "string" ? basePath.trim() : "";
   if (!prefix) return trimmed;
-  return prefix.endsWith("/") ? `${prefix}${trimmed}` : `${prefix}/${trimmed}`;
+  const resolvedPrefix = prefix.startsWith(".")
+    ? resolveSiteAsset(prefix.replace(/^(\.{0,2}\/)+/, ""))
+    : prefix;
+  return resolvedPrefix.endsWith("/")
+    ? `${resolvedPrefix}${trimmed}`
+    : `${resolvedPrefix}/${trimmed}`;
 }
 
 function buildImageConfig(data) {
@@ -592,7 +601,7 @@ function parseMobDropsLookup(bugsData, foundryData, imageConfig) {
     item.primaryMob = item.mobSources[0] || {
       id: "",
       name: "Plusieurs mobs",
-      url: BUGS_LIST_URL,
+      url: BUGS_URL,
     };
   }
 
@@ -613,7 +622,7 @@ function parseMobDropsLookup(bugsData, foundryData, imageConfig) {
       primaryMob: {
         id: "",
         name: "Plusieurs mobs",
-        url: BUGS_LIST_URL,
+        url: BUGS_URL,
       },
       mobSources: [],
     });
@@ -1201,7 +1210,7 @@ async function renderRecipeCatalog() {
     throw new Error("La page des recettes de la Fonderie est incomplète.");
   }
 
-  const dataUrl = recipeList.dataset.recipeSource || DEFAULT_FOUNDRY_DATA_URL;
+  const dataUrl = resolveSiteAsset(recipeList.dataset.recipeSource || DATA_URL);
   const [foundryData, bugsData] = await Promise.all([
     fetchJsonSafe(dataUrl),
     fetchJsonSafe(BUGS_URL),

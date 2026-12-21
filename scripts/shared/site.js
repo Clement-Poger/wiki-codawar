@@ -147,14 +147,18 @@ export function resolveSiteAsset(filePath) {
   return new URL(filePath.replace(/^(\.{0,2}\/)+/, ""), siteRoot).href;
 }
 
+export function redirectToNotFound() {
+  window.location.replace(resolveSiteAsset("404.html"));
+}
+
 export function getTowerPageUrl(towerId) {
-  const url = new URL("wiki/tower-defense/tower-detail.html", siteRoot);
+  const url = new URL("wiki/tower-defense/tower-detail/index.html", siteRoot);
   url.searchParams.set("id", towerId);
   return url;
 }
 
 export function getBugPageUrl(bugId) {
-  const url = new URL("wiki/tower-defense/bug-detail.html", siteRoot);
+  const url = new URL("wiki/tower-defense/bug-detail/index.html", siteRoot);
   url.searchParams.set("id", bugId);
   return url;
 }
@@ -274,6 +278,9 @@ export function createBugCard(bug, bugsById = {}) {
 export function createPaletteCard(palette) {
   const card = document.createElement("div");
   card.className = "item-card color-card";
+  card.tabIndex = 0;
+  card.setAttribute("role", "img");
+  card.setAttribute("aria-label", `${palette.name}, ${palette.hex}`);
   card.style.setProperty("--swatch", palette.hex);
   const art = document.createElement("div");
   art.className = "item-card-art";
@@ -316,14 +323,3 @@ export function createCanvasItemCard(item) {
   return card;
 }
 
-export function showPageStatus(message) {
-  const status = document.querySelector("[data-page-status]");
-  const messageElement = document.querySelector("[data-page-message]");
-
-  if (!status || !messageElement) {
-    return;
-  }
-
-  messageElement.textContent = message;
-  status.hidden = false;
-}

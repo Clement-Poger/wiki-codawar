@@ -1,7 +1,7 @@
 import {
   loadTowersData,
   resolveSiteAsset,
-  showPageStatus,
+  redirectToNotFound,
   getRarityKey
 } from "../shared/site.js";
 
@@ -13,14 +13,14 @@ async function renderTowerPage() {
 
   const towerId = new URLSearchParams(window.location.search).get("id");
   if (!towerId) {
-    showPageStatus("Aucune tour n’a été sélectionnée.");
+    redirectToNotFound();
     return;
   }
 
   const towers = await loadTowersData();
   const tower = towers.find(item => item.id === towerId);
   if (!tower) {
-    showPageStatus("Cette tour est introuvable.");
+    redirectToNotFound();
     return;
   }
 
@@ -95,5 +95,5 @@ async function renderTowerPage() {
 
 renderTowerPage().catch(error => {
   console.error(error);
-  showPageStatus("Impossible de charger la fiche de cette tour.");
+  redirectToNotFound();
 });

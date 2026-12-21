@@ -3,7 +3,7 @@ import {
   getRarityKey,
   loadBugsData,
   resolveSiteAsset,
-  showPageStatus
+  redirectToNotFound
 } from "../shared/site.js";
 
 async function renderBugPage() {
@@ -14,14 +14,14 @@ async function renderBugPage() {
 
   const bugId = new URLSearchParams(window.location.search).get("id");
   if (!bugId) {
-    showPageStatus("Aucun bug n’a été sélectionné.");
+    redirectToNotFound();
     return;
   }
 
   const bugs = await loadBugsData();
   const bug = bugs.find(item => item.id === bugId);
   if (!bug) {
-    showPageStatus("Ce bug est introuvable.");
+    redirectToNotFound();
     return;
   }
 
@@ -59,5 +59,5 @@ async function renderBugPage() {
 
 renderBugPage().catch(error => {
   console.error(error);
-  showPageStatus("Impossible de charger la fiche de ce bug.");
+  redirectToNotFound();
 });

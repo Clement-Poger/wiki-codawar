@@ -1,8 +1,9 @@
 import { setIcons } from "../shared/icons.js";
+import { resolveSiteAsset } from "../shared/site.js";
 import { getInitials, normalizeKey } from "../shared/utils.js";
-const DEFAULT_RUNES_URL = "../../data/RunesCodawars.json";
-const BIG_ITEM_IMAGE_BASE = "../../assets/img/Machine/Asset_items/Asset_big_item/";
-const CRAFTS_PAGE_URL = "./crafts.html";
+const DEFAULT_RUNES_URL = resolveSiteAsset("data/RunesCodawars.json");
+const BIG_ITEM_IMAGE_BASE = resolveSiteAsset("assets/img/Machine/Asset_items/Asset_big_item/");
+const CRAFTS_PAGE_URL = resolveSiteAsset("wiki/fonderie/crafts/index.html");
 
 const numberFormatter = new Intl.NumberFormat("fr-FR", {
   maximumFractionDigits: 2,
@@ -943,7 +944,7 @@ async function initForgePage() {
   const root = document.querySelector("[data-forge-root]");
   if (!root) return;
 
-  const dataUrl = root.dataset.runesSource || DEFAULT_RUNES_URL;
+  const dataUrl = resolveSiteAsset(root.dataset.runesSource || DEFAULT_RUNES_URL);
   const metaEl = document.querySelector("[data-forge-meta]");
   const runesGrid = document.querySelector("[data-runes-grid]");
   const runesEmpty = document.querySelector("[data-runes-empty]");

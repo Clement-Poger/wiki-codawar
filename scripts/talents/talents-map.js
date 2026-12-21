@@ -551,15 +551,20 @@ function clampWorldPosition() {
   world.position.set(x, y);
 }
 
-function fitMap() {
+function fitMap(viewportWidth = pixiApp.screen.width, viewportHeight = pixiApp.screen.height) {
   const { minX, maxX, minY, maxY } = mapBounds;
   const scale = Math.min(
-    pixiApp.screen.width / Math.max(1, maxX - minX),
-    pixiApp.screen.height / Math.max(1, maxY - minY),
+    viewportWidth / Math.max(1, maxX - minX),
+    viewportHeight / Math.max(1, maxY - minY),
     1.2
   );
   world.scale.set(Math.max(0.012, scale));
-  clampWorldPosition();
+  const scaledWidth = (maxX - minX) * scale;
+  const scaledHeight = (maxY - minY) * scale;
+  world.position.set(
+    (viewportWidth - scaledWidth) / 2 - minX * scale,
+    (viewportHeight - scaledHeight) / 2 - minY * scale
+  );
   hasMovedMap = false;
 }
 
@@ -813,16 +818,23 @@ function drawMap(PIXI, nodes) {
     zoomAt(point.x, point.y, event.deltaY < 0 ? 1.15 : 1 / 1.15);
   }, { passive: false });
 
-  const resizeObserver = new ResizeObserver(() => {
+  let resizeFrame = 0;
+  const resizeMap = () => {
     const width = Math.max(1, Math.round(elements.viewport.clientWidth));
     const height = Math.max(1, Math.round(elements.viewport.clientHeight));
     pixiApp.renderer.resize(width, height);
-    if (!hasMovedMap) {
-      fitMap();
-    }
-  });
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(() => {
+      if (!hasMovedMap) {
+        fitMap(width, height);
+      }
+    });
+  };
+  const resizeObserver = new ResizeObserver(resizeMap);
   resizeObserver.observe(elements.viewport);
-  fitMap();
+  window.addEventListener("resize", resizeMap);
+  window.visualViewport?.addEventListener("resize", resizeMap);
+  requestAnimationFrame(() => fitMap());
 }
 
 function renderSearchResults(query) {

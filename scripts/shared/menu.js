@@ -1,4 +1,10 @@
 // Adapte l'en-tête, la navigation et le thème sur chaque partie du site.
+const menuScriptUrl = document.currentScript?.src;
+const sortIconUrls = {
+  asc: menuScriptUrl ? new URL("../../img/icons/sort_up.svg", menuScriptUrl).href : "",
+  desc: menuScriptUrl ? new URL("../../img/icons/sort_down.svg", menuScriptUrl).href : ""
+};
+
 document.querySelectorAll(".site-header").forEach((header) => {
   const nav = header.querySelector(".site-nav");
   if (!nav) {
@@ -76,5 +82,153 @@ document.querySelectorAll(".site-header").forEach((header) => {
     }
   });
 });
+
+function enhanceSelect(select) {
+  if (select.dataset.customSelect === "ready") {
+    return;
+  }
+
+  select.dataset.customSelect = "ready";
+  select.hidden = true;
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "custom-select";
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "custom-select-trigger";
+  trigger.setAttribute("aria-haspopup", "listbox");
+  trigger.setAttribute("aria-expanded", "false");
+  const list = document.createElement("div");
+  list.className = "custom-select-list";
+  list.setAttribute("role", "listbox");
+  list.hidden = true;
+
+  const getDirection = option => {
+    const directionOptions = select.hasAttribute("data-items-sort")
+      ? ["rarity-asc", "rarity-desc"]
+      : select.hasAttribute("data-bug-sort")
+        ? ["arrival-asc", "arrival-desc"]
+        : select.hasAttribute("data-recipe-sort")
+          ? ["time-asc", "time-desc", "ingredients-asc", "ingredients-desc"]
+          : [];
+    if (!directionOptions.includes(option.value)) return "";
+    return option.value.endsWith("-asc") ? "asc" : "desc";
+    return "";
+  };
+
+  const setOptionLabel = (element, option) => {
+    const direction = getDirection(option);
+    const label = option.textContent
+      .replace(/\s*\(?\b(?:croissant(?:e|s|es)?|décroissant(?:e|s|es)?|decroissant(?:e|s|es)?)\b\)?/gi, "")
+      .trim();
+    element.replaceChildren();
+    element.append(document.createTextNode(label));
+    if (direction && sortIconUrls[direction]) {
+      const icon = document.createElement("span");
+      icon.className = "custom-select-sort-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.style.setProperty("--sort-icon", `url("${sortIconUrls[direction]}")`);
+      element.append(icon);
+    }
+  };
+
+  const close = () => {
+    list.hidden = true;
+    trigger.setAttribute("aria-expanded", "false");
+  };
+
+  const update = () => {
+    const selected = select.options[select.selectedIndex];
+    if (selected) setOptionLabel(trigger, selected);
+    else trigger.replaceChildren();
+    trigger.setAttribute("aria-label", select.getAttribute("aria-label") || selected?.textContent || "");
+    list.replaceChildren();
+
+    [...select.options].forEach((option, index) => {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "custom-select-option";
+      item.dataset.value = option.value;
+      setOptionLabel(item, option);
+      item.setAttribute("role", "option");
+      item.setAttribute("aria-selected", String(index === select.selectedIndex));
+      item.tabIndex = index === select.selectedIndex ? 0 : -1;
+      item.addEventListener("click", () => {
+        select.value = option.value;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+        update();
+        close();
+        trigger.focus();
+      });
+      list.append(item);
+    });
+  };
+
+  trigger.addEventListener("click", () => {
+    const opening = list.hidden;
+    list.hidden = !opening;
+    trigger.setAttribute("aria-expanded", String(opening));
+    if (opening) {
+      list.querySelector('[aria-selected="true"]')?.focus();
+    }
+  });
+
+  trigger.addEventListener("keydown", event => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      list.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      const selected = list.querySelector('[aria-selected="true"]');
+      (selected || list.querySelector(".custom-select-option"))?.focus();
+    }
+  });
+
+  list.addEventListener("keydown", event => {
+    const options = [...list.querySelectorAll(".custom-select-option")];
+    const currentIndex = options.indexOf(document.activeElement);
+    let nextIndex = currentIndex;
+    if (event.key === "ArrowDown") nextIndex = Math.min(options.length - 1, currentIndex + 1);
+    else if (event.key === "ArrowUp") nextIndex = Math.max(0, currentIndex - 1);
+    else if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = options.length - 1;
+    else if (event.key === "Escape") {
+      event.preventDefault();
+      close();
+      trigger.focus();
+      return;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    options[nextIndex]?.focus();
+  });
+
+  select.addEventListener("change", update);
+  select.after(wrapper);
+  wrapper.append(trigger, list);
+  update();
+
+  const observer = new MutationObserver(update);
+  observer.observe(select, { childList: true, subtree: true });
+
+  document.addEventListener("click", event => {
+    if (!wrapper.contains(event.target)) {
+      close();
+    }
+  });
+}
+
+document.querySelectorAll("select").forEach(enhanceSelect);
+
+const selectObserver = new MutationObserver(records => {
+  records.forEach(record => {
+    record.addedNodes.forEach(node => {
+      if (node.nodeType !== Node.ELEMENT_NODE) return;
+      if (node.matches?.("select")) enhanceSelect(node);
+      node.querySelectorAll?.("select").forEach(enhanceSelect);
+    });
+  });
+});
+selectObserver.observe(document.body, { childList: true, subtree: true });
 
 import("./motion.js");

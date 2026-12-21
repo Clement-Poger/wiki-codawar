@@ -389,23 +389,33 @@
 
 @media (max-width: 1050px) {
   .talents-explorer {
-    grid-template-columns: minmax(0, 1fr) minmax(270px, 330px);
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
     gap: 12px;
   }
 
+  .talent-map-frame {
+    height: calc(100dvh - 24px);
+    min-height: 560px;
+  }
+
   .talent-map {
-    min-height: 540px;
+    min-height: 0;
   }
 }
 
 @media (max-width: 800px) {
+  .talents-page {
+    width: min(100% - 24px, 1600px);
+  }
+
   .talents-explorer {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
 
   .talent-map-frame {
-    height: auto;
-    min-height: 0;
+    height: min(72dvh, 620px);
+    min-height: 500px;
   }
 
   .talent-route-panel {
@@ -420,8 +430,8 @@
   }
 
   .talent-map {
-    height: 68vh;
-    min-height: 480px;
+    height: 100%;
+    min-height: 0;
   }
 }
 
@@ -430,21 +440,40 @@
     width: min(100% - 20px, 1600px);
   }
 
+  .talents-page .wiki-page-intro {
+    margin-bottom: 16px;
+  }
+
+  .talent-map-frame {
+    height: min(68dvh, 560px);
+    min-height: 420px;
+  }
+
   .talent-map {
-    height: 62vh;
-    min-height: 400px;
+    height: 100%;
+    min-height: 0;
   }
 
   .talent-map-header {
-    grid-template-columns: auto 75%;
-    gap: 10px;
+    padding-inline: 8px;
   }
 
-  .talent-map-header-title strong {
-    display: none;
+  .talent-map-search input {
+    min-width: 0;
+  }
+
+  .talent-selected-card,
+  .talent-steps-section {
+    padding: 14px;
   }
 
   .talent-selected-meta {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 360px) {
+  .talent-selected-meta {
+    grid-template-columns: 1fr;
   }
 }

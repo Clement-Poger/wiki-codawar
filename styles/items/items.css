@@ -237,7 +237,7 @@
 }
 
 .tower-catalog-controls[data-mode="items"] {
-  width: min(100%, 780px);
+  width: 100%;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 12px;

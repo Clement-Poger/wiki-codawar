@@ -9,16 +9,16 @@ import {
   getInitials,
   normalizeKey
 } from "../shared/utils.js";
-const DEFAULT_CHEST_STATS_URL = "../../data/chest-stats.json";
-const INVENTORY_URL = "../../data/inventory.json";
-const TOWERS_URL = "../../data/towers.json";
-const CANVAS_INVENTORY_URL = "../../data/canvas-inventory.json";
-const CANVAS_TOOLS_URL = "../../data/canvas-tools.json";
-const BUGS_URL = "../../data/bugs.json";
-const FOUNDRY_STATS_URL = "../../data/foundry-stats.json";
+const DEFAULT_CHEST_STATS_URL = resolveSiteAsset("data/chest-stats.json");
+const INVENTORY_URL = resolveSiteAsset("data/inventory.json");
+const TOWERS_URL = resolveSiteAsset("data/towers.json");
+const CANVAS_INVENTORY_URL = resolveSiteAsset("data/canvas-inventory.json");
+const CANVAS_TOOLS_URL = resolveSiteAsset("data/canvas-tools.json");
+const BUGS_URL = resolveSiteAsset("data/bugs.json");
+const FOUNDRY_STATS_URL = resolveSiteAsset("data/foundry-stats.json");
 
 // Liens vers Tower-Defense et vers la page Fonderie
-const FOUNDRY_CRAFT_URL = "../../wiki/fonderie/crafts.html";
+const FOUNDRY_CRAFT_URL = resolveSiteAsset("wiki/fonderie/crafts/index.html");
 
 function buildFoundryCraftUrl(itemId) {
   if (!itemId) return FOUNDRY_CRAFT_URL;
@@ -678,7 +678,7 @@ function parseBugDrops(bugsData, foundryData, metadataCatalog, matchedMetaKeys) 
         arrivalLabel: "",
         wave: Number.POSITIVE_INFINITY,
         isSpawn: false,
-        url: BUGS_LIST_URL
+        url: BUGS_URL
       },
       mobSources: [],
       drops: []
