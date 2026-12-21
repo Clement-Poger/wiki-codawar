@@ -300,7 +300,7 @@ export function createPaletteCard(palette) {
 export function createCanvasItemCard(item) {
   const card = document.createElement("a");
   card.className = "item-card";
-  card.href = "#";
+  card.href = `${resolveSiteAsset("wiki/items/index.html")}?item=${encodeURIComponent(item.name)}`;
   card.dataset.rarity = item.rarity;
 
   const art = document.createElement("div");
@@ -322,4 +322,3 @@ export function createCanvasItemCard(item) {
   card.append(art, content);
   return card;
 }
-

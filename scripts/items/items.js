@@ -2247,10 +2247,13 @@ async function initItemsPage() {
 
   render();
 
-  // Ouvre automatiquement un item si l'URL contient ?item=<id>
+  // Ouvre automatiquement un item si l'URL contient ?item=<id ou nom>
   const requestedItemId = new URLSearchParams(window.location.search).get("item");
   if (requestedItemId) {
-    const requestedItem = itemsById.get(normalizeKey(requestedItemId));
+    const key = normalizeKey(requestedItemId);
+    const requestedItem =
+      itemsById.get(key) ||
+      scopedItems.find((item) => normalizeKey(item.name) === key);
     if (requestedItem && !requestedItem.isMobDrop && !requestedItem.isForgeItem) {
       openModal(requestedItem, { pushHistory: false });
     }
