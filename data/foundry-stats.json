@@ -16,7 +16,6 @@
     "items": {
       "scrap": "",
       "ingot": "",
-      "affinity-debris": "",
       "alloy-power": "",
       "alloy-cadence": "",
       "alloy-range": "",
@@ -95,8 +94,7 @@
       "alloy-power": {
         "ingredients": [
           {
-            "item": "affinity-debris",
-            "variant": "power",
+            "item": "stack-trace-curl",
             "quantity": 4
           }
         ],
@@ -111,8 +109,7 @@
       "alloy-cadence": {
         "ingredients": [
           {
-            "item": "affinity-debris",
-            "variant": "cadence",
+            "item": "thread-spool",
             "quantity": 4
           }
         ],
@@ -127,8 +124,7 @@
       "alloy-range": {
         "ingredients": [
           {
-            "item": "affinity-debris",
-            "variant": "range",
+            "item": "forked-branch",
             "quantity": 4
           }
         ],
@@ -143,8 +139,7 @@
       "alloy-critical": {
         "ingredients": [
           {
-            "item": "affinity-debris",
-            "variant": "critical",
+            "item": "private-key",
             "quantity": 4
           }
         ],
@@ -159,8 +154,7 @@
       "alloy-control": {
         "ingredients": [
           {
-            "item": "affinity-debris",
-            "variant": "control",
+            "item": "shell-scale",
             "quantity": 4
           }
         ],
@@ -175,13 +169,102 @@
       "alloy-area": {
         "ingredients": [
           {
-            "item": "affinity-debris",
-            "variant": "area",
+            "item": "swarm-cluster",
             "quantity": 4
           }
         ],
         "result": {
           "item": "alloy-area",
+          "quantity": 1
+        },
+        "steps": 48,
+        "unlock": null,
+        "time_seconds": 6
+      },
+      "refined-alloy-power": {
+        "ingredients": [
+          {
+            "item": "wild-patch",
+            "quantity": 4
+          }
+        ],
+        "result": {
+          "item": "refined-alloy-power",
+          "quantity": 1
+        },
+        "steps": 48,
+        "unlock": null,
+        "time_seconds": 6
+      },
+      "refined-alloy-cadence": {
+        "ingredients": [
+          {
+            "item": "zombie-residue",
+            "quantity": 4
+          }
+        ],
+        "result": {
+          "item": "refined-alloy-cadence",
+          "quantity": 1
+        },
+        "steps": 48,
+        "unlock": null,
+        "time_seconds": 6
+      },
+      "refined-alloy-range": {
+        "ingredients": [
+          {
+            "item": "heap-puddle",
+            "quantity": 4
+          }
+        ],
+        "result": {
+          "item": "refined-alloy-range",
+          "quantity": 1
+        },
+        "steps": 48,
+        "unlock": null,
+        "time_seconds": 6
+      },
+      "refined-alloy-critical": {
+        "ingredients": [
+          {
+            "item": "rootkit-root",
+            "quantity": 4
+          }
+        ],
+        "result": {
+          "item": "refined-alloy-critical",
+          "quantity": 1
+        },
+        "steps": 48,
+        "unlock": null,
+        "time_seconds": 6
+      },
+      "refined-alloy-control": {
+        "ingredients": [
+          {
+            "item": "jammed-semaphore",
+            "quantity": 4
+          }
+        ],
+        "result": {
+          "item": "refined-alloy-control",
+          "quantity": 1
+        },
+        "steps": 48,
+        "unlock": null,
+        "time_seconds": 6
+      },
+      "refined-alloy-area": {
+        "ingredients": [
+          {
+            "item": "spam-bundle",
+            "quantity": 4
+          }
+        ],
+        "result": {
+          "item": "refined-alloy-area",
           "quantity": 1
         },
         "steps": 48,
