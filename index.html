@@ -2,13 +2,14 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="Codawar Wiki, le guide des tours, du Canvas et de la Fonderie de CodaWar.">
+  <meta name="description" content="Codawar Wiki, le guide complet de CodaWar : Tower-Defense, Fonderie, Forge, Items et Canvas.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#191916">
   <title>Codawar Wiki — Guide de CodaWar</title>
   <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
   <link rel="stylesheet" href="./styles/shared/style.css">
   <link rel="stylesheet" href="./styles/shared/responsive.css">
+  <link rel="stylesheet" href="./styles/shared/home.css">
 </head>
 <body class="home-page">
   <header class="site-header">
@@ -33,29 +34,95 @@
     <section class="wiki-hero" aria-labelledby="home-title">
       <p class="wiki-eyebrow">CODAWAR // BASE DE CONNAISSANCES</p>
       <h2 id="home-title">Préparez votre <span>défense.</span></h2>
-      <p>Retrouvez les tours et les ennemis, les outils de dessin du Canvas, ainsi que les blocs et recettes de la Fonderie.</p>
-      <a class="wiki-button" href="./wiki/tower-defense/">Explorer les tours <span aria-hidden="true">↗</span></a>
+      <p>Retrouvez les tours, bugs et vagues du Tower-Defense, les recettes et runes de la Fonderie, les taux de drop des Items ainsi que les outils du Canvas.</p>
+      <a class="wiki-button" href="./wiki/tower-defense/">Commencer par le Tower-Defense <span aria-hidden="true">↗</span></a>
       <div class="wiki-hero-mark" aria-hidden="true">CW<span>02</span></div>
     </section>
 
-    <section class="wiki-section" aria-labelledby="featured-title">
+    <section class="wiki-section" id="wiki-guide" aria-labelledby="guide-title">
       <header class="wiki-section-heading">
         <div>
-          <p class="wiki-eyebrow">UNITÉS // INDEX</p>
-          <h2 id="featured-title">Tour à découvrir</h2>
+          <p class="wiki-eyebrow">EXPLORATION // CARTE DU WIKI</p>
+          <h2 id="guide-title">Que trouver sur le site ?</h2>
         </div>
-        <a class="wiki-text-link" href="./wiki/tower-defense/">Tower-Defense <span aria-hidden="true">→</span></a>
       </header>
-      <div class="tower-grid" data-featured-towers aria-live="polite"></div>
-      <p class="wiki-empty" data-towers-empty hidden>Aucune tour n’est encore répertoriée.</p>
+
+      <ul class="home-guide-grid">
+        <li class="home-guide-card home-guide-card--td">
+          <h3>Tower-Defense</h3>
+          <p>Comparez les statistiques détaillées de chaque tour (DPS, portée, critique, étoiles), consultez le bestiaire des bugs et anticipez la vie des ennemis vague par vague.</p>
+          <ul class="home-guide-tags" aria-label="Contenu de la section Tower-Defense">
+            <li>Fiches des tours</li>
+            <li>Bestiaire Bugs &amp; Boss</li>
+            <li>Calculateur de vagues</li>
+          </ul>
+          <div class="home-guide-actions">
+            <a class="home-guide-link" href="./wiki/tower-defense/">Ouvrir Tower-Defense <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+
+        <li class="home-guide-card home-guide-card--fonderie">
+          <h3>Fonderie &amp; Forge</h3>
+          <p>Explorez les machines et leurs recettes de fabrication, les fiches précises des runes, gravures et résonances, ainsi que le simulateur de moulage ciblé.</p>
+          <ul class="home-guide-tags" aria-label="Contenu de la section Fonderie">
+            <li>Machines &amp; Recettes</li>
+            <li>Runes &amp; Gravures</li>
+            <li>Simulateur de moulage</li>
+          </ul>
+          <div class="home-guide-actions">
+            <a class="home-guide-link" href="./wiki/fonderie/">Fonderie <span aria-hidden="true">→</span></a>
+            <a class="home-guide-sublink" href="./wiki/fonderie/crafts.html">Recettes</a>
+            <a class="home-guide-sublink" href="./wiki/fonderie/forge.html">La Forge</a>
+          </div>
+        </li>
+
+        <li class="home-guide-card home-guide-card--items">
+          <h3>Items &amp; Coffres</h3>
+          <p>Consultez les probabilités exactes de chaque coffre et lootbox, les seuils de garantie, les drops de mobs et les accès directs vers leurs crafts en Fonderie.</p>
+          <ul class="home-guide-tags" aria-label="Contenu de la section Items">
+            <li>Taux des lootboxes</li>
+            <li>Drops de mobs</li>
+            <li>Objets &amp; Boutique</li>
+          </ul>
+          <div class="home-guide-actions">
+            <a class="home-guide-link" href="./wiki/items/">Voir les items <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+
+        <li class="home-guide-card home-guide-card--canvas">
+          <h3>Canvas</h3>
+          <p>Retrouvez l’inventaire des objets spéciaux, les outils disponibles pour dessiner plus efficacement et la palette complète des couleurs de CodaWar.</p>
+          <ul class="home-guide-tags" aria-label="Contenu de la section Canvas">
+            <li>Outils de dessin</li>
+            <li>Inventaire Canvas</li>
+            <li>Palette officielle</li>
+          </ul>
+          <div class="home-guide-actions">
+            <a class="home-guide-link" href="./wiki/canvas/">Explorer le Canvas <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+      </ul>
     </section>
 
-    <section class="wiki-note" aria-labelledby="wiki-note-title">
-      <span class="wiki-note-index" aria-hidden="true">01</span>
-      <div>
-        <h2 id="wiki-note-title">Une fiche, les infos essentielles.</h2>
-        <p>Consultez la rareté, les dégâts par seconde, la vitesse d’attaque, les chances de critique et la portée de chaque tour documentée.</p>
-      </div>
+    <section class="wiki-section home-roadmap-section" aria-labelledby="roadmap-title">
+      <header class="wiki-section-heading">
+        <div>
+          <p class="wiki-eyebrow">PROCHAINEMENT // À VENIR</p>
+          <h2 id="roadmap-title">Ce qui va être ajouté</h2>
+        </div>
+      </header>
+
+      <ul class="home-roadmap">
+        <li class="home-roadmap-item">
+          <h3>Arbre de talents</h3>
+          <p>Ouverture de la page Talents avec le détail de chaque compétence, ses paliers et son impact sur votre défense.</p>
+        </li>
+
+        <li class="home-roadmap-item">
+          <h3>Mises à jour de CodaWar</h3>
+          <p>Intégration des futures tours, nouveaux ennemis, runes, équilibrages et fonctionnalités ajoutées au jeu.</p>
+        </li>
+      </ul>
     </section>
   </main>
 
@@ -63,7 +130,7 @@
     <section>
       <a class="brand footer-brand" href="./index.html"><span>Codawar <b>Wiki</b></span></a>
       <p>Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie de CodaWar.</p>
-      <p>Projet par Nathan Pautrat & Clément Poger.</p>
+      <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
     </section>
     <section aria-label="Liens utiles">
       <h2>Navigation</h2>
@@ -71,6 +138,7 @@
       <a href="./wiki/tower-defense/">Tower-Defense</a>
       <a href="./wiki/canvas/">Canvas</a>
       <a href="./wiki/fonderie/">Fonderie</a>
+      <a href="./wiki/items/">Items</a>
       <a href="./wiki/talents/">Talents</a>
     </section>
     <section>
@@ -80,6 +148,5 @@
   </footer>
 
   <script src="./scripts/shared/menu.js" defer></script>
-  <script type="module" src="./scripts/shared/home.js"></script>
 </body>
 </html>

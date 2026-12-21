@@ -886,3 +886,12 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+.crafts-page,
+.item-modal {
+  --item-slot-bg: #17151c;
+  --item-rarity-time-skip: var(--accent);
+  --item-rarity-mob-drop: var(--color-rarity-uncommon, #6fd16f);
+  --item-rarity-forge: #ff7043;
+  --item-rarity-other: var(--color-rarity-secret, #9fb3c0);
+}
