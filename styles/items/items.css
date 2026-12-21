@@ -325,7 +325,6 @@
   cursor: pointer;
   transition:
     all 0.22s ease;
-  animation: cartoon-panel-in 0.5s 0.08s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 
 .items-page a.item-card {
@@ -581,7 +580,6 @@ body.light-theme .chest-pity-pill {
       transparent 40%
     );
   box-shadow: var(--card-shadow), var(--shadow);
-  animation: status-pop-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .item-modal-close {
