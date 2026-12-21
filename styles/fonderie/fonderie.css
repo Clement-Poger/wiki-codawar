@@ -16,7 +16,6 @@
     ),
     linear-gradient(135deg, var(--surface-light), var(--surface));
   box-shadow: var(--card-shadow);
-  animation: cartoon-panel-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .fonderie-lobby-intro .wiki-eyebrow {
@@ -68,7 +67,6 @@
     border-color 0.22s ease,
     box-shadow 0.22s ease,
     filter 0.22s ease;
-  animation: cartoon-panel-in 0.5s 0.08s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 /* Couleurs d'accentuation alignées sur la palette de style.css */

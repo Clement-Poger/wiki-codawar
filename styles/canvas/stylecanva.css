@@ -257,7 +257,6 @@
     ),
     linear-gradient(145deg, var(--surface-light, #302f2a), var(--surface, #252522));
   box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.2), 0 7px 0 rgba(0, 0, 0, 0.32);
-  animation: cartoon-panel-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .download-box-info h3 {
@@ -339,7 +338,6 @@
   border: 3px solid var(--border, rgba(184, 180, 255, 0.28));
   background: var(--surface, #252522);
   box-shadow: 0 7px 0 rgba(0, 0, 0, 0.32);
-  animation: cartoon-panel-in 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .converter-size-controls[hidden] {
@@ -412,7 +410,6 @@
     var(--surface, #252522) 58%
   );
   box-shadow: 0 7px 0 rgba(0, 0, 0, 0.32);
-  animation: cartoon-panel-in 0.5s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .converter-panel h3 {
@@ -493,7 +490,6 @@
   border-left: 8px solid var(--accent, #eab308);
   background: var(--surface, #252522);
   box-shadow: 0 6px 0 rgba(0, 0, 0, 0.28);
-  animation: status-pop-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .converter-status[data-state="error"] {
