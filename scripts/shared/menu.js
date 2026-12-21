@@ -230,5 +230,3 @@ const selectObserver = new MutationObserver(records => {
   });
 });
 selectObserver.observe(document.body, { childList: true, subtree: true });
-
-import("./motion.js");
