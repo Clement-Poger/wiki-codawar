@@ -109,7 +109,7 @@
   },
   "memory-leak": {
     "id": "memory-leak",
-    "name": "Memory-Leak",
+    "name": "Memory Leak",
     "gif": "./assets/img/Bugs/Asset/Asset_gif/memory-leak.gif",
     "health": [1, 1],
     "speed": [4, 5],
@@ -121,7 +121,7 @@
   },
   "race-condition": {
     "id": "race-condition",
-    "name": "Race-Condition",
+    "name": "Race Condition",
     "gif": "./assets/img/Bugs/Asset/Asset_gif/race-condition.gif",
     "health": [3, 4],
     "speed": [6, 5],
@@ -133,7 +133,7 @@
   },
   "monkey-patch": {
     "id": "monkey-patch",
-    "name": "Monkey-Patch",
+    "name": "Monkey Patch",
     "gif": "./assets/img/Bugs/Asset/Asset_gif/monkey-patch.gif",
     "health": [1, 1],
     "speed": [1, 1],

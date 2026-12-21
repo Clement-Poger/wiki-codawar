@@ -1,0 +1,44 @@
+{
+  "open_space": {
+    "id": "open_space",
+    "name": "Open Space",
+    "src": "../../assets/img/TowerDefense/maps/open_space.png",
+    "from": 1,
+    "to": 10
+  },
+  "salle_des_serveurs": {
+    "id": "salle_des_serveurs",
+    "name": "Salle des Serveurs",
+    "src": "../../assets/img/TowerDefense/maps/salle_des_serveurs.png",
+    "from": 11,
+    "to": 20
+  },
+  "cafetaria": {
+    "id": "cafetaria",
+    "name": "Cafetaria",
+    "src": "../../assets/img/TowerDefense/maps/cafetaria.png",
+    "from": 21,
+    "to": 30
+  },
+  "salle_de_reunion": {
+    "id": "salle_de_reunion",
+    "name": "Salle de Réunion",
+    "src": "../../assets/img/TowerDefense/maps/salle_de_reunion.png",
+    "from": 31,
+    "to": 40
+  },
+  "production": {
+    "id": "production",
+    "name": "Production",
+    "src": "../../assets/img/TowerDefense/maps/production.png",
+    "from": 41,
+    "to": 50
+  },
+  "effrondrement": {
+    "id": "effrondrement",
+    "name": "L'Effrondrement",
+    "src": "../../assets/img/TowerDefense/maps/l_effondrement.png",
+    "from": 51,
+    "to": 51
+  }
+}

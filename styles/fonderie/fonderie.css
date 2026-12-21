@@ -353,7 +353,9 @@
 }
 
 .recipe-card:hover {
+  transform: translateY(8px);
   border-color: var(--lobby-accent);
+  box-shadow: none;
 }
 
 .recipe-card-header {

@@ -330,7 +330,7 @@
   cursor: pointer;
   transition:
     all 0.22s ease;
-  animation: cartoon-panel-in 0.5s 0.08s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: cartoon-panel-in 0.5s 0.08s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 
 .items-page a.item-card {
@@ -342,8 +342,8 @@
   content: none;
 }
 
-.items-page .item-card:hover,
-.items-page .item-card:focus-visible {
+.item-card:hover,
+.item-card:focus-visible {
   transform: translateY(8px);
   border-color: var(--item-accent);
   box-shadow: none;

@@ -20,6 +20,7 @@ const difficultyRanks = {
 };
 const waveScalingUrl = new URL("../../data/elouan/WaveRatioHPScaling.json", import.meta.url);
 const enemyRatioUrl = new URL("../../data/elouan/EnemyHpDenRatio.json", import.meta.url);
+const mapsUrl = new URL("../../data/maps.json", import.meta.url);
 const numberFormatter = new Intl.NumberFormat("fr-FR", {
   maximumFractionDigits: 2
 });
@@ -89,6 +90,10 @@ function getSpawningBugs(bugs, bugsById, difficulty, wave) {
   const difficultyRank = difficultyRanks[difficulty];
   return bugs.filter(bug => {
     if (bug.arrival.kind === "boss") {
+      if (wave === 51) {
+        return true;
+      }
+
       const startWave = bug.arrival.wave;
       const period = bug.arrival.period;
       return Number.isFinite(startWave)
@@ -177,18 +182,49 @@ async function renderWave() {
   const waveList = document.querySelector("[data-wave-list]");
   const emptyMessage = document.querySelector("[data-wave-empty]");
   const status = document.querySelector("[data-wave-status]");
+  const mapBanner = document.querySelector("[data-wave-map-banner]");
+  const mapImage = mapBanner?.querySelector("[data-wave-map-image]");
 
   if (!form || !difficultySelect || !waveInput || !resultTitle
-    || !waveList || !emptyMessage || !status) {
+    || !waveList || !emptyMessage || !status || !mapBanner || !mapImage) {
     throw new Error("La page des informations par vagues est incomplète.");
   }
 
-  const [bugs, waveScaling, enemyRatios] = await Promise.all([
+  const [bugs, waveScaling, enemyRatios, maps] = await Promise.all([
     loadBugsData(),
     loadJson(waveScalingUrl, "les données de PV des vagues"),
-    loadJson(enemyRatioUrl, "les ratios de PV des bugs")
+    loadJson(enemyRatioUrl, "les ratios de PV des bugs"),
+    loadJson(mapsUrl, "les cartes")
   ]);
   const bugsById = Object.fromEntries(bugs.map(bug => [bug.id, bug]));
+  const mapEntries = Object.values(maps);
+  let mapImageTransition;
+  let mapImageTransitionId = 0;
+
+  const setMapImage = src => {
+    const transitionId = ++mapImageTransitionId;
+    window.clearTimeout(mapImageTransition);
+    if (mapImage.src === src) {
+      mapImage.classList.remove("is-changing");
+      return;
+    }
+
+    mapImage.classList.add("is-changing");
+    mapImageTransition = window.setTimeout(() => {
+      if (transitionId !== mapImageTransitionId) return;
+      mapImage.onload = () => {
+        if (transitionId === mapImageTransitionId) {
+          mapImage.classList.remove("is-changing");
+        }
+      };
+      mapImage.onerror = () => {
+        if (transitionId === mapImageTransitionId) {
+          mapImage.classList.remove("is-changing");
+        }
+      };
+      mapImage.src = src;
+    }, 180);
+  };
 
   const update = () => {
     const difficulty = difficultySelect.value;
@@ -204,6 +240,13 @@ async function renderWave() {
     }
 
     try {
+      const map = mapEntries.find(entry =>
+        wave >= entry.from && wave <= entry.to
+      );
+      if (!map) {
+        throw new Error(`La carte de la vague ${wave} est indisponible.`);
+      }
+
       const waveHealth = getWaveHealth(waveScaling, difficulty, wave);
       const spawningBugs = getSpawningBugs(bugs, bugsById, difficulty, wave)
         .sort((first, second) => nameCollator.compare(first.name, second.name));
@@ -213,6 +256,8 @@ async function renderWave() {
           Number(first.dataset.health) - Number(second.dataset.health));
 
       resultTitle.textContent = `Vague ${wave} · ${difficultyLabels[difficulty]}`;
+      setMapImage(new URL(map.src, document.baseURI).href);
+      mapBanner.setAttribute("aria-label", `Carte : ${map.name}`);
       waveList.replaceChildren(...entries);
       status.hidden = true;
       emptyMessage.hidden = entries.length > 0;

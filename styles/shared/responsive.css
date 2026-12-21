@@ -179,11 +179,6 @@
         text-align: center;
     }
 
-    .theme-toggle {
-        align-self: center;
-        margin: 4px 0;
-    }
-
     .tower-detail-page .enemy-role {
         max-height: 3em;
         opacity: 1;

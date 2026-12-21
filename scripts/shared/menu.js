@@ -24,39 +24,6 @@ document.querySelectorAll(".site-header").forEach((header) => {
     }
   });
 
-  // Ajoute le bouton qui permet de basculer entre les thèmes clair et sombre.
-  const themeToggle = document.createElement("button");
-  themeToggle.className = "theme-toggle";
-  themeToggle.type = "button";
-  nav.appendChild(themeToggle);
-
-  // Met à jour les classes, les textes accessibles et le bouton du thème.
-  const renderTheme = isLight => {
-    document.body.classList.toggle("light-theme", isLight);
-    themeToggle.setAttribute("aria-pressed", String(isLight));
-    themeToggle.setAttribute(
-      "aria-label",
-      isLight ? "Activer le thème sombre" : "Activer le thème clair"
-    );
-    themeToggle.textContent = isLight ? "Mode sombre" : "Mode clair";
-  };
-
-  // Applique le thème choisi et enregistre la préférence pour les visites suivantes.
-  const setTheme = isLight => {
-    renderTheme(isLight);
-    localStorage.setItem("codawar-wiki-theme", isLight ? "light" : "dark");
-    document.dispatchEvent(new CustomEvent("site-theme-change", {
-      detail: { isLight }
-    }));
-  };
-
-  // Restaure uniquement les préférences explicites enregistrées par l'utilisateur.
-  const savedTheme = localStorage.getItem("codawar-wiki-theme");
-  renderTheme(savedTheme === "light");
-  themeToggle.addEventListener("click", () => {
-    setTheme(!document.body.classList.contains("light-theme"));
-  });
-
   // Crée le bouton mobile séparé du conteneur de navigation.
   const button = document.createElement("button");
   button.className = "menu-toggle";

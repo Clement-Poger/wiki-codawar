@@ -331,12 +331,11 @@ body.light-theme .site-header:focus-within {
     font-weight: 700;
     letter-spacing: 0.06em;
     text-decoration: none;
-    transition: transform 0.18s ease, color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    transition: all 0.18s ease;
 }
 
 .site-nav a:hover:not(.active),
 .site-nav a:focus-visible:not(.active) {
-    transform: translateY(5px);
     border-color: var(--tower-accent, var(--accent));
     color: var(--tower-accent-ink, #191916);
     background: var(--tower-accent, var(--accent));
@@ -352,29 +351,6 @@ body.light-theme .site-header:focus-within {
 .site-nav a.active:focus-visible {
     outline: 2px solid var(--tower-accent, var(--accent));
     outline-offset: 2px;
-}
-
-.theme-toggle {
-    padding: 8px 12px;
-    border: 3px solid var(--border);
-    border-radius: 0;
-    color: var(--muted);
-    background: var(--surface);
-    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.36);
-    cursor: pointer;
-    font: 700 0.68rem var(--display-font);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    transition: transform 0.18s ease, color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.theme-toggle:hover,
-.theme-toggle:focus-visible {
-    transform: translateY(5px);
-    border-color: var(--tower-accent, var(--accent));
-    color: var(--tower-accent-ink, #191916);
-    background: var(--tower-accent, var(--accent));
-    box-shadow: none;
 }
 
 .site-brand:hover .site-logo-square--upper-right,
@@ -1359,6 +1335,29 @@ body.light-theme .tower-stats-panel {
 .wave-query-form .wiki-button {
     min-height: 46px;
     margin-top: 0;
+}
+
+.wave-map-banner {
+    width: 100%;
+    aspect-ratio: 10 / 1;
+    margin-top: 30px;
+    min-height: 55px;
+    background-color: rgba(25, 25, 22, 0.42);
+    overflow: hidden;
+    border: 4px solid var(--border);
+}
+
+.wave-map-banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1;
+    transition: all 0.1s ease;
+}
+
+.wave-map-banner img.is-changing {
+    opacity: 0;
 }
 
 .wave-result-heading {
