@@ -1,13 +1,17 @@
+import { setIcons } from "../shared/icons.js";
+import {
+  buildBigItemImageUrl,
+  buildBugDetailUrl,
+  fetchJsonSafe,
+  formatDuration,
+  formatSlugName,
+  getInitials,
+  normalizeKey
+} from "../shared/utils.js";
 const DEFAULT_FOUNDRY_DATA_URL = "../../data/foundry-stats.json";
 const BUGS_URL = "../../data/bugs.json";
-const BIG_ITEM_IMAGE_BASE = "../../assets/img/Machine/Asset_items/Asset_big_item/";
-const BUG_DETAIL_URL = "../../wiki/tower-defense/bug-detail.html";
-const BUGS_LIST_URL = "../../wiki/tower-defense/bugs.html";
 
 const nameCollator = new Intl.Collator("fr", { sensitivity: "base" });
-const durationFormatter = new Intl.NumberFormat("fr-FR", {
-  maximumFractionDigits: 3,
-});
 const rateFormatter = new Intl.NumberFormat("fr-FR", {
   maximumFractionDigits: 2,
 });
@@ -364,33 +368,6 @@ const RARITY_ALIASES = new Map([
   ["secrete", "secret"],
 ]);
 
-function normalizeKey(value) {
-  return String(value ?? "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
-}
-
-function formatSlugName(slug) {
-  return String(slug ?? "")
-    .replace(/[-_]+/g, " ")
-    .trim()
-    .replace(/\b\w/g, (char) => char.toUpperCase());
-}
-
-function getInitials(name) {
-  const words = String(name ?? "")
-    .replace(/[()]/g, " ")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
-  if (words.length === 0) return "?";
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return `${words[0][0]}${words[1][0]}`.toUpperCase();
-}
-
 function getMachineInfo(machineKey) {
   return (
     MACHINE_META[machineKey] || {
@@ -400,22 +377,6 @@ function getMachineInfo(machineKey) {
       rank: 99,
     }
   );
-}
-
-function buildBugDetailUrl(bugId) {
-  if (!bugId) return BUGS_LIST_URL;
-  return `${BUG_DETAIL_URL}?id=${encodeURIComponent(bugId)}`;
-}
-
-function buildBigItemImageUrl(fileName) {
-  if (!fileName) return "";
-  return `${BIG_ITEM_IMAGE_BASE}${encodeURIComponent(fileName)}`;
-}
-
-function formatDuration(seconds) {
-  const value = Number(seconds);
-  if (!Number.isFinite(value) || value <= 0) return "";
-  return `${durationFormatter.format(value)} s`;
 }
 
 function formatRatePerMinute(quantity, seconds) {
@@ -439,16 +400,6 @@ function applyFoundryPalette(palette) {
       const cssVar = `--foundry-${token.replace(/_/g, "-")}`;
       root.style.setProperty(cssVar, entry.hex);
     }
-  }
-}
-
-async function fetchJsonSafe(url) {
-  try {
-    const response = await fetch(url);
-    if (!response.ok) return null;
-    return await response.json();
-  } catch {
-    return null;
   }
 }
 
@@ -845,7 +796,7 @@ function buildSearchText(item, lookupById) {
       item.kind,
       item.machineKey,
       item.machineLabel,
-      item.timeSeconds > 0 ? formatDuration(item.timeSeconds) : "",
+      item.timeSeconds > 0 ? formatDuration(item.timeSeconds, 3) : "",
       ...ingredientTokens,
     ].join(" "),
   );
@@ -907,6 +858,7 @@ function createSearchBanner(query, count, onResetSearch) {
   resetButton.type = "button";
   resetButton.className = "recipe-back-button";
   resetButton.textContent = "× Effacer la recherche";
+  setIcons(resetButton);
   resetButton.addEventListener("click", onResetSearch);
 
   bar.append(resetButton, text);
@@ -969,7 +921,7 @@ function createCraftCard(item, onOpenModal) {
       item.outputQuantity > 1
         ? `Production (×${item.outputQuantity})`
         : "Durée";
-    timeValue.textContent = formatDuration(item.timeSeconds);
+    timeValue.textContent = formatDuration(item.timeSeconds, 3);
   } else {
     timeLabel.textContent = "Recette";
     timeValue.textContent = "À venir";
@@ -981,6 +933,7 @@ function createCraftCard(item, onOpenModal) {
   const cta = document.createElement("span");
   cta.className = "item-card-cta";
   cta.textContent = "Voir le craft →";
+  setIcons(cta);
 
   card.append(top, showcase, dropsWrap, cta);
   card.addEventListener("click", () => onOpenModal(item, { mode: "reset" }));
@@ -1025,6 +978,7 @@ function createTargetItemControl(
     const arrow = document.createElement("span");
     arrow.className = "item-ingredient-arrow";
     arrow.textContent = isMobLink ? "Mob ↗" : "→";
+    setIcons(arrow);
     control.append(arrow);
   }
 
@@ -1046,6 +1000,7 @@ function renderModalContent(
     backBtn.type = "button";
     backBtn.className = "item-modal-back";
     backBtn.textContent = `← Retour à ${previousItem.name}`;
+    setIcons(backBtn);
     backBtn.addEventListener("click", onNavigateBack);
     modalBody.append(backBtn);
   }
@@ -1198,7 +1153,7 @@ function renderModalContent(
     { label: "Machine", value: item.machineLabel },
     {
       label: "Durée",
-      value: item.timeSeconds > 0 ? formatDuration(item.timeSeconds) : "À venir",
+      value: item.timeSeconds > 0 ? formatDuration(item.timeSeconds, 3) : "À venir",
     },
     {
       label: "Quantité produite",

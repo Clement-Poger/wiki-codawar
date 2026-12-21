@@ -4,37 +4,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content="Couleurs, modes de dessin et objets utilisables dans le Canvas de CodaWar." />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#191916" />
     <title>Canvas — Codawar Wiki</title>
-    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
     <link rel="stylesheet" href="../../styles/shared/style.css" />
     <link rel="stylesheet" href="../../styles/canvas/stylecanva.css" />
     <link rel="stylesheet" href="../../styles/shared/responsive.css" />
-  </head>
+  <link rel="stylesheet" href="../../styles/shared/polish.css">
+</head>
 
   <body>
     <header class="site-header">
-      <a class="site-brand" href="../../index.html" aria-label="Codawar Wiki, accueil">
-        <span class="site-logo" aria-hidden="true">
-          <i class="site-logo-square site-logo-square--upper-left"></i>
-          <i class="site-logo-square site-logo-square--upper-right"></i>
-          <i class="site-logo-square site-logo-square--bottom-left"></i>
-          <i class="site-logo-square site-logo-square--bottom-right"></i>
-        </span>
-        <h1>Codawar Wiki</h1>
-      </a>
-      <nav class="site-nav" aria-label="Navigation principale">
-        <a href="../tower-defense/">Tower-Defense</a>
-        <a href="./">Canvas</a>
-        <a href="../fonderie/">Fonderie</a>
-        <a href="../items/">Items</a>
-      </nav>
-    </header>
+    <a class="site-brand" href="../../index.html" aria-label="Codawar Wiki, accueil">
+      <span class="site-logo" aria-hidden="true">
+        <i class="site-logo-square site-logo-square--upper-left"></i>
+        <i class="site-logo-square site-logo-square--upper-right"></i>
+        <i class="site-logo-square site-logo-square--bottom-left"></i>
+        <i class="site-logo-square site-logo-square--bottom-right"></i>
+      </span>
+      <h1>Codawar Wiki</h1>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="../tower-defense/">Tower-Defense</a>
+      <a href="./" aria-current="page" class="active">Canvas</a>
+      <a href="../fonderie/">Fonderie</a>
+      <a href="../items/">Items</a>
+    </nav>
+  </header>
 
     <main class="wiki-page">
       <section class="wiki-page-intro" aria-labelledby="canvas-title">
-        <p class="wiki-eyebrow">CODAWAR // CRÉATION</p>
         <h2 id="canvas-title">Canvas</h2>
         <p>
           Référence des couleurs disponibles, des modes de dessin et des objets
@@ -42,10 +45,9 @@
         </p>
       </section>
 
-      <section class="wiki-section topic-section" aria-labelledby="colors-title">
+      <section class="wiki-section catalog-section topic-section" aria-labelledby="colors-title">
         <header class="wiki-section-heading">
           <div>
-            <p class="wiki-eyebrow">CANVAS // PALETTE</p>
             <h2 id="colors-title">Couleurs disponibles</h2>
           </div>
         </header>
@@ -57,10 +59,7 @@
             <p>Télécharge le fichier JSON des 32 couleurs du Canvas (.json).</p>
           </div>
           <a class="download-btn" href="../../data/codawar-palette.json" download="codawar-palette.json">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+            <span class="icon icon-download" aria-hidden="true"></span>
             <span>Télécharger</span>
           </a>
         </div>
@@ -70,19 +69,15 @@
             <p>Convertir une image à la palette de Codawar.</p>
           </div>
           <a class="download-btn" href="./masque.html">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+            <span class="icon icon-download" aria-hidden="true"></span>
             <span>Convertir</span>
           </a>
         </div>
       </section>
 
-      <section class="wiki-section topic-section" aria-labelledby="drawing-modes-title">
+      <section class="wiki-section catalog-section topic-section" aria-labelledby="drawing-modes-title">
         <header class="wiki-section-heading">
           <div>
-            <p class="wiki-eyebrow">CANVAS // OUTILS</p>
             <h2 id="drawing-modes-title">Modes de dessin</h2>
           </div>
         </header>
@@ -92,10 +87,9 @@
         <div class="item-grid canvas-items-grid" data-canvas-tools></div>
       </section>
 
-      <section class="wiki-section topic-section" aria-labelledby="canvas-items-title">
+      <section class="wiki-section catalog-section topic-section" aria-labelledby="canvas-items-title">
         <header class="wiki-section-heading">
           <div>
-            <p class="wiki-eyebrow">CANVAS // INVENTAIRE</p>
             <h2 id="canvas-items-title">Items et objets utilisables</h2>
           </div>
         </header>
@@ -107,23 +101,22 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <section>
-        <a class="brand footer-brand" href="../../index.html"><span>Codawar <b>Wiki</b></span></a>
-        <p>
-          Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie
-          de CodaWar.
-        </p>
-        <p>Projet par Nathan Pautrat & Clément Poger.</p>
-      </section>
-      <section aria-label="Liens utiles">
-        <h2>Rubriques</h2>
-        <a href="../../wiki/tower-defense/">Tower-Defense</a>
-        <a href="./">Canvas</a>
-        <a href="../../wiki/fonderie/">Fonderie</a>
-        <a href="../../wiki/talents/">Talents</a>
-      </section>
-    </footer>
+  <footer class="site-footer">
+    <section>
+      <a class="brand footer-brand" href="../../index.html"><span>Codawar <b>Wiki</b></span></a>
+      <p>Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie de CodaWar.</p>
+      <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
+    </section>
+    <section aria-label="Liens utiles">
+      <h2>Navigation</h2>
+      <a href="../../index.html">Accueil</a>
+      <a href="../tower-defense/">Tower-Defense</a>
+      <a href="./">Canvas</a>
+      <a href="../fonderie/">Fonderie</a>
+      <a href="../items/">Items</a>
+      <a href="../talents/">Talents</a>
+    </section>
+  </footer>
     <script src="../../scripts/shared/menu.js" defer></script>
     <script type="module" src="../../scripts/canvas/canvas.js"></script>
   </body>

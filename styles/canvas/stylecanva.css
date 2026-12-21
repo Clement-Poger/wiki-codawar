@@ -309,7 +309,8 @@
   box-shadow: none;
 }
 
-.download-btn:focus-visible {
+.download-btn:focus-visible,
+.converter-back-link:focus-visible {
   outline: 3px solid var(--accent, #eab308);
   outline-offset: 4px;
 }
@@ -524,11 +525,6 @@
 .converter-back-link:focus-visible {
   transform: translateX(4px);
   color: var(--text, #fff);
-}
-
-.converter-back-link:focus-visible {
-  outline: 3px solid var(--accent, #eab308);
-  outline-offset: 4px;
 }
 
 @media (max-width: 700px) {

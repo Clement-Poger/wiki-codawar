@@ -14,6 +14,7 @@ document.querySelectorAll(".site-header").forEach((header) => {
   header.querySelectorAll("a[href]").forEach(link => {
     const linkPath = normalizePath(new URL(link.href).pathname);
     const isCurrentPage = linkPath === currentPath
+      || (currentPath.includes("/items/") && linkPath.endsWith("/items/index.html"))
       || (isTowerDefensePage && linkPath.endsWith("/tower-defense/index.html"));
     link.classList.toggle("active", isCurrentPage);
 
@@ -75,3 +76,5 @@ document.querySelectorAll(".site-header").forEach((header) => {
     }
   });
 });
+
+import("./motion.js");

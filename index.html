@@ -3,15 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="description" content="Codawar Wiki, le guide complet de CodaWar : Tower-Defense, Fonderie, Forge, Items et Canvas.">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#191916">
   <title>Codawar Wiki — Guide de CodaWar</title>
+  <link rel="icon" href="./favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="./styles/shared/style.css">
   <link rel="stylesheet" href="./styles/shared/responsive.css">
   <link rel="stylesheet" href="./styles/shared/home.css">
+  <link rel="stylesheet" href="./styles/shared/polish.css">
 </head>
-<body class="home-page">
+<body>
   <header class="site-header">
     <a class="site-brand" href="./index.html" aria-label="Codawar Wiki, accueil">
       <span class="site-logo" aria-hidden="true">
@@ -30,84 +34,57 @@
     </nav>
   </header>
 
-  <main id="home-content">
-    <section class="wiki-hero" aria-labelledby="home-title">
-      <p class="wiki-eyebrow">CODAWAR // BASE DE CONNAISSANCES</p>
-      <h2 id="home-title">Préparez votre <span>défense.</span></h2>
-      <p>Retrouvez les tours, bugs et vagues du Tower-Defense, les recettes et runes de la Fonderie, les taux de drop des Items ainsi que les outils du Canvas.</p>
-      <a class="wiki-button" href="./wiki/tower-defense/">Commencer par le Tower-Defense <span aria-hidden="true">↗</span></a>
-      <div class="wiki-hero-mark" aria-hidden="true">CW<span>02</span></div>
+  <main class="wiki-page">
+    <section class="wiki-page-intro" aria-labelledby="hub-title">
+      <h2 id="hub-title">Codawar Wiki</h2>
+      <p>Choisissez un mode de jeu pour consulter ses fiches, recettes et outils.</p>
     </section>
-
-    <section class="wiki-section" id="wiki-guide" aria-labelledby="guide-title">
-      <header class="wiki-section-heading">
-        <div>
-          <p class="wiki-eyebrow">EXPLORATION // CARTE DU WIKI</p>
-          <h2 id="guide-title">Que trouver sur le site ?</h2>
+    <ul class="hub-grid" aria-label="Sections du wiki">
+      <li class="hub-card" style="--hub:var(--color-rarity-uncommon)">
+        <div class="hub-stage"><img src="assets/img/TowerDefense/Asset/gif_gallery/proxy.gif" alt="" decoding="async"></div>
+        <div class="hub-body">
+          <h3><a class="hub-link" href="./wiki/tower-defense/">Tower-Defense<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
+          <p>Tours, bugs, boss et vie des ennemis vague par vague.</p>
+          <ul class="hub-sub"><li><a href="./wiki/tower-defense/towers.html">Tours</a></li><li><a href="./wiki/tower-defense/bugs.html">Bugs</a></li><li><a href="./wiki/tower-defense/waves.html">Vagues</a></li></ul>
         </div>
-      </header>
+      </li>
+      <li class="hub-card" style="--hub:var(--color-rarity-legendary)">
+        <div class="hub-stage"><img src="assets/img/Machine/Asset_machine/Asset_gif/forge.gif" alt="" decoding="async"></div>
+        <div class="hub-body">
+          <h3><a class="hub-link" href="./wiki/fonderie/">Fonderie et Forge<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
+          <p>Recettes des machines, runes et simulateur de moulage.</p>
+          <ul class="hub-sub"><li><a href="./wiki/fonderie/crafts.html">Recettes</a></li><li><a href="./wiki/fonderie/forge.html">Forge</a></li></ul>
+        </div>
+      </li>
+      <li class="hub-card" style="--hub:var(--color-rarity-rare)">
+        <div class="hub-stage"><img src="assets/img/Boutique/Asset_boutique/buyable_box.png" alt="" decoding="async"></div>
+        <div class="hub-body">
+          <h3><a class="hub-link" href="./wiki/items/">Items et coffres<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
+          <p>Taux de drop des coffres, ressources des mobs et objets.</p>
+          <ul class="hub-sub"><li><a href="./wiki/items/drops-forge.html">Drops et Forge</a></li></ul>
+        </div>
+      </li>
+      <li class="hub-card" style="--hub:var(--color-rarity-epic)">
+        <div class="hub-stage"><img src="assets/img/canvas/pinceau.png" alt="" decoding="async"></div>
+        <div class="hub-body">
+          <h3><a class="hub-link" href="./wiki/canvas/">Canvas<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
+          <p>Palette officielle, outils de dessin et inventaire.</p>
+          <ul class="hub-sub"><li><a href="./wiki/canvas/masque.html">Convertisseur d’image</a></li></ul>
+        </div>
+      </li>
+      <li class="hub-card" style="--hub:var(--accent)">
+        <div class="hub-stage"><img src="assets/img/Bugs/Asset/Asset_gif/classique.gif" alt="" decoding="async"></div>
+        <div class="hub-body">
+          <h3><a class="hub-link" href="./wiki/talents/">Talents<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
+          <p>Carte des talents et chemin pour obtenir chacun d’eux.</p>
+          
+        </div>
+      </li>
+    </ul>
 
-      <ul class="home-guide-grid">
-        <li class="home-guide-card home-guide-card--td">
-          <h3>Tower-Defense</h3>
-          <p>Comparez les statistiques détaillées de chaque tour (DPS, portée, critique, étoiles), consultez le bestiaire des bugs et anticipez la vie des ennemis vague par vague.</p>
-          <ul class="home-guide-tags" aria-label="Contenu de la section Tower-Defense">
-            <li>Fiches des tours</li>
-            <li>Bestiaire Bugs &amp; Boss</li>
-            <li>Calculateur de vagues</li>
-          </ul>
-          <div class="home-guide-actions">
-            <a class="home-guide-link" href="./wiki/tower-defense/">Ouvrir Tower-Defense <span aria-hidden="true">→</span></a>
-          </div>
-        </li>
-
-        <li class="home-guide-card home-guide-card--fonderie">
-          <h3>Fonderie &amp; Forge</h3>
-          <p>Explorez les machines et leurs recettes de fabrication, les fiches précises des runes, gravures et résonances, ainsi que le simulateur de moulage ciblé.</p>
-          <ul class="home-guide-tags" aria-label="Contenu de la section Fonderie">
-            <li>Machines &amp; Recettes</li>
-            <li>Runes &amp; Gravures</li>
-            <li>Simulateur de moulage</li>
-          </ul>
-          <div class="home-guide-actions">
-            <a class="home-guide-link" href="./wiki/fonderie/">Fonderie <span aria-hidden="true">→</span></a>
-            <a class="home-guide-sublink" href="./wiki/fonderie/crafts.html">Recettes</a>
-            <a class="home-guide-sublink" href="./wiki/fonderie/forge.html">La Forge</a>
-          </div>
-        </li>
-
-        <li class="home-guide-card home-guide-card--items">
-          <h3>Items &amp; Coffres</h3>
-          <p>Consultez les probabilités exactes de chaque coffre et lootbox, les seuils de garantie, les drops de mobs et les accès directs vers leurs crafts en Fonderie.</p>
-          <ul class="home-guide-tags" aria-label="Contenu de la section Items">
-            <li>Taux des lootboxes</li>
-            <li>Drops de mobs</li>
-            <li>Objets &amp; Boutique</li>
-          </ul>
-          <div class="home-guide-actions">
-            <a class="home-guide-link" href="./wiki/items/">Voir les items <span aria-hidden="true">→</span></a>
-          </div>
-        </li>
-
-        <li class="home-guide-card home-guide-card--canvas">
-          <h3>Canvas</h3>
-          <p>Retrouvez l’inventaire des objets spéciaux, les outils disponibles pour dessiner plus efficacement et la palette complète des couleurs de CodaWar.</p>
-          <ul class="home-guide-tags" aria-label="Contenu de la section Canvas">
-            <li>Outils de dessin</li>
-            <li>Inventaire Canvas</li>
-            <li>Palette officielle</li>
-          </ul>
-          <div class="home-guide-actions">
-            <a class="home-guide-link" href="./wiki/canvas/">Explorer le Canvas <span aria-hidden="true">→</span></a>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section class="wiki-section home-roadmap-section" aria-labelledby="roadmap-title">
+    <section class="wiki-section catalog-section home-roadmap-section" aria-labelledby="roadmap-title">
       <header class="wiki-section-heading">
         <div>
-          <p class="wiki-eyebrow">PROCHAINEMENT // À VENIR</p>
           <h2 id="roadmap-title">Ce qui va être ajouté</h2>
         </div>
       </header>
@@ -134,16 +111,12 @@
     </section>
     <section aria-label="Liens utiles">
       <h2>Navigation</h2>
-      <a href="./">Accueil</a>
+      <a href="./index.html">Accueil</a>
       <a href="./wiki/tower-defense/">Tower-Defense</a>
       <a href="./wiki/canvas/">Canvas</a>
       <a href="./wiki/fonderie/">Fonderie</a>
       <a href="./wiki/items/">Items</a>
       <a href="./wiki/talents/">Talents</a>
-    </section>
-    <section>
-      <h2>Données</h2>
-      <p>Les fiches se complètent au fur et à mesure que les données du jeu sont ajoutées.</p>
     </section>
   </footer>
 

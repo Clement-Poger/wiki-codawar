@@ -1,3 +1,4 @@
+import { setIcons } from "./icons.js";
 const siteRoot = new URL("../../", import.meta.url);
 const towersDataFile = new URL("data/towers.json", siteRoot);
 const bugsDataFile = new URL("data/bugs.json", siteRoot);
@@ -142,7 +143,8 @@ export async function loadBugsData() {
 }
 
 export function resolveSiteAsset(filePath) {
-  return new URL(filePath.replace(/^\.\//, ""), siteRoot).href;
+  // Accepte "./assets/…", "../../assets/…" ou "assets/…", même si le site est dans un sous-dossier.
+  return new URL(filePath.replace(/^(\.{0,2}\/)+/, ""), siteRoot).href;
 }
 
 export function getTowerPageUrl(towerId) {
@@ -263,6 +265,7 @@ export function createBugCard(bug, bugsById = {}) {
   const action = document.createElement("span");
   action.className = "tower-card-action";
   action.textContent = "Voir plus ↗";
+  setIcons(action);
   content.append(name, action);
   card.append(art, content);
   return card;

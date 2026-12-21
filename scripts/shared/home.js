@@ -5,16 +5,7 @@ import {
   loadPaletteData,
   loadTowersData
 } from "./site.js";
-
-async function fetchJsonSafe(url) {
-  try {
-    const response = await fetch(url);
-    if (!response.ok) return null;
-    return await response.json();
-  } catch {
-    return null;
-  }
-}
+import { fetchJsonSafe } from "./utils.js";
 
 function setBadgeText(key, text) {
   const el = document.querySelector(`[data-count="${key}"]`);

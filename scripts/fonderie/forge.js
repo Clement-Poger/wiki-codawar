@@ -1,3 +1,5 @@
+import { setIcons } from "../shared/icons.js";
+import { getInitials, normalizeKey } from "../shared/utils.js";
 const DEFAULT_RUNES_URL = "../../data/RunesCodawars.json";
 const BIG_ITEM_IMAGE_BASE = "../../assets/img/Machine/Asset_items/Asset_big_item/";
 const CRAFTS_PAGE_URL = "./crafts.html";
@@ -260,25 +262,6 @@ const RESONANCE_FR = {
   },
 };
 
-function normalizeText(value) {
-  return String(value ?? "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
-}
-
-function getInitials(name) {
-  const words = String(name ?? "")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
-  if (words.length === 0) return "?";
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return `${words[0][0]}${words[1][0]}`.toUpperCase();
-}
-
 function buildSpriteUrl(fileName) {
   if (!fileName) return "";
   return `${BIG_ITEM_IMAGE_BASE}${encodeURIComponent(fileName)}`;
@@ -356,7 +339,7 @@ function createMediaBox(spriteUrl, name, boxClass, fallbackClass) {
     const span = document.createElement("span");
     span.className = fallbackClass;
     span.setAttribute("aria-hidden", "true");
-    span.textContent = getInitials(name);
+    span.textContent = getInitials(name, { stripParentheses: false });
     wrap.append(span);
   };
 
@@ -436,7 +419,7 @@ function renderRuneModal(modalBody, modalPanel, rune, onSimulateRarity) {
   title.className = "item-modal-title";
   title.textContent = rune.displayName;
 
-  if (rune.name && normalizeText(rune.name) !== normalizeText(rune.displayName)) {
+  if (rune.name && normalizeKey(rune.name) !== normalizeKey(rune.displayName)) {
     const enSpan = document.createElement("span");
     enSpan.className = "rune-modal-en";
     enSpan.textContent = ` (${rune.name})`;
@@ -537,7 +520,7 @@ function renderRuneModal(modalBody, modalPanel, rune, onSimulateRarity) {
     img.loading = "lazy";
     thumb.append(img);
   } else {
-    thumb.textContent = getInitials(rune.templateName);
+    thumb.textContent = getInitials(rune.templateName, { stripParentheses: false });
   }
 
   const info = document.createElement("span");
@@ -556,6 +539,7 @@ function renderRuneModal(modalBody, modalPanel, rune, onSimulateRarity) {
   const arrow = document.createElement("span");
   arrow.className = "rune-craft-link-arrow";
   arrow.textContent = "Fonderie →";
+  setIcons(arrow);
 
   craftLink.append(thumb, info, arrow);
   actions.append(craftLink);
@@ -565,6 +549,7 @@ function renderRuneModal(modalBody, modalPanel, rune, onSimulateRarity) {
     simBtn.type = "button";
     simBtn.className = "rune-simulate-btn";
     simBtn.textContent = `Simuler le moulage (${rune.rarityLabel}) ↓`;
+    setIcons(simBtn);
     simBtn.addEventListener("click", () => onSimulateRarity(rune.rarity));
     actions.append(simBtn);
   }
@@ -589,7 +574,7 @@ function renderStatsTableRows(tbody, entries, frDictionary, levelCount) {
     const nameTd = document.createElement("td");
     nameTd.className = "forge-table-name";
     nameTd.textContent = displayName;
-    if (entry.name && normalizeText(entry.name) !== normalizeText(displayName)) {
+    if (entry.name && normalizeKey(entry.name) !== normalizeKey(displayName)) {
       const enSmall = document.createElement("span");
       enSmall.className = "forge-table-en";
       enSmall.textContent = entry.name;
@@ -1051,13 +1036,13 @@ async function initForgePage() {
   let selectedRarity = "all";
 
   const renderRunes = () => {
-    const query = normalizeText(runeSearch?.value || "");
+    const query = normalizeKey(runeSearch?.value || "");
     const visibleRunes = runes.filter((rune) => {
       if (selectedRarity !== "all" && rune.rarity !== selectedRarity) {
         return false;
       }
       if (!query) return true;
-      const haystack = normalizeText(
+      const haystack = normalizeKey(
         [
           rune.id,
           rune.name,
@@ -1096,7 +1081,7 @@ async function initForgePage() {
 
   // Section 2 : Gravures (avec recherche)
   const renderEngravings = () => {
-    const query = normalizeText(engravingSearch?.value || "");
+    const query = normalizeKey(engravingSearch?.value || "");
     const visible = engravings.filter((eng) => {
       if (!query) return true;
       const trFr = ENGRAVING_FR[eng.id];
@@ -1104,7 +1089,7 @@ async function initForgePage() {
         typeof trFr?.effect === "function"
           ? trFr.effect(eng)
           : trFr?.effect || eng.effect;
-      const haystack = normalizeText(
+      const haystack = normalizeKey(
         [eng.id, eng.name, trFr?.name || "", eng.effect, effectFr].join(" "),
       );
       return haystack.includes(query);
@@ -1125,12 +1110,12 @@ async function initForgePage() {
   // Ouverture directe via ?rune=<id> si présent dans l'URL
   const requestedRune = new URLSearchParams(window.location.search).get("rune");
   if (requestedRune) {
-    const key = normalizeText(requestedRune);
+    const key = normalizeKey(requestedRune);
     const match = runes.find(
       (r) =>
-        normalizeText(r.id) === key ||
-        normalizeText(r.displayName) === key ||
-        normalizeText(r.name) === key,
+        normalizeKey(r.id) === key ||
+        normalizeKey(r.displayName) === key ||
+        normalizeKey(r.name) === key,
     );
     if (match) openRuneModal(match);
   }

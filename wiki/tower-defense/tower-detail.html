@@ -3,12 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="description" content="Statistiques et informations de la tour sélectionnée dans le Codawar Wiki.">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#191916">
   <title>Fiche de tour — Codawar Wiki</title>
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../../styles/shared/style.css">
   <link rel="stylesheet" href="../../styles/shared/responsive.css">
+  <link rel="stylesheet" href="../../styles/shared/polish.css">
 </head>
 <body>
   <header class="site-header">
@@ -22,7 +26,7 @@
       <h1>Codawar Wiki</h1>
     </a>
     <nav class="site-nav" aria-label="Navigation principale">
-      <a href="./">Tower-Defense</a>
+      <a href="./" aria-current="page" class="active">Tower-Defense</a>
       <a href="../canvas/">Canvas</a>
       <a href="../fonderie/">Fonderie</a>
       <a href="../items/">Items</a>
@@ -51,7 +55,6 @@
 
       <section class="tower-stats-panel" aria-labelledby="stats-title">
         <header>
-          <p class="wiki-eyebrow">CONFIGURATION DE L’UNITÉ</p>
           <h2 id="stats-title">Statistiques</h2>
         </header>
         <div class="tower-stat-controls grid-2">
@@ -60,33 +63,23 @@
             <div class="tower-star-inputs" role="group" aria-label="Activer ou désactiver jusqu’à cinq étoiles">
               <label>
                 <input type="checkbox" data-tower-star value="1" aria-label="Étoile 1">
-                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" class="text-disabled" data-tower-star-icon>
-                  <path fill="currentColor" stroke="var(--bg)" stroke-width="1.5" d="M12 2.5 14.9 8.6 21.5 9.6 16.7 14.3 17.8 21 12 17.8 6.2 21 7.3 14.3 2.5 9.6 9.1 8.6 12 2.5Z"></path>
-                </svg>
+                <span class="icon icon-star text-disabled" aria-hidden="true" data-tower-star-icon></span>
               </label>
               <label>
                 <input type="checkbox" data-tower-star value="2" aria-label="Étoile 2">
-                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" class="text-disabled" data-tower-star-icon>
-                  <path fill="currentColor" stroke="var(--bg)" stroke-width="1.5" d="M12 2.5 14.9 8.6 21.5 9.6 16.7 14.3 17.8 21 12 17.8 6.2 21 7.3 14.3 2.5 9.6 9.1 8.6 12 2.5Z"></path>
-                </svg>
+                <span class="icon icon-star text-disabled" aria-hidden="true" data-tower-star-icon></span>
               </label>
               <label>
                 <input type="checkbox" data-tower-star value="3" aria-label="Étoile 3">
-                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" class="text-disabled" data-tower-star-icon>
-                  <path fill="currentColor" stroke="var(--bg)" stroke-width="1.5" d="M12 2.5 14.9 8.6 21.5 9.6 16.7 14.3 17.8 21 12 17.8 6.2 21 7.3 14.3 2.5 9.6 9.1 8.6 12 2.5Z"></path>
-                </svg>
+                <span class="icon icon-star text-disabled" aria-hidden="true" data-tower-star-icon></span>
               </label>
               <label>
                 <input type="checkbox" data-tower-star value="4" aria-label="Étoile 4">
-                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" class="text-disabled" data-tower-star-icon>
-                  <path fill="currentColor" stroke="var(--bg)" stroke-width="1.5" d="M12 2.5 14.9 8.6 21.5 9.6 16.7 14.3 17.8 21 12 17.8 6.2 21 7.3 14.3 2.5 9.6 9.1 8.6 12 2.5Z"></path>
-                </svg>
+                <span class="icon icon-star text-disabled" aria-hidden="true" data-tower-star-icon></span>
               </label>
               <label>
                 <input type="checkbox" data-tower-star value="5" aria-label="Étoile 5">
-                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" class="text-disabled" data-tower-star-icon>
-                  <path fill="currentColor" stroke="var(--bg)" stroke-width="1.5" d="M12 2.5 14.9 8.6 21.5 9.6 16.7 14.3 17.8 21 12 17.8 6.2 21 7.3 14.3 2.5 9.6 9.1 8.6 12 2.5Z"></path>
-                </svg>
+                <span class="icon icon-star text-disabled" aria-hidden="true" data-tower-star-icon></span>
               </label>
             </div>
             <output class="tower-star-count" data-star-count></output>
@@ -105,7 +98,7 @@
           <div><dt>Chance critique</dt><dd data-tower-crit></dd></div>
           <div><dt>Portée</dt><dd data-tower-range></dd></div>
         </dl>
-        <a class="wiki-text-link" href="./towers.html">← Retour à toutes les tours</a>
+        <a class="wiki-text-link" href="./towers.html"><span class="icon icon-arrow-left" aria-hidden="true"></span>Retour à toutes les tours</a>
       </section>
     </article>
   </main>
@@ -114,14 +107,16 @@
     <section>
       <a class="brand footer-brand" href="../../index.html"><span>Codawar <b>Wiki</b></span></a>
       <p>Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie de CodaWar.</p>
-      <p>Projet par Nathan Pautrat & Clément Poger.</p>
+      <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
     </section>
     <section aria-label="Liens utiles">
       <h2>Navigation</h2>
       <a href="../../index.html">Accueil</a>
       <a href="./">Tower-Defense</a>
-      <a href="../../wiki/canvas/">Canvas</a>
-      <a href="../../wiki/fonderie/">Fonderie</a>
+      <a href="../canvas/">Canvas</a>
+      <a href="../fonderie/">Fonderie</a>
+      <a href="../items/">Items</a>
+      <a href="../talents/">Talents</a>
     </section>
   </footer>
 

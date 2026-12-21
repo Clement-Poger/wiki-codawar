@@ -1,3 +1,14 @@
+import { resolveSiteAsset } from "../shared/site.js";
+import { setIcons } from "../shared/icons.js";
+import {
+  buildBigItemImageUrl,
+  buildBugDetailUrl,
+  fetchJsonSafe,
+  formatDuration,
+  formatSlugName,
+  getInitials,
+  normalizeKey
+} from "../shared/utils.js";
 const DEFAULT_CHEST_STATS_URL = "../../data/chest-stats.json";
 const INVENTORY_URL = "../../data/inventory.json";
 const TOWERS_URL = "../../data/towers.json";
@@ -6,26 +17,12 @@ const CANVAS_TOOLS_URL = "../../data/canvas-tools.json";
 const BUGS_URL = "../../data/bugs.json";
 const FOUNDRY_STATS_URL = "../../data/foundry-stats.json";
 
-const BIG_ITEM_IMAGE_BASE = "../../assets/img/Machine/Asset_items/Asset_big_item/";
-
 // Liens vers Tower-Defense et vers la page Fonderie
-const BUG_DETAIL_URL = "../../wiki/tower-defense/bug-detail.html";
-const BUGS_LIST_URL = "../../wiki/tower-defense/bugs.html";
 const FOUNDRY_CRAFT_URL = "../../wiki/fonderie/crafts.html";
-
-function buildBugDetailUrl(bugId) {
-  if (!bugId) return BUGS_LIST_URL;
-  return `${BUG_DETAIL_URL}?id=${encodeURIComponent(bugId)}`;
-}
 
 function buildFoundryCraftUrl(itemId) {
   if (!itemId) return FOUNDRY_CRAFT_URL;
   return `${FOUNDRY_CRAFT_URL}?item=${encodeURIComponent(itemId)}`;
-}
-
-function buildBigItemImageUrl(fileName) {
-  if (!fileName) return "";
-  return `${BIG_ITEM_IMAGE_BASE}${encodeURIComponent(fileName)}`;
 }
 
 // Sprites et noms français exacts des drops de mobs (bugs.json + carotte)
@@ -313,7 +310,6 @@ const MACHINE_META = {
 
 const nameCollator = new Intl.Collator("fr", { sensitivity: "base" });
 const rateFormatter = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
-const durationFormatter = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
 
 const CHEST_DEFINITIONS = [
   { key: "Petite lootbox", label: "Petite lootbox", temporary: false, accent: "var(--color-rarity-rare)" },
@@ -331,8 +327,8 @@ const RARITY_ORDER = [
   { key: "epic", label: "Épique", group: "rarity", aliases: ["epic", "epique"] },
   { key: "legendary", label: "Légendaire", group: "rarity", aliases: ["legendary", "legendaire"] },
   { key: "mythic", label: "Mythique", group: "rarity", aliases: ["mythic", "mythique"] },
-  { key: "limited", label: "Limitée", group: "rarity", aliases: ["limited", "limite", "limitee"] },
   { key: "secret", label: "Secrète", group: "rarity", aliases: ["secret", "secrete"] },
+  { key: "limited", label: "Limitée", group: "rarity", aliases: ["limited", "limite", "limitee"] },
   { key: "time-skip", label: "Saut dans le temps", group: "special", aliases: ["time-skip", "saut dans le temps"] },
   { key: "mob-drop", label: "Drops de mobs", group: "special", aliases: ["mob-drop", "drop de mobs", "drops de mobs"] },
   { key: "forge", label: "Crafts de la Forge", group: "special", aliases: ["forge", "fonderie", "craft forge", "crafts de la forge"] }
@@ -367,28 +363,6 @@ const ASSET_ALIASES = new Map([
   ["saut dans le temps (6 h)", "saut dans le temps (6h)"],
   ["saut dans le temps (12 h)", "saut dans le temps (12h)"]
 ]);
-
-function normalizeKey(value) {
-  return String(value ?? "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
-}
-
-function formatSlugName(slug) {
-  return String(slug ?? "")
-    .replace(/[-_]+/g, " ")
-    .trim()
-    .replace(/\b\w/g, (char) => char.toUpperCase());
-}
-
-function formatDuration(seconds) {
-  const value = Number(seconds);
-  if (!Number.isFinite(value) || value <= 0) return "";
-  return `${durationFormatter.format(value)} s`;
-}
 
 function getMachineLabel(machineKey) {
   return MACHINE_META[machineKey]?.label || machineKey || "Fonderie";
@@ -442,34 +416,11 @@ function resolveRarity(rawRarity, fallbackLabel = "") {
 }
 
 function resolveAssetPath(rawPath) {
-  if (!rawPath) return "";
-  if (/^(https?:|\/|\.\.\/)/.test(rawPath)) return rawPath;
-  return `../${rawPath.replace(/^\.\//, "")}`;
-}
-
-function getInitials(name) {
-  const words = String(name ?? "")
-    .replace(/[()]/g, " ")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
-  if (words.length === 0) return "?";
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return `${words[0][0]}${words[1][0]}`.toUpperCase();
+  return rawPath ? resolveSiteAsset(rawPath) : "";
 }
 
 function formatRate(rate) {
   return `${rateFormatter.format(rate)} %`;
-}
-
-async function fetchJsonSafe(url) {
-  try {
-    const response = await fetch(url);
-    if (!response.ok) return null;
-    return await response.json();
-  } catch {
-    return null;
-  }
 }
 
 function buildMetadataCatalog(inventoryData, towersData, canvasInventoryData, canvasToolsData) {
@@ -1515,10 +1466,13 @@ function createItemCard(item, stats, selectedOrigin, onOpenModal) {
   cta.className = "item-card-cta";
   if (isMobDropLink) {
     cta.textContent = item.primaryMob.id ? "Voir le mob →" : "Voir les mobs →";
+    setIcons(cta);
   } else if (isForgeLink) {
     cta.textContent = "Voir dans la Fonderie →";
+    setIcons(cta);
   } else {
     cta.textContent = "Voir le détail →";
+    setIcons(cta);
   }
 
   card.append(top, showcase, dropsWrap, cta);
@@ -1567,6 +1521,7 @@ function createTargetItemControl(targetItem, quantity, onNavigateToItem, compact
     const arrow = document.createElement("span");
     arrow.className = "item-ingredient-arrow";
     arrow.textContent = isMobLink ? "Mob ↗" : isForgeLink ? "Fonderie ↗" : "→";
+    setIcons(arrow);
     control.append(arrow);
   }
 
@@ -1590,6 +1545,7 @@ function renderModalContent(
     backBtn.type = "button";
     backBtn.className = "item-modal-back";
     backBtn.textContent = `← Retour à ${previousItem.name}`;
+    setIcons(backBtn);
     backBtn.addEventListener("click", onNavigateBack);
     modalBody.append(backBtn);
   }
@@ -1829,14 +1785,19 @@ async function initItemsPage() {
     foundryData
   );
 
-  const hasMobDrops = allItems.some((item) => item.isMobDrop);
-  const hasForgeItems = allItems.some((item) => item.isForgeItem);
-  const hasNonChestItems = allItems.some(
+  // Chaque page n'affiche que sa partie du catalogue.
+  const scope = document.querySelector("[data-items-scope]")?.dataset.itemsScope || "chests";
+  const isResource = (item) => !item.drops.length && (item.isMobDrop || item.isForgeItem);
+  const scopedItems = allItems.filter((item) => isResource(item) === (scope === "resources"));
+
+  const hasMobDrops = scopedItems.some((item) => item.isMobDrop);
+  const hasForgeItems = scopedItems.some((item) => item.isForgeItem);
+  const hasNonChestItems = scopedItems.some(
     (item) => !item.isMobDrop && !item.isForgeItem && item.drops.length === 0
   );
 
   const forgeMachines = [...new Map(
-    allItems
+    scopedItems
       .filter((item) => item.isForgeItem)
       .map((item) => [
         item.forge.machineKey,
@@ -1851,7 +1812,7 @@ async function initItemsPage() {
   // Remplit le sélecteur Catégorie avec optgroups propres
   if (raritySelect) {
     const presentCategories = new Map();
-    for (const item of allItems) {
+    for (const item of scopedItems) {
       if (!presentCategories.has(item.rarity)) {
         const meta = resolveRarity(item.rarity, item.rarityLabel);
         presentCategories.set(item.rarity, {
@@ -1922,7 +1883,7 @@ async function initItemsPage() {
       option.textContent = chest.label;
       chestsGroup.append(option);
     }
-    chestSelect.append(chestsGroup);
+    if (scope === "chests") chestSelect.append(chestsGroup);
 
     if (hasMobDrops || hasForgeItems || hasNonChestItems) {
       const otherGroup = document.createElement("optgroup");
@@ -2052,13 +2013,15 @@ async function initItemsPage() {
     }
 
     const activeItems = [];
-    for (const item of allItems) {
+    for (const item of scopedItems) {
       const stats = getActiveItemStats(item, activeChestKeys);
       if (stats) activeItems.push({ item, stats });
     }
 
     if (metaEl) {
-      metaEl.textContent = `${activeChests.length} coffres · ${activeItems.length} objets`;
+      metaEl.textContent = scope === "chests"
+        ? `${activeChests.length} coffres · ${activeItems.length} objets`
+        : `${activeItems.length} objets`;
       metaEl.hidden = false;
     }
 
@@ -2124,9 +2087,47 @@ async function initItemsPage() {
       sortValue === "rate-desc";
 
     const fragment = document.createDocumentFragment();
+    const isForgeOnly = ({ item, stats }) => getOriginGroup(item, stats).rarityAttr === "forge";
+    const forgeEntries = filtered.filter(isForgeOnly);
+    const otherEntries = filtered.filter((entry) => !isForgeOnly(entry));
+    const appendForge = () => {
+      if (!forgeEntries.length) return;
+      const title = document.createElement("h2");
+      title.className = "items-forge-title";
+      title.textContent = "Forge et Fonderie";
+      fragment.append(title);
+      const machines = new Map();
+      for (const entry of forgeEntries) {
+        const info = getOriginGroup(entry.item, entry.stats);
+        if (!machines.has(info.key)) machines.set(info.key, { ...info, entries: [] });
+        machines.get(info.key).entries.push(entry);
+      }
+      for (const group of [...machines.values()].sort((a, b) => a.rank - b.rank)) {
+        const section = document.createElement("section");
+        section.className = "items-category";
+        section.dataset.rarity = "forge";
+        const header = document.createElement("header");
+        header.className = "items-category-header";
+        const heading = document.createElement("h3");
+        heading.className = "items-category-title";
+        heading.textContent = group.label.replace("Forge — ", "");
+        const count = document.createElement("span");
+        count.className = "items-category-count";
+        count.textContent = `${group.entries.length} ${group.entries.length > 1 ? "objets" : "objet"}`;
+        header.append(heading, count);
+        const grid = document.createElement("div");
+        grid.className = "items-grid";
+        group.entries.sort((a, b) => compareItemsWithinGroup(a, b, sortValue));
+        for (const { item, stats } of group.entries) {
+          grid.append(createItemCard(item, stats, selectedOrigin, openModal));
+        }
+        section.append(header, grid);
+        fragment.append(section);
+      }
+    };
 
     if (isFlatSort) {
-      const sortedEntries = [...filtered].sort((a, b) =>
+      const sortedEntries = [...otherEntries].sort((a, b) =>
         compareItemsWithinGroup(a, b, sortValue)
       );
 
@@ -2162,13 +2163,14 @@ async function initItemsPage() {
       }
 
       section.append(header, grid);
-      fragment.append(section);
+      if (sortedEntries.length) fragment.append(section);
+      appendForge();
       listContainer.append(fragment);
       return;
     }
 
     const groupsMap = new Map();
-    for (const entry of filtered) {
+    for (const entry of otherEntries) {
       const { item, stats } = entry;
       const groupInfo = sortValue === "origin-asc"
         ? getOriginGroup(item, stats)
@@ -2228,6 +2230,7 @@ async function initItemsPage() {
       fragment.append(section);
     }
 
+    appendForge();
     listContainer.append(fragment);
   };
 

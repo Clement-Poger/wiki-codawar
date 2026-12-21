@@ -256,7 +256,7 @@ async function renderWave() {
           Number(first.dataset.health) - Number(second.dataset.health));
 
       resultTitle.textContent = `Vague ${wave} · ${difficultyLabels[difficulty]}`;
-      setMapImage(new URL(map.src, document.baseURI).href);
+      setMapImage(resolveSiteAsset(map.src));
       mapBanner.setAttribute("aria-label", `Carte : ${map.name}`);
       waveList.replaceChildren(...entries);
       status.hidden = true;

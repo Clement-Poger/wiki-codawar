@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Consultez les statistiques des coffres, les drops de mobs et les crafts de la Forge dans CodaWar.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#191916">
+  <title>Drops de mobs &amp; Forge — Codawar Wiki</title>
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles/shared/style.css" />
+  <link rel="stylesheet" href="../../styles/shared/responsive.css" />
+  <link rel="stylesheet" href="../../styles/items/items.css" />
+  <link rel="stylesheet" href="../../styles/shared/polish.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-brand" href="../../index.html" aria-label="Codawar Wiki, accueil">
+      <span class="site-logo" aria-hidden="true">
+        <i class="site-logo-square site-logo-square--upper-left"></i>
+        <i class="site-logo-square site-logo-square--upper-right"></i>
+        <i class="site-logo-square site-logo-square--bottom-left"></i>
+        <i class="site-logo-square site-logo-square--bottom-right"></i>
+      </span>
+      <h1>Codawar Wiki</h1>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="../tower-defense/">Tower-Defense</a>
+      <a href="../canvas/">Canvas</a>
+      <a href="../fonderie/">Fonderie</a>
+      <a href="./" aria-current="page" class="active">Items</a>
+    </nav>
+  </header>
+
+  <main class="wiki-page items-page" data-items-scope="resources">
+    <section class="wiki-page-intro" aria-labelledby="items-title">
+      <h2 id="items-title">Drops &amp; Forge</h2>
+      <p>Les ressources lâchées par les mobs et les objets fabriqués à la Fonderie.</p>
+      <p class="items-meta-note" data-items-meta hidden></p>
+    </section>
+
+    <nav class="page-switch" aria-label="Pages des objets"><a href="./">Coffres et objets</a><a href="./drops-forge.html" aria-current="page">Drops de mobs et Forge</a></nav>
+
+    <section class="wiki-section catalog-section items-catalog-section" aria-labelledby="items-list-title">
+      <header class="wiki-section-heading">
+        <div class="catalog-heading">
+          <h2 id="items-list-title">Catalogue des objets</h2>
+        </div>
+        <div class="tower-catalog-controls" data-mode="items">
+          <label class="tower-search">
+            <span>Rechercher</span>
+            <input type="search" placeholder="Nom, machine ou mob" aria-label="Rechercher un objet" data-items-search>
+          </label>
+          <label class="tower-sort">
+            <span>Catégorie</span>
+            <select aria-label="Filtrer par catégorie ou rareté" data-items-rarity>
+              <option value="all" selected>Toutes les catégories</option>
+            </select>
+          </label>
+          <label class="tower-sort">
+            <span>Origine</span>
+            <select aria-label="Filtrer par origine ou coffre" data-items-chest>
+              <option value="all" selected>Toutes les origines</option>
+            </select>
+          </label>
+          <label class="tower-sort">
+            <span>Trier par</span>
+            <select aria-label="Trier les objets" data-items-sort>
+              <option value="rarity-asc" selected>Catégorie &amp; rareté (croissant)</option>
+              <option value="rarity-desc">Catégorie &amp; rareté (décroissant)</option>
+              <option value="origin-asc">Origine &amp; machines</option>
+              <option value="rate-desc">Meilleur taux de drop</option>
+              <option value="name-asc">Nom (A à Z)</option>
+              <option value="name-desc">Nom (Z à A)</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <div class="items-container" data-items-list data-items-source="../data/chest-stats.json" aria-live="polite"></div>
+      <p class="wiki-empty" data-items-empty hidden>Aucun objet ne correspond à ces filtres.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <section>
+      <a class="brand footer-brand" href="../../index.html"><span>Codawar <b>Wiki</b></span></a>
+      <p>Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie de CodaWar.</p>
+      <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
+    </section>
+    <section aria-label="Liens utiles">
+      <h2>Navigation</h2>
+      <a href="../../index.html">Accueil</a>
+      <a href="../tower-defense/">Tower-Defense</a>
+      <a href="../canvas/">Canvas</a>
+      <a href="../fonderie/">Fonderie</a>
+      <a href="./">Items</a>
+      <a href="../talents/">Talents</a>
+    </section>
+  </footer>
+
+  <dialog class="item-modal" data-item-modal aria-labelledby="item-modal-title">
+    <div class="item-modal-panel" data-item-modal-panel>
+      <button type="button" class="item-modal-close" data-item-modal-close aria-label="Fermer la fenêtre"><span class="icon icon-close" aria-hidden="true"></span></button>
+      <div class="item-modal-body" data-item-modal-body></div>
+    </div>
+  </dialog>
+
+  <script src="../../scripts/shared/menu.js" defer></script>
+  <script type="module" src="../../scripts/items/items.js"></script>
+</body>
+</html>

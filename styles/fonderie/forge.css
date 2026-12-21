@@ -745,3 +745,23 @@
     grid-template-columns: 1fr;
   }
 }
+/* ---------- Alignement sur le style de l'encyclopédie des tours ---------- */
+.forge-page { --forge-border: var(--border); --forge-border-strong: var(--border); }
+.forge-section-sub { font-size: 1.05rem; }
+
+.rune-grid { padding-bottom: 8px; row-gap: 1.25rem; }
+.rune-tile { border-width: 4px; background: linear-gradient(145deg, var(--surface-light), var(--surface)); }
+.rune-tile:hover, .rune-tile:focus-visible { transform: none; }
+.rune-tile-name { font: 800 0.78rem/1.3 var(--display-font); text-transform: uppercase; }
+
+.forge-table-wrap, .mold-layout { border-width: 3px; box-shadow: var(--card-shadow); }
+.forge-table thead th, .mold-panel-title, .mold-result-eyebrow {
+  font-family: var(--display-font);
+  font-size: 0.68rem;
+}
+.forge-table { font-size: 1.05rem; }
+
+.mold-seg-btn, .mold-casts-input { min-height: 44px; border-width: 2px; }
+.mold-result-box { border-width: 3px; }
+.mold-result-value { font-family: var(--display-font); }
+.forge-modal .item-modal-panel { border: 4px solid var(--border); }

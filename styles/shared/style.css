@@ -437,7 +437,11 @@ body.light-theme .site-header:focus-within {
     box-shadow: 0 2px 0 rgba(0, 0, 0, 0.36);
 }
 
-.alliance-war-zone:focus-visible {
+.alliance-war-zone:focus-visible,
+.tower-search input:focus-visible,
+.tower-sort select:focus-visible,
+.wave-query-form select:focus-visible,
+.wave-query-form input:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 3px;
 }
@@ -543,7 +547,9 @@ body.light-theme .wiki-hero {
     box-shadow: none;
 }
 
-.wiki-button:focus-visible {
+.wiki-button:focus-visible,
+.bug-separation-toggle input:focus-visible,
+.tower-star-inputs label:focus-within svg {
     outline: 3px solid var(--accent);
     outline-offset: 4px;
 }
@@ -724,14 +730,7 @@ body.light-theme .wiki-hero {
     word-break: break-word;
 }
 
-.tower-card-rarity {
-    margin-top: 3px;
-    color: var(--item-accent, var(--accent, #eab308));
-    font: 800 0.54rem var(--display-font, "Orbitron", "Arial Black", Impact, sans-serif);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}
-
+.tower-card-rarity,
 .tower-card-action {
     margin-top: 3px;
     color: var(--item-accent, var(--accent, #eab308));
@@ -913,12 +912,6 @@ body.light-theme .wiki-hero {
     transform: rotate(45deg) scale(1);
 }
 
-.bug-separation-toggle input:focus-visible,
-.tower-star-inputs label:focus-within svg {
-    outline: 3px solid var(--accent);
-    outline-offset: 4px;
-}
-
 .catalog-heading h2 {
     margin-top: 0;
 }
@@ -954,12 +947,6 @@ body.light-theme .wiki-hero {
     transform: translateY(5px);
     border-color: var(--accent);
     box-shadow: none;
-}
-
-.tower-search input:focus-visible,
-.tower-sort select:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
 }
 
 .catalog-section,
@@ -1324,12 +1311,6 @@ body.light-theme .tower-stats-panel {
     transform: translateY(5px);
     border-color: var(--accent);
     box-shadow: none;
-}
-
-.wave-query-form select:focus-visible,
-.wave-query-form input:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
 }
 
 .wave-query-form .wiki-button {

@@ -6,101 +6,85 @@
       name="description"
       content="Explorez les encyclopédies et les informations par vagues de Tower-Defense dans le Codawar Wiki."
     />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#191916" />
     <title>Tower-Defense — Codawar Wiki</title>
-    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+    <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
     <link rel="stylesheet" href="../../styles/shared/style.css" />
     <link rel="stylesheet" href="../../styles/shared/responsive.css" />
-  </head>
+  <link rel="stylesheet" href="../../styles/shared/polish.css">
+</head>
   <body>
     <header class="site-header">
-      <a
-        class="site-brand"
-        href="../../index.html"
-        aria-label="Codawar Wiki, accueil"
-      >
-        <span class="site-logo" aria-hidden="true">
-          <i class="site-logo-square site-logo-square--upper-left"></i>
-          <i class="site-logo-square site-logo-square--upper-right"></i>
-          <i class="site-logo-square site-logo-square--bottom-left"></i>
-          <i class="site-logo-square site-logo-square--bottom-right"></i>
-        </span>
-        <h1>Codawar Wiki</h1>
-      </a>
-      <nav class="site-nav" aria-label="Navigation principale">
-        <a href="./">Tower-Defense</a>
-        <a href="../canvas/">Canvas</a>
-        <a href="../fonderie/">Fonderie</a>
-        <a href="../items/">Items</a>
-      </nav>
-    </header>
+    <a class="site-brand" href="../../index.html" aria-label="Codawar Wiki, accueil">
+      <span class="site-logo" aria-hidden="true">
+        <i class="site-logo-square site-logo-square--upper-left"></i>
+        <i class="site-logo-square site-logo-square--upper-right"></i>
+        <i class="site-logo-square site-logo-square--bottom-left"></i>
+        <i class="site-logo-square site-logo-square--bottom-right"></i>
+      </span>
+      <h1>Codawar Wiki</h1>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="./" aria-current="page" class="active">Tower-Defense</a>
+      <a href="../canvas/">Canvas</a>
+      <a href="../fonderie/">Fonderie</a>
+      <a href="../items/">Items</a>
+    </nav>
+  </header>
 
-    <main class="wiki-page tower-defense-lobby">
-      <section class="td-lobby-intro" aria-labelledby="lobby-title">
-        <div>
-          <h2 id="lobby-title">Tower Defense.</h2>
-          <p>
-            Tout ce qu’il faut pour connaître vos unités, les bugs ou suivre les
-            vagues.
-          </p>
+    <main class="wiki-page">
+    <section class="wiki-page-intro" aria-labelledby="hub-title">
+      <h2 id="hub-title">Tower Defense</h2>
+      <p>Connaître vos unités, les bugs et suivre les vagues.</p>
+    </section>
+    <ul class="hub-grid" aria-label="Explorer Tower-Defense">
+      <li class="hub-card" style="--hub:var(--color-rarity-uncommon)">
+        <div class="hub-stage"><img src="../../assets/img/TowerDefense/Asset/gif_gallery/proxy.gif" alt="" decoding="async"></div>
+        <div class="hub-body">
+          <h3><a class="hub-link" href="./towers.html">Tours<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
+          <p>Raretés et statistiques de chaque tour.</p>
+          
         </div>
-      </section>
+      </li>
+      <li class="hub-card" style="--hub:var(--color-rarity-mythic)">
+        <div class="hub-stage"><img src="../../assets/img/Bugs/Asset/Asset_gif/boss_zero_day.gif" alt="" decoding="async"></div>
+        <div class="hub-body">
+          <h3><a class="hub-link" href="./bugs.html">Bugs et boss<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
+          <p>Le bestiaire complet des ennemis.</p>
+          
+        </div>
+      </li>
+      <li class="hub-card" style="--hub:var(--color-rarity-rare)">
+        <div class="hub-stage"><img src="../../assets/img/Bugs/Asset/Asset_gif/classique.gif" alt="" decoding="async"></div>
+        <div class="hub-body">
+          <h3><a class="hub-link" href="./waves.html">Vagues<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
+          <p>Apparitions, points de vie et carte par difficulté.</p>
+          
+        </div>
+      </li>
+    </ul>
+  </main>
 
-      <nav class="td-lobby-grid grid-3" aria-label="Explorer Tower-Defense">
-        <a class="td-lobby-card td-lobby-card-towers" href="./towers.html">
-          <span class="td-lobby-card-index" aria-hidden="true">01</span>
-          <img
-            src="../../assets/img/TowerDefense/Asset/gif_gallery/proxy.gif"
-            class="td-lobby-icon"
-          />
-          <h3>Encyclopédie des tours</h3>
-          <p>Découvrez les tours, leurs raretés et leurs statistiques.</p>
-          <span class="td-lobby-card-action">Explorer les tours ↗</span>
-        </a>
-        <a class="td-lobby-card td-lobby-card-bugs" href="./bugs.html">
-          <span class="td-lobby-card-index" aria-hidden="true">02</span>
-          <img
-            src="../../assets/img/Bugs/Asset/Asset_gif/classique.gif"
-            class="td-lobby-icon"
-          />
-          <h3>Encyclopédie des bugs</h3>
-          <p>Parcourez les bugs et les boss répertoriés.</p>
-          <span class="td-lobby-card-action">Explorer le bestiaire ↗</span>
-        </a>
-        <a class="td-lobby-card td-lobby-card-waves" href="./waves.html">
-          <span class="td-lobby-card-index" aria-hidden="true">03</span>
-          <img
-            src="../../assets/img/Bugs/Asset/Asset_gif/classique.gif"
-            class="td-lobby-icon"
-          />
-          <h3>Informations par vagues</h3>
-          <p>Consultez la liste des apparitions et la carte du mode.</p>
-          <span class="td-lobby-card-action">Voir les vagues ↗</span>
-        </a>
-      </nav>
-    </main>
-
-    <footer class="site-footer">
-      <section>
-        <a class="brand footer-brand" href="../../index.html"
-          ><span>Codawar <b>Wiki</b></span></a
-        >
-        <p>
-          Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie
-          de CodaWar.
-        </p>
-        <p>Projet par Nathan Pautrat & Clément Poger.</p>
-      </section>
-      <section aria-label="Liens utiles">
-        <h2>Navigation</h2>
-        <a href="../../index.html">Accueil</a>
-        <a href="./">Tower-Defense</a>
-        <a href="../../wiki/canvas/">Canvas</a>
-        <a href="../../wiki/fonderie/">Fonderie</a>
-        <a href="../../wiki/talents/">Talents</a>
-      </section>
-    </footer>
+  <footer class="site-footer">
+    <section>
+      <a class="brand footer-brand" href="../../index.html"><span>Codawar <b>Wiki</b></span></a>
+      <p>Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie de CodaWar.</p>
+      <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
+    </section>
+    <section aria-label="Liens utiles">
+      <h2>Navigation</h2>
+      <a href="../../index.html">Accueil</a>
+      <a href="./">Tower-Defense</a>
+      <a href="../canvas/">Canvas</a>
+      <a href="../fonderie/">Fonderie</a>
+      <a href="../items/">Items</a>
+      <a href="../talents/">Talents</a>
+    </section>
+  </footer>
 
     <script src="../../scripts/shared/menu.js" defer></script>
   </body>
