@@ -3,7 +3,7 @@ Tower Defense:
 - Tours:
   - Données par Tours à Faire 🟥
 - Bugs:
-  - Données par Bugs à Faire 🟥
+  - ~Nathan~ Données par Bugs à Faire 🟥
 - Vagues:
   - Ajouter le nombre de bugs/vagues 🟥
 
