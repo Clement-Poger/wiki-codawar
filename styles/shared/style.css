@@ -1212,6 +1212,67 @@ body.light-theme .tower-stats-panel {
     text-transform: uppercase;
 }
 
+.wave-number-field {
+    position: relative;
+    min-width: 0;
+}
+
+.wave-number-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font: 700 0.62rem var(--display-font);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.wave-number-grid {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 5px;
+    width: min(430px, calc(100vw - 40px));
+    padding: 8px;
+    border: 3px solid var(--border);
+    background: var(--surface);
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.32);
+}
+
+.wave-number-grid[hidden] {
+    display: none;
+}
+
+.wave-number-option {
+    aspect-ratio: 1;
+    min-width: 0;
+    padding: 0;
+    border: 3px solid var(--border);
+    outline: none;
+    padding-bottom: 2px;
+    background: var(--surface);
+    color: var(--text);
+    font: 700 clamp(0.75rem, 2vw, 1.1rem) / 1 var(--display-font);
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.32);
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.wave-number-option:hover,
+.wave-number-option:focus-visible {
+    transform: translateY(5px);
+    border-color: var(--accent);
+    box-shadow: none;
+}
+
+.wave-number-option[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #191916;
+}
+
 .wave-query-form select,
 .wave-query-form input {
     width: 100%;
@@ -1252,7 +1313,9 @@ body.light-theme .tower-stats-panel {
 .wave-query-form select:focus,
 .wave-query-form select:hover,
 .wave-query-form input:focus,
-.wave-query-form input:hover {
+.wave-query-form input:hover,
+.wave-number-option:focus,
+.wave-number-option:hover {
     transform: translateY(5px);
     border-color: var(--accent);
     box-shadow: none;
@@ -1468,6 +1531,8 @@ body.light-theme .tower-stats-panel {
     }
 
     .wave-query-form .wiki-button {
+        grid-column: 1;
+        grid-row: auto;
         width: 100%;
     }
 

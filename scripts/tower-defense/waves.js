@@ -178,6 +178,7 @@ async function renderWave() {
   const form = document.querySelector("[data-wave-form]");
   const difficultySelect = document.querySelector("[data-wave-difficulty]");
   const waveInput = document.querySelector("[data-wave-number]");
+  const waveGrid = document.querySelector("[data-wave-grid]");
   const resultTitle = document.querySelector("[data-wave-result-title]");
   const waveList = document.querySelector("[data-wave-list]");
   const emptyMessage = document.querySelector("[data-wave-empty]");
@@ -185,7 +186,7 @@ async function renderWave() {
   const mapBanner = document.querySelector("[data-wave-map-banner]");
   const mapImage = mapBanner?.querySelector("[data-wave-map-image]");
 
-  if (!form || !difficultySelect || !waveInput || !resultTitle
+  if (!form || !difficultySelect || !waveInput || !waveGrid || !resultTitle
     || !waveList || !emptyMessage || !status || !mapBanner || !mapImage) {
     throw new Error("La page des informations par vagues est incomplète.");
   }
@@ -200,6 +201,38 @@ async function renderWave() {
   const mapEntries = Object.values(maps);
   let mapImageTransition;
   let mapImageTransitionId = 0;
+
+  const waveButtons = Array.from({ length: 51 }, (_, index) => {
+    const wave = index + 1;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "wave-number-option";
+    button.value = String(wave);
+    button.textContent = String(wave);
+    button.setAttribute("aria-label", `Vague ${wave}`);
+    button.setAttribute("aria-pressed", String(wave === 1));
+    return button;
+  });
+  waveGrid.replaceChildren(...waveButtons);
+
+  const waveNumberField = waveInput.closest(".wave-number-field");
+  const openWaveGrid = () => {
+    waveGrid.hidden = false;
+    waveInput.setAttribute("aria-expanded", "true");
+  };
+  const closeWaveGrid = () => {
+    waveGrid.hidden = true;
+    waveInput.setAttribute("aria-expanded", "false");
+  };
+  const syncWaveSelection = () => {
+    const selectedWave = Number(waveInput.value);
+    waveButtons.forEach(button => {
+      button.setAttribute(
+        "aria-pressed",
+        String(Number(button.value) === selectedWave)
+      );
+    });
+  };
 
   const setMapImage = src => {
     const transitionId = ++mapImageTransitionId;
@@ -229,6 +262,7 @@ async function renderWave() {
   const update = () => {
     const difficulty = difficultySelect.value;
     const wave = Number(waveInput.value);
+    syncWaveSelection();
 
     if (!difficultyLabels[difficulty] || !Number.isInteger(wave)
       || wave < 1 || wave > 51) {
@@ -275,7 +309,29 @@ async function renderWave() {
     update();
   });
   difficultySelect.addEventListener("change", update);
-  waveInput.addEventListener("change", update);
+  waveInput.addEventListener("click", openWaveGrid);
+  waveInput.addEventListener("focus", openWaveGrid);
+  waveInput.addEventListener("change", () => {
+    closeWaveGrid();
+    update();
+  });
+  waveInput.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeWaveGrid();
+    }
+  });
+  waveButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      waveInput.value = button.value;
+      closeWaveGrid();
+      update();
+    });
+  });
+  document.addEventListener("click", event => {
+    if (!waveNumberField?.contains(event.target)) {
+      closeWaveGrid();
+    }
+  });
   update();
 }
 

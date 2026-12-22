@@ -59,11 +59,14 @@
             </select>
           </label>
 
-          <label>
-            <span>Numéro de vague</span>
-            <input name="wave" type="number" min="1" max="51" step="1" value="1" inputmode="numeric" required
-              data-wave-number>
-          </label>
+          <div class="wave-number-field" role="group" aria-labelledby="wave-number-label">
+            <span id="wave-number-label" class="wave-number-label">Numéro de vague</span>
+            <input name="wave" type="number" min="1" max="51" step="1" value="1" inputmode="numeric"
+              required data-wave-number aria-controls="wave-number-grid" aria-expanded="false"
+              aria-haspopup="grid">
+            <div id="wave-number-grid" class="wave-number-grid" data-wave-grid hidden
+              aria-label="Choisir une vague"></div>
+          </div>
 
           <button type="submit" class="wiki-button">Afficher</button>
         </form>
