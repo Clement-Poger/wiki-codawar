@@ -7,7 +7,7 @@ import {
   formatDuration,
   formatSlugName,
   getInitials,
-  normalizeKey
+  normalizeKey,
 } from "../shared/utils.js";
 const DATA_URL = resolveSiteAsset("data/foundry-stats.json");
 const BUGS_URL = resolveSiteAsset("data/bugs.json");
@@ -691,7 +691,9 @@ function parseCraftCatalog(foundryData, imageConfig) {
   orderedIds.forEach((itemId, index) => {
     const normalizedId = normalizeKey(itemId);
     const catalogEntry =
-      FOUNDRY_ITEM_CATALOG[itemId] || FOUNDRY_ITEM_CATALOG[normalizedId] || null;
+      FOUNDRY_ITEM_CATALOG[itemId] ||
+      FOUNDRY_ITEM_CATALOG[normalizedId] ||
+      null;
     const recipe = recipesByItemId.get(itemId) || null;
     const isRefinedAlloy = itemId.startsWith("refined-alloy-");
     const machineKey =
@@ -969,7 +971,9 @@ function createTargetItemControl(
   control.className = compact ? "item-ingredient-pill" : "item-ingredient-btn";
   control.dataset.rarity = targetItem.visualRarity || "forge";
 
-  control.append(createThumbElement(targetItem.imageCandidates, targetItem.name));
+  control.append(
+    createThumbElement(targetItem.imageCandidates, targetItem.name),
+  );
 
   const info = document.createElement("span");
   info.className = "item-ingredient-name";
@@ -1162,7 +1166,8 @@ function renderModalContent(
     { label: "Machine", value: item.machineLabel },
     {
       label: "Durée",
-      value: item.timeSeconds > 0 ? formatDuration(item.timeSeconds, 3) : "À venir",
+      value:
+        item.timeSeconds > 0 ? formatDuration(item.timeSeconds, 3) : "À venir",
     },
     {
       label: "Quantité produite",
@@ -1205,6 +1210,7 @@ async function renderRecipeCatalog() {
   const modalPanel = document.querySelector("[data-item-modal-panel]");
   const modalBody = document.querySelector("[data-item-modal-body]");
   const modalClose = document.querySelector("[data-item-modal-close]");
+  const machineBar = document.querySelector("[data-machine-bar]");
 
   if (!recipeList || !emptyMessage || !search || !sort || !separationToggle) {
     throw new Error("La page des recettes de la Fonderie est incomplète.");
@@ -1260,8 +1266,7 @@ async function renderRecipeCatalog() {
     renderModalContent(modalBody, modalPanel, item, {
       lookupById,
       history: modalHistory,
-      onNavigateToItem: (targetItem) =>
-        openModal(targetItem, { mode: "push" }),
+      onNavigateToItem: (targetItem) => openModal(targetItem, { mode: "push" }),
       onNavigateBack: () => {
         const previous = modalHistory.pop();
         if (!previous) return;
@@ -1345,6 +1350,71 @@ async function renderRecipeCatalog() {
     render();
   };
 
+  const machineButtons = [];
+  let activeMachineBtn = null;
+
+  if (machineBar) {
+    machineBar.replaceChildren();
+    for (const machine of machineSummaries) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = machine.label;
+      btn.style.setProperty("--step", machine.accent);
+      btn.addEventListener("click", () => {
+        if (!separationToggle.checked) return;
+        const section = recipeList.querySelector(
+          `.recipe-machine-section[data-machine="${machine.key}"]`,
+        );
+        section?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      machineBar.append(btn);
+      machineButtons.push([machine.key, btn]);
+    }
+  }
+
+  const updateMachineBar = () => {
+    if (!machineBar) return;
+
+    const isSeparated = separationToggle.checked;
+    machineBar.hidden = !isSeparated;
+    if (!isSeparated) {
+      activeMachineBtn = null;
+      return;
+    }
+
+    let active = null;
+    let activeTop = -Infinity;
+
+    for (const [key, btn] of machineButtons) {
+      const section = recipeList.querySelector(
+        `.recipe-machine-section[data-machine="${key}"]`,
+      );
+      const top = section?.getBoundingClientRect().top ?? Infinity;
+      const reached = top < window.innerHeight * 0.4;
+
+      btn.disabled = !section;
+      btn.classList.toggle("is-reached", reached);
+
+      if (reached && top > activeTop) {
+        active = btn;
+        activeTop = top;
+      }
+    }
+
+    machineButtons.forEach(([, btn]) =>
+      btn.toggleAttribute("aria-current", btn === active),
+    );
+
+    if (active && active !== activeMachineBtn) {
+      machineBar.scrollTo({
+        left:
+          active.offsetLeft - (machineBar.clientWidth - active.offsetWidth) / 2,
+        behavior: "smooth",
+      });
+    }
+    activeMachineBtn = active;
+  };
+
   const render = () => {
     const rawQuery = search.value.trim();
     const query = normalizeKey(rawQuery);
@@ -1410,11 +1480,14 @@ async function renderRecipeCatalog() {
 
     recipeList.replaceChildren(...content);
     emptyMessage.hidden = visibleCrafts.length > 0;
+    updateMachineBar();
   };
 
   search.addEventListener("input", render);
   sort.addEventListener("change", render);
   separationToggle.addEventListener("change", render);
+  window.addEventListener("scroll", updateMachineBar, { passive: true });
+  window.addEventListener("resize", updateMachineBar);
   render();
 
   // Ouvre automatiquement la modale si l'URL contient ?item=<id>
@@ -1436,7 +1509,8 @@ renderRecipeCatalog().catch((error) => {
   console.error(error);
   const emptyMessage = document.querySelector("[data-recipe-empty]");
   if (emptyMessage) {
-    emptyMessage.textContent = "Impossible de charger les données des recettes.";
+    emptyMessage.textContent =
+      "Impossible de charger les données des recettes.";
     emptyMessage.hidden = false;
   }
 });
