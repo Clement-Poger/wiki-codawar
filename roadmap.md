@@ -1,19 +1,5 @@
-FEAT:
-- Fonderie calculator 
-- Finir la béta des talents
-- Blocs et améliorations de l'onglet fonderie
-
-FIX:
-- Close item: https://clement-poger.github.io/wiki-codawar/wiki/items/
-- Focus:
-    - https://clement-poger.github.io/wiki-codawar/wiki/fonderie/crafts/
-    - https://clement-poger.github.io/wiki-codawar/wiki/items/
-
--------------------------------------------------------------
-
 Tower Defense:
 - Tours:
-    - Ajouter les symboles de Tri pour "Rareté" et "DPS"
     - Données par Tours à Faire
 - Bugs:
     - Données par Bugs à Faire
@@ -43,6 +29,9 @@ Talents:
 A AJOUTER:
 - Alliances
 - Contracts
+- Fonderie calculator 
+- Finir la béta des talents
+- Blocs et améliorations de l'onglet fonderie
 
 All:
 - Changer le focus des barres de recherche.

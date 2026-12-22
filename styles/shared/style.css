@@ -807,7 +807,7 @@ body.light-theme .wiki-hero {
 }
 
 .bug-separation-toggle:hover,
-.bug-separation-toggle:focus-within {
+.bug-separation-toggle:has(input:focus-visible) {
     transform: translateY(5px);
     border-color: var(--accent);
     background: var(--surface-light);

@@ -390,14 +390,24 @@ a:focus-visible img {
     transform: translateY(8px)
 }
 
-a:hover>.icon,
+a>.icon,
 button>.icon {
-    transition: all 0.25s ease;
+    transition: transform 0.25s ease;
 }
 
-a:hover>.icon,
-button:hover>.icon {
+a:hover>.icon-arrow-right,
+button:hover>.icon-arrow-right {
     transform: translateX(4px);
+}
+
+a:hover>.icon-arrow-left,
+button:hover>.icon-arrow-left {
+    transform: translateX(-4px);
+}
+
+a:hover>.icon-arrow-up-right,
+button:hover>.icon-arrow-up-right {
+    transform: translate(3px, -3px);
 }
 
 dialog[open] {

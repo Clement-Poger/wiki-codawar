@@ -104,16 +104,8 @@ function enhanceSelect(select) {
   list.hidden = true;
 
   const getDirection = option => {
-    const directionOptions = select.hasAttribute("data-items-sort")
-      ? ["rarity-asc", "rarity-desc"]
-      : select.hasAttribute("data-bug-sort")
-        ? ["arrival-asc", "arrival-desc"]
-        : select.hasAttribute("data-recipe-sort")
-          ? ["time-asc", "time-desc", "ingredients-asc", "ingredients-desc"]
-          : [];
-    if (!directionOptions.includes(option.value)) return "";
+    if (!/\b(?:croissant|d[ée]croissant)/i.test(option.textContent)) return "";
     return option.value.endsWith("-asc") ? "asc" : "desc";
-    return "";
   };
 
   const setOptionLabel = (element, option) => {
