@@ -6,11 +6,9 @@ Tower Defense:
   - Données par Bugs à Faire 🟥
 - Vagues:
   - Ajouter le nombre de bugs/vagues 🟥
-  - Modifier le systeme de sélection de vague 🟥
 
 Canvas:
 
-- Palette:
 - Mode de dessin:
   - Ajouter la redirection et la page pour chaque mode de dessin 🟥
 - Items et Objets:
