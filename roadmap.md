@@ -1,33 +1,41 @@
 Tower Defense:
 
 - Tours:
-  - Données par Tours à Faire
+  - Données par Tours à Faire 🟥
 - Bugs:
-  - Données par Bugs à Faire
+  - Données par Bugs à Faire 🟥
 - Vagues:
-  - Ajouter le nombre de bugs/vagues
-  - Modifier le systeme de sélection de vague
+  - Ajouter le nombre de bugs/vagues 🟥
+  - Modifier le systeme de sélection de vague 🟥
+
+Canvas:
+
+- Palette:
+- Mode de dessin:
+  - Ajouter la redirection et la page pour chaque mode de dessin 🟥
+- Items et Objets:
+  - Ajouter la redirection et la page pour chaque item/objet 🟥
 
 Fonderie:
 
 - Forge:
-  - Corriger le style de la catégorie "Moulage ciblé de runes"
+  - Corriger le style de la catégorie "Moulage ciblé de runes" 🟥
 - Bloc et Amélioration:
-  - Faire la page
+  - Faire la page 🟥
 
 Talents:
 
-- Rework.
+- Rework. 🟥
 
 A AJOUTER:
 
-- Alliances
-- Contracts
-- Fonderie calculator
-- Finir la béta des talents
-- Blocs et améliorations de l'onglet fonderie
+- Alliances 🟥
+- Contracts 🟥
+- Fonderie calculator 🟥
+- Finir la béta des talents 🟥
+- Blocs et améliorations de l'onglet fonderie 🟥
 
 All:
 
-- Changer le focus des barres de recherche.
-- Fix la page 404.
+- Changer le focus des barres de recherche. 🟥
+- Fix la page 404. 🟥
