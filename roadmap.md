@@ -35,5 +35,4 @@ A AJOUTER:
 
 All:
 
-- Changer le focus des barres de recherche. 🟥
 - Fix la page 404. 🟥

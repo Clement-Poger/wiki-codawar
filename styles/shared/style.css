@@ -385,15 +385,6 @@ body.light-theme .site-header:focus-within {
     box-shadow: 0 2px 0 rgba(0, 0, 0, 0.36);
 }
 
-.alliance-war-zone:focus-visible,
-.tower-search input:focus-visible,
-.tower-sort select:focus-visible,
-.wave-query-form select:focus-visible,
-.wave-query-form input:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
-}
-
 .alliance-war-zone-muted {
     opacity: 0.22;
     filter: grayscale(0.75);
