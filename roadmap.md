@@ -7,13 +7,6 @@ Tower Defense:
 - Vagues:
   - Ajouter le nombre de bugs/vagues 🟥
 
-Canvas:
-
-- Mode de dessin:
-  - Ajouter la redirection et la page pour chaque mode de dessin 🟥
-- Items et Objets:
-  - Ajouter la redirection et la page pour chaque item/objet 🟥
-
 Fonderie:
 
 - Forge:
