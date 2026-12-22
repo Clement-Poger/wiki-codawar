@@ -32,7 +32,3 @@ A AJOUTER:
 - Fonderie calculator 🟥
 - Finir la béta des talents 🟥
 - Blocs et améliorations de l'onglet fonderie 🟥
-
-All:
-
-- Fix la page 404. 🟥
