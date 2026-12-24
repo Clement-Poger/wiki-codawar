@@ -1,7 +1,7 @@
 Tower Defense:
 
 - Tours:
-  - Données par Tours à Faire 🟥
+  - Données par Tours à Faire (faire en sorte de voir a partir de quelle moment c'est rentable d'améliorer une tour a une étoile au dessus par rapport a une étoile en dessous)🟥
 - Vagues:
   - Ajouter le nombre de bugs/vagues 🟥
 
