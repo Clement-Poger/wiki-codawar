@@ -60,12 +60,48 @@
           <h2 id="bug-stats-title">Statistiques</h2>
         </header>
         <dl class="tower-stats grid-2">
-          <div><dt>Santé (ratio)</dt><dd data-bug-health></dd></div>
-          <div><dt>Vitesse (ratio)</dt><dd data-bug-speed></dd></div>
-          <div><dt>Valeur</dt><dd data-bug-value></dd></div>
+          <div><dt>Vitesse</dt><dd data-bug-speed></dd></div>
+          <div><dt>Récompense</dt><dd data-bug-value></dd></div>
           <div><dt>Apparition</dt><dd data-bug-arrival></dd></div>
           <div><dt>Ressource obtenue</dt><dd data-bug-drop></dd></div>
         </dl>
+
+        <div class="bug-hp-calculator" data-bug-calculator>
+          <h3>Calculateur de PV par vague</h3>
+
+          <div class="wave-query-form">
+            <label for="bug-calc-difficulty">
+              Difficulté
+              <select id="bug-calc-difficulty" data-calc-difficulty>
+                <option value="easy">Facile</option>
+                <option value="medium">Moyen</option>
+                <option value="hard">Difficile</option>
+                <option value="hardcore">Hardcore</option>
+              </select>
+            </label>
+
+            <label for="bug-calc-wave">
+              Vague (1 – 51)
+              <input
+                id="bug-calc-wave"
+                type="number"
+                min="1"
+                max="51"
+                value="1"
+                data-calc-wave
+              >
+            </label>
+          </div>
+
+          <dl class="tower-stats" style="margin-top: 16px;">
+            <div>
+              <dt>PV estimés</dt>
+              <dd data-calc-result>—</dd>
+            </div>
+          </dl>
+          <p class="tower-stat-note" data-calc-formula></p>
+        </div>
+
         <a class="wiki-text-link" href="../bugs/"><span class="icon icon-arrow-left" aria-hidden="true"></span>Retour à tous les bugs</a>
       </section>
     </article>
