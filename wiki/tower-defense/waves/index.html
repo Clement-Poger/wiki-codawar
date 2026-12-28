@@ -4,54 +4,60 @@
   <head>
     <meta charset="UTF-8">
     <meta name="description"
-      content="Consultez la liste des apparitions de bugs et les informations de carte de Tower-Defense.">
+      content="Explorez les 51 vagues de Tower-Defense : nombre de bugs, PV par ennemi, PV totaux et zones de combat dans le Codawar Wiki.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#191916">
-    <title>Informations par vagues — Codawar Wiki</title>
+    <title>Vagues — Codawar Wiki</title>
     <link rel="icon" href="../../../favicon.ico" sizes="48x48">
-  <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png">
-  <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
     <link rel="stylesheet" href="../../../styles/shared/style.css">
     <link rel="stylesheet" href="../../../styles/shared/responsive.css">
-  <link rel="stylesheet" href="../../../styles/shared/polish.css">
-</head>
+    <link rel="stylesheet" href="../../../styles/shared/polish.css">
+    <link rel="stylesheet" href="../../../styles/tower-defense/waves.css">
+  </head>
 
   <body>
     <header class="site-header">
-    <a class="site-brand" href="../../../index.html" aria-label="Codawar Wiki, accueil">
-      <span class="site-logo" aria-hidden="true">
-        <i class="site-logo-square site-logo-square--upper-left"></i>
-        <i class="site-logo-square site-logo-square--upper-right"></i>
-        <i class="site-logo-square site-logo-square--bottom-left"></i>
-        <i class="site-logo-square site-logo-square--bottom-right"></i>
-      </span>
-      <h1>Codawar Wiki</h1>
-    </a>
-    <nav class="site-nav" aria-label="Navigation principale">
-      <a href="../index.html" aria-current="page" class="active">Tower-Defense</a>
-      <a href="../../canvas/index.html">Canvas</a>
-      <a href="../../fonderie/index.html">Fonderie</a>
-      <a href="../../items/index.html">Items</a>
-      <a href="../../talents/">Talents (Beta)</a>
-    </nav>
-  </header>
+      <a class="site-brand" href="../../../index.html" aria-label="Codawar Wiki, accueil">
+        <span class="site-logo" aria-hidden="true">
+          <i class="site-logo-square site-logo-square--upper-left"></i>
+          <i class="site-logo-square site-logo-square--upper-right"></i>
+          <i class="site-logo-square site-logo-square--bottom-left"></i>
+          <i class="site-logo-square site-logo-square--bottom-right"></i>
+        </span>
+        <h1>Codawar Wiki</h1>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="../index.html" aria-current="page" class="active">Tower-Defense</a>
+        <a href="../../canvas/index.html">Canvas</a>
+        <a href="../../fonderie/index.html">Fonderie</a>
+        <a href="../../items/index.html">Items</a>
+        <a href="../../talents/">Talents (Beta)</a>
+      </nav>
+    </header>
 
-    <main class="wiki-page wave-page">
+    <main class="wiki-page waves-page" data-waves-catalog>
       <section class="wiki-page-intro" aria-labelledby="wave-page-title">
+        <p class="wiki-eyebrow">Tower-Defense · Vagues 1 à 51</p>
         <h2 id="wave-page-title">Bestiaire des vagues</h2>
-        <p>Choisissez une difficulté et une vague pour connaître les bugs qui apparaissent et leurs PV.</p>
+        <p>Comparez les 51 vagues par zone et difficulté, visualisez le nombre de bugs et leurs PV totaux, puis ouvrez une vague pour inspecter sa composition complète.</p>
       </section>
 
-      <section class="wiki-section catalog-section wave-catalog-section" aria-labelledby="wave-query-title">
+      <section class="wiki-section catalog-section waves-controls-card" aria-labelledby="waves-filter-title">
         <header class="wiki-section-heading">
-          <h2 id="wave-query-title">Sélectionner une vague</h2>
+          <div>
+            <p class="wiki-eyebrow">Filtres &amp; difficulté</p>
+            <h2 id="waves-filter-title">Explorer les vagues</h2>
+          </div>
+          <span class="wave-result-range" data-waves-count-label>51 vagues</span>
         </header>
 
-        <form class="wave-query-form" data-wave-form>
-          <label>
+        <div class="waves-controls-grid">
+          <label class="waves-control-field">
             <span>Difficulté</span>
-            <select name="difficulty" data-wave-difficulty>
+            <select name="difficulty" data-waves-difficulty>
               <option value="easy">Facile</option>
               <option value="medium">Moyenne</option>
               <option value="hard">Difficile</option>
@@ -59,51 +65,77 @@
             </select>
           </label>
 
-          <div class="wave-number-field" role="group" aria-labelledby="wave-number-label">
-            <span id="wave-number-label" class="wave-number-label">Numéro de vague</span>
-            <input name="wave" type="number" min="1" max="51" step="1" value="1" inputmode="numeric"
-              required data-wave-number aria-controls="wave-number-grid" aria-expanded="false"
-              aria-haspopup="grid">
-            <div id="wave-number-grid" class="wave-number-grid" data-wave-grid hidden
-              aria-label="Choisir une vague"></div>
+          <label class="waves-control-field">
+            <span>Zone / Carte</span>
+            <select name="zone" data-waves-zone>
+              <option value="all">Toutes les zones</option>
+            </select>
+          </label>
+
+          <label class="waves-control-field">
+            <span>Rechercher un bug ou une vague</span>
+            <input type="search" placeholder="Ex. Fork, Blue Screen, 25…" autocomplete="off" data-waves-search>
+          </label>
+
+          <label class="bug-separation-toggle">
+            <input type="checkbox" data-waves-boss-only>
+            <span class="bug-separation-label">
+              <span>Boss</span>
+              <span>uniquement</span>
+            </span>
+          </label>
+        </div>
+
+        <dl class="waves-summary-stats" aria-label="Résumé des vagues filtrées">
+          <div>
+            <dt>Vagues affichées</dt>
+            <dd data-summary-waves>—</dd>
           </div>
+          <div>
+            <dt>Total de bugs</dt>
+            <dd data-summary-bugs>—</dd>
+          </div>
+          <div>
+            <dt>PV cumulés</dt>
+            <dd data-summary-hp>—</dd>
+          </div>
+          <div>
+            <dt>Pic de PV</dt>
+            <dd data-summary-peak>—</dd>
+          </div>
+        </dl>
 
-          <button type="submit" class="wiki-button">Afficher</button>
-        </form>
-        <div class="wave-map-banner" data-wave-map-banner role="img" aria-label="Carte de la vague 1">
-          <img data-wave-map-image src="../../../assets/img/TowerDefense/maps/open_space.png" alt="">
+        <div class="waves-quick-jump">
+          <span class="waves-quick-jump-label">Accès direct aux vagues clés</span>
+          <div class="waves-quick-jump-actions" data-waves-quick-links></div>
         </div>
-        <div class="wave-result-section" aria-labelledby="wave-result-title">
-          <header class="wiki-section-heading wave-result-heading">
-            <div>
-              <h2 id="wave-result-title" data-wave-result-title>Vague 1 · Facile</h2>
-            </div>
-            <span class="wave-result-range">Vagues 1 à 51</span>
-          </header>
 
-          <p class="wiki-empty" data-wave-status aria-live="polite">Chargement des données…</p>
-          <ol class="wave-creature-results" data-wave-list aria-live="polite"></ol>
-          <p class="wiki-empty" data-wave-empty hidden>Aucun bug n’apparaît pendant cette vague.</p>
-        </div>
+        <p class="waves-data-notice" data-waves-notice hidden></p>
       </section>
+
+      <section class="waves-section-stack" aria-live="polite" data-waves-zones-container>
+        <p class="wiki-empty" data-waves-status>Chargement des données des vagues…</p>
+      </section>
+
+      <p class="wiki-empty" data-waves-empty hidden>Aucune vague ne correspond à vos filtres.</p>
     </main>
 
-  <footer class="site-footer">
-    <section>
-      <a class="brand footer-brand" href="../../../index.html"><span>Codawar <b>Wiki</b></span></a>
-      <p>Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie de CodaWar.</p>
-      <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
-    </section>
-    <section aria-label="Liens utiles">
-      <h2>Navigation</h2>
-      <a href="../../../index.html">Accueil</a>
-      <a href="../index.html">Tower-Defense</a>
-      <a href="../../canvas/index.html">Canvas</a>
-      <a href="../../fonderie/index.html">Fonderie</a>
-      <a href="../../items/index.html">Items</a>
-      <a href="../../talents/">Talents (Beta)</a>
-    </section>
-  </footer>
+    <footer class="site-footer">
+      <section>
+        <a class="brand footer-brand" href="../../../index.html"><span>Codawar <b>Wiki</b></span></a>
+        <p>Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie de CodaWar.</p>
+        <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
+      </section>
+      <section aria-label="Liens utiles">
+        <h2>Navigation</h2>
+        <a href="../../../index.html">Accueil</a>
+        <a href="../index.html">Tower-Defense</a>
+        <a href="../../canvas/index.html">Canvas</a>
+        <a href="../../fonderie/index.html">Fonderie</a>
+        <a href="../../items/index.html">Items</a>
+        <a href="../../talents/">Talents (Beta)</a>
+      </section>
+    </footer>
 
     <script src="../../../scripts/shared/menu.js" defer></script>
     <script type="module" src="../../../scripts/tower-defense/waves.js"></script>
