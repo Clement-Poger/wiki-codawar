@@ -1492,9 +1492,172 @@ body.light-theme .tower-stats-panel {
     line-height: 1.5;
 }
 
-.tower-stat-controls input[type="range"] {
-    accent-color: var(--tower-accent, var(--accent));
+.tower-level-field {
+    margin: 2px 0 10px;
+}
+
+.tower-stat-controls input[type="number"] {
+    width: 100%;
+    max-width: 160px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 3px solid var(--border);
+    outline: none;
+    background: var(--bg);
+    color: var(--text);
+    font: 700 1rem var(--display-font);
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.32);
+    appearance: textfield;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.tower-stat-controls input[type="number"]::-webkit-inner-spin-button,
+.tower-stat-controls input[type="number"]::-webkit-outer-spin-button {
+    width: 28px;
+    height: 36px;
+    margin: 0;
+    opacity: 1;
+    appearance: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='32' viewBox='0 0 16 32'%3E%3Cpath d='M4 11l4-4 4 4M4 21l4 4 4-4' fill='none' stroke='%23a8a8a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px 32px no-repeat;
     cursor: pointer;
+}
+
+.tower-stat-controls input[type="number"]:hover,
+.tower-stat-controls input[type="number"]:focus {
+    transform: translateY(4px);
+    border-color: var(--tower-accent, var(--accent));
+    box-shadow: none;
+}
+
+.tower-bonus-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tower-bonus-strip li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    border: 2px solid var(--border);
+    background: var(--bg);
+}
+
+.tower-bonus-strip span {
+    color: var(--muted);
+    font: 700 0.56rem/1.2 var(--display-font);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.tower-bonus-strip strong {
+    color: var(--text);
+    font: 800 0.86rem/1.2 var(--display-font);
+    font-variant-numeric: tabular-nums;
+}
+
+.tower-progression {
+    display: grid;
+    gap: 24px;
+    margin: 8px 0 30px;
+}
+
+.tower-progression-block h3 {
+    margin: 0 0 12px;
+    color: var(--text);
+    font: 800 0.76rem/1.3 var(--display-font);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.tower-progression-block h3 span {
+    color: var(--tower-accent, var(--accent));
+}
+
+.tower-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 3px solid var(--border);
+    background: var(--bg);
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.3);
+}
+
+.tower-table {
+    display: table !important;
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 0.96rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.tower-table thead th {
+    padding: 10px 12px;
+    border-bottom: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font: 700 0.6rem/1.25 var(--display-font);
+    letter-spacing: 0.05em;
+    text-align: right;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.tower-table thead th:first-child,
+.tower-table tbody td:first-child {
+    text-align: left;
+}
+
+.tower-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background-color 0.14s ease;
+}
+
+.tower-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.tower-table tbody tr:hover,
+.tower-table tbody tr:focus-visible {
+    background: var(--surface);
+    outline: none;
+}
+
+.tower-table tbody tr.is-active {
+    background: color-mix(in srgb, var(--tower-accent, var(--accent)) 16%, var(--surface));
+}
+
+.tower-table tbody tr.is-active td:first-child strong,
+.tower-table tbody tr.is-active td:last-child strong {
+    color: var(--tower-accent, var(--accent));
+}
+
+.tower-table td {
+    padding: 9px 12px;
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.tower-table td strong {
+    color: var(--text);
+    font-weight: 700;
+}
+
+body.light-theme .tower-stat-controls input[type="number"],
+body.light-theme .tower-table-wrap {
+    box-shadow: 0 4px 0 rgba(30, 34, 55, 0.14);
+}
+
+body.light-theme .tower-stat-controls input[type="number"]:hover,
+body.light-theme .tower-stat-controls input[type="number"]:focus {
+    box-shadow: none;
 }
 
 @media (max-width: 700px) {
@@ -1529,6 +1692,10 @@ body.light-theme .tower-stats-panel {
 
     .tower-stat-controls {
         grid-template-columns: 1fr;
+    }
+
+    .tower-bonus-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .tower-detail-page .tower-stat-grid {
@@ -1775,4 +1942,407 @@ body.light-theme .site-footer {
     text-transform: uppercase;
     padding-bottom: 5px;
     border-bottom: 1px solid var(--muted);
+}
+
+/* 11. Section Rentabilité du Refactor sur fiche tour (bouton Migraine) */
+.tower-refactor-section {
+    margin-top: 24px;
+    padding: clamp(20px, 4vw, 38px);
+    border: 4px solid var(--border);
+    border-top-color: var(--tower-accent, var(--accent));
+    background: rgba(25, 25, 22, 0.92);
+    box-shadow: var(--card-shadow);
+}
+
+.tower-refactor-section[hidden] {
+    display: none;
+}
+
+body.light-theme .tower-refactor-section {
+    background: rgba(255, 255, 255, 0.94);
+}
+
+.refactor-trigger-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.refactor-trigger-copy h2 {
+    margin: 8px 0 0;
+    color: var(--text);
+    font: 800 clamp(1.05rem, 2.5vw, 1.45rem)/1.25 var(--display-font);
+    text-transform: uppercase;
+}
+
+.refactor-trigger-copy .wiki-eyebrow {
+    color: var(--tower-accent, var(--accent));
+}
+
+.refactor-migraine-btn {
+    margin-top: 0;
+    flex: 0 0 auto;
+    cursor: pointer;
+    border-color: var(--tower-accent, var(--accent));
+}
+
+.refactor-toggle-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.18s ease;
+}
+
+.refactor-migraine-btn[aria-expanded="true"] .refactor-toggle-indicator {
+    transform: translateY(2px) rotate(-135deg);
+}
+
+.refactor-panel {
+    display: grid;
+    gap: 26px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 2px solid var(--border);
+}
+
+.refactor-panel[hidden] {
+    display: none;
+}
+
+.refactor-explain > p {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 1.02rem;
+    line-height: 1.55;
+}
+
+.refactor-explain strong {
+    color: var(--text);
+}
+
+.refactor-rules {
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.refactor-rules li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    border: 3px solid var(--border);
+    background: var(--bg);
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28);
+}
+
+.refactor-rules li strong {
+    color: var(--tower-accent, var(--accent));
+    font: 700 0.64rem/1.2 var(--display-font);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.refactor-rules li span {
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.45;
+}
+
+.refactor-rules li b {
+    color: var(--text);
+}
+
+.refactor-calc {
+    display: grid;
+    gap: 18px;
+    padding: clamp(16px, 3vw, 24px);
+    border: 3px solid var(--border);
+    background: var(--bg);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.32);
+}
+
+.refactor-subhead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.refactor-subhead h3 {
+    margin: 0;
+    color: var(--text);
+    font: 800 0.82rem/1.3 var(--display-font);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.refactor-subhead h3 span {
+    color: var(--tower-accent, var(--accent));
+}
+
+.refactor-crit-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.refactor-crit-toggle input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--tower-accent, var(--accent));
+    cursor: pointer;
+}
+
+.refactor-calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+    align-items: end;
+}
+
+.refactor-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.refactor-field[hidden] {
+    display: none;
+}
+
+.refactor-field > span {
+    color: var(--muted);
+    font: 700 0.58rem/1.2 var(--display-font);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.refactor-field select,
+.refactor-field input[type="number"] {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 3px solid var(--border);
+    outline: none;
+    background: var(--surface);
+    color: var(--text);
+    font: 600 0.96rem var(--body-font);
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.32);
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.refactor-field select:hover:not(:disabled),
+.refactor-field select:focus:not(:disabled),
+.refactor-field input[type="number"]:hover:not(:disabled),
+.refactor-field input[type="number"]:focus:not(:disabled) {
+    transform: translateY(4px);
+    border-color: var(--tower-accent, var(--accent));
+    box-shadow: none;
+}
+
+.refactor-field select:disabled,
+.refactor-field input[type="number"]:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.refactor-replacements {
+    display: grid;
+    gap: 12px;
+}
+
+.refactor-slot-group {
+    padding: 14px;
+    border: 2px dashed var(--border);
+    background: color-mix(in srgb, var(--surface), transparent 35%);
+}
+
+.refactor-slot-group[hidden] {
+    display: none;
+}
+
+.refactor-slot-title {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--tower-accent, var(--accent));
+    font: 700 0.62rem/1.2 var(--display-font);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.refactor-slot-controls {
+    display: grid;
+    grid-template-columns: minmax(180px, 2fr) minmax(90px, 1fr) minmax(95px, 1fr);
+    gap: 12px;
+    align-items: end;
+}
+
+.refactor-verdict {
+    --verdict-color: var(--tower-accent, var(--accent));
+    padding: 18px;
+    border: 3px solid var(--verdict-color);
+    background: color-mix(in srgb, var(--verdict-color) 10%, var(--surface));
+}
+
+.refactor-verdict[data-state="profit"] {
+    --verdict-color: #6fd16f;
+}
+
+.refactor-verdict[data-state="loss"] {
+    --verdict-color: #ff6b6b;
+}
+
+.refactor-verdict[data-state="even"] {
+    --verdict-color: #eab308;
+}
+
+.refactor-verdict-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.refactor-verdict-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    background: var(--verdict-color);
+    color: #191916;
+    font: 800 0.68rem/1 var(--display-font);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.refactor-verdict-summary {
+    margin: 0;
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.refactor-verdict-metrics {
+    gap: 10px;
+    margin: 16px 0 14px;
+}
+
+.refactor-verdict-metrics > div {
+    padding: 12px;
+    border: 2px solid var(--border);
+    background: var(--bg);
+}
+
+.refactor-verdict-metrics dt {
+    color: var(--muted);
+    font: 700 0.56rem/1.25 var(--display-font);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.refactor-verdict-metrics dd {
+    margin: 8px 0 0;
+    color: var(--text);
+    font: 800 1.02rem/1.2 var(--display-font);
+    font-variant-numeric: tabular-nums;
+}
+
+.refactor-verdict-metrics > div:last-child dd {
+    color: var(--verdict-color);
+}
+
+.refactor-thresholds-note {
+    display: grid;
+    gap: 6px;
+}
+
+.refactor-thresholds-note p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.45;
+}
+
+body.light-theme .refactor-rules li,
+body.light-theme .refactor-calc,
+body.light-theme .refactor-field select,
+body.light-theme .refactor-field input[type="number"] {
+    box-shadow: 0 4px 0 rgba(30, 34, 55, 0.14);
+}
+
+@media (max-width: 700px) {
+    .refactor-trigger-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .refactor-migraine-btn {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .refactor-rules,
+    .refactor-verdict-metrics,
+    .refactor-slot-controls {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Correctif largeur fiche tour + panneau Migraine */
+.tower-stats-panel,
+.tower-refactor-section {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.tower-progression,
+.refactor-panel,
+.refactor-calc {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    max-width: 100%;
+}
+
+.tower-progression > *,
+.refactor-panel > *,
+.refactor-calc > *,
+.refactor-replacements > *,
+.refactor-slot-group,
+.refactor-verdict,
+.tower-progression-block,
+.tower-table-wrap {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.refactor-calc-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.refactor-slot-controls {
+    grid-template-columns: minmax(0, 2fr) minmax(80px, 1fr) minmax(90px, 1fr);
+}
+
+.tower-refactor-section .tower-table {
+    min-width: 620px;
+}
+
+.tower-refactor-section .tower-table th:last-child,
+.tower-refactor-section .tower-table td:last-child {
+    min-width: 170px;
+    text-align: left;
+    white-space: normal;
 }

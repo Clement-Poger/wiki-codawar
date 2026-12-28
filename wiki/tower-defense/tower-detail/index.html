@@ -85,21 +85,266 @@
             </div>
             <output class="tower-star-count" data-star-count></output>
           </fieldset>
-          <fieldset class="tower-stars">
+          <fieldset class="tower-stars tower-level">
             <legend>Niveau</legend>
-            <span>Niveau <output data-level-output>1</output></span>
-            <input type="range" min="1" max="50" value="1" data-level-adjuster aria-label="Ajuster le niveau de la tour">
+            <div class="tower-level-field">
+              <input
+                type="number"
+                min="1"
+                max="50"
+                step="1"
+                value="1"
+                inputmode="numeric"
+                data-level-adjuster
+                aria-label="Niveau de la tour"
+              >
+            </div>
+            
+            <span class="tower-star-count">Saisir un niveau (1 à 50)</span>
           </fieldset>
         </div>
-        <p class="tower-stat-config" data-tower-config role="status">0 étoiles · Niveau 1</p>
-        <p class="tower-stat-note" data-tower-stat-note>Les valeurs affichées sont les statistiques de base. La progression par étoile et par niveau n’est pas encore renseignée.</p>
-        <dl class="tower-stats tower-stat-grid grid-4" data-tower-stats>
-          <div><dt>Dégâts par seconde</dt><dd><span data-tower-dps></span><small>DPS</small></dd></div>
-          <div><dt>Vitesse d’attaque</dt><dd data-tower-attack-speed></dd></div>
+
+        <p class="tower-stat-config" data-tower-config role="status">0 étoile · Niveau 1</p>
+        <p class="tower-stat-note" data-tower-stat-note>Progression : +8 % dégâts/niveau ; par étoile : ×7/6 dégâts, +4 % vitesse d’attaque et portée.</p>
+
+        <ul class="tower-bonus-strip" data-tower-bonuses hidden>
+          <li><span>Bonus niveau</span><strong data-bonus-level>×1</strong></li>
+          <li><span>Bonus étoiles (dégâts)</span><strong data-bonus-stars>×1</strong></li>
+          <li><span>Multiplicateur total</span><strong data-bonus-total>×1</strong></li>
+          <li><span>Cadence &amp; portée</span><strong data-bonus-speed-range>+0 %</strong></li>
+        </ul>
+
+        <dl class="tower-stats tower-stat-grid grid-3" data-tower-stats>
+          <div><dt>DPS moyen (crit. inclus)</dt><dd><span data-tower-dps-avg></span><small data-tower-dps-avg-sub>DPS</small></dd></div>
+          <div><dt>DPS de base (hors crit.)</dt><dd><span data-tower-dps></span><small>DPS</small></dd></div>
+          <div><dt data-tower-damage-label>Dégâts par tir</dt><dd><span data-tower-damage></span><small data-tower-damage-sub></small></dd></div>
+          <div><dt>Dégâts coup critique</dt><dd><span data-tower-crit-hit></span><small data-tower-crit-hit-sub></small></dd></div>
+          <div><dt>Vitesse d’attaque</dt><dd><span data-tower-attack-speed></span><small data-tower-attack-speed-sub></small></dd></div>
+          <div><dt>Intervalle entre tirs</dt><dd><span data-tower-interval></span><small>s</small></dd></div>
           <div><dt>Chance critique</dt><dd data-tower-crit></dd></div>
+          <div><dt>Dégâts critiques</dt><dd><span data-tower-crit-damage></span><small data-tower-crit-mult></small></dd></div>
           <div><dt>Portée</dt><dd data-tower-range></dd></div>
         </dl>
+
+        <div class="tower-progression" data-tower-tables hidden>
+          <section class="tower-progression-block" aria-labelledby="stars-table-title">
+            <h3 id="stars-table-title">Comparaison par Refactor — <span data-stars-table-level>Niveau 1</span></h3>
+            <div class="tower-table-wrap">
+              <table class="tower-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Refactor</th>
+                    <th scope="col" data-table-damage-col>Dégâts / tir</th>
+                    <th scope="col">Coup critique</th>
+                    <th scope="col">Vitesse</th>
+                    <th scope="col">Portée</th>
+                    <th scope="col">DPS base</th>
+                    <th scope="col">DPS moyen</th>
+                  </tr>
+                </thead>
+                <tbody data-tower-stars-tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="tower-progression-block" aria-labelledby="levels-table-title">
+            <h3 id="levels-table-title">Paliers de niveaux — <span data-levels-table-stars>0 étoile</span></h3>
+            <div class="tower-table-wrap">
+              <table class="tower-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Niveau</th>
+                    <th scope="col">Mult. dégâts</th>
+                    <th scope="col" data-table-damage-col>Dégâts / tir</th>
+                    <th scope="col">Coup critique</th>
+                    <th scope="col">DPS base</th>
+                    <th scope="col">DPS moyen</th>
+                  </tr>
+                </thead>
+                <tbody data-tower-levels-tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
         <a class="wiki-text-link" href="../towers/"><span class="icon icon-arrow-left" aria-hidden="true"></span>Retour à toutes les tours</a>
+      </section>
+      <section class="tower-refactor-section" data-refactor-section aria-labelledby="refactor-toggle" hidden>
+        <div class="refactor-trigger-bar">
+          <div class="refactor-trigger-copy">
+            <p class="wiki-eyebrow">Rentabilité du Refactor · <span data-refactor-cost-label>2 tours requises</span></p>
+            <h2>Améliorer <span data-refactor-tower-name>cette tour</span> ou garder plusieurs exemplaires ?</h2>
+          </div>
+          <button
+            type="button"
+            id="refactor-toggle"
+            class="wiki-button refactor-migraine-btn"
+            data-refactor-toggle
+            aria-expanded="false"
+            aria-controls="refactor-panel"
+          >
+            <span>Migraine</span>
+            <span class="refactor-toggle-indicator" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div id="refactor-panel" class="refactor-panel" data-refactor-panel hidden>
+          <div class="refactor-explain">
+            <p data-refactor-intro></p>
+            <ul class="refactor-rules grid-3">
+              <li>
+                <strong>Règle pour cette tour</strong>
+                <span data-refactor-rule-cost></span>
+              </li>
+              <li>
+                <strong>Doublons en réserve</strong>
+                <span>Si les copies sacrifiées ne sont pas posées sur le plateau, fusionner est <b>toujours rentable immédiatement</b> (+21 % DPS et +4 % portée gratuits).</span>
+              </li>
+              <li>
+                <strong>Plateau plein / Remplacement</strong>
+                <span data-refactor-rule-repl></span>
+              </li>
+            </ul>
+          </div>
+
+          <section class="refactor-calc" aria-labelledby="refactor-calc-title" data-refactor-calc>
+            <header class="refactor-subhead">
+              <h3 id="refactor-calc-title">Calculateur — <span data-refactor-tower-name></span></h3>
+              <label class="refactor-crit-toggle">
+                <input type="checkbox" data-refactor-include-crit checked>
+                <span>Inclure les coups critiques (DPS moyen)</span>
+              </label>
+            </header>
+
+            <div class="refactor-calc-grid">
+              <label class="refactor-field">
+                <span>Passage d’étoile</span>
+                <select data-refactor-stars aria-label="Passage d’étoile">
+                  <option value="0">0★ → 1★</option>
+                  <option value="1">1★ → 2★</option>
+                  <option value="2">2★ → 3★</option>
+                  <option value="3">3★ → 4★</option>
+                  <option value="4">4★ → 5★</option>
+                </select>
+              </label>
+
+              <label class="refactor-field">
+                <span>Niveau tour gardée</span>
+                <input type="number" max="50" min="1" step="1" value="1" inputmode="numeric" data-refactor-lvl1>
+              </label>
+
+              <label class="refactor-field">
+                <span>Niveau copie 2 (sacrifiée)</span>
+                <input type="number" max="50" min="1" step="1" value="1" inputmode="numeric" data-refactor-lvl2>
+              </label>
+
+              <label class="refactor-field" data-refactor-lvl3-wrap hidden>
+                <span>Niveau copie 3 (sacrifiée)</span>
+                <input type="number" max="50" min="1" step="1" value="1" inputmode="numeric" data-refactor-lvl3>
+              </label>
+            </div>
+
+            <div class="refactor-replacements">
+              <div class="refactor-slot-group">
+                <span class="refactor-slot-title">Place libérée 1 (optionnel)</span>
+                <div class="refactor-slot-controls">
+                  <label class="refactor-field">
+                    <span>Tour remplaçante</span>
+                    <select data-refactor-repl1-tower aria-label="Tour remplaçante 1"></select>
+                  </label>
+                  <label class="refactor-field">
+                    <span>Niveau</span>
+                    <input type="number" max="50" min="1" step="1" value="1" inputmode="numeric" data-refactor-repl1-lvl disabled>
+                  </label>
+                  <label class="refactor-field">
+                    <span>Étoiles</span>
+                    <select data-refactor-repl1-stars aria-label="Étoiles remplaçante 1" disabled>
+                      <option value="0">0★</option>
+                      <option value="1">1★</option>
+                      <option value="2">2★</option>
+                      <option value="3">3★</option>
+                      <option value="4">4★</option>
+                      <option value="5">5★</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+
+              <div class="refactor-slot-group" data-refactor-repl2-wrap hidden>
+                <span class="refactor-slot-title">Place libérée 2 (tour sous Légendaire)</span>
+                <div class="refactor-slot-controls">
+                  <label class="refactor-field">
+                    <span>Tour remplaçante</span>
+                    <select data-refactor-repl2-tower aria-label="Tour remplaçante 2"></select>
+                  </label>
+                  <label class="refactor-field">
+                    <span>Niveau</span>
+                    <input type="number" max="50" min="1" step="1" value="1" inputmode="numeric" data-refactor-repl2-lvl disabled>
+                  </label>
+                  <label class="refactor-field">
+                    <span>Étoiles</span>
+                    <select data-refactor-repl2-stars aria-label="Étoiles remplaçante 2" disabled>
+                      <option value="0">0★</option>
+                      <option value="1">1★</option>
+                      <option value="2">2★</option>
+                      <option value="3">3★</option>
+                      <option value="4">4★</option>
+                      <option value="5">5★</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="refactor-verdict" data-refactor-verdict data-state="loss" role="status" aria-live="polite">
+              <div class="refactor-verdict-head">
+                <strong class="refactor-verdict-badge" data-refactor-badge>Pas rentable</strong>
+                <p class="refactor-verdict-summary" data-refactor-summary></p>
+              </div>
+              <dl class="refactor-verdict-metrics grid-3">
+                <div>
+                  <dt data-refactor-before-label>Avant</dt>
+                  <dd data-refactor-before></dd>
+                </div>
+                <div>
+                  <dt data-refactor-after-label>Après</dt>
+                  <dd data-refactor-after></dd>
+                </div>
+                <div>
+                  <dt>Différence nette</dt>
+                  <dd data-refactor-diff></dd>
+                </div>
+              </dl>
+              <div class="refactor-thresholds-note">
+                <p data-refactor-threshold-solo></p>
+                <p data-refactor-threshold-repl></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="tower-progression-block" aria-labelledby="refactor-table-title">
+            <h3 id="refactor-table-title">
+              Seuils de rentabilité pour <span data-refactor-tower-name></span> — <span data-refactor-table-context>Niveau 1</span>
+            </h3>
+            <p class="tower-stat-note">Cliquez sur une ligne pour tester ce passage d’étoile dans le calculateur.</p>
+            <div class="tower-table-wrap">
+              <table class="tower-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Passage</th>
+                    <th scope="col">DPS actuel</th>
+                    <th scope="col">DPS fusionné</th>
+                    <th scope="col">Gain (+DPS)</th>
+                    <th scope="col" data-refactor-needed-col>DPS min. en place libre</th>
+                    <th scope="col">Niv. min. seul (vs niv. 1)</th>
+                    <th scope="col">Remplaçantes rentables (même niv. &amp; ★)</th>
+                  </tr>
+                </thead>
+                <tbody data-refactor-steps-tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
       </section>
     </article>
   </main>

@@ -5,18 +5,18 @@
 
 .forge-page,
 .forge-modal {
-  --forge-box-bg: var(--surface, #21211e);
-  --forge-card-bg: var(--surface-alt, #282824);
-  --forge-slot-bg: #191916;
-  --forge-border: var(--border, #383832);
-  --forge-border-strong: #4e4e46;
-  --forge-accent: var(--accent, #e5a93c);
-  --forge-text: var(--text, #f2f2ed);
-  --forge-muted: var(--muted, #a7a79e);
+  --forge-box-bg: var(--surface, #252522);
+  --forge-card-bg: var(--surface-light, #302f2a);
+  --forge-slot-bg: var(--bg, #191916);
+  --forge-border: var(--border, rgba(184, 180, 255, 0.28));
+  --forge-border-strong: var(--border, rgba(184, 180, 255, 0.28));
+  --forge-accent: var(--accent, #eab308);
+  --forge-text: var(--text, #fff);
+  --forge-muted: var(--muted, rgba(255, 255, 255, 0.68));
 
   --item-slot-bg: #191916;
-  --item-rarity-common: var(--color-rarity-common, #b5b5ac);
-  --item-rarity-rare: var(--color-rarity-rare, #4ea8de);
+  --item-rarity-common: var(--color-rarity-common, #b4b4bc);
+  --item-rarity-rare: var(--color-rarity-rare, #5aa9ff);
   --item-rarity-epic: var(--color-rarity-epic, #c77dff);
   --item-rarity-forge: var(--forge-accent);
 }
@@ -47,7 +47,7 @@
 .forge-section-sub {
   margin: 0.25rem 0 0;
   color: var(--forge-muted);
-  font-size: 0.92rem;
+  font-size: 1.05rem;
 }
 
 /* ---------- Filtres de rareté ---------- */
@@ -109,6 +109,8 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
   gap: 0.85rem;
+  row-gap: 1.25rem;
+  padding-bottom: 8px;
 }
 
 .rune-tile {
@@ -120,8 +122,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.7rem 0.65rem 0.75rem;
-  border: 1px solid var(--forge-border);
-  background: var(--forge-card-bg);
+  border: 4px solid var(--forge-border);
+  background: linear-gradient(145deg, var(--surface-light), var(--surface));
   color: var(--forge-text);
   font: inherit;
   text-align: center;
@@ -143,7 +145,7 @@
 
 .rune-tile:hover,
 .rune-tile:focus-visible {
-  transform: translateY(-2px);
+  transform: none;
   border-color: var(--tile-accent);
   background: color-mix(in srgb, var(--tile-accent) 9%, var(--forge-card-bg));
   outline: none;
@@ -199,9 +201,8 @@
 
 .rune-tile-name {
   margin: 0;
-  font-size: 0.95rem;
-  font-weight: 700;
-  line-height: 1.15;
+  font: 800 0.78rem/1.3 var(--display-font);
+  text-transform: uppercase;
   color: var(--forge-text);
 }
 
@@ -209,7 +210,7 @@
 
 .forge-modal .item-modal-panel {
   background: var(--forge-box-bg);
-  border: 1px solid var(--forge-border-strong);
+  border: 4px solid var(--border);
 }
 
 .rune-modal-en {
@@ -347,15 +348,16 @@
 .forge-table-wrap {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid var(--forge-border);
+  border: 3px solid var(--forge-border);
   background: var(--forge-slot-bg);
+  box-shadow: var(--card-shadow);
 }
 
 .forge-table {
   width: 100%;
   border-collapse: collapse;
   min-width: 640px;
-  font-size: 0.92rem;
+  font-size: 1.05rem;
 }
 
 .forge-table thead th {
@@ -363,7 +365,8 @@
   padding: 0.75rem 0.85rem;
   background: var(--forge-card-bg);
   color: var(--forge-muted);
-  font-size: 0.78rem;
+  font-family: var(--display-font);
+  font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -430,67 +433,85 @@
   font-weight: 500;
 }
 
-/* ---------- Section Moulage & Calculateur (bloc gris unifié) ---------- */
+/* =========================================================
+   SECTION MOULAGE CIBLÉ & CALCULATEUR (DA CODAWAR WIKI)
+   ========================================================= */
 
 .mold-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  border: 1px solid var(--forge-border);
-  background: var(--forge-card-bg);
+  border: 4px solid var(--border);
+  background: linear-gradient(145deg, var(--surface-light), var(--surface));
+  box-shadow: var(--card-shadow);
 }
 
 .mold-panel {
-  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 2.6vw, 26px);
   background: transparent;
 }
 
 .mold-panel + .mold-panel {
-  border-left: 1px solid var(--forge-border);
+  border-left: 3px solid var(--border);
 }
 
 .mold-panel-title {
-  margin: 0 0 0.9rem;
-  padding-bottom: 0.55rem;
-  border-bottom: 1px solid var(--forge-border);
-  font-size: 1rem;
-  color: var(--forge-text);
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+  color: var(--text);
+  font: 800 0.74rem/1.3 var(--display-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .mold-calc-group {
-  margin-bottom: 1rem;
+  margin-bottom: 18px;
 }
 
 .mold-calc-label {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 0.45rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--forge-muted);
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font: 700 0.62rem/1.25 var(--display-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .mold-calc-label strong {
-  color: var(--forge-accent);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .mold-segmented {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
-  gap: 0.35rem;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 8px;
 }
 
 .mold-seg-btn {
-  --seg-color: var(--forge-accent);
-  padding: 0.52rem 0.45rem;
-  border: 1px solid var(--forge-border);
-  background: var(--forge-slot-bg);
-  color: var(--forge-muted);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
+  --seg-color: var(--accent);
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 3px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.32);
+  font: 700 0.66rem/1.15 var(--display-font);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
 .mold-seg-btn[data-rarity="common"] {
@@ -507,21 +528,30 @@
 
 .mold-seg-btn:hover,
 .mold-seg-btn:focus-visible {
+  transform: translateY(4px);
   border-color: var(--seg-color);
-  color: var(--forge-text);
+  color: var(--text);
+  box-shadow: none;
   outline: none;
 }
 
+.mold-seg-btn:focus-visible {
+  outline: 3px solid var(--seg-color);
+  outline-offset: 2px;
+}
+
 .mold-seg-btn.is-active {
+  transform: translateY(4px);
   border-color: var(--seg-color);
-  background: color-mix(in srgb, var(--seg-color) 18%, var(--forge-slot-bg));
-  color: var(--forge-text);
+  background: color-mix(in srgb, var(--seg-color) 20%, var(--surface));
+  color: var(--text);
+  box-shadow: inset 0 -3px 0 var(--seg-color);
 }
 
 .mold-casts-row {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 12px;
 }
 
 /* Slider carré assorti à la DA */
@@ -529,185 +559,273 @@
   flex: 1;
   -webkit-appearance: none;
   appearance: none;
-  height: 8px;
-  background: var(--forge-slot-bg);
-  border: 1px solid var(--forge-border);
+  height: 10px;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  accent-color: var(--accent);
   cursor: pointer;
+}
+
+.mold-casts-slider:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .mold-casts-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 14px;
-  height: 18px;
-  background: var(--forge-accent);
-  border: 1px solid var(--forge-slot-bg);
-  border-radius: 0;
+  width: 16px;
+  height: 22px;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.36);
   cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.mold-casts-slider::-webkit-slider-thumb:hover {
+  transform: translateY(2px);
+  box-shadow: none;
 }
 
 .mold-casts-slider::-moz-range-thumb {
-  width: 14px;
-  height: 18px;
-  background: var(--forge-accent);
-  border: 1px solid var(--forge-slot-bg);
-  border-radius: 0;
+  width: 16px;
+  height: 22px;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.36);
   cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.mold-casts-slider::-moz-range-thumb:hover {
+  transform: translateY(2px);
+  box-shadow: none;
 }
 
 .mold-casts-input {
-  width: 5.2rem;
-  padding: 0.42rem 0.55rem;
-  border: 1px solid var(--forge-border);
-  background: var(--forge-slot-bg);
-  color: var(--forge-text);
-  font: inherit;
-  font-weight: 700;
+  width: 5.4rem;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 3px solid var(--border);
+  outline: none;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.32);
+  font: 700 0.92rem var(--display-font);
+  font-variant-numeric: tabular-nums;
   text-align: center;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
+.mold-casts-input:hover,
+.mold-casts-input:focus {
+  transform: translateY(4px);
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+/* Boîte de résultat */
 .mold-result-box {
-  margin-top: 1rem;
-  padding: 0.95rem;
-  border: 1px solid var(--forge-border-strong);
-  background: var(--forge-slot-bg);
+  margin-top: auto;
+  padding: 18px;
+  border: 3px solid var(--border);
+  border-top: 4px solid var(--accent);
+  background:
+    radial-gradient(
+      circle at 100% 0,
+      color-mix(in srgb, var(--accent), transparent 86%),
+      transparent 48%
+    ),
+    var(--bg);
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.24);
 }
 
 .mold-result-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 8px 14px;
 }
 
 .mold-result-eyebrow {
   margin: 0;
-  font-size: 0.78rem;
+  color: var(--muted);
+  font: 700 0.62rem/1.3 var(--display-font);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--forge-muted);
-  font-weight: 700;
 }
 
 .mold-result-value {
   margin: 0;
-  font-size: 1.95rem;
-  font-weight: 800;
-  line-height: 1.1;
-  color: var(--forge-accent);
+  color: var(--accent);
+  font: 900 clamp(1.35rem, 3.2vw, 1.95rem)/1.08 var(--display-font);
   font-variant-numeric: tabular-nums;
 }
 
 .mold-result-track {
-  margin: 0.65rem 0;
-  height: 10px;
-  border: 1px solid var(--forge-border);
-  background: var(--forge-card-bg);
+  margin: 12px 0;
+  height: 12px;
+  border: 2px solid var(--border);
+  background: var(--surface);
   overflow: hidden;
 }
 
 .mold-result-fill {
   height: 100%;
-  background: var(--forge-accent);
-  transition: width 0.18s ease;
+  background: var(--accent);
+  transition: width 0.2s ease;
 }
 
 .mold-result-breakdown {
   margin: 0;
-  font-size: 0.85rem;
-  color: var(--forge-muted);
+  color: var(--muted);
+  font-size: 0.96rem;
   line-height: 1.45;
 }
 
 .mold-result-breakdown strong {
-  color: var(--forge-text);
+  color: var(--text);
 }
 
 .mold-mini-table {
-  margin-top: 0.85rem;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.35rem;
+  gap: 8px;
+  margin-top: 14px;
 }
 
 .mold-mini-cell {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.15rem;
-  padding: 0.45rem 0.25rem;
-  border: 1px solid var(--forge-border);
-  background: var(--forge-card-bg);
-  font-size: 0.82rem;
+  gap: 4px;
+  padding: 8px 6px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .mold-mini-cell.is-current {
-  border-color: var(--forge-accent);
-  background: color-mix(in srgb, var(--forge-accent) 14%, var(--forge-card-bg));
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--surface));
 }
 
 .mold-mini-cell span {
-  font-size: 0.7rem;
-  color: var(--forge-muted);
+  color: var(--muted);
+  font: 700 0.56rem/1.1 var(--display-font);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .mold-mini-cell strong {
-  color: var(--forge-text);
+  color: var(--text);
+  font: 800 0.84rem/1.15 var(--display-font);
 }
 
+.mold-mini-cell.is-current strong {
+  color: var(--accent);
+}
+
+/* Panneau de droite : règles, stats & formule */
 .mold-rules-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.55rem;
-  margin-bottom: 1rem;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 
 .mold-stat-box {
-  padding: 0.65rem 0.75rem;
-  border: 1px solid var(--forge-border);
-  background: var(--forge-slot-bg);
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 8px;
+  padding: 13px 14px;
+  border: 3px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.3);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mold-stat-box:hover {
+  transform: translateY(4px);
+  border-color: var(--accent);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
 }
 
 .mold-stat-box span {
-  font-size: 0.78rem;
-  color: var(--forge-muted);
+  color: var(--muted);
+  font: 700 0.56rem/1.25 var(--display-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .mold-stat-box strong {
-  font-size: 0.96rem;
-  color: var(--forge-text);
+  color: var(--accent);
+  font: 800 0.96rem/1.2 var(--display-font);
+  font-variant-numeric: tabular-nums;
 }
 
 .mold-formula {
-  margin: 0.5rem 0;
-  font-size: 0.85rem;
-  color: var(--forge-muted);
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.96rem;
   line-height: 1.5;
 }
 
 .mold-formula code {
-  display: inline-block;
-  margin-top: 0.2rem;
-  padding: 0.25rem 0.5rem;
-  background: var(--forge-slot-bg);
-  border: 1px solid var(--forge-border);
-  color: var(--forge-accent);
-  font-size: 0.82rem;
-  word-break: break-word;
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 12px;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 .mold-note {
-  margin: 0.9rem 0 0;
-  padding: 0.75rem 0.9rem;
-  border: 1px solid var(--forge-border);
-  border-left: 3px solid var(--forge-accent);
-  background: var(--forge-slot-bg);
-  color: var(--forge-text);
-  font-size: 0.87rem;
+  margin: auto 0 0;
+  padding: 14px 16px;
+  border: 3px solid var(--border);
+  border-left: 6px solid var(--accent);
+  background: var(--surface);
+  color: var(--muted);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.28);
+  font-size: 0.95rem;
   line-height: 1.5;
+}
+
+/* Ajustements thème clair pour le moulage */
+body.light-theme .mold-layout {
+  box-shadow: inset 0 0 0 3px rgba(57, 48, 98, 0.06), 0 8px 0 rgba(30, 34, 55, 0.14);
+}
+
+body.light-theme .mold-result-box {
+  box-shadow: inset 0 0 0 3px rgba(57, 48, 98, 0.06);
+}
+
+body.light-theme .mold-seg-btn,
+body.light-theme .mold-casts-input,
+body.light-theme .mold-stat-box,
+body.light-theme .mold-note {
+  box-shadow: 0 4px 0 rgba(30, 34, 55, 0.14);
+}
+
+body.light-theme .mold-seg-btn:hover,
+body.light-theme .mold-seg-btn:focus-visible,
+body.light-theme .mold-seg-btn.is-active,
+body.light-theme .mold-casts-input:hover,
+body.light-theme .mold-casts-input:focus {
+  box-shadow: none;
+}
+
+body.light-theme .mold-seg-btn.is-active {
+  box-shadow: inset 0 -3px 0 var(--seg-color);
 }
 
 /* ---------- Responsive ---------- */
@@ -719,6 +837,7 @@
 
   .mold-panel + .mold-panel {
     border-left: none;
+    border-top: 3px solid var(--border);
   }
 }
 
@@ -741,27 +860,11 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .mold-mini-table {
+    grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+  }
+
   .mold-rules-grid {
     grid-template-columns: 1fr;
   }
 }
-/* ---------- Alignement sur le style de l'encyclopédie des tours ---------- */
-.forge-page { --forge-border: var(--border); --forge-border-strong: var(--border); }
-.forge-section-sub { font-size: 1.05rem; }
-
-.rune-grid { padding-bottom: 8px; row-gap: 1.25rem; }
-.rune-tile { border-width: 4px; background: linear-gradient(145deg, var(--surface-light), var(--surface)); }
-.rune-tile:hover, .rune-tile:focus-visible { transform: none; }
-.rune-tile-name { font: 800 0.78rem/1.3 var(--display-font); text-transform: uppercase; }
-
-.forge-table-wrap, .mold-layout { border-width: 3px; box-shadow: var(--card-shadow); }
-.forge-table thead th, .mold-panel-title, .mold-result-eyebrow {
-  font-family: var(--display-font);
-  font-size: 0.68rem;
-}
-.forge-table { font-size: 1.05rem; }
-
-.mold-seg-btn, .mold-casts-input { min-height: 44px; border-width: 2px; }
-.mold-result-box { border-width: 3px; }
-.mold-result-value { font-family: var(--display-font); }
-.forge-modal .item-modal-panel { border: 4px solid var(--border); }
