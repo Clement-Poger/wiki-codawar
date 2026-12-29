@@ -11,6 +11,46 @@ import {
 } from "../shared/utils.js";
 const DATA_URL = resolveSiteAsset("data/foundry-stats.json");
 const BUGS_URL = resolveSiteAsset("data/bugs.json");
+const WAVES_BUGS_URL = resolveSiteAsset("data/waves-bugs.json");
+const WAVE_DETAIL_URL = resolveSiteAsset(
+  "wiki/tower-defense/wave-detail/index.html",
+);
+
+const FARM_DIFFICULTIES = [
+  { key: "any", label: "N'importe", urlParam: null },
+  { key: "facile", label: "Facile", urlParam: "facile" },
+  { key: "moyen", label: "Moyen", urlParam: "moyen" },
+  { key: "difficile", label: "Difficile", urlParam: "difficile" },
+  { key: "hardcore", label: "Hardcore", urlParam: "hardcore" },
+];
+
+const CONCRETE_FARM_DIFFICULTIES = FARM_DIFFICULTIES.filter(
+  (diff) => diff.key !== "any",
+);
+
+const ALL_MOBS_DROP_IDS = new Set([
+  "scrap",
+  "core-dump",
+  "affinity-debris",
+]);
+
+const BOSS_NAME_ALIASES = new Map([
+  ["legacy-code", ["legacy-code", "legacy"]],
+  ["spaghetti-code", ["spaghetti-code", "spaghetti"]],
+  ["blue-screen", ["blue-screen"]],
+  ["zero-day", ["zero-day"]],
+  [
+    "la-reine-du-backlog",
+    [
+      "backlog-queen",
+      "reine-du-backlog",
+      "la-reine-du-backlog",
+      "reine",
+      "queen",
+    ],
+  ],
+  ["end-of-life", ["end-of-life"]],
+]);
 
 const nameCollator = new Intl.Collator("fr", { sensitivity: "base" });
 const rateFormatter = new Intl.NumberFormat("fr-FR", {
@@ -998,11 +1038,266 @@ function createTargetItemControl(
   return control;
 }
 
+function normalizeSlug(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function buildBugLabelLookup(wavesBugsData) {
+  const bySlug = new Map();
+  const labels = wavesBugsData?.meta?.bugLabels;
+  if (labels && typeof labels === "object") {
+    for (const [bugKey, label] of Object.entries(labels)) {
+      bySlug.set(normalizeSlug(bugKey), bugKey);
+      bySlug.set(normalizeSlug(label), bugKey);
+    }
+  }
+  return bySlug;
+}
+
+function resolveWaveBugKey(source, bugsMap, bugLabelLookup) {
+  const candidates = [
+    source.id,
+    normalizeSlug(source.id),
+    normalizeSlug(source.id).replace(/^bug-/, ""),
+    normalizeSlug(source.name),
+    normalizeSlug(source.name).replace(/^bug-/, ""),
+  ].filter(Boolean);
+
+  for (const candidate of candidates) {
+    if (candidate in bugsMap) return candidate;
+    const mapped = bugLabelLookup.get(candidate);
+    if (mapped && mapped in bugsMap) return mapped;
+  }
+  return null;
+}
+
+function getBugCountInWave(waveRecord, mobSources, bugLabelLookup) {
+  let count = 0;
+  const bugsMap = waveRecord.bugs || {};
+  const bossSlugs = Array.isArray(waveRecord.bossNames)
+    ? waveRecord.bossNames.map((name) => normalizeSlug(name))
+    : [];
+
+  for (const source of mobSources) {
+    const slugId = normalizeSlug(source.id);
+    const strippedId = slugId.replace(/^(boss|bug)-/, "");
+    const slugName = normalizeSlug(source.name);
+
+    // 1. Bugs standards présents dans record.bugs
+    const waveBugKey = resolveWaveBugKey(source, bugsMap, bugLabelLookup);
+    if (waveBugKey && Number.isFinite(bugsMap[waveBugKey]) && bugsMap[waveBugKey] > 0) {
+      count += bugsMap[waveBugKey];
+    }
+
+    // 2. Bugs invoqués pris en compte dans waves-bugs.json
+    if (
+      (strippedId === "fork-fragment" || slugName === "fragment") &&
+      waveRecord.fragments > 0
+    ) {
+      count += waveRecord.fragments;
+    }
+    if (waveBugKey === "classic" && waveRecord.legacyCodeClassics > 0) {
+      count += waveRecord.legacyCodeClassics;
+    }
+    if (
+      (strippedId === "spam-larva" || strippedId === "larve-spam") &&
+      waveRecord.spamLarvaeMax > 0
+    ) {
+      count += waveRecord.spamLarvaeMax;
+    }
+
+    // 3. Boss présents dans record.bossNames
+    for (const bossSlug of bossSlugs) {
+      const aliases = BOSS_NAME_ALIASES.get(bossSlug) || [];
+      if (
+        bossSlug === slugName ||
+        bossSlug === slugId ||
+        bossSlug === strippedId ||
+        aliases.includes(slugId) ||
+        aliases.includes(strippedId)
+      ) {
+        count += 1;
+      }
+    }
+  }
+
+  return count;
+}
+
+function getTotalBugsInWave(waveRecord) {
+  if (
+    Number.isFinite(waveRecord?.totalInGameCounter) &&
+    waveRecord.totalInGameCounter > 0
+  ) {
+    return Number(waveRecord.totalInGameCounter);
+  }
+  if (
+    Number.isFinite(waveRecord?.totalIncoming) &&
+    waveRecord.totalIncoming > 0
+  ) {
+    return Number(waveRecord.totalIncoming);
+  }
+  return 0;
+}
+
+function isAllMobsDropItem(target) {
+  if (!target) return false;
+  const id = typeof target === "string" ? target : target.id;
+  const normalizedId = normalizeKey(id);
+  if (ALL_MOBS_DROP_IDS.has(normalizedId)) return true;
+  return Boolean(
+    typeof target === "object" &&
+      target.isMobDrop &&
+      (!Array.isArray(target.mobSources) || target.mobSources.length === 0),
+  );
+}
+
+function findBestFarmWave(
+  wavesBugsData,
+  bugLabelLookup,
+  difficultyKey,
+  mobSources,
+  { allMobs = false } = {},
+) {
+  if (!allMobs && (!Array.isArray(mobSources) || mobSources.length === 0)) {
+    return null;
+  }
+
+  const difficultiesToScan =
+    difficultyKey === "any"
+      ? CONCRETE_FARM_DIFFICULTIES.map((diff) => diff.key)
+      : [difficultyKey];
+
+  let best = null;
+  for (const diffKey of difficultiesToScan) {
+    const modeWaves = wavesBugsData?.modes?.[diffKey]?.waves;
+    if (!Array.isArray(modeWaves)) continue;
+
+    for (const waveRecord of modeWaves) {
+      const count = allMobs
+        ? getTotalBugsInWave(waveRecord)
+        : getBugCountInWave(waveRecord, mobSources, bugLabelLookup);
+      const wave = Number(waveRecord.wave);
+
+      if (
+        count > 0 &&
+        (!best ||
+          count > best.count ||
+          (count === best.count && wave < best.wave))
+      ) {
+        best = {
+          wave,
+          count,
+          difficulty: diffKey,
+        };
+      }
+    }
+  }
+  return best;
+}
+
+function createFarmControl(targetItem, farmContext, onDifficultyChange) {
+  const allMobs = isAllMobsDropItem(targetItem);
+  const hasMobSources =
+    Array.isArray(targetItem?.mobSources) && targetItem.mobSources.length > 0;
+
+  if (!farmContext?.wavesBugsData || (!allMobs && !hasMobSources)) {
+    return null;
+  }
+
+  const bar = document.createElement("div");
+  bar.className = "item-farm-bar";
+
+  const select = document.createElement("select");
+  select.className = "item-farm-select";
+  select.setAttribute(
+    "aria-label",
+    `Difficulté pour farmer ${targetItem.name}`,
+  );
+
+  for (const diff of FARM_DIFFICULTIES) {
+    const option = document.createElement("option");
+    option.value = diff.key;
+    option.textContent = diff.label;
+    select.append(option);
+  }
+  select.value = farmContext.getDifficulty();
+
+  const link = document.createElement("a");
+  link.className = "item-farm-btn";
+
+  const update = (diffKey = select.value) => {
+    select.value = diffKey;
+    const selectedEntry = FARM_DIFFICULTIES.find((d) => d.key === diffKey);
+    const selectedLabel = selectedEntry?.label || diffKey;
+    const best = findBestFarmWave(
+      farmContext.wavesBugsData,
+      farmContext.bugLabelLookup,
+      diffKey,
+      targetItem.mobSources || [],
+      { allMobs },
+    );
+
+    if (!best) {
+      link.removeAttribute("href");
+      link.setAttribute("aria-disabled", "true");
+      link.classList.add("is-unavailable");
+      link.textContent =
+        diffKey === "any"
+          ? "Aucune vague trouvée"
+          : `Absent en ${selectedLabel}`;
+      return;
+    }
+
+    const bestDiffEntry = CONCRETE_FARM_DIFFICULTIES.find(
+      (d) => d.key === best.difficulty,
+    );
+    const bestDiffLabel = bestDiffEntry?.label || best.difficulty;
+
+    const url = new URL(WAVE_DETAIL_URL, window.location.href);
+    url.searchParams.set(
+      "difficulty",
+      bestDiffEntry?.urlParam || best.difficulty,
+    );
+    url.searchParams.set("wave", String(best.wave));
+
+    link.href = url.toString();
+    link.removeAttribute("aria-disabled");
+    link.classList.remove("is-unavailable");
+
+    const countLabel = allMobs ? `×${best.count} mobs` : `×${best.count}`;
+    link.textContent =
+      diffKey === "any"
+        ? `Farmer · ${bestDiffLabel} · Vague ${best.wave} (${countLabel}) →`
+        : `Farmer · Vague ${best.wave} (${countLabel}) →`;
+    setIcons(link);
+  };
+
+  select.addEventListener("change", () => {
+    const nextDiff = select.value;
+    farmContext.setDifficulty(nextDiff);
+    update(nextDiff);
+    if (typeof onDifficultyChange === "function") {
+      onDifficultyChange(nextDiff, update);
+    }
+  });
+
+  bar.append(select, link);
+  update(farmContext.getDifficulty());
+
+  return { bar, update };
+}
+
 function renderModalContent(
   modalBody,
   modalPanel,
   item,
-  { lookupById, history, onNavigateToItem, onNavigateBack },
+  { lookupById, history, onNavigateToItem, onNavigateBack, farmContext },
 ) {
   modalPanel.dataset.rarity = "forge";
   modalBody.replaceChildren();
@@ -1058,6 +1353,15 @@ function renderModalContent(
     const recipeList = document.createElement("div");
     recipeList.className = "item-recipe-list";
 
+    const farmUpdaters = [];
+    const syncFarmControls = (nextDiff, sourceUpdate) => {
+      for (const updateFarm of farmUpdaters) {
+        if (updateFarm !== sourceUpdate) {
+          updateFarm(nextDiff);
+        }
+      }
+    };
+
     for (const ingredient of item.ingredients) {
       const qty = Number(ingredient.quantity) || 1;
       const hasOptions =
@@ -1100,9 +1404,26 @@ function renderModalContent(
 
       const targetItem = lookupById.get(normalizeKey(ingredient.item));
       if (targetItem) {
-        recipeList.append(
-          createTargetItemControl(targetItem, qty, onNavigateToItem, false),
+        const control = createTargetItemControl(
+          targetItem,
+          qty,
+          onNavigateToItem,
+          false,
         );
+        const farmControl =
+          (targetItem.isMobDrop || isAllMobsDropItem(targetItem)) && farmContext
+            ? createFarmControl(targetItem, farmContext, syncFarmControls)
+            : null;
+
+        if (farmControl) {
+          farmUpdaters.push(farmControl.update);
+          const wrap = document.createElement("div");
+          wrap.className = "item-ingredient-farm-wrap";
+          wrap.append(control, farmControl.bar);
+          recipeList.append(wrap);
+        } else {
+          recipeList.append(control);
+        }
         continue;
       }
 
@@ -1128,7 +1449,29 @@ function renderModalContent(
       qtyEl.textContent = `×${qty}`;
 
       staticRow.append(label, qtyEl);
-      recipeList.append(staticRow);
+
+      const staticFarmControl =
+        isAllMobsDropItem(ingredient.item) && farmContext
+          ? createFarmControl(
+              {
+                id: ingredient.item,
+                name: label.textContent,
+                mobSources: [],
+              },
+              farmContext,
+              syncFarmControls,
+            )
+          : null;
+
+      if (staticFarmControl) {
+        farmUpdaters.push(staticFarmControl.update);
+        const wrap = document.createElement("div");
+        wrap.className = "item-ingredient-farm-wrap";
+        wrap.append(staticRow, staticFarmControl.bar);
+        recipeList.append(wrap);
+      } else {
+        recipeList.append(staticRow);
+      }
     }
 
     modalBody.append(recipeList);
@@ -1139,6 +1482,19 @@ function renderModalContent(
       ? `Produit automatiquement par la machine ${item.machineLabel} sans ingrédient.`
       : "Cet objet est fabricable à la Fonderie (détail de la recette à venir).";
     modalBody.append(note);
+
+    if (isAllMobsDropItem(item) && farmContext) {
+      const farmControl = createFarmControl(item, farmContext);
+      if (farmControl) {
+        const farmTitle = document.createElement("h4");
+        farmTitle.className = "item-modal-section-title";
+        farmTitle.textContent = "Où farmer (tous les mobs)";
+        const farmWrap = document.createElement("div");
+        farmWrap.className = "item-recipe-list item-farm-standalone";
+        farmWrap.append(farmControl.bar);
+        modalBody.append(farmTitle, farmWrap);
+      }
+    }
   }
 
   if (item.usedIn.length > 0) {
@@ -1217,9 +1573,10 @@ async function renderRecipeCatalog() {
   }
 
   const dataUrl = resolveSiteAsset(recipeList.dataset.recipeSource || DATA_URL);
-  const [foundryData, bugsData] = await Promise.all([
+  const [foundryData, bugsData, wavesBugsData] = await Promise.all([
     fetchJsonSafe(dataUrl),
     fetchJsonSafe(BUGS_URL),
+    fetchJsonSafe(WAVES_BUGS_URL).catch(() => null),
   ]);
 
   if (!foundryData) {
@@ -1251,6 +1608,16 @@ async function renderRecipeCatalog() {
 
   let currentModalItem = null;
   let modalHistory = [];
+  let selectedFarmDifficulty = "any";
+
+  const farmContext = {
+    wavesBugsData,
+    bugLabelLookup: buildBugLabelLookup(wavesBugsData),
+    getDifficulty: () => selectedFarmDifficulty,
+    setDifficulty: (diff) => {
+      selectedFarmDifficulty = diff;
+    },
+  };
 
   const openModal = (item, { mode = "reset" } = {}) => {
     if (!modal || !modalPanel || !modalBody || !item) return;
@@ -1266,6 +1633,7 @@ async function renderRecipeCatalog() {
     renderModalContent(modalBody, modalPanel, item, {
       lookupById,
       history: modalHistory,
+      farmContext,
       onNavigateToItem: (targetItem) => openModal(targetItem, { mode: "push" }),
       onNavigateBack: () => {
         const previous = modalHistory.pop();
