@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Optimiseur de farm pour CodaWar : définissez votre vague max et sélectionnez un ou plusieurs débris pour trouver la vague la plus rentable."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#191916" />
+    <title>Optimiseur de Farm — Codawar Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" sizes="48x48" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="../../../assets/img/favicon.svg"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../../../assets/img/favicon-32.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="../../../assets/img/apple-touch-icon.png"
+    />
+    <link rel="stylesheet" href="../../../styles/shared/style.css" />
+    <link rel="stylesheet" href="../../../styles/shared/responsive.css" />
+    <link rel="stylesheet" href="../../../styles/fonderie/fonderie.css" />
+    <link rel="stylesheet" href="../../../styles/fonderie/farm.css" />
+    <link rel="stylesheet" href="../../../styles/shared/polish.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-brand" href="../../../" aria-label="Codawar Wiki, accueil">
+        <span class="site-logo" aria-hidden="true">
+          <i class="site-logo-square site-logo-square--upper-left"></i>
+          <i class="site-logo-square site-logo-square--upper-right"></i>
+          <i class="site-logo-square site-logo-square--bottom-left"></i>
+          <i class="site-logo-square site-logo-square--bottom-right"></i>
+        </span>
+        <h1>Codawar Wiki</h1>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="../../tower-defense/">Tower-Defense</a>
+        <a href="../../canvas/">Canvas</a>
+        <a href="../" aria-current="page" class="active">Fonderie</a>
+        <a href="../../items/">Items</a>
+        <a href="../../talents/">Talents (Beta)</a>
+      </nav>
+    </header>
+
+    <main class="wiki-page farm-page">
+      <section class="wiki-page-intro farm-intro" aria-labelledby="farm-title">
+        <h2 id="farm-title">Optimiseur de Farm</h2>
+        <p>
+          Définissez votre vague maximale et cochez un ou plusieurs débris à
+          farmer simultanément. L’outil identifie la vague la plus rentable dans
+          vos limites — ou celle qui s’en rapproche le plus.
+        </p>
+        <p class="farm-meta-note" data-farm-meta hidden></p>
+      </section>
+
+      <!-- ÉTAPE 1 : PARAMÈTRES -->
+      <section
+        class="wiki-section farm-panel"
+        aria-labelledby="farm-config-title"
+      >
+        <div class="farm-panel-head">
+          <div class="farm-panel-heading">
+            <span class="farm-step-tag">01 · Paramètres</span>
+            <h3 id="farm-config-title">Vos limites de farm</h3>
+          </div>
+          <div class="farm-sort-control">
+            <label for="farm-sort-select">Priorité de classement</label>
+            <select id="farm-sort-select" data-farm-sort>
+              <option value="balanced" selected>Équilibré (recommandé)</option>
+              <option value="total">Maximum de mobs cibles</option>
+              <option value="lowest-wave">Vague la plus basse</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="farm-config-grid">
+          <div class="farm-config-block">
+            <span class="farm-field-label">Difficultés autorisées</span>
+            <div
+              class="farm-difficulty-group"
+              role="group"
+              aria-label="Cocher les difficultés"
+              data-farm-difficulty-group
+            ></div>
+          </div>
+
+          <div class="farm-config-block farm-config-block--wave">
+            <label class="farm-field-label" for="farm-max-wave-input">
+              Vague maximale atteignable
+            </label>
+            <div class="farm-wave-number-wrap">
+              <span class="farm-wave-prefix">Vague</span>
+              <input
+                id="farm-max-wave-input"
+                class="farm-wave-number"
+                type="number"
+                min="1"
+                max="51"
+                value="51"
+                inputmode="numeric"
+                data-farm-max-wave-input
+              />
+              <span class="farm-wave-cap" data-farm-wave-cap>/ 51</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ÉTAPE 2 : SÉLECTION MULTI-DÉBRIS -->
+      <section
+        class="wiki-section farm-panel"
+        aria-labelledby="farm-drops-title"
+      >
+        <div class="farm-panel-head">
+          <div class="farm-panel-heading">
+            <span class="farm-step-tag">02 · Débris ciblés</span>
+            <h3 id="farm-drops-title">
+              Sélectionnez un ou plusieurs débris à farmer
+            </h3>
+          </div>
+          <div class="farm-recipe-preset">
+            <label for="farm-recipe-select">Pré-remplir depuis un craft</label>
+            <select id="farm-recipe-select" data-farm-recipe-preset>
+              <option value="">— Choisir une recette —</option>
+            </select>
+          </div>
+        </div>
+
+        <p
+          class="farm-recipe-feedback"
+          data-farm-recipe-feedback
+          hidden
+        ></p>
+
+        <div class="farm-selected-bar" data-farm-selected-bar>
+          <div class="farm-selected-head">
+            <span class="farm-selected-count" data-farm-selected-count>
+              0 débris sélectionné
+            </span>
+            <button
+              type="button"
+              class="farm-clear-btn"
+              data-farm-clear
+              hidden
+            >
+              × Tout effacer
+            </button>
+          </div>
+          <div class="farm-selected-chips" data-farm-selected-chips>
+            <span class="farm-selected-placeholder">
+              Cliquez sur un ou plusieurs débris ci-dessous pour calculer la
+              meilleure vague.
+            </span>
+          </div>
+        </div>
+
+        <div class="farm-drop-toolbar">
+          <div
+            class="farm-category-filters"
+            role="group"
+            aria-label="Filtrer par catégorie de débris"
+            data-farm-category-group
+          >
+            <button
+              type="button"
+              class="farm-pill is-active"
+              data-farm-category="all-categories"
+              aria-pressed="true"
+            >
+              Tous
+            </button>
+            <button
+              type="button"
+              class="farm-pill"
+              data-farm-category="all"
+              aria-pressed="false"
+            >
+              Tous les mobs
+            </button>
+            <button
+              type="button"
+              class="farm-pill"
+              data-farm-category="mob"
+              aria-pressed="false"
+            >
+              Mobs
+            </button>
+            <button
+              type="button"
+              class="farm-pill"
+              data-farm-category="boss"
+              aria-pressed="false"
+            >
+              Boss
+            </button>
+          </div>
+
+          <label class="farm-search-wrap">
+            <span class="sr-only">Rechercher un débris ou un mob</span>
+            <input
+              type="search"
+              class="farm-search-input"
+              placeholder="Rechercher un débris ou un mob…"
+              aria-label="Rechercher un débris ou un mob"
+              data-farm-drop-search
+            />
+          </label>
+        </div>
+
+        <div
+          class="farm-drops-grid"
+          data-farm-drops-grid
+          aria-label="Liste des débris disponibles"
+        ></div>
+        <p class="wiki-empty" data-farm-drops-empty hidden>
+          Aucun débris ne correspond à ce filtre.
+        </p>
+      </section>
+
+      <!-- ÉTAPE 3 : RÉSULTATS -->
+      <section
+        class="wiki-section farm-panel farm-results-section"
+        aria-labelledby="farm-results-title"
+        aria-live="polite"
+      >
+        <div class="farm-panel-head">
+          <div class="farm-panel-heading">
+            <span class="farm-step-tag">03 · Résultats</span>
+            <h3 id="farm-results-title">Vagues recommandées</h3>
+          </div>
+          <p class="farm-results-meta" data-farm-results-meta></p>
+        </div>
+
+        <div class="farm-results-container" data-farm-results></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <section>
+        <a class="brand footer-brand" href="../../../"
+          ><span>Codawar <b>Wiki</b></span></a
+        >
+        <p>
+          Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie
+          de CodaWar.
+        </p>
+        <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
+      </section>
+      <section aria-label="Liens utiles">
+        <h2>Navigation</h2>
+        <a href="../../../">Accueil</a>
+        <a href="../../tower-defense/">Tower-Defense</a>
+        <a href="../../canvas/">Canvas</a>
+        <a href="../">Fonderie</a>
+        <a href="../../items/">Items</a>
+        <a href="../../talents/">Talents (Beta)</a>
+      </section>
+    </footer>
+
+    <script src="../../../scripts/shared/menu.js" defer></script>
+    <script type="module" src="../../../scripts/fonderie/farm.js"></script>
+  </body>
+</html>
