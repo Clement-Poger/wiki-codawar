@@ -54,9 +54,18 @@ async function renderTowerCatalog() {
 
     visible.sort((a, b) => {
       let cmp = 0;
-      if (sortBy === "rarity") cmp = a.rarityRank - b.rarityRank;
-      else if (sortBy === "name") cmp = nameCollator.compare(a.tower.name, b.tower.name);
-      else cmp = a.tower.dps - b.tower.dps;
+      if (sortBy === "rarity") {
+        cmp = a.rarityRank - b.rarityRank;
+      } else if (sortBy === "name") {
+        cmp = nameCollator.compare(a.tower.name, b.tower.name);
+      } else {
+        const aDps = Number.isFinite(a.tower.dps) && a.tower.dps > 0 ? a.tower.dps : null;
+        const bDps = Number.isFinite(b.tower.dps) && b.tower.dps > 0 ? b.tower.dps : null;
+        if (aDps === null && bDps === null) return nameCollator.compare(a.tower.name, b.tower.name);
+        if (aDps === null) return 1;
+        if (bDps === null) return -1;
+        cmp = aDps - bDps;
+      }
       return cmp === 0 ? nameCollator.compare(a.tower.name, b.tower.name) : cmp * multiplier;
     });
 

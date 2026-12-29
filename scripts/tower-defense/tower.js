@@ -31,12 +31,30 @@ const DEGATS_CRITIQUES = {
   hotfix: 200, antivirus: 200, oracle: 200
 };
 
-// Correspondance entre les IDs de data/towers.json et les clés de TOURS
+const TOURS_SUPPORT = {
+  "rubber-duck": {
+    portee: 6.1,
+    etoilesActives: true,
+    bonusPuissanceBase: (niveau) => 20 + 5 * (niveau - 1),
+    multEtoiles: (etoiles = 0) => (255 + 19 * etoiles) / 255,
+    bonusPuissance: (niveau, etoiles = 0) =>
+      Math.floor((20 + 5 * (niveau - 1)) * (255 + 19 * etoiles) / 255) // en %
+  },
+  nightly: {
+    portee: 6.1,
+    etoilesActives: false, // passer à true si les étoiles affectent Nightly en jeu
+    bonusCadence: 20, // en %
+    risquePlantage: (niveau) => Math.round(100 - (niveau - 1) * 80 / 49) / 10 // en %
+  }
+};
+
+// Correspondance entre les IDs de data/towers.json et les clés de TOURS / TOURS_SUPPORT
 const TOWER_STAT_ALIASES = {
   garbage_collector: "garbage-collector",
   ci_cd: "ci-cd-pipeline",
   rm_rf: "rm-rf",
-  mulex: "mutex"
+  mulex: "mutex",
+  rubber_duck: "rubber-duck"
 };
 
 const MIN_LEVEL = 1;
@@ -61,10 +79,20 @@ function getStatKey(id) {
   return TOWER_STAT_ALIASES[id] || id;
 }
 
+function getSupportConfig(id) {
+  return TOURS_SUPPORT[getStatKey(id)] || null;
+}
+
 function clampLevel(value, fallback = MIN_LEVEL) {
   const parsed = Number.parseInt(value, 10);
   if (!Number.isFinite(parsed)) return fallback;
   return Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, parsed));
+}
+
+function clampStars(value) {
+  const parsed = Number.parseInt(value, 10);
+  if (!Number.isFinite(parsed)) return 0;
+  return Math.min(5, Math.max(0, parsed));
 }
 
 function statsTour(id, niveau = 1, etoiles = 0) {
@@ -113,6 +141,46 @@ function statsTour(id, niveau = 1, etoiles = 0) {
   };
 }
 
+function statsTourSupport(id, niveau = 1, etoiles = 0) {
+  const statKey = getStatKey(id);
+  const config = TOURS_SUPPORT[statKey];
+  if (!config) return null;
+
+  const lvl = clampLevel(niveau, MIN_LEVEL);
+  const stars = config.etoilesActives ? clampStars(etoiles) : 0;
+
+  if (statKey === "rubber-duck") {
+    const bonusBase = config.bonusPuissanceBase(lvl);
+    const multEtoiles = config.multEtoiles(stars);
+    const bonusPuissance = config.bonusPuissance(lvl, stars);
+    return {
+      key: statKey,
+      portee: config.portee,
+      etoilesActives: config.etoilesActives,
+      bonusBase,
+      multEtoiles,
+      bonusEtoilesPct: +((multEtoiles - 1) * 100).toFixed(1),
+      bonusPuissance,
+      gainNetPts: bonusPuissance - bonusBase
+    };
+  }
+
+  if (statKey === "nightly") {
+    const risquePlantage = config.risquePlantage(lvl);
+    const risqueBase = config.risquePlantage(MIN_LEVEL);
+    return {
+      key: statKey,
+      portee: config.portee,
+      etoilesActives: config.etoilesActives,
+      bonusCadence: config.bonusCadence,
+      risquePlantage,
+      reductionPlantage: +(risqueBase - risquePlantage).toFixed(1)
+    };
+  }
+
+  return null;
+}
+
 function getTowerDpsExact(id, level = 1, stars = 0, includeCrit = true) {
   const data = statsTour(id, level, stars);
   if (!data) return null;
@@ -138,6 +206,13 @@ function formatNumber(value, maxFractionDigits = 0) {
   return Number(value).toLocaleString("fr-FR", {
     maximumFractionDigits: maxFractionDigits
   });
+}
+
+function formatPoints(value, signed = false) {
+  const absVal = Math.abs(value);
+  const unit = absVal >= 2 ? "pts" : "pt";
+  const prefix = signed ? (value > 0 ? "+" : value < 0 ? "−" : "") : "";
+  return `${prefix}${formatNumber(absVal, 1)} ${unit}`;
 }
 
 function setText(el, text) {
@@ -191,6 +266,46 @@ function createCell(text, isStrong = false) {
     td.textContent = text;
   }
   return td;
+}
+
+function createBonusItem(label, value) {
+  const li = document.createElement("li");
+  const span = document.createElement("span");
+  span.textContent = label;
+  const strong = document.createElement("strong");
+  strong.textContent = value;
+  li.append(span, strong);
+  return li;
+}
+
+function createStatCard(label, value, sub = "") {
+  const wrapper = document.createElement("div");
+  const dt = document.createElement("dt");
+  dt.textContent = label;
+  const dd = document.createElement("dd");
+  const valSpan = document.createElement("span");
+  valSpan.textContent = value;
+  dd.appendChild(valSpan);
+  if (sub) {
+    const small = document.createElement("small");
+    small.textContent = sub;
+    dd.appendChild(small);
+  }
+  wrapper.append(dt, dd);
+  return wrapper;
+}
+
+function setTableHeaders(tbody, labels) {
+  const thead = tbody?.closest("table")?.querySelector("thead");
+  if (!thead) return;
+  const tr = document.createElement("tr");
+  for (const label of labels) {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = label;
+    tr.appendChild(th);
+  }
+  thead.replaceChildren(tr);
 }
 
 function showPageError(message) {
@@ -585,12 +700,15 @@ async function renderTowerPage() {
   const tablesWrapper = document.querySelector("[data-tower-tables]");
   const starsTableLevel = document.querySelector("[data-stars-table-level]");
   const levelsTableStars = document.querySelector("[data-levels-table-stars]");
+  const levelsTableTitle = document.getElementById("levels-table-title");
   const starsTbody = document.querySelector("[data-tower-stars-tbody]");
   const levelsTbody = document.querySelector("[data-tower-levels-tbody]");
+  const starsTableBlock = starsTbody ? starsTbody.closest(".tower-progression-block") : null;
   const damageCols = [...document.querySelectorAll("[data-table-damage-col]")];
 
   const starInputs = [...document.querySelectorAll("[data-tower-star]")];
   const starIcons = [...document.querySelectorAll("[data-tower-star-icon]")];
+  const starFieldset = starInputs[0] ? starInputs[0].closest("fieldset") : null;
   const starCount = document.querySelector("[data-star-count]");
   const levelInput = document.querySelector("[data-level-adjuster]");
   const levelOutput = document.querySelector("[data-level-output]");
@@ -606,6 +724,15 @@ async function renderTowerPage() {
 
   levelInput.min = String(MIN_LEVEL);
   levelInput.max = String(MAX_LEVEL);
+
+  const supportConfig = getSupportConfig(tower.id);
+  if (supportConfig && !supportConfig.etoilesActives) {
+    if (starFieldset) starFieldset.disabled = true;
+    starInputs.forEach((star) => {
+      star.checked = false;
+      star.disabled = true;
+    });
+  }
 
   const refactorController = initTowerRefactorSection(tower, towers);
 
@@ -625,6 +752,7 @@ async function renderTowerPage() {
   };
 
   const setStars = (count) => {
+    if (supportConfig && !supportConfig.etoilesActives) return;
     starInputs.forEach((star, index) => {
       star.checked = index < count;
     });
@@ -708,22 +836,179 @@ async function renderTowerPage() {
     levelsTbody.replaceChildren(...rows);
   };
 
+  const renderSupportView = (computed, level, activeStars) => {
+    const levels = [...new Set([...LEVEL_MILESTONES, level])].sort((a, b) => a - b);
+    stats.dataset.role = "support";
+    delete stats.dataset.damage;
+
+    if (computed.key === "rubber-duck") {
+      if (bonusesStrip) {
+        bonusesStrip.hidden = false;
+        bonusesStrip.replaceChildren(
+          createBonusItem(`Base (niv. ${level})`, `+${formatNumber(computed.bonusBase)} %`),
+          createBonusItem("Facteur étoiles", `×${formatNumber(computed.multEtoiles, 3)}`),
+          createBonusItem("Gain étoiles", `+${formatNumber(computed.bonusEtoilesPct, 1)} %`),
+          createBonusItem("Gain net", formatPoints(computed.gainNetPts, true))
+        );
+      }
+
+      stats.replaceChildren(
+        createStatCard("Bonus de puissance", `+${formatNumber(computed.bonusPuissance)} %`, "appliqué"),
+        createStatCard(`Bonus hors étoiles (niv. ${level})`, `+${formatNumber(computed.bonusBase)} %`, "0 ★"),
+        createStatCard("Portée", formatNumber(computed.portee, 2), "fixe")
+      );
+
+      statNote.textContent = "Tour de support. Portée fixe : 6,1. Bonus puissance : plancher((20 + 5 × (niveau − 1)) × (255 + 19 × étoiles) / 255). Cliquez sur une ligne des tableaux pour appliquer le palier.";
+
+      if (tablesWrapper) tablesWrapper.hidden = false;
+      if (starsTableBlock) starsTableBlock.hidden = false;
+      setText(starsTableLevel, `Niveau ${level}`);
+      setText(levelsTableStars, `${activeStars} ${activeStars <= 1 ? "étoile" : "étoiles"}`);
+
+      if (starsTbody) {
+        setTableHeaders(starsTbody, ["Refactor", "Facteur étoiles", "Gain étoiles", "Portée", "Bonus puissance"]);
+        const starRows = [];
+        for (let s = 0; s <= 5; s += 1) {
+          const data = statsTourSupport(tower.id, level, s);
+          const tr = document.createElement("tr");
+          if (s === activeStars) tr.classList.add("is-active");
+          tr.tabIndex = 0;
+          tr.setAttribute("role", "button");
+          tr.setAttribute("aria-label", `Sélectionner ${s} ${s <= 1 ? "étoile" : "étoiles"}`);
+          tr.addEventListener("click", () => setStars(s));
+          tr.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              setStars(s);
+            }
+          });
+
+          tr.append(
+            createCell(`${s} ★`, true),
+            createCell(`×${formatNumber(data.multEtoiles, 3)}`),
+            createCell(`+${formatNumber(data.bonusEtoilesPct, 1)} %`),
+            createCell(formatNumber(data.portee, 2)),
+            createCell(`+${formatNumber(data.bonusPuissance)} %`, true)
+          );
+          starRows.push(tr);
+        }
+        starsTbody.replaceChildren(...starRows);
+      }
+
+      if (levelsTbody) {
+        setTableHeaders(levelsTbody, ["Niveau", "Base (0 ★)", "Facteur étoiles", "Portée", "Bonus puissance"]);
+        const levelRows = levels.map((lvl) => {
+          const data = statsTourSupport(tower.id, lvl, activeStars);
+          const tr = document.createElement("tr");
+          if (lvl === level) tr.classList.add("is-active");
+          tr.tabIndex = 0;
+          tr.setAttribute("role", "button");
+          tr.setAttribute("aria-label", `Sélectionner le niveau ${lvl}`);
+          tr.addEventListener("click", () => setLevel(lvl));
+          tr.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              setLevel(lvl);
+            }
+          });
+
+          tr.append(
+            createCell(`Niv. ${lvl}`, true),
+            createCell(`+${formatNumber(data.bonusBase)} %`),
+            createCell(`×${formatNumber(data.multEtoiles, 3)}`),
+            createCell(formatNumber(data.portee, 2)),
+            createCell(`+${formatNumber(data.bonusPuissance)} %`, true)
+          );
+          return tr;
+        });
+        levelsTbody.replaceChildren(...levelRows);
+      }
+
+      stats.dataset.bonusPuissance = String(computed.bonusPuissance);
+      return;
+    }
+
+    if (computed.key === "nightly") {
+      if (bonusesStrip) bonusesStrip.hidden = true;
+
+      const reductionSub = computed.reductionPlantage > 0
+        ? `${formatPoints(-computed.reductionPlantage, true)} vs niv. 1`
+        : "base niv. 1";
+
+      stats.replaceChildren(
+        createStatCard("Bonus de cadence", `+${formatNumber(computed.bonusCadence)} %`, "fixe"),
+        createStatCard("Risque de plantage", `${formatNumber(computed.risquePlantage, 1)} %`, reductionSub),
+        createStatCard("Portée", formatNumber(computed.portee, 2), "fixe")
+      );
+
+      statNote.textContent = "Tour de support. Portée fixe : 6,1. Bonus de cadence fixe (+20 %). Le risque de plantage diminue de 10 % (niv. 1) à 2 % (niv. 50). Cliquez sur une ligne du tableau pour appliquer le niveau.";
+
+      if (tablesWrapper) tablesWrapper.hidden = false;
+      if (starsTableBlock) starsTableBlock.hidden = true;
+      if (levelsTableTitle) levelsTableTitle.textContent = "Paliers de niveaux";
+
+      if (levelsTbody) {
+        setTableHeaders(levelsTbody, ["Niveau", "Bonus cadence", "Portée", "Réduction vs niv. 1", "Risque de plantage"]);
+        const levelRows = levels.map((lvl) => {
+          const data = statsTourSupport(tower.id, lvl, 0);
+          const tr = document.createElement("tr");
+          if (lvl === level) tr.classList.add("is-active");
+          tr.tabIndex = 0;
+          tr.setAttribute("role", "button");
+          tr.setAttribute("aria-label", `Sélectionner le niveau ${lvl}`);
+          tr.addEventListener("click", () => setLevel(lvl));
+          tr.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              setLevel(lvl);
+            }
+          });
+
+          tr.append(
+            createCell(`Niv. ${lvl}`, true),
+            createCell(`+${formatNumber(data.bonusCadence)} %`),
+            createCell(formatNumber(data.portee, 2)),
+            createCell(data.reductionPlantage > 0 ? formatPoints(-data.reductionPlantage, true) : "—"),
+            createCell(`${formatNumber(data.risquePlantage, 1)} %`, true)
+          );
+          return tr;
+        });
+        levelsTbody.replaceChildren(...levelRows);
+      }
+
+      stats.dataset.bonusCadence = String(computed.bonusCadence);
+      stats.dataset.risquePlantage = String(computed.risquePlantage);
+    }
+  };
+
   const renderConfiguration = () => {
-    const activeStars = starInputs.filter(input => input.checked).length;
+    const activeStars = supportConfig && !supportConfig.etoilesActives
+      ? 0
+      : starInputs.filter(input => input.checked).length;
     const level = parseLevel();
-    const computed = statsTour(tower.id, level, activeStars);
+    const computedSupport = statsTourSupport(tower.id, level, activeStars);
+    const computed = computedSupport ? null : statsTour(tower.id, level, activeStars);
     const showBaseStats = activeStars === 0 && level === 1;
 
     starIcons.forEach((icon, index) => {
-      icon.classList.toggle("text-gold", starInputs[index].checked);
-      icon.classList.toggle("text-disabled", !starInputs[index].checked);
+      const active = index < activeStars;
+      icon.classList.toggle("text-gold", active);
+      icon.classList.toggle("text-disabled", !active);
     });
 
-    starCount.textContent = `${activeStars} / 5 ${activeStars === 1 ? "étoile active" : "étoiles actives"}`;
-    setText(levelOutput, String(level));
-    configuration.textContent = `${activeStars} ${activeStars <= 1 ? "étoile" : "étoiles"} · Niveau ${level}`;
+    if (supportConfig && !supportConfig.etoilesActives) {
+      starCount.textContent = "Sans effet sur cette tour";
+      configuration.textContent = `Niveau ${level} · Étoiles sans effet`;
+    } else {
+      starCount.textContent = `${activeStars} / 5 ${activeStars === 1 ? "étoile active" : "étoiles actives"}`;
+      configuration.textContent = `${activeStars} ${activeStars <= 1 ? "étoile" : "étoiles"} · Niveau ${level}`;
+    }
 
-    if (computed) {
+    setText(levelOutput, String(level));
+
+    if (computedSupport) {
+      renderSupportView(computedSupport, level, activeStars);
+    } else if (computed) {
       if (bonusesStrip) bonusesStrip.hidden = false;
       if (tablesWrapper) tablesWrapper.hidden = false;
 
@@ -806,6 +1091,7 @@ async function renderTowerPage() {
   };
 
   starInputs.forEach((input, selectedIndex) => input.addEventListener("change", () => {
+    if (supportConfig && !supportConfig.etoilesActives) return;
     const activating = input.checked;
     starInputs.forEach((star, index) => {
       star.checked = activating ? index <= selectedIndex : index < selectedIndex;

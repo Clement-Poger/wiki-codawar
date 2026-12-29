@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Enregistrez vos bonus de compte et votre inventaire de tours CodaWar directement dans votre navigateur.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#191916">
+  <title>Mon profil — Codawar Wiki</title>
+  <link rel="icon" href="../../favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles/shared/style.css">
+  <link rel="stylesheet" href="../../styles/shared/responsive.css">
+  <link rel="stylesheet" href="../../styles/shared/polish.css">
+  <link rel="stylesheet" href="../../styles/player/player.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-brand" href="../../" aria-label="Codawar Wiki, accueil">
+      <span class="site-logo" aria-hidden="true">
+        <i class="site-logo-square site-logo-square--upper-left"></i>
+        <i class="site-logo-square site-logo-square--upper-right"></i>
+        <i class="site-logo-square site-logo-square--bottom-left"></i>
+        <i class="site-logo-square site-logo-square--bottom-right"></i>
+      </span>
+      <h1>Codawar Wiki</h1>
+    </a>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="../tower-defense/">Tower-Defense</a>
+      <a href="../canvas/">Canvas</a>
+      <a href="../fonderie/">Fonderie</a>
+      <a href="../items/">Items</a>
+      <a href="../talents/">Talents (Beta)</a>
+      <a href="./" aria-current="page" class="active">Mon profil</a>
+    </nav>
+  </header>
+
+  <main class="wiki-page player-page">
+    <section class="wiki-page-intro player-hero" aria-labelledby="player-title">
+      <h2 id="player-title">Mon profil joueur</h2>
+      <p>Enregistrez vos bonus d’alliance, vos talents et votre inventaire de tours (niveau et étoiles). Tout est sauvegardé automatiquement dans votre navigateur et conservé entre vos visites.</p>
+
+      <div class="player-hero-bar">
+        <div class="player-save-status" data-player-status role="status" aria-live="polite">
+          Prêt · Sauvegarde locale active
+        </div>
+        <div class="player-data-actions">
+          <button type="button" class="player-btn" data-export-btn>Exporter JSON</button>
+          <label class="player-btn player-btn-file">
+            Importer JSON
+            <input type="file" accept="application/json,.json" data-import-input hidden>
+          </label>
+          <button type="button" class="player-btn player-btn-danger" data-reset-all-btn>Tout réinitialiser</button>
+        </div>
+      </div>
+
+      <p class="player-storage-warning" data-storage-warning hidden>
+        Le stockage local est bloqué par votre navigateur (mode privé strict ou cookies désactivés) : vos réglages ne seront pas conservés après fermeture de l’onglet.
+      </p>
+    </section>
+
+    <div class="player-kpi-strip grid-4" aria-label="Résumé du profil">
+      <article class="player-kpi-card">
+        <span>Tours enregistrées</span>
+        <strong data-kpi-towers>0</strong>
+      </article>
+      <article class="player-kpi-card">
+        <span>Bonus renseignés</span>
+        <strong data-kpi-bonuses>0</strong>
+      </article>
+      <article class="player-kpi-card">
+        <span>Puissance tourelles</span>
+        <strong data-kpi-power>+0 %</strong>
+      </article>
+      <article class="player-kpi-card">
+        <span>DPS cumulé inventaire</span>
+        <strong data-kpi-dps>0</strong>
+      </article>
+    </div>
+
+    <div class="player-tabs" role="tablist" aria-label="Sections du profil joueur">
+      <button
+        type="button"
+        role="tab"
+        id="tab-bonuses"
+        class="player-tab"
+        aria-selected="true"
+        aria-controls="panel-bonuses"
+        data-player-tab="bonuses"
+      >
+        Mes bonus <span class="player-tab-badge" data-tab-bonuses-count>0</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-inventory"
+        class="player-tab"
+        aria-selected="false"
+        aria-controls="panel-inventory"
+        data-player-tab="inventory"
+      >
+        Mes tours <span class="player-tab-badge" data-tab-inventory-count>0</span>
+      </button>
+    </div>
+
+    <section
+      id="panel-bonuses"
+      class="wiki-section player-panel"
+      role="tabpanel"
+      aria-labelledby="tab-bonuses"
+      data-player-panel="bonuses"
+    >
+      <header class="wiki-section-heading player-section-head">
+        <div>
+          <h2>Bonus actifs</h2>
+          <p class="player-section-sub">Renseignez les valeurs affichées dans votre jeu (en % ou points). Les remises et réductions se saisissent en valeur positive (ex. <code>0,2</code> pour <code>−0,2 %</code>).</p>
+        </div>
+        <div class="player-data-actions">
+          <button type="button" class="player-btn player-btn-ghost" data-collapse-all-btn>Tout réduire</button>
+          <button type="button" class="player-btn player-btn-ghost" data-clear-bonuses-btn>Remettre les bonus à 0</button>
+        </div>
+      </header>
+
+      <div class="player-active-summary" data-active-bonuses-wrap hidden>
+        <h3>Récapitulatif des bonus</h3>
+        <ul class="player-bonus-chips" data-active-bonuses-list></ul>
+      </div>
+
+      <div class="player-bonus-groups" data-bonus-groups></div>
+    </section>
+
+    <section
+      id="panel-inventory"
+      class="wiki-section player-panel"
+      role="tabpanel"
+      aria-labelledby="tab-inventory"
+      data-player-panel="inventory"
+      hidden
+    >
+      <header class="wiki-section-heading player-section-head">
+        <div>
+          <h2>Mon inventaire de tours</h2>
+          <p class="player-section-sub">Ajoutez vos tours avec leur niveau (1 à 50) et leurs étoiles de Refactor (0 à 5 ★). Vous pouvez enregistrer plusieurs exemplaires d’une même tour.</p>
+        </div>
+        <div class="player-data-actions">
+          <button type="button" class="player-btn player-btn-ghost" data-clear-inventory-btn>Vider l’inventaire</button>
+        </div>
+      </header>
+
+      <form class="player-add-form" data-add-tower-form>
+        <div class="player-add-grid">
+          <label class="player-field player-field-tower">
+            <span>Tour</span>
+            <select data-add-tower-select required>
+              <option value="">Chargement des tours…</option>
+            </select>
+          </label>
+
+          <label class="player-field">
+            <span>Niveau (1–50)</span>
+            <input type="number" min="1" max="50" step="1" value="1" inputmode="numeric" data-add-level>
+          </label>
+
+          <div class="player-field player-field-stars">
+            <span>Refactor (étoiles)</span>
+            <div class="player-star-picker" role="group" aria-label="Choisir le nombre d’étoiles" data-add-stars>
+              <button type="button" class="player-star-btn" data-star-value="1" aria-label="1 étoile" aria-pressed="false">
+                <span class="icon icon-star text-disabled" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="player-star-btn" data-star-value="2" aria-label="2 étoiles" aria-pressed="false">
+                <span class="icon icon-star text-disabled" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="player-star-btn" data-star-value="3" aria-label="3 étoiles" aria-pressed="false">
+                <span class="icon icon-star text-disabled" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="player-star-btn" data-star-value="4" aria-label="4 étoiles" aria-pressed="false">
+                <span class="icon icon-star text-disabled" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="player-star-btn" data-star-value="5" aria-label="5 étoiles" aria-pressed="false">
+                <span class="icon icon-star text-disabled" aria-hidden="true"></span>
+              </button>
+              <output class="player-star-output" data-add-stars-label>0 ★</output>
+            </div>
+          </div>
+
+          <label class="player-field">
+            <span>Exemplaires</span>
+            <input type="number" min="1" max="20" step="1" value="1" inputmode="numeric" data-add-qty>
+          </label>
+
+          <label class="player-field player-field-note">
+            <span>Note (optionnel)</span>
+            <input type="text" maxlength="60" placeholder="Ex. Principale, Réserve, Pour refactor…" data-add-note>
+          </label>
+        </div>
+
+        <div class="player-add-footer">
+          <p class="player-add-preview" data-add-preview>Sélectionnez une tour pour voir ses stats.</p>
+          <button type="submit" class="wiki-button player-submit-btn">Ajouter à mon inventaire</button>
+        </div>
+      </form>
+
+      <div class="player-inv-toolbar">
+        <label class="player-field player-toolbar-search">
+          <span>Rechercher</span>
+          <input type="search" placeholder="Nom, rareté ou note…" data-inv-search>
+        </label>
+
+        <label class="player-field">
+          <span>Rareté</span>
+          <select data-inv-rarity>
+            <option value="all">Toutes les raretés</option>
+            <option value="common">Commune</option>
+            <option value="uncommon">Peu commune</option>
+            <option value="rare">Rare</option>
+            <option value="epic">Épique</option>
+            <option value="legendary">Légendaire</option>
+            <option value="mythic">Mythique</option>
+            <option value="secret">Secrète</option>
+            <option value="limited">Limitée</option>
+          </select>
+        </label>
+
+        <label class="player-field">
+          <span>Trier par</span>
+          <select data-inv-sort>
+            <option value="dps-desc">DPS décroissant</option>
+            <option value="level-desc">Niveau décroissant</option>
+            <option value="stars-desc">Étoiles décroissantes</option>
+            <option value="rarity-desc">Rareté décroissante</option>
+            <option value="name-asc">Nom (A → Z)</option>
+            <option value="recent-desc">Ajoutées récemment</option>
+          </select>
+        </label>
+
+        <label class="player-preview-toggle">
+          <input type="checkbox" data-inv-apply-bonuses>
+          <span>Aperçu avec mes bonus actifs</span>
+        </label>
+      </div>
+
+      <div class="player-inv-grid" data-inv-list aria-live="polite"></div>
+      <p class="wiki-empty" data-inv-empty>Votre inventaire est vide. Utilisez le formulaire ci-dessus pour ajouter votre première tour.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <section>
+      <a class="brand footer-brand" href="../../"><span>Codawar <b>Wiki</b></span></a>
+      <p>Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie de CodaWar.</p>
+      <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
+    </section>
+    <section aria-label="Liens utiles">
+      <h2>Navigation</h2>
+      <a href="../../">Accueil</a>
+      <a href="../tower-defense/">Tower-Defense</a>
+      <a href="../canvas/">Canvas</a>
+      <a href="../fonderie/">Fonderie</a>
+      <a href="../items/">Items</a>
+      <a href="../talents/">Talents (Beta)</a>
+      <a href="./">Mon profil</a>
+    </section>
+  </footer>
+
+  <script src="../../scripts/shared/menu.js" defer></script>
+  <script type="module" src="../../scripts/player/player.js"></script>
+</body>
+</html>

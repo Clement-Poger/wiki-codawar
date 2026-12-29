@@ -2346,3 +2346,11 @@ body.light-theme .refactor-field input[type="number"] {
     text-align: left;
     white-space: normal;
 }
+
+.tower-stars:disabled {
+    opacity: 0.55;
+}
+
+.tower-stars:disabled .tower-star-inputs label {
+    cursor: not-allowed;
+}
