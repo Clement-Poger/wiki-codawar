@@ -5,9 +5,10 @@
     "desc": "Le nettoyeur des petits Bugs isolés.",
     "rarity": "rare",
     "gif": "../../assets/img/TowerDefense/Asset/gif_gallery/antivirus.gif",
-    "dps": 1563,
-    "sps": 2.6,
+    "damage": 600,
+    "attack_speed": 2.604167,
     "critic_percentage": 15,
+    "critic_damage": 200,
     "portee": 3.3,
     "ability": 0
   },
@@ -17,9 +18,10 @@
     "desc": "Un message envoyé à tout le réseau.",
     "rarity": "Peu commune",
     "gif": "../../assets/img/TowerDefense/Asset/gif_gallery/broadcast.gif",
-    "dps": 701,
-    "sps": 2.6,
+    "damage": 269,
+    "attack_speed": 2.604167,
     "critic_percentage": 3,
+    "critic_damage": 300,
     "portee": 3,
     "ability": ""
   },
@@ -29,10 +31,12 @@
     "desc": "Chaque Bug passe toutes les étapes, et aucun n'en sort indemne.",
     "rarity": "Épique",
     "gif": "../../assets/img/TowerDefense/Asset/gif_gallery/ci_cd.gif",
-    "dps": 2500,
-    "sps": 2.6,
+    "damage": 960,
+    "attack_speed": 2.604167,
     "critic_percentage": 8,
+    "critic_damage": 250,
     "portee": 3.6,
+    "aliases": ["CI/CD Pipeline"],
     "ability": ""
   },
   "cluster": {
@@ -41,10 +45,12 @@
     "desc": "Une machine de guerre.",
     "rarity": "Légendaire",
     "gif": "../../assets/img/TowerDefense/Asset/gif_gallery/cluster.gif",
-    "dps": 4672,
-    "sps": 20.8,
+    "damage": 897,
+    "attack_speed": 5.208333,
     "critic_percentage": 4,
+    "critic_damage": 300,
     "portee": 3.4,
+    "projectiles": 4,
     "ability": ""
   },
   "curl": {
@@ -53,10 +59,15 @@
     "desc": "Une requête, une réponse, et le Bug s'en va.",
     "rarity": "Commune",
     "gif": "../../assets/img/TowerDefense/Asset/gif_gallery/curl.gif",
-    "dps": 438,
-    "sps": 5.2,
+    "damage": 84,
+    "attack_speed": 5.208333,
     "critic_percentage": 3,
+    "critic_damage": 300,
     "portee": 3,
+    "specialty": {
+      "bonus": "specCurlDamagePct",
+      "effect": "damage"
+    },
     "ability": ""
   },
   "garbage_collector": {
@@ -65,9 +76,10 @@
     "desc": "Il libère ce que les autres ont oublié.",
     "rarity": "Rare",
     "gif": "../../assets/img/TowerDefense/Asset/gif_gallery/garbage_collector.gif",
-    "dps": 1563,
-    "sps": 2.6,
+    "damage": 600,
+    "attack_speed": 2.604167,
     "critic_percentage": 8,
+    "critic_damage": 250,
     "portee": 3.2,
     "ability": ""
   },
@@ -77,9 +89,10 @@
     "desc": "Corrigée en production un vendredi à 18 h. Elle marche, on ne sait pas trop pourquoi.",
     "rarity": "Peu commune",
     "gif": "../../assets/img/TowerDefense/Asset/gif_gallery/hotfix.gif",
-    "dps": 1150,
-    "sps": 1.3,
+    "damage": 883,
+    "attack_speed": 1.302083,
     "critic_percentage": 18,
+    "critic_damage": 200,
     "portee": 3,
     "ability": ""
   },
@@ -88,9 +101,10 @@
     "name": "Kernel",
     "rarity": "Secrète",
     "gif": "../../assets/img/TowerDefense/Asset/gif_gallery/kernel.gif",
-    "dps": 13000,
-    "sps": 3.9,
+    "damage": 3328,
+    "attack_speed": 3.90625,
     "critic_percentage": 12,
+    "critic_damage": 250,
     "portee": 3.9,
     "ability": ""
   },
@@ -100,9 +114,10 @@
     "desc": "Un seul à la fois, chacun son tour.",
     "rarity": "Rare",
     "gif": "../../assets/img/TowerDefense/Asset/gif_gallery/mulex.gif",
-    "dps": 1094,
-    "sps": 1.3,
+    "damage": 840,
+    "attack_speed": 1.302083,
     "critic_percentage": 5,
+    "critic_damage": 300,
     "portee": 3,
     "ability": ""
   },
@@ -112,10 +127,14 @@
     "desc": "Les nouveautés avant tout le monde. Et les plantages qui vont avec.",
     "rarity": "Limitée",
     "gif": "../../assets/img/TowerDefense/Asset/gif_gallery/nightly.gif",
-    "dps": 0,
-    "sps": 0,
-    "critic_percentage": 0,
     "portee": 6.1,
+    "support": {
+      "type": "cadence",
+      "stars_active": false,
+      "speed_bonus_pct": 20,
+      "crash_risk_level_1_pct": 10,
+      "crash_risk_max_level_pct": 2
+    },
     "ability": ""
   },
   "timeout": {
@@ -124,9 +143,10 @@
     "desc": "Elle laisse trop attendre, jusqu'à ce que ça casse.",
     "rarity": "Commune",
     "gif": "../../assets/img/TowerDefense/Asset/gif_gallery/timeout.gif",
-    "dps": 438,
-    "sps": 1.3,
+    "damage": 336,
+    "attack_speed": 1.302083,
     "critic_percentage": 5,
+    "critic_damage": 300,
     "portee": 3,
     "ability": ""
   },
@@ -136,9 +156,10 @@
     "desc": "Elle voit les vagues avant qu'elles n'arrivent.",
     "rarity": "Mythique",
     "gif": "../../assets/img/TowerDefense/Asset/gif_gallery/oracle.gif",
-    "dps": 7188,
-    "sps": 2.6,
+    "damage": 2760,
+    "attack_speed": 2.604167,
     "critic_percentage": 20,
+    "critic_damage": 200,
     "portee": -1,
     "ability": ""
   },
@@ -148,10 +169,15 @@
     "desc": "La tourelle de départ : elle intercepte ce qui passe, sans rien de spécial.",
     "rarity": "Commune",
     "gif": "../../assets/img/TowerDefense/Asset/gif_gallery/proxy.gif",
-    "dps": 625,
-    "sps": 2.6,
+    "damage": 240,
+    "attack_speed": 2.604167,
     "critic_percentage": 8,
+    "critic_damage": 250,
     "portee": 3,
+    "specialty": {
+      "bonus": "specProxyDamagePct",
+      "effect": "damage"
+    },
     "ability": ""
   },
   "rm_rf": {
@@ -160,10 +186,12 @@
     "desc": "À manier avec précaution.",
     "rarity": "Légendaire",
     "gif": "../../assets/img/TowerDefense/Asset/gif_gallery/rm_rf.gif",
-    "dps": 5281,
-    "sps": 0.9,
+    "damage": 6084,
+    "attack_speed": 0.868056,
     "critic_percentage": 10,
+    "critic_damage": 250,
     "portee": 3.8,
+    "aliases": ["Rm -rf"],
     "ability": ""
   },
   "rollback": {
@@ -172,9 +200,10 @@
     "desc": "Retour à la dernière version stable.",
     "rarity": "Épique",
     "gif": "../../assets/img/TowerDefense/Asset/gif_gallery/rollback.gif",
-    "dps": 1750,
-    "sps": 0.9,
+    "damage": 2016,
+    "attack_speed": 0.868056,
     "critic_percentage": 5,
+    "critic_damage": 300,
     "portee": 3.1,
     "ability": ""
   },
@@ -184,10 +213,19 @@
     "desc": "En lui expliquant le problème, on trouve la solution.",
     "rarity": "Peu commune",
     "gif": "../../assets/img/TowerDefense/Asset/gif_gallery/rubber_duck.gif",
-    "dps": 0,
-    "sps": 0,
-    "critic_percentage": 0,
     "portee": 6.1,
+    "support": {
+      "type": "power",
+      "stars_active": true,
+      "power_base_pct": 20,
+      "power_per_level_pct": 5,
+      "star_factor_base": 255,
+      "star_factor_per_star": 19
+    },
+    "specialty": {
+      "bonus": "specDuckRange",
+      "effect": "range"
+    },
     "ability": ""
   },
   "scanner": {
@@ -196,9 +234,10 @@
     "desc": "Il repère et marque.",
     "rarity": "Épique",
     "gif": "../../assets/img/TowerDefense/Asset/gif_gallery/scanner.gif",
-    "dps": 2125,
-    "sps": 1.3,
+    "damage": 1632,
+    "attack_speed": 1.302083,
     "critic_percentage": 10,
+    "critic_damage": 250,
     "portee": 4.4,
     "ability": ""
   }

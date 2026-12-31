@@ -3,18 +3,8 @@ import {
   getRarityKey,
   loadTowersData
 } from "../shared/site.js";
+import { RARITY_ORDER } from "../shared/rarities.js";
 
-const RARITY_ORDER = ["common", "uncommon", "rare", "epic", "legendary", "mythic", "secret", "limited"];
-const RARITY_LABELS = {
-  common: "Commune",
-  uncommon: "Peu commune",
-  rare: "Rare",
-  epic: "Épique",
-  legendary: "Légendaire",
-  mythic: "Mythique",
-  secret: "Secrète",
-  limited: "Limitée"
-};
 const nameCollator = new Intl.Collator("fr", { sensitivity: "base" });
 
 async function renderTowerCatalog() {

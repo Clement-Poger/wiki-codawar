@@ -67,7 +67,7 @@
 
             <div class="wave-number-field" role="group" aria-labelledby="detail-wave-label">
               <span id="detail-wave-label" class="wave-number-label">Vague</span>
-              <input name="wave" type="number" min="1" max="51" step="1" value="1" inputmode="numeric"
+              <input name="wave" type="number" min="1" data-limit-max="wave" step="1" value="1" inputmode="numeric"
                 data-detail-wave-input aria-controls="detail-wave-grid" aria-expanded="false"
                 aria-haspopup="grid">
               <div id="detail-wave-grid" class="wave-number-grid" data-detail-wave-grid hidden
@@ -211,6 +211,7 @@
     </footer>
 
     <script src="../../../scripts/shared/menu.js" defer></script>
+    <script type="module" src="../../../scripts/shared/page-limits.js"></script>
     <script type="module" src="../../../scripts/tower-defense/waves.js"></script>
   </body>
 

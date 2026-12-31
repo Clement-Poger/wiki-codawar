@@ -157,7 +157,7 @@
           data-player-tab="waves"
         >
           Ma vague
-          <span class="player-tab-badge" data-tab-waves-count>1/51</span>
+          <span class="player-tab-badge" data-tab-waves-count>…</span>
         </button>
       </div>
 
@@ -227,7 +227,7 @@
           <div>
             <h2>Mon inventaire de tours</h2>
             <p class="player-section-sub">
-              Ajoutez vos tours avec leur niveau (1 à 50) et leurs étoiles de
+              Ajoutez vos tours avec leur niveau (1 à <span data-limit="level">…</span>) et leurs étoiles de
               Refactor (0 à 5 ★). Vous pouvez enregistrer plusieurs exemplaires
               d’une même tour, puis les équiper de runes, gravures et
               résonances de la Forge.
@@ -252,11 +252,11 @@
             </label>
 
             <label class="player-field">
-              <span>Niveau (1–50)</span>
+              <span>Niveau (1–<span data-limit="level">…</span>)</span>
               <input
                 type="number"
                 min="1"
-                max="50"
+                data-limit-max="level"
                 step="1"
                 value="1"
                 inputmode="numeric"
@@ -460,11 +460,11 @@
           </label>
 
           <label class="player-field">
-            <span>Vague en cours (1–51)</span>
+            <span>Vague en cours (1–<span data-limit="wave">…</span>)</span>
             <input
               type="number"
               min="1"
-              max="51"
+              data-limit-max="wave"
               step="1"
               value="1"
               inputmode="numeric"
@@ -477,7 +477,6 @@
             data-wave-summary
             aria-live="polite"
           >
-            En cours : <strong>Vague 1</strong> · Facile (0/51 terminées)
           </div>
         </div>
       </section>
@@ -507,6 +506,7 @@
     </footer>
 
     <script src="../../scripts/shared/menu.js" defer></script>
+    <script type="module" src="../../scripts/shared/page-limits.js"></script>
     <script type="module" src="../../scripts/player/player.js"></script>
   </body>
 </html>

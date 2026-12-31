@@ -8,44 +8,7 @@ const names = JSON.parse(fs.readFileSync(path.join(dataDirectory, 'talents-X.jso
 const descriptions = JSON.parse(fs.readFileSync(path.join(dataDirectory, 'talents-Y.json'), 'utf8'));
 
 // Dictionnaire associant chaque bonus à sa catégorie
-const CATEGORIES = {
-  // Tourelles
-  towerPower: 'Tourelles',
-  towerCadence: 'Tourelles',
-  towerCritical: 'Tourelles',
-  criticalDamage: 'Tourelles',
-  bossDamage: 'Tourelles',
-  // Spécialités
-  towerRange: 'Spécialités',
-  towerZone: 'Spécialités',
-  // Ennemis
-  bugSlow: 'Ennemis',
-  // Rendement
-  bitRate: 'Rendement',
-  idleWindow: 'Rendement',
-  // Bugs
-  bitsPerBug: 'Bugs',
-  killCap: 'Bugs',
-  // Canvas
-  creditRate: 'Canvas',
-  creditAmount: 'Canvas',
-  creditCapacity: 'Canvas',
-  protectionBoost: 'Canvas',
-  toolResistance: 'Canvas',
-  // Chance / Shop
-  luck: 'Chance',
-  upgradeChance: 'Chance',
-  freeChestBits: 'Chance',
-  timeSkipChance: 'Chance',
-  consolation: 'Chance / Shop',
-  // Atelier
-  upgradeDiscount: 'Atelier',
-  fusionDiscount: 'Atelier',
-  slotDiscount: 'Atelier',
-  // Alliance
-  allianceXp: 'Alliance',
-  missionCommits: 'Alliance'
-};
+const CATEGORIES = JSON.parse(fs.readFileSync(path.join(dataDirectory, 'talents-categories.json'), 'utf8'));
 
 /**
  * Extrait la valeur numérique réelle depuis la description max de talents-Y.json

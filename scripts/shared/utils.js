@@ -1,13 +1,6 @@
+import { resolveSiteAsset } from "./site.js";
+export { normalizeKey } from "./text.js";
 const durationFormatters = new Map();
-
-export function normalizeKey(value) {
-  return String(value ?? "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
-}
 
 export function formatSlugName(slug) {
   return String(slug ?? "")
@@ -55,5 +48,3 @@ export function buildBigItemImageUrl(fileName) {
   if (!fileName) return "";
   return resolveSiteAsset(`assets/img/Machine/Asset_items/Asset_big_item/${encodeURIComponent(fileName)}`);
 }
-import { resolveSiteAsset } from "./site.js";
-

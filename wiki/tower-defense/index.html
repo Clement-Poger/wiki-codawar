@@ -74,7 +74,7 @@
               ></a>
             </h3>
             <p>
-              Raretés, stats par niveau (1 à 50) et Refactor (0★ à 5★), DPS
+              Raretés, stats par niveau (1 à <span data-limit="level">…</span>) et Refactor (0★ à 5★), DPS
               critiques inclus, tableaux de progression et calculateur de
               rentabilité (Migraine).
             </p>
@@ -121,13 +121,13 @@
               ></a>
             </h3>
             <p>
-              Les 51 vagues par zone et difficulté : filtre boss, nombre de
+              Les <span data-limit="wave">…</span> vagues par zone et difficulté : filtre boss, nombre de
               bugs, PV totaux et fiches détaillées avec composition complète et
               comparatif.
             </p>
             <ul class="hub-sub" aria-label="Accès rapides Vagues">
               <li><a href="wave-detail/">Détail d’une vague</a></li>
-              <li><a href="wave-detail/?wave=51">Vague 51</a></li>
+              <li><a href="wave-detail/" data-limit-wave-link>Vague <span data-limit="wave">…</span></a></li>
             </ul>
           </div>
         </li>
@@ -178,5 +178,6 @@
     </footer>
 
     <script src="../../scripts/shared/menu.js" defer></script>
+    <script type="module" src="../../scripts/shared/page-limits.js"></script>
   </body>
 </html>

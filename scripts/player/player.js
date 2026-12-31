@@ -33,7 +33,11 @@ import {
   parseBonusFieldValue,
   isBonusFieldActive,
   getGroupFields,
+  MERGED_BONUS_RULES,
+  BONUS_SUMMARY_ORDER,
 } from "../shared/player-data.js";
+import { RARITY_LABELS, RARITY_ORDER } from "../shared/rarities.js";
+import { DIFFICULTIES } from "../shared/tower-data.js";
 import {
   loadAugmentCatalog,
   resolveAugments,
@@ -43,26 +47,6 @@ import {
 } from "../shared/augments.js";
 import { createAugmentPicker, createSlotButton } from "./augment-picker.js";
 
-const RARITY_ORDER = [
-  "common",
-  "uncommon",
-  "rare",
-  "epic",
-  "legendary",
-  "mythic",
-  "secret",
-  "limited",
-];
-const RARITY_LABELS = {
-  common: "Commune",
-  uncommon: "Peu commune",
-  rare: "Rare",
-  epic: "Épique",
-  legendary: "Légendaire",
-  mythic: "Mythique",
-  secret: "Secrète",
-  limited: "Limitée",
-};
 // DPS affichés à part car ils dépendent des Bugs présents.
 const SITUATION_LABELS = {
   boss: "DPS vs boss",
@@ -70,160 +54,12 @@ const SITUATION_LABELS = {
   ralentis: "DPS vs ralentis",
   groupe: "DPS sur un groupe",
 };
-const WAVE_DIFFICULTY_LABELS = {
-  easy: "Facile",
-  medium: "Moyen",
-  hard: "Difficile",
-  hardcore: "Hardcore",
-};
-const MERGED_BONUS_RULES = [
-  {
-    label: "Puissance / dégâts des tourelles",
-    sign: "+",
-    unit: "%",
-    matchLabels: [
-      "puissance des tourelles",
-      "puissance / dégâts des tourelles",
-    ],
-  },
-  {
-    label: "Rendement du Tower Defense",
-    sign: "+",
-    unit: "%",
-    matchLabels: [
-      "rendement du tower defense",
-      "rendement horaire du tower defense",
-    ],
-  },
-  {
-    label: "Fenêtre du rendement",
-    sign: "+",
-    unit: "min",
-    matchLabels: [
-      "fenêtre du rendement",
-      "fenêtre du rendement du tower defense",
-    ],
-  },
-  {
-    label: "Gain passif de crédits",
-    sign: "+",
-    unit: "%",
-    matchLabels: [
-      "gain passif de crédits",
-      "crédits gagnés par le gain passif",
-    ],
-  },
-  {
-    label: "Plafond du gain passif de crédits",
-    sign: "+",
-    unit: "crédits",
-    matchLabels: ["plafond du gain passif de crédits"],
-  },
-  {
-    label: "Chance Épique et au-dessus",
-    sign: "+",
-    unit: "pts",
-    matchLabels: [
-      "chance vers épique et au-dessus",
-      "chance lootboxes achetées (épique+)",
-    ],
-  },
-];
-
-// Ordre de tri par stat pure dans le récapitulatif (indépendant des catégories)
-const PURE_STAT_ORDER = [
-  // Combat & tourelles
-  "towerDamagePct",
-  "allianceTowerPowerPct",
-  "towerAttackSpeedPct",
-  "towerRangePct",
-  "towerCritChancePct",
-  "towerCritDamagePct",
-  "towerAoeZonePct",
-  "bossDamagePct",
-  "bugSpeedReductionPct",
-  // Coûts & règles TD chiffrées
-  "towerUpgradeDiscountPct",
-  "towerMergeDiscountPct",
-  "towerSlotPriceDiscountPct",
-  "turretLocks",
-  "ruleRiposteLevel",
-  "ruleExtraHeartsLevel",
-  // Rendement, bits & crédits
-  "tdHourlyYieldPct",
-  "allianceTdYieldPct",
-  "tdYieldWindowMin",
-  "allianceYieldWindowMin",
-  "bitsPerBugPct",
-  "bugBitsDailyCap",
-  "passiveCreditsRatePct",
-  "passiveCreditsGainPct",
-  "alliancePassiveCreditsPct",
-  "passiveCreditsCap",
-  "alliancePassiveCreditsCap",
-  // Coffres & lootboxes
-  "lootboxEpicLuckPts",
-  "allianceEpicLuckPts",
-  "lootboxConsolationPct",
-  "chestUpgradeChancePts",
-  "freeChestBitsPct",
-  "timeSkipChancePct",
-  // Canvas & alliance (méta)
-  "canvasToolResistancePct",
-  "canvasProtectionBoostPct",
-  "allianceXpPct",
-  "allianceMissionCommitsPct",
-  "allianceSlots",
-  // Spécialités des tours
-  "specProxyDamagePct",
-  "specCurlDamagePct",
-  "specDuckRange",
-  "specClusterOverheatSec",
-  "specClusterRecoverySec",
-  "specTimeoutSleepSec",
-  "specMutexLockSec",
-  "specHotfixFrontMult",
-  "specBroadcastWavePct",
-  "specCollectorExecutePct",
-  "specAntivirusIsolatedMult",
-  "specScannerMarkSec",
-  "specPipelineToughMult",
-  "specRollbackPeriodSec",
-  "specErasePeriodSec",
-  "specOracleToughMult",
-  // Faiblesses des Bugs
-  "weakHordeCount",
-  "weakHeisenbugPhaseSec",
-  "weakEncryptedHits",
-  "weakDaemonRegenPct",
-  "weakMemoryLeakGrowthPct",
-  "weakRaceConditionSpeedPct",
-  "weakMonkeyPatchHealPct",
-  "weakSpamMaxLarvae",
-  "weakSegfaultDisableSec",
-  "weakRootkitDetectRange",
-  "weakForkFragmentHpPct",
-  // Règles & compétences actives (booléens)
-  "ruleUndo",
-  "ruleOverclocking",
-  "ruleSigkill",
-  "ruleRefactorMemory",
-  "ruleNightWatch",
-  "rulePermanentExtension",
-  "ruleHeadStart",
-  "ruleGenerousChest",
-  "ruleDailyReroll",
-  "ruleAssiduity",
-  "ruleSpecialCharges",
-  "ruleFreeSlot",
-  "ruleKeptSpeed",
-  "ruleDoubledPurse",
-  "ruleEnchantment",
-  // Les outils Canvas (tool*) suivent automatiquement dans leur ordre d'origine
-];
+const WAVE_DIFFICULTY_LABELS = Object.fromEntries(
+  DIFFICULTIES.map(({ key, label }) => [key, label]),
+);
 
 const PURE_STAT_RANK = new Map(
-  PURE_STAT_ORDER.map((key, index) => [key, index]),
+  BONUS_SUMMARY_ORDER.map((key, index) => [key, index]),
 );
 const FIELD_INDEX_BY_KEY = new Map(
   ALL_BONUS_FIELDS.map((field, index) => [field.key, index]),
@@ -233,7 +69,7 @@ const nameCollator = new Intl.Collator("fr", { sensitivity: "base" });
 function getStatSortRank(key) {
   if (PURE_STAT_RANK.has(key)) return PURE_STAT_RANK.get(key);
   return (
-    PURE_STAT_ORDER.length +
+    BONUS_SUMMARY_ORDER.length +
     (FIELD_INDEX_BY_KEY.get(key) ?? Number.MAX_SAFE_INTEGER)
   );
 }

@@ -19,7 +19,8 @@
     "rarityLabel": "Légendaire",
     "kind": "Boutique",
     "price": "",
-    "desc": "Ouvre 10 lootboxes d'un coup."
+    "desc": "Ouvre 10 lootboxes d'un coup.",
+    "aliases": ["Multi ouvertures"]
   },
   {
     "id": "vitesse-x2",
@@ -66,7 +67,9 @@
     "shopRarity": "Épique",
     "kind": "Saut dans le temps",
     "price": "",
-    "desc": "Avance le temps de 2 heures pour votre production de bits, vos coffres et vos cookies."
+    "desc": "Avance le temps de 2 heures pour votre production de bits, vos coffres et vos cookies.",
+    "aliases": ["Saut dans le temps (2 h)"],
+    "order": 1
   },
   {
     "id": "saut-temps-6h",
@@ -78,7 +81,9 @@
     "shopRarity": "Épique",
     "kind": "Saut dans le temps",
     "price": "",
-    "desc": "Avance le temps de 6 heures pour votre production de bits, vos coffres et vos cookies."
+    "desc": "Avance le temps de 6 heures pour votre production de bits, vos coffres et vos cookies.",
+    "aliases": ["Saut dans le temps (6 h)"],
+    "order": 2
   },
   {
     "id": "saut-temps-12h",
@@ -90,7 +95,9 @@
     "shopRarity": "Légendaire",
     "kind": "Saut dans le temps",
     "price": "",
-    "desc": "Avance le temps de 12 heures pour votre production de bits, vos coffres et vos cookies."
+    "desc": "Avance le temps de 12 heures pour votre production de bits, vos coffres et vos cookies.",
+    "aliases": ["Saut dans le temps (12 h)"],
+    "order": 3
   },
   {
     "id": "saut-temps-1j",
@@ -102,6 +109,7 @@
     "shopRarity": "Légendaire",
     "kind": "Saut dans le temps",
     "price": "",
-    "desc": "Avance le temps de 1 jour pour votre production de bits, vos coffres et vos cookies."
+    "desc": "Avance le temps de 1 jour pour votre production de bits, vos coffres et vos cookies.",
+    "order": 4
   }
 ]

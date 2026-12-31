@@ -5,6 +5,7 @@ import {
   resolveSiteAsset,
   redirectToNotFound
 } from "../shared/site.js";
+import { TOTAL_WAVES } from "../shared/tower-data.js";
 
 const numberFormatter = new Intl.NumberFormat("fr-FR");
 
@@ -48,8 +49,8 @@ function setupHpCalculator(bug, waveScaling, enemyRatios) {
     return;
   }
 
-  // Pré-remplit avec la vague d'apparition du bug si elle est entre 1 et 51
-  if (typeof bug.arrival?.wave === "number" && bug.arrival.wave >= 1 && bug.arrival.wave <= 51) {
+  // Pré-remplit avec la vague d'apparition du bug si elle est existante
+  if (typeof bug.arrival?.wave === "number" && bug.arrival.wave >= 1 && bug.arrival.wave <= TOTAL_WAVES) {
     waveInput.value = String(bug.arrival.wave);
   }
 
@@ -64,11 +65,11 @@ function setupHpCalculator(bug, waveScaling, enemyRatios) {
 
     if (!Number.isFinite(wave)) {
       resultEl.textContent = "—";
-      formulaEl.textContent = "Saisissez un numéro de vague entre 1 et 51.";
+      formulaEl.textContent = `Saisissez un numéro de vague entre 1 et ${TOTAL_WAVES}.`;
       return;
     }
 
-    wave = Math.min(51, Math.max(1, wave));
+    wave = Math.min(TOTAL_WAVES, Math.max(1, wave));
 
     const rawWaveHp = waveScaling?.[difficulty]?.[`wave_${wave}`];
     const waveHp = parseWaveHp(rawWaveHp);
@@ -90,7 +91,7 @@ function setupHpCalculator(bug, waveScaling, enemyRatios) {
   waveInput.addEventListener("blur", () => {
     const wave = Number.parseInt(waveInput.value, 10);
     if (Number.isFinite(wave)) {
-      waveInput.value = String(Math.min(51, Math.max(1, wave)));
+      waveInput.value = String(Math.min(TOTAL_WAVES, Math.max(1, wave)));
       updateCalculation();
     }
   });

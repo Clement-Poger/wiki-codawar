@@ -3,6 +3,50 @@
     "step_duration_seconds": 0.125,
     "note": "Le temps est calculé après déblocage."
   },
+  "machine_info": {
+    "Goulotte": {
+      "label": "Goulotte",
+      "description": "Production autonome de limaille sans ingrédient requis.",
+      "accent": "#B8ABA2",
+      "rank": 1
+    },
+    "Compilo-Fourneau": {
+      "label": "Compilo-Fourneau",
+      "description": "Fusionne la limaille en lingots pour les assemblages.",
+      "accent": "#FF5722",
+      "rank": 2
+    },
+    "Alambic": {
+      "label": "Alambic",
+      "description": "Transforme les débris d’affinité en alliages spécialisés.",
+      "accent": "#FFB300",
+      "rank": 3
+    },
+    "Raffinage": {
+      "label": "Raffinage",
+      "description": "Raffine les alliages d’affinité en versions supérieures.",
+      "accent": "#C77DFF",
+      "rank": 4
+    },
+    "Banc de Test": {
+      "label": "Banc de Test",
+      "description": "Analyse les carottes de core dump pour générer des rapports.",
+      "accent": "#45D4C8",
+      "rank": 5
+    },
+    "Presse": {
+      "label": "Presse",
+      "description": "Comprime les noyaux de boss en éclats exploitables.",
+      "accent": "#FF6B6B",
+      "rank": 6
+    },
+    "Etabli": {
+      "label": "Établi",
+      "description": "Assemble composants, modules et gabarits avancés.",
+      "accent": "#FFA43C",
+      "rank": 7
+    }
+  },
   "images": {
     "base_path": "../../assets/img/Machine/",
     "machines": {

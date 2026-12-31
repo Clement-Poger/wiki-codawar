@@ -3,7 +3,8 @@
     "name": "Auto Masque",
     "image": "../../assets/img/canvas/auto_masque.png",
     "rarity": "legendary",
-    "rarityLabel": "Légendaire"
+    "rarityLabel": "Légendaire",
+    "aliases": ["Auto (masque)"]
   },
   {
     "name": "Crayon",
@@ -15,7 +16,8 @@
     "name": "Lettre",
     "image": "../../assets/img/canvas/lettre.png",
     "rarity": "legendary",
-    "rarityLabel": "Légendaire"
+    "rarityLabel": "Légendaire",
+    "aliases": ["Texte"]
   },
   {
     "name": "Pinceau",
@@ -27,13 +29,15 @@
     "name": "Pixel Rainbow",
     "image": "../../assets/img/canvas/pixel_rainbow.png",
     "rarity": "rare",
-    "rarityLabel": "Rare"
+    "rarityLabel": "Rare",
+    "aliases": ["Pixel arc-en-ciel"]
   },
   {
     "name": "Pixel Shiny",
     "image": "../../assets/img/canvas/pixel_shiny.png",
     "rarity": "rare",
-    "rarityLabel": "Rare"
+    "rarityLabel": "Rare",
+    "aliases": ["Pixel scintillant"]
   },
   {
     "name": "Trait",

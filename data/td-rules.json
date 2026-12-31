@@ -1,0 +1,44 @@
+{
+  "levels": {
+    "min": 1,
+    "max": 50,
+    "milestones": [1, 5, 10, 15, 20, 25, 30, 40, 50]
+  },
+  "stars": {
+    "min": 0,
+    "max": 5
+  },
+  "growth": {
+    "damage_per_level_pct": 8,
+    "damage_per_star": [7, 6],
+    "speed_and_range_per_star_pct": 4
+  },
+  "default_critic_damage": 200,
+  "total_waves": 51,
+  "difficulties": [
+    {
+      "key": "easy",
+      "mode": "facile",
+      "label": "Facile",
+      "wave_label": "Facile"
+    },
+    {
+      "key": "medium",
+      "mode": "moyen",
+      "label": "Moyen",
+      "wave_label": "Moyenne"
+    },
+    {
+      "key": "hard",
+      "mode": "difficile",
+      "label": "Difficile",
+      "wave_label": "Difficile"
+    },
+    {
+      "key": "hardcore",
+      "mode": "hardcore",
+      "label": "Hardcore",
+      "wave_label": "Hardcore"
+    }
+  ]
+}

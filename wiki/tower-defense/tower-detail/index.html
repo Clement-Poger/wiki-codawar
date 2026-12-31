@@ -92,7 +92,7 @@
               <input
                 type="number"
                 min="1"
-                max="50"
+                data-limit-max="level"
                 step="1"
                 value="1"
                 inputmode="numeric"
@@ -101,7 +101,7 @@
               >
             </div>
             
-            <span class="tower-star-count">Saisir un niveau (1 à 50)</span>
+            <span class="tower-star-count">Saisir un niveau (1 à <span data-limit="level">…</span>)</span>
           </fieldset>
         </div>
 
@@ -231,17 +231,17 @@
 
               <label class="refactor-field">
                 <span>Niveau tour gardée</span>
-                <input type="number" max="50" min="1" step="1" value="1" inputmode="numeric" data-refactor-lvl1>
+                <input type="number" data-limit-max="level" min="1" step="1" value="1" inputmode="numeric" data-refactor-lvl1>
               </label>
 
               <label class="refactor-field">
                 <span>Niveau copie 2 (sacrifiée)</span>
-                <input type="number" max="50" min="1" step="1" value="1" inputmode="numeric" data-refactor-lvl2>
+                <input type="number" data-limit-max="level" min="1" step="1" value="1" inputmode="numeric" data-refactor-lvl2>
               </label>
 
               <label class="refactor-field" data-refactor-lvl3-wrap hidden>
                 <span>Niveau copie 3 (sacrifiée)</span>
-                <input type="number" max="50" min="1" step="1" value="1" inputmode="numeric" data-refactor-lvl3>
+                <input type="number" data-limit-max="level" min="1" step="1" value="1" inputmode="numeric" data-refactor-lvl3>
               </label>
             </div>
 
@@ -255,7 +255,7 @@
                   </label>
                   <label class="refactor-field">
                     <span>Niveau</span>
-                    <input type="number" max="50" min="1" step="1" value="1" inputmode="numeric" data-refactor-repl1-lvl disabled>
+                    <input type="number" data-limit-max="level" min="1" step="1" value="1" inputmode="numeric" data-refactor-repl1-lvl disabled>
                   </label>
                   <label class="refactor-field">
                     <span>Étoiles</span>
@@ -280,7 +280,7 @@
                   </label>
                   <label class="refactor-field">
                     <span>Niveau</span>
-                    <input type="number" max="50" min="1" step="1" value="1" inputmode="numeric" data-refactor-repl2-lvl disabled>
+                    <input type="number" data-limit-max="level" min="1" step="1" value="1" inputmode="numeric" data-refactor-repl2-lvl disabled>
                   </label>
                   <label class="refactor-field">
                     <span>Étoiles</span>
@@ -369,6 +369,7 @@
   </footer>
 
   <script src="../../../scripts/shared/menu.js" defer></script>
+  <script type="module" src="../../../scripts/shared/page-limits.js"></script>
   <script type="module" src="../../../scripts/tower-defense/tower.js"></script>
 </body>
 </html>

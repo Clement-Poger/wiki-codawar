@@ -4,83 +4,35 @@ import {
   redirectToNotFound,
   getRarityKey
 } from "../shared/site.js";
+import {
+  RARITY_LABELS,
+  RARITY_ORDER,
+  getRarity
+} from "../shared/rarities.js";
+import {
+  RULES,
+  getTowerSpec,
+  levelDamageMult,
+  starDamageMult,
+  starSpeedRangeMult,
+  supportCrashRisk,
+  supportPower,
+  supportPowerBase,
+  supportStarMult
+} from "../shared/tower-data.js";
 
-// [dégâts par tir, tirs/s, portée (null = toute la carte), critique %]
-// niveau 1, 0 étoile
-const TOURS = {
-  curl:                [84,   5.208333, 3,    3],
-  proxy:               [240,  2.604167, 3,    8],
-  timeout:             [336,  1.302083, 3,    5],
-  broadcast:           [269,  2.604167, 3,    3],
-  hotfix:              [883,  1.302083, 3,    18],
-  antivirus:           [600,  2.604167, 3.3,  15],
-  "garbage-collector": [600,  2.604167, 3.2,  8],
-  mutex:               [840,  1.302083, 3,    5],
-  "ci-cd-pipeline":    [960,  2.604167, 3.6,  8],
-  rollback:            [2016, 0.868056, 3.1,  5],
-  scanner:             [1632, 1.302083, 4.4,  10],
-  cluster:             [897,  5.208333, 3.4,  4], // dégâts des 4 projectiles
-  "rm-rf":             [6084, 0.868056, 3.8,  10],
-  oracle:              [2760, 2.604167, null, 20],
-  kernel:              [3328, 3.90625,  3.9,  12]
-};
+const MIN_LEVEL = RULES.levels.min;
+const MAX_LEVEL = RULES.levels.max;
 
-const DEGATS_CRITIQUES = {
-  curl: 300, timeout: 300, broadcast: 300, mutex: 300, rollback: 300, cluster: 300,
-  proxy: 250, "garbage-collector": 250, "ci-cd-pipeline": 250, scanner: 250, "rm-rf": 250, kernel: 250,
-  hotfix: 200, antivirus: 200, oracle: 200
-};
-
-const TOURS_SUPPORT = {
-  "rubber-duck": {
-    portee: 6.1,
-    etoilesActives: true,
-    bonusPuissanceBase: (niveau) => 20 + 5 * (niveau - 1),
-    multEtoiles: (etoiles = 0) => (255 + 19 * etoiles) / 255,
-    bonusPuissance: (niveau, etoiles = 0) =>
-      Math.floor((20 + 5 * (niveau - 1)) * (255 + 19 * etoiles) / 255) // en %
-  },
-  nightly: {
-    portee: 6.1,
-    etoilesActives: false, // passer à true si les étoiles affectent Nightly en jeu
-    bonusCadence: 20, // en %
-    risquePlantage: (niveau) => Math.round(100 - (niveau - 1) * 80 / 49) / 10 // en %
-  }
-};
-
-// Correspondance entre les IDs de data/towers.json et les clés de TOURS / TOURS_SUPPORT
-const TOWER_STAT_ALIASES = {
-  garbage_collector: "garbage-collector",
-  ci_cd: "ci-cd-pipeline",
-  rm_rf: "rm-rf",
-  mulex: "mutex",
-  rubber_duck: "rubber-duck"
-};
-
-const MIN_LEVEL = 1;
-const MAX_LEVEL = 50;
-
-const RARITY_ORDER = ["common", "uncommon", "rare", "epic", "legendary", "mythic", "secret", "limited"];
-const RARITY_LABELS = {
-  common: "Commune",
-  uncommon: "Peu commune",
-  rare: "Rare",
-  epic: "Épique",
-  legendary: "Légendaire",
-  mythic: "Mythique",
-  secret: "Secrète",
-  limited: "Limitée"
-};
-const LEGENDARY_PLUS = new Set(["legendary", "mythic", "secret", "limited"]);
-const LEVEL_MILESTONES = [1, 5, 10, 15, 20, 25, 30, 40, 50];
+const LEVEL_MILESTONES = RULES.levels.milestones;
+const MAX_STARS = RULES.stars.max;
+const STAR_STEP_PCT = RULES.growth.speed_and_range_per_star_pct;
+const LEVEL_STEP_PCT = RULES.growth.damage_per_level_pct;
+const STAR_DAMAGE_LABEL = `×${RULES.growth.damage_per_star.join("/")}`;
 const nameCollator = new Intl.Collator("fr", { sensitivity: "base" });
 
-function getStatKey(id) {
-  return TOWER_STAT_ALIASES[id] || id;
-}
-
 function getSupportConfig(id) {
-  return TOURS_SUPPORT[getStatKey(id)] || null;
+  return getTowerSpec(id)?.support || null;
 }
 
 function clampLevel(value, fallback = MIN_LEVEL) {
@@ -92,20 +44,19 @@ function clampLevel(value, fallback = MIN_LEVEL) {
 function clampStars(value) {
   const parsed = Number.parseInt(value, 10);
   if (!Number.isFinite(parsed)) return 0;
-  return Math.min(5, Math.max(0, parsed));
+  return Math.min(MAX_STARS, Math.max(RULES.stars.min, parsed));
 }
 
 function statsTour(id, niveau = 1, etoiles = 0) {
-  const statKey = getStatKey(id);
-  if (!TOURS[statKey]) return null;
+  const spec = getTowerSpec(id)?.offensive;
+  if (!spec) return null;
   const lvl = clampLevel(niveau, MIN_LEVEL);
-  const [degats, cadence, portee, critique] = TOURS[statKey];
-  const degatsCritiques = DEGATS_CRITIQUES[statKey] ?? 200;
+  const { degats, cadence, portee, critique, degatsCritiques } = spec;
 
-  const multNiveau = 1 + 0.08 * (lvl - 1);
-  const multEtoilesDegats = (7 / 6) ** etoiles;
+  const multNiveau = levelDamageMult(lvl);
+  const multEtoilesDegats = starDamageMult(etoiles);
   const multDegatsTotal = multNiveau * multEtoilesDegats;
-  const bonusEtoiles = 1 + 0.04 * etoiles;
+  const bonusEtoiles = starSpeedRangeMult(etoiles);
 
   const degatsParTirExact = degats * multDegatsTotal;
   const tirsParSecondeExact = cadence * bonusEtoiles;
@@ -137,26 +88,24 @@ function statsTour(id, niveau = 1, etoiles = 0) {
     multNiveau,
     multEtoilesDegats,
     multDegatsTotal,
-    bonusCadencePorteePct: etoiles * 4
+    bonusCadencePorteePct: etoiles * STAR_STEP_PCT
   };
 }
 
 function statsTourSupport(id, niveau = 1, etoiles = 0) {
-  const statKey = getStatKey(id);
-  const config = TOURS_SUPPORT[statKey];
+  const config = getSupportConfig(id);
   if (!config) return null;
 
   const lvl = clampLevel(niveau, MIN_LEVEL);
-  const stars = config.etoilesActives ? clampStars(etoiles) : 0;
+  const stars = config.stars_active ? clampStars(etoiles) : 0;
 
-  if (statKey === "rubber-duck") {
-    const bonusBase = config.bonusPuissanceBase(lvl);
-    const multEtoiles = config.multEtoiles(stars);
-    const bonusPuissance = config.bonusPuissance(lvl, stars);
+  if (config.type === "power") {
+    const bonusBase = supportPowerBase(config, lvl);
+    const multEtoiles = supportStarMult(config, stars);
+    const bonusPuissance = supportPower(config, lvl, stars);
     return {
-      key: statKey,
+      type: config.type,
       portee: config.portee,
-      etoilesActives: config.etoilesActives,
       bonusBase,
       multEtoiles,
       bonusEtoilesPct: +((multEtoiles - 1) * 100).toFixed(1),
@@ -165,20 +114,14 @@ function statsTourSupport(id, niveau = 1, etoiles = 0) {
     };
   }
 
-  if (statKey === "nightly") {
-    const risquePlantage = config.risquePlantage(lvl);
-    const risqueBase = config.risquePlantage(MIN_LEVEL);
-    return {
-      key: statKey,
-      portee: config.portee,
-      etoilesActives: config.etoilesActives,
-      bonusCadence: config.bonusCadence,
-      risquePlantage,
-      reductionPlantage: +(risqueBase - risquePlantage).toFixed(1)
-    };
-  }
-
-  return null;
+  const risquePlantage = supportCrashRisk(config, lvl);
+  return {
+    type: config.type,
+    portee: config.portee,
+    bonusCadence: config.speed_bonus_pct,
+    risquePlantage,
+    reductionPlantage: +(supportCrashRisk(config, MIN_LEVEL) - risquePlantage).toFixed(1)
+  };
 }
 
 function getTowerDpsExact(id, level = 1, stars = 0, includeCrit = true) {
@@ -188,17 +131,17 @@ function getTowerDpsExact(id, level = 1, stars = 0, includeCrit = true) {
 }
 
 function getCopiesRequired(rarityKey) {
-  return LEGENDARY_PLUS.has(rarityKey) ? 2 : 3;
+  return getRarity(rarityKey)?.merge_copies ?? 3;
 }
 
 function getStepDpsRatio(stars) {
-  return (7 / 6) * ((1 + 0.04 * (stars + 1)) / (1 + 0.04 * stars));
+  return starDamageMult(1) * (starSpeedRangeMult(stars + 1) / starSpeedRangeMult(stars));
 }
 
 function getMinSoloLevel(stars, sacrificedLevels) {
   const ratio = getStepDpsRatio(stars);
-  const sacrificedMult = sacrificedLevels.reduce((sum, lvl) => sum + (1 + 0.08 * (lvl - 1)), 0);
-  const raw = 1 + ((sacrificedMult / (ratio - 1)) - 1) / 0.08;
+  const sacrificedMult = sacrificedLevels.reduce((sum, lvl) => sum + levelDamageMult(lvl), 0);
+  const raw = 1 + ((sacrificedMult / (ratio - 1)) - 1) / (LEVEL_STEP_PCT / 100);
   return Math.max(MIN_LEVEL, Math.ceil(raw - 1e-9));
 }
 
@@ -382,10 +325,20 @@ function initTowerRefactorSection(tower, allTowers) {
   setText(costLabel, `${copies} tours requises (${freedSlots} place${freedSlots > 1 ? "s" : ""} libérée${freedSlots > 1 ? "s" : ""})`);
   setText(neededCol, needsThird ? "DPS min. (2 places)" : "DPS min. (1 place)");
 
+  // Gain de DPS par étoile : maximal au premier palier, minimal au dernier.
+  const ratioMax = getStepDpsRatio(RULES.stars.min);
+  const ratioMin = getStepDpsRatio(MAX_STARS - 1);
+  const gainRange = `+${formatNumber((ratioMin - 1) * 100, 1)} % à +${formatNumber((ratioMax - 1) * 100, 1)} %`;
+  const replacementPct = (copies - (ratioMin + ratioMax) / 2) * 100;
+  const soloLevels = [...new Set([
+    getMinSoloLevel(RULES.stars.min, [MIN_LEVEL]),
+    getMinSoloLevel(MAX_STARS - 1, [MIN_LEVEL])
+  ])].join("–");
+
   if (introEl) {
     introEl.innerHTML = needsThird
-      ? `Passer <strong>${tower.name}</strong> à l’étoile supérieure augmente son DPS de <strong>+20,7 % à +21,3 %</strong> (×7/6 dégâts et +4 % vitesse d’attaque) et sa portée de <strong>+4 %</strong>. Comme elle est <strong>${rarityLabel}</strong>, il faut <strong>3 exemplaires</strong> : au même niveau, 1 ${tower.name} (e+1)★ ne bat jamais 3 ${tower.name} e★ toute seule.`
-      : `Passer <strong>${tower.name}</strong> à l’étoile supérieure augmente son DPS de <strong>+20,7 % à +21,3 %</strong> (×7/6 dégâts et +4 % vitesse d’attaque) et sa portée de <strong>+4 %</strong>. Comme elle est <strong>${rarityLabel}</strong>, il faut <strong>2 exemplaires</strong> : au même niveau, 1 ${tower.name} (e+1)★ ne bat jamais 2 ${tower.name} e★ toute seule.`;
+      ? `Passer <strong>${tower.name}</strong> à l’étoile supérieure augmente son DPS de <strong>${gainRange}</strong> (${STAR_DAMAGE_LABEL} dégâts et +${STAR_STEP_PCT} % vitesse d’attaque) et sa portée de <strong>+${STAR_STEP_PCT} %</strong>. Comme elle est <strong>${rarityLabel}</strong>, il faut <strong>3 exemplaires</strong> : au même niveau, 1 ${tower.name} (e+1)★ ne bat jamais 3 ${tower.name} e★ toute seule.`
+      : `Passer <strong>${tower.name}</strong> à l’étoile supérieure augmente son DPS de <strong>${gainRange}</strong> (${STAR_DAMAGE_LABEL} dégâts et +${STAR_STEP_PCT} % vitesse d’attaque) et sa portée de <strong>+${STAR_STEP_PCT} %</strong>. Comme elle est <strong>${rarityLabel}</strong>, il faut <strong>2 exemplaires</strong> : au même niveau, 1 ${tower.name} (e+1)★ ne bat jamais 2 ${tower.name} e★ toute seule.`;
   }
 
   if (ruleCostEl) {
@@ -396,8 +349,8 @@ function initTowerRefactorSection(tower, allTowers) {
 
   if (ruleReplEl) {
     ruleReplEl.innerHTML = needsThird
-      ? `Rentable dès que les <b>2 remplaçantes</b> posées totalisent au moins <b>~179 %</b> du DPS d’une ${tower.name} (~89,5 % chacune). Sans remplacement, c’est <b>impossible seul</b> (plafond niv. ${MAX_LEVEL}).`
-      : `Rentable dès que la <b>remplaçante</b> posée fait au moins <b>~79 %</b> du DPS d’une ${tower.name}, ou seule à partir du <b>niv. 48–49</b> contre une copie niv. 1.`;
+      ? `Rentable dès que les <b>2 remplaçantes</b> posées totalisent au moins <b>~${formatNumber(replacementPct)} %</b> du DPS d’une ${tower.name} (~${formatNumber(replacementPct / 2, 1)} % chacune). Sans remplacement, c’est <b>impossible seul</b> (plafond niv. ${MAX_LEVEL}).`
+      : `Rentable dès que la <b>remplaçante</b> posée fait au moins <b>~${formatNumber(replacementPct)} %</b> du DPS d’une ${tower.name}, ou seule à partir du <b>niv. ${soloLevels}</b> contre une copie niv. 1.`;
   }
 
   if (lvl3Wrap) lvl3Wrap.hidden = !needsThird;
@@ -726,7 +679,7 @@ async function renderTowerPage() {
   levelInput.max = String(MAX_LEVEL);
 
   const supportConfig = getSupportConfig(tower.id);
-  if (supportConfig && !supportConfig.etoilesActives) {
+  if (supportConfig && !supportConfig.stars_active) {
     if (starFieldset) starFieldset.disabled = true;
     starInputs.forEach((star) => {
       star.checked = false;
@@ -736,7 +689,8 @@ async function renderTowerPage() {
 
   const refactorController = initTowerRefactorSection(tower, towers);
 
-  const isCluster = tower.id === "cluster";
+  const projectiles = getTowerSpec(tower.id)?.offensive?.projectiles ?? 1;
+  const isCluster = projectiles > 1;
   setText(damageLabel, isCluster ? "Dégâts par salve" : "Dégâts par tir");
   damageCols.forEach(col => {
     col.textContent = isCluster ? "Dégâts / salve" : "Dégâts / tir";
@@ -752,7 +706,7 @@ async function renderTowerPage() {
   };
 
   const setStars = (count) => {
-    if (supportConfig && !supportConfig.etoilesActives) return;
+    if (supportConfig && !supportConfig.stars_active) return;
     starInputs.forEach((star, index) => {
       star.checked = index < count;
     });
@@ -771,7 +725,7 @@ async function renderTowerPage() {
     setText(starsTableLevel, `Niveau ${level}`);
     const rows = [];
 
-    for (let s = 0; s <= 5; s += 1) {
+    for (let s = 0; s <= MAX_STARS; s += 1) {
       const data = statsTour(tower.id, level, s);
       const tr = document.createElement("tr");
       if (s === activeStars) tr.classList.add("is-active");
@@ -841,7 +795,7 @@ async function renderTowerPage() {
     stats.dataset.role = "support";
     delete stats.dataset.damage;
 
-    if (computed.key === "rubber-duck") {
+    if (computed.type === "power") {
       if (bonusesStrip) {
         bonusesStrip.hidden = false;
         bonusesStrip.replaceChildren(
@@ -858,7 +812,7 @@ async function renderTowerPage() {
         createStatCard("Portée", formatNumber(computed.portee, 2), "fixe")
       );
 
-      statNote.textContent = "Tour de support. Portée fixe : 6,1. Bonus puissance : plancher((20 + 5 × (niveau − 1)) × (255 + 19 × étoiles) / 255). Cliquez sur une ligne des tableaux pour appliquer le palier.";
+      statNote.textContent = `Tour de support. Portée fixe : ${formatNumber(supportConfig.portee, 2)}. Bonus puissance : plancher((${supportConfig.power_base_pct} + ${supportConfig.power_per_level_pct} × (niveau − 1)) × (${supportConfig.star_factor_base} + ${supportConfig.star_factor_per_star} × étoiles) / ${supportConfig.star_factor_base}). Cliquez sur une ligne des tableaux pour appliquer le palier.`;
 
       if (tablesWrapper) tablesWrapper.hidden = false;
       if (starsTableBlock) starsTableBlock.hidden = false;
@@ -868,7 +822,7 @@ async function renderTowerPage() {
       if (starsTbody) {
         setTableHeaders(starsTbody, ["Refactor", "Facteur étoiles", "Gain étoiles", "Portée", "Bonus puissance"]);
         const starRows = [];
-        for (let s = 0; s <= 5; s += 1) {
+        for (let s = 0; s <= MAX_STARS; s += 1) {
           const data = statsTourSupport(tower.id, level, s);
           const tr = document.createElement("tr");
           if (s === activeStars) tr.classList.add("is-active");
@@ -928,7 +882,7 @@ async function renderTowerPage() {
       return;
     }
 
-    if (computed.key === "nightly") {
+    if (computed.type === "cadence") {
       if (bonusesStrip) bonusesStrip.hidden = true;
 
       const reductionSub = computed.reductionPlantage > 0
@@ -941,7 +895,7 @@ async function renderTowerPage() {
         createStatCard("Portée", formatNumber(computed.portee, 2), "fixe")
       );
 
-      statNote.textContent = "Tour de support. Portée fixe : 6,1. Bonus de cadence fixe (+20 %). Le risque de plantage diminue de 10 % (niv. 1) à 2 % (niv. 50). Cliquez sur une ligne du tableau pour appliquer le niveau.";
+      statNote.textContent = `Tour de support. Portée fixe : ${formatNumber(supportConfig.portee, 2)}. Bonus de cadence fixe (+${supportConfig.speed_bonus_pct} %). Le risque de plantage diminue de ${supportConfig.crash_risk_level_1_pct} % (niv. ${MIN_LEVEL}) à ${supportConfig.crash_risk_max_level_pct} % (niv. ${MAX_LEVEL}). Cliquez sur une ligne du tableau pour appliquer le niveau.`;
 
       if (tablesWrapper) tablesWrapper.hidden = false;
       if (starsTableBlock) starsTableBlock.hidden = true;
@@ -982,7 +936,7 @@ async function renderTowerPage() {
   };
 
   const renderConfiguration = () => {
-    const activeStars = supportConfig && !supportConfig.etoilesActives
+    const activeStars = supportConfig && !supportConfig.stars_active
       ? 0
       : starInputs.filter(input => input.checked).length;
     const level = parseLevel();
@@ -996,7 +950,7 @@ async function renderTowerPage() {
       icon.classList.toggle("text-disabled", !active);
     });
 
-    if (supportConfig && !supportConfig.etoilesActives) {
+    if (supportConfig && !supportConfig.stars_active) {
       starCount.textContent = "Sans effet sur cette tour";
       configuration.textContent = `Niveau ${level} · Étoiles sans effet`;
     } else {
@@ -1012,7 +966,7 @@ async function renderTowerPage() {
       if (bonusesStrip) bonusesStrip.hidden = false;
       if (tablesWrapper) tablesWrapper.hidden = false;
 
-      setText(bonusLevel, `×${formatNumber(computed.multNiveau, 2)} (+${formatNumber((level - 1) * 8)} %)`);
+      setText(bonusLevel, `×${formatNumber(computed.multNiveau, 2)} (+${formatNumber((level - 1) * LEVEL_STEP_PCT)} %)`);
       setText(bonusStars, `×${formatNumber(computed.multEtoilesDegats, 2)}`);
       setText(bonusTotal, `×${formatNumber(computed.multDegatsTotal, 2)}`);
       setText(bonusSpeedRange, `+${formatNumber(computed.bonusCadencePorteePct)} %`);
@@ -1023,19 +977,19 @@ async function renderTowerPage() {
       dps.textContent = formatNumber(computed.dps);
       setText(damage, formatNumber(computed.degatsParTir));
       setText(damageSub, isCluster
-        ? `(~${formatNumber(computed.degatsParTirExact / 4, 1)} / proj.)`
+        ? `(~${formatNumber(computed.degatsParTirExact / projectiles, 1)} / proj.)`
         : "");
 
       setText(critHit, formatNumber(computed.degatsCoupCrit));
       setText(critHitSub, isCluster
-        ? `(~${formatNumber(computed.degatsCoupCritExact / 4, 1)} / proj.)`
+        ? `(~${formatNumber(computed.degatsCoupCritExact / projectiles, 1)} / proj.)`
         : "");
 
       attackSpeed.textContent = attackSpeedSub
         ? formatNumber(computed.tirsParSeconde, 3)
         : `${formatNumber(computed.tirsParSeconde, 3)} tirs/s`;
       setText(attackSpeedSub, isCluster
-        ? `salves/s · ${formatNumber(computed.tirsParSecondeExact * 4, 1)} proj./s`
+        ? `salves/s · ${formatNumber(computed.tirsParSecondeExact * projectiles, 1)} proj./s`
         : "tirs/s");
 
       setText(interval, formatNumber(computed.intervalle, 3));
@@ -1045,8 +999,8 @@ async function renderTowerPage() {
       range.textContent = computed.portee === null ? "Toute la carte" : formatNumber(computed.portee, 2);
 
       statNote.textContent = isCluster
-        ? "Les dégâts indiqués couvrent la salve complète (4 projectiles). Progression : +8 % dégâts/niveau ; par étoile : ×7/6 dégâts, +4 % vitesse d’attaque et portée."
-        : "Progression : +8 % dégâts/niveau ; par étoile : ×7/6 dégâts, +4 % vitesse d’attaque et portée. Cliquez sur une ligne des tableaux pour appliquer le palier.";
+        ? `Les dégâts indiqués couvrent la salve complète (${projectiles} projectiles). Progression : +${LEVEL_STEP_PCT} % dégâts/niveau ; par étoile : ${STAR_DAMAGE_LABEL} dégâts, +${STAR_STEP_PCT} % vitesse d’attaque et portée.`
+        : `Progression : +${LEVEL_STEP_PCT} % dégâts/niveau ; par étoile : ${STAR_DAMAGE_LABEL} dégâts, +${STAR_STEP_PCT} % vitesse d’attaque et portée. Cliquez sur une ligne des tableaux pour appliquer le palier.`;
 
       stats.dataset.damage = String(computed.degatsParTir);
       renderStarsTable(level, activeStars);
@@ -1091,7 +1045,7 @@ async function renderTowerPage() {
   };
 
   starInputs.forEach((input, selectedIndex) => input.addEventListener("change", () => {
-    if (supportConfig && !supportConfig.etoilesActives) return;
+    if (supportConfig && !supportConfig.stars_active) return;
     const activating = input.checked;
     starInputs.forEach((star, index) => {
       star.checked = activating ? index <= selectedIndex : index < selectedIndex;

@@ -1,5 +1,10 @@
 import { loadPlayerData, computeTowerStats } from "../shared/player-data.js";
-import { loadTowersData, getRarityKey } from "../shared/site.js";
+import { loadGameData } from "../shared/game-data.js";
+import {
+  loadTowersData,
+  getRarityKey,
+  resolveSiteAsset,
+} from "../shared/site.js";
 import {
   loadAugmentCatalog,
   resolveAugments,
@@ -7,47 +12,9 @@ import {
   getSlotCount,
 } from "../shared/augments.js";
 
-// Géométrie logique du jeu : grille 24 × 12, chemin "x,y", emplacements "colonne,ligne", fichier PNG.
-const MAPS = [
-  [
-    "Open Space (1-10)",
-    "open-space",
-    "0,2.5 20.5,2.5 20.5,5.5 3.5,5.5 3.5,9.5 24,9.5",
-    "3,0 9,0 15,0 21,3 16,6 12,6 7,6 1,6 10,10 19,10",
-  ],
-  [
-    "Salle des serveurs (11-20)",
-    "server-room",
-    "0,.5 4.5,.5 4.5,11.5 10.5,11.5 10.5,.5 16.5,.5 16.5,11.5 21.5,11.5 21.5,5.5 24,5.5",
-    "2,1 6,5 2,9 7,9 12,7 7,1 13,2 13,9 18,9 22,7",
-  ],
-  [
-    "Cafétéria (21-30)",
-    "cafeteria",
-    "0,6.5 3.5,6.5 3.5,.5 8.5,.5 8.5,11.5 13.5,11.5 13.5,.5 18.5,.5 18.5,11.5 24,11.5",
-    "1,8 5,3 5,1 5,8 10,9 11,3 15,2 20,5 16,8 20,9",
-  ],
-  [
-    "Salle de réunion (31-40)",
-    "meeting-room",
-    "0,5.5 5.5,5.5 5.5,1.5 20.5,1.5 20.5,7.5 9.5,7.5 9.5,10.5 24,10.5",
-    "2,3 3,0 9,3 14,2 22,3 17,4 19,8 13,8 12,5 6,8",
-  ],
-  [
-    "Production (41-50)",
-    "production",
-    "0,1.5 10.5,1.5 10.5,6.5 2.5,6.5 2.5,10.5 15.5,10.5 15.5,3.5 21.5,3.5 21.5,8.5 24,8.5",
-    "2,2 7,3 12,2 0,8 6,8 11,8 13,4 18,5 22,1 19,9",
-  ],
-  [
-    "L'Effondrement (51)",
-    "collapse",
-    "0,5.5 2.5,5.5 2.5,10.5 6.5,10.5 6.5,6.5 10.5,6.5 10.5,3.5 13.5,3.5 13.5,.5 23.5,.5 23.5,7.5 18.5,7.5 18.5,11.5 24,11.5",
-    "3,5 3,8 7,7 8,4 11,1 17,1 21,1 21,5 16,7 20,9",
-  ],
-].map(([name, image, path, slots]) => {
-  const parse = (s) => s.split(" ").map((p) => p.split(",").map(Number));
-  const points = parse(path);
+// Géométrie logique du jeu (data/maps.json) : grille 24 × 12, chemin et emplacements.
+const MAPS = Object.values(await loadGameData("data/maps.json")).map((entry) => {
+  const { from, to, path: points } = entry;
   const samples = [];
   for (let i = 1; i < points.length; i++) {
     const [ax, ay] = points[i - 1],
@@ -61,12 +28,12 @@ const MAPS = [
   }
   // Le centre d'un emplacement 2 × 2 est à (colonne + 1, ligne + 1).
   return {
-    name,
-    image,
-    path,
+    name: `${entry.name} (${from === to ? from : `${from}-${to}`})`,
+    image: resolveSiteAsset(entry.board_image),
+    banner: resolveSiteAsset(entry.src),
     points,
     samples,
-    slots: parse(slots).map(([c, r]) => [c + 1, r + 1]),
+    slots: entry.slots.map(([c, r]) => [c + 1, r + 1]),
   };
 });
 
@@ -91,18 +58,6 @@ const padPoints = (gx, gy) =>
     .map((p) => p.join(","))
     .join(" ");
 
-const IMG = "../../../assets/img/TowerDefense";
-const FULL_MAPS_DIR = "../../../assets/img/maps";
-const GIF_DIR = `${IMG}/Asset/gif_gallery`;
-const BANNERS = [
-  "open_space",
-  "salle_des_serveurs",
-  "cafetaria",
-  "salle_de_reunion",
-  "production",
-  "l_effondrement",
-];
-
 const $ = (id) => document.getElementById(id);
 const store = "codawar-wiki:board-settings:v1";
 let settings = {
@@ -124,14 +79,14 @@ const save = () => {
 
 const data = loadPlayerData();
 const nameOf = (t) => t.towerId.replace(/_/g, " ");
+const gifOf = (t) => resolveSiteAsset(towersById.get(t.towerId)?.gif || "");
 const previewOf = (t) =>
-  `${IMG}/Asset/previews/${t.towerId.replace(/-/g, "_")}.png`;
-const gifOf = (t) => `${GIF_DIR}/${t.towerId.replace(/-/g, "_")}.gif`;
+  gifOf(t).replace("/gif_gallery/", "/previews/").replace(/\.gif$/, ".png");
 // Sans catalogue (chargement impossible), le board se calcule sans augments.
-const [catalog, rarities] = await Promise.all([
+const [catalog, towersById] = await Promise.all([
   loadAugmentCatalog(),
   loadTowersData().then(
-    (list) => new Map(list.map((t) => [t.id, getRarityKey(t.rarity)])),
+    (list) => new Map(list.map((t) => [t.id, t])),
   ),
 ]).catch((error) => {
   console.error(error);
@@ -156,7 +111,7 @@ const inventory = data.inventory
     resolved: resolveAugments(
       t.augments,
       catalog,
-      getSlotCount(rarities.get(t.towerId)),
+      getSlotCount(getRarityKey(towersById.get(t.towerId)?.rarity)),
     ),
   }))
   .filter((t) => statsOf(t));
@@ -237,7 +192,7 @@ function optimize(towers, map, free, pins, stack, max) {
         if (o === s || j < 0) continue;
         const aura = stats[j];
         if (aura.role !== "support" || dist[o][s] > aura.portee) continue;
-        if (aura.key === "rubber-duck")
+        if (aura.supportType === "power")
           power = stack
             ? power + aura.bonusPuissance
             : Math.max(power, aura.bonusPuissance);
@@ -362,7 +317,7 @@ function buildMapBackground(map) {
   );
 
   const bg = svg("image", {
-    href: `${FULL_MAPS_DIR}/${map.image}.png`,
+    href: map.image,
     x: 0,
     y: 0,
     width: VIEW_W,
@@ -408,7 +363,7 @@ function render() {
   );
 
   const banner = $("banner");
-  if (banner) banner.src = `${IMG}/maps/${BANNERS[index]}.png`;
+  if (banner) banner.src = map.banner;
 
   const boardEl = $("board");
   boardEl.setAttribute("viewBox", `0 0 ${VIEW_W} ${VIEW_H}`);

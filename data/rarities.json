@@ -1,0 +1,103 @@
+{
+  "rarities": [
+    {
+      "key": "common",
+      "label": "Commune",
+      "item_label": "Commun",
+      "bar_label": "Commun",
+      "color": "#b4b4bc",
+      "augment_slots": 2,
+      "merge_copies": 3,
+      "aliases": ["common", "commun", "commune"]
+    },
+    {
+      "key": "uncommon",
+      "label": "Peu commune",
+      "item_label": "Peu commun",
+      "bar_label": "Peu Commun",
+      "color": "#6fd16f",
+      "augment_slots": 2,
+      "merge_copies": 3,
+      "aliases": ["uncommon", "peu commun", "peu commune"]
+    },
+    {
+      "key": "rare",
+      "label": "Rare",
+      "item_label": "Rare",
+      "bar_label": "Rare",
+      "color": "#5aa9ff",
+      "augment_slots": 3,
+      "merge_copies": 3,
+      "aliases": ["rare"]
+    },
+    {
+      "key": "epic",
+      "label": "Épique",
+      "item_label": "Épique",
+      "bar_label": "Épique",
+      "color": "#c77dff",
+      "augment_slots": 3,
+      "merge_copies": 3,
+      "aliases": ["epic", "epique"]
+    },
+    {
+      "key": "legendary",
+      "label": "Légendaire",
+      "item_label": "Légendaire",
+      "bar_label": "Légendaire",
+      "color": "#ffa43c",
+      "augment_slots": 4,
+      "merge_copies": 2,
+      "aliases": ["legendary", "legendaire"]
+    },
+    {
+      "key": "mythic",
+      "label": "Mythique",
+      "item_label": "Mythique",
+      "bar_label": "Mythique",
+      "color": "#ff6b6b",
+      "augment_slots": 4,
+      "merge_copies": 2,
+      "aliases": ["mythic", "mythique"]
+    },
+    {
+      "key": "secret",
+      "label": "Secrète",
+      "item_label": "Secrète",
+      "bar_label": "Secrète",
+      "color": "#9fb3c0",
+      "augment_slots": 4,
+      "merge_copies": 2,
+      "aliases": ["secret", "secrete"]
+    },
+    {
+      "key": "limited",
+      "label": "Limitée",
+      "item_label": "Limitée",
+      "bar_label": "Limité",
+      "color": "#45d4c8",
+      "augment_slots": 2,
+      "merge_copies": 2,
+      "aliases": ["limited", "limite", "limitee"]
+    }
+  ],
+  "item_categories": [
+    {
+      "key": "time-skip",
+      "label": "Saut dans le temps",
+      "bar_label": "Time Skip",
+      "color": "#ffe554",
+      "aliases": ["time-skip", "saut dans le temps"]
+    },
+    {
+      "key": "mob-drop",
+      "label": "Drops de mobs",
+      "aliases": ["mob-drop", "drop de mobs", "drops de mobs"]
+    },
+    {
+      "key": "forge",
+      "label": "Crafts de la Forge",
+      "aliases": ["forge", "fonderie", "craft forge", "crafts de la forge"]
+    }
+  ]
+}

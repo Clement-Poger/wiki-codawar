@@ -82,12 +82,12 @@
             </label>
 
             <label for="bug-calc-wave">
-              Vague (1 – 51)
+              Vague (1 – <span data-limit="wave">…</span>)
               <input
                 id="bug-calc-wave"
                 type="number"
                 min="1"
-                max="51"
+                data-limit-max="wave"
                 value="1"
                 data-calc-wave
               >
@@ -127,6 +127,7 @@
   </footer>
 
   <script src="../../../scripts/shared/menu.js" defer></script>
+  <script type="module" src="../../../scripts/shared/page-limits.js"></script>
   <script type="module" src="../../../scripts/tower-defense/bug.js"></script>
 </body>
 </html>

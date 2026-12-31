@@ -1,14 +1,9 @@
 // Augments de la Forge équipables sur une tour : runes, gravures et résonances.
 // Elles partagent les mêmes emplacements ; les valeurs viennent de RunesCodawars.json.
-import { resolveSiteAsset } from "./site.js";
+import { loadGameData } from "./game-data.js";
+import { RARITIES, getRarity } from "./rarities.js";
 import { buildBigItemImageUrl } from "./utils.js";
-import {
-  RUNE_TEMPLATE_MAP,
-  RUNE_FR_DESCRIPTIONS,
-  ENGRAVING_FR,
-  RESONANCE_FR,
-  formatStatValue,
-} from "./augment-texts.js";
+import { describeRune, fillText, formatStatValue } from "./augment-texts.js";
 
 export const AUGMENT_KINDS = [
   { id: "rune", label: "Rune", plural: "Runes" },
@@ -16,18 +11,8 @@ export const AUGMENT_KINDS = [
   { id: "resonance", label: "Résonance", plural: "Résonances" },
 ];
 
-const SLOTS_BY_RARITY = {
-  common: 2,
-  uncommon: 2,
-  limited: 2,
-  rare: 3,
-  epic: 3,
-  legendary: 4,
-  mythic: 4,
-  secret: 4,
-};
-
-export const getSlotCount = (rarityKey) => SLOTS_BY_RARITY[rarityKey] ?? 2;
+export const getSlotCount = (rarityKey) =>
+  (getRarity(rarityKey) || RARITIES[0]).augment_slots;
 export const augmentKey = ({ kind, id }) => `${kind}:${id}`;
 
 export function buildAugmentCatalog(data) {
@@ -39,46 +24,45 @@ export function buildAugmentCatalog(data) {
       id: source.id,
       name,
       description,
+      stat: source.stat || "",
       effect,
       values,
       maxLevel: values.length,
       rarity: source.rarity || "",
       imageUrl:
         kind === "rune"
-          ? buildBigItemImageUrl(RUNE_TEMPLATE_MAP[source.id]?.spriteFile)
+          ? buildBigItemImageUrl(source.template?.image)
           : "",
       format: (level) => formatStatValue(values[level - 1], effect.unit),
     });
   };
-  const translated = (kind, source, dictionary) => {
-    const fr = dictionary[source.id];
-    const text = typeof fr?.effect === "function" ? fr.effect(source) : fr?.effect;
-    add(kind, source, fr?.name || source.name, text || source.effect, source);
-  };
-
-  for (const rune of data.runes || []) {
-    const fr = RUNE_FR_DESCRIPTIONS[rune.id]?.(rune);
+  for (const rune of data.runes || [])
     add(
       "rune",
       rune,
       rune.name_fr || rune.name,
-      fr?.explanation || rune.effect.explanation,
+      describeRune(rune).explanation,
       rune.effect,
     );
-  }
-  for (const item of data.engravings || [])
-    if (item.id) translated("engraving", item, ENGRAVING_FR);
   // La liste des résonances contient aussi les règles de moulage, sans identifiant.
-  for (const item of data.resonances || [])
-    if (item.id) translated("resonance", item, RESONANCE_FR);
+  for (const [kind, list] of [
+    ["engraving", data.engravings],
+    ["resonance", data.resonances],
+  ])
+    for (const item of list || [])
+      if (item.id)
+        add(
+          kind,
+          item,
+          item.name_fr || item.name,
+          fillText(item.effect_fr || item.effect, item),
+          item,
+        );
   return catalog;
 }
 
 export async function loadAugmentCatalog() {
-  const response = await fetch(resolveSiteAsset("data/RunesCodawars.json"));
-  if (!response.ok)
-    throw new Error(`Impossible de charger les runes : ${response.status}`);
-  return buildAugmentCatalog(await response.json());
+  return buildAugmentCatalog(await loadGameData("data/RunesCodawars.json"));
 }
 
 /** Augments réellement actifs : connus, dans la limite des places de la tour. */
@@ -111,34 +95,20 @@ export function getAugmentEffects(resolved) {
     slowedDamagePct: 0,
     multiTargetPct: 0,
   };
-  for (const { kind, id, value, spec } of resolved) {
-    const { effect } = spec;
-    if (kind === "rune") {
-      if (id === "burn") effects.burnPct += value;
-      else if (id === "momentum") effects.attackSpeedPct += value;
-      else if (id === "echo") effects.echoPct += value;
-      else if (id === "fracture") effects.fracturePct += value;
-      else if (id === "overcharge") {
-        effects.overchargeMult = value;
-        effects.overchargeInterval = effect.trigger_interval_seconds ?? 10;
-      } else if (id === "ricochet") {
-        effects.multiTargetPct +=
-          (value * (effect.bounce_damage_percent ?? 50)) /
-          (effect.trigger_every_n_shots ?? 5);
-      }
-      continue;
+  for (const { value, spec } of resolved) {
+    // Le champ « stat » du JSON indique quelle stat l'augment modifie.
+    const { stat, effect } = spec;
+    if (!(stat in effects)) continue;
+    if (stat === "overchargeMult") {
+      effects.overchargeMult = value;
+      effects.overchargeInterval = effect.trigger_interval_seconds;
+    } else if (effect.bounce_damage_percent) {
+      // Rebonds : nombre × dégâts par rebond, répartis sur les tirs du cycle.
+      effects[stat] +=
+        (value * effect.bounce_damage_percent) / effect.trigger_every_n_shots;
+    } else {
+      effects[stat] += value;
     }
-    // Gravures et résonances ont les mêmes identifiants pour les mêmes stats.
-    if (id === "damage") effects.damagePct += value;
-    else if (id === "attack-speed") effects.attackSpeedPct += value;
-    else if (id === "range") effects.rangePct += value;
-    else if (id === "critical-chance") effects.critChancePts += value;
-    else if (id === "critical-damage") effects.critDamagePct += value;
-    else if (id === "boss-damage") effects.bossDamagePct += value;
-    else if (id === "damage-vs-swarms") effects.swarmDamagePct += value;
-    else if (id === "damage-vs-slowed") effects.slowedDamagePct += value;
-    else if (id === "pierce" || id === "splash")
-      effects.multiTargetPct += value;
   }
   return effects;
 }

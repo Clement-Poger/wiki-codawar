@@ -1,7 +1,9 @@
+import { ITEM_CATEGORIES, RARITIES } from "../shared/rarities.js";
+
 // Barre de progression par rareté, fixée en bas de la page Items.
-const RARITIES = [
-  ["common", "Commun"], ["uncommon", "Peu Commun"], ["rare", "Rare"], ["epic", "Épique"],
-  ["legendary", "Légendaire"], ["mythic", "Mythique"], ["secret", "Secrète"], ["limited", "Limité"], ["time-skip", "Time Skip"]
+const STEPS = [
+  ...RARITIES,
+  ...ITEM_CATEGORIES.filter((category) => category.bar_label)
 ];
 const bar = document.querySelector("[data-rarity-bar]");
 const list = document.querySelector("[data-items-list]");
@@ -10,13 +12,13 @@ const sectionFor = (key) => list.querySelector(`.items-category[data-rarity="${k
 const isRaritySort = () => sort.value.startsWith("rarity");
 let current = null;
 
-const buttons = RARITIES.map(([key, label]) => {
+const buttons = STEPS.map(({ key, bar_label: label, color }) => {
   const button = document.createElement("button");
   button.type = "button";
   button.textContent = label;
-  const stepColor = key === "time-skip"
-    ? "var(--item-rarity-time-skip, #ffe554)"
-    : `var(--color-rarity-${key})`;
+  const stepColor = RARITIES.some((rarity) => rarity.key === key)
+    ? `var(--color-rarity-${key}, ${color})`
+    : `var(--item-rarity-${key}, ${color})`;
   button.style.setProperty("--step", stepColor);
   button.addEventListener("click", () => {
     // La navigation par rareté suppose un tri par rareté.

@@ -4,32 +4,14 @@ import {
   loadBugsData,
   resolveSiteAsset
 } from "../shared/site.js";
+import { DIFFICULTIES, TOTAL_WAVES } from "../shared/tower-data.js";
 import { fetchJsonSafe, normalizeKey } from "../shared/utils.js";
 
-const TOTAL_WAVES = 51;
-const DIFFICULTY_ORDER = ["easy", "medium", "hard", "hardcore"];
-const DIFFICULTY_LABELS = {
-  easy: "Facile",
-  medium: "Moyenne",
-  hard: "Difficile",
-  hardcore: "Hardcore"
-};
-const MODE_KEYS = {
-  easy: "facile",
-  medium: "moyen",
-  hard: "difficile",
-  hardcore: "hardcore"
-};
-const BOSS_NAME_TO_ID = {
-  "legacy code": "boss-legacy-code",
-  "spaghetti code": "boss-spaghetti-code",
-  "blue screen": "boss-blue-screen",
-  "zero-day": "boss-zero-day",
-  "zero day": "boss-zero-day",
-  "la reine du backlog": "boss-backlog-queen",
-  "backlog queen": "boss-backlog-queen",
-  "end of life": "boss-end-of-life"
-};
+const DIFFICULTY_ORDER = DIFFICULTIES.map(({ key }) => key);
+const DIFFICULTY_LABELS = Object.fromEntries(
+  DIFFICULTIES.map(({ key, wave_label }) => [key, wave_label])
+);
+const MODE_KEYS = Object.fromEntries(DIFFICULTIES.map(({ key, mode }) => [key, mode]));
 
 const nameCollator = new Intl.Collator("fr", { sensitivity: "base" });
 const integerFormatter = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
@@ -81,9 +63,12 @@ async function loadAllWaveResources() {
   };
 }
 
-function resolveBossId(bossName) {
-  const normalized = normalizeKey(bossName);
-  return BOSS_NAME_TO_ID[normalized] || null;
+function resolveBossId(bossName, bugsById) {
+  const wanted = normalizeKey(bossName);
+  const boss = Object.values(bugsById).find(bug =>
+    bug.type === "Boss" && [bug.name, ...(bug.aliases || [])].some(name => normalizeKey(name) === wanted)
+  );
+  return boss?.id || null;
 }
 
 /* --------------------------------------------------------------------------
@@ -147,7 +132,7 @@ function buildWaveSnapshot(resources, difficulty, wave) {
 
   // 2. Boss de la vague
   for (const bossName of record.bossNames || []) {
-    const bossId = resolveBossId(bossName);
+    const bossId = resolveBossId(bossName, bugsById);
     if (bossId && bugsById[bossId]) {
       incomingCounts.set(bossId, (incomingCounts.get(bossId) || 0) + 1);
     }
@@ -194,7 +179,7 @@ function buildWaveSnapshot(resources, difficulty, wave) {
       ratio,
       isBoss: false,
       isFinal: false,
-      spawnNote: "Invoqués par Fork (2 par Fork)",
+      spawnNote: bug.spawn_note || "",
       isMaxEstimate: false
     });
   }
@@ -214,7 +199,7 @@ function buildWaveSnapshot(resources, difficulty, wave) {
       ratio,
       isBoss: false,
       isFinal: false,
-      spawnNote: "Lâchés par Legacy Code",
+      spawnNote: bug.spawn_note || "",
       isMaxEstimate: false
     });
   }
@@ -233,7 +218,7 @@ function buildWaveSnapshot(resources, difficulty, wave) {
       ratio,
       isBoss: false,
       isFinal: false,
-      spawnNote: "Pondus par Spam (maximum possible)",
+      spawnNote: bug.spawn_note || "",
       isMaxEstimate: true
     });
   }
@@ -278,9 +263,7 @@ function buildWaveSnapshot(resources, difficulty, wave) {
     maxOptionalSpawnsHp,
     totalWaveHp,
     topThreat,
-    hasExclusions: bosses.some(b =>
-      b.bug.id === "boss-backlog-queen" || b.bug.id === "boss-end-of-life"
-    )
+    hasExclusions: bosses.some(b => b.bug.uncounted_spawns)
   };
 }
 
@@ -490,15 +473,14 @@ async function initWavesCatalog() {
 
   const renderQuickLinks = difficulty => {
     if (!quickLinks) return;
-    const keyWaves = [
-      { wave: 1, label: "Vague 1" },
-      { wave: 10, label: "Boss V.10" },
-      { wave: 20, label: "Boss V.20" },
-      { wave: 30, label: "Boss V.30" },
-      { wave: 40, label: "Boss V.40" },
-      { wave: 50, label: "Boss V.50" },
-      { wave: 51, label: "Boss final V.51" }
-    ];
+    const bossWaves = resources.bugs
+      .filter(bug => bug.arrival.kind === "boss" || bug.arrival.kind === "final")
+      .map(({ arrival }) => ({
+        wave: arrival.wave,
+        label: `${arrival.kind === "final" ? "Boss final" : "Boss"} V.${arrival.wave}`
+      }))
+      .sort((a, b) => a.wave - b.wave);
+    const keyWaves = [{ wave: 1, label: "Vague 1" }, ...bossWaves];
     quickLinks.replaceChildren(
       ...keyWaves.map(({ wave, label }) => {
         const link = document.createElement("a");

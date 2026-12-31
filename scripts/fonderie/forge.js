@@ -2,12 +2,11 @@ import { setIcons } from "../shared/icons.js";
 import { resolveSiteAsset } from "../shared/site.js";
 import { getInitials, normalizeKey } from "../shared/utils.js";
 import {
-  RUNE_TEMPLATE_MAP,
-  RUNE_FR_DESCRIPTIONS,
-  ENGRAVING_FR,
-  RESONANCE_FR,
+  describeRune,
+  fillText,
   formatStatValue,
 } from "../shared/augment-texts.js";
+import { RARITY_LABELS, RARITY_ORDER } from "../shared/rarities.js";
 
 const DEFAULT_RUNES_URL = resolveSiteAsset("data/RunesCodawars.json");
 const BIG_ITEM_IMAGE_BASE = resolveSiteAsset("assets/img/Machine/Asset_items/Asset_big_item/");
@@ -16,12 +15,6 @@ const CRAFTS_PAGE_URL = resolveSiteAsset("wiki/fonderie/crafts/index.html");
 const numberFormatter = new Intl.NumberFormat("fr-FR", {
   maximumFractionDigits: 2,
 });
-
-const RARITY_META = {
-  common: { label: "Commune", rank: 1 },
-  rare: { label: "Rare", rank: 2 },
-  epic: { label: "Épique", rank: 3 },
-};
 
 function buildSpriteUrl(fileName) {
   if (!fileName) return "";
@@ -42,33 +35,23 @@ function formatShortTileValue(val, unit = "") {
 }
 
 function getRuneDetails(rune) {
-  const rarityInfo = RARITY_META[rune.rarity] || {
-    label: rune.rarity || "Rune",
-    rank: 99,
+  const rarityRank = RARITY_ORDER.indexOf(rune.rarity);
+  const template = rune.template || {
+    id: `template-${rune.id}`,
+    name: `Gabarit ${rune.name_fr || rune.name}`,
+    image: "",
   };
-  const template = RUNE_TEMPLATE_MAP[rune.id] || {
-    templateId: `template-${rune.id}`,
-    templateName: `Gabarit ${rune.name_fr || rune.name}`,
-    spriteFile: "",
-  };
-  const builder = RUNE_FR_DESCRIPTIONS[rune.id];
-  const fr = builder
-    ? builder(rune)
-    : {
-        summary: rune.effect?.summary || "",
-        explanation: rune.effect?.explanation || "",
-        mechanics: [{ label: "Niveau max", value: `Niv. ${rune.max_level || 5}` }],
-      };
+  const fr = describeRune(rune);
 
   return {
     ...rune,
     displayName: rune.name_fr || rune.name,
-    rarityLabel: rarityInfo.label,
-    rarityRank: rarityInfo.rank,
-    templateId: template.templateId,
-    templateName: template.templateName,
-    spriteUrl: buildSpriteUrl(template.spriteFile),
-    craftUrl: buildTemplateCraftUrl(template.templateId),
+    rarityLabel: RARITY_LABELS[rune.rarity] || rune.rarity || "Rune",
+    rarityRank: rarityRank === -1 ? RARITY_ORDER.length : rarityRank,
+    templateId: template.id,
+    templateName: template.name,
+    spriteUrl: buildSpriteUrl(template.image),
+    craftUrl: buildTemplateCraftUrl(template.id),
     summaryFr: fr.summary,
     explanationFr: fr.explanation,
     mechanics: fr.mechanics,
@@ -303,18 +286,14 @@ function renderRuneModal(modalBody, modalPanel, rune, onSimulateRarity) {
   modalPanel.scrollTop = 0;
 }
 
-function renderStatsTableRows(tbody, entries, frDictionary, levelCount) {
+function renderStatsTableRows(tbody, entries, levelCount) {
   tbody.replaceChildren();
   const fragment = document.createDocumentFragment();
 
   for (const entry of entries) {
     const tr = document.createElement("tr");
-    const trFr = frDictionary[entry.id];
-    const displayName = trFr?.name || entry.name;
-    const displayEffect =
-      typeof trFr?.effect === "function"
-        ? trFr.effect(entry)
-        : trFr?.effect || entry.effect;
+    const displayName = entry.name_fr || entry.name;
+    const displayEffect = fillText(entry.effect_fr || entry.effect, entry);
 
     const nameTd = document.createElement("td");
     nameTd.className = "forge-table-name";
@@ -417,7 +396,7 @@ function renderMoldSection(container, mold) {
     btn.type = "button";
     btn.className = "mold-seg-btn";
     btn.dataset.rarity = key;
-    btn.textContent = `${RARITY_META[key].label} (${mold.baseSuccessChance[key]} %)`;
+    btn.textContent = `${RARITY_LABELS[key]} (${mold.baseSuccessChance[key]} %)`;
     btn.addEventListener("click", () => {
       state.rarity = key;
       updateCalc();
@@ -829,18 +808,14 @@ async function initForgePage() {
     const query = normalizeKey(engravingSearch?.value || "");
     const visible = engravings.filter((eng) => {
       if (!query) return true;
-      const trFr = ENGRAVING_FR[eng.id];
-      const effectFr =
-        typeof trFr?.effect === "function"
-          ? trFr.effect(eng)
-          : trFr?.effect || eng.effect;
+      const effectFr = fillText(eng.effect_fr || eng.effect, eng);
       const haystack = normalizeKey(
-        [eng.id, eng.name, trFr?.name || "", eng.effect, effectFr].join(" "),
+        [eng.id, eng.name, eng.name_fr || "", eng.effect, effectFr].join(" "),
       );
       return haystack.includes(query);
     });
 
-    renderStatsTableRows(engravingsBody, visible, ENGRAVING_FR, 5);
+    renderStatsTableRows(engravingsBody, visible, 5);
     if (engravingsEmpty) {
       engravingsEmpty.hidden = visible.length > 0;
     }
@@ -850,7 +825,7 @@ async function initForgePage() {
   renderEngravings();
 
   // Section 3 : Résonances
-  renderStatsTableRows(resonancesBody, resonances, RESONANCE_FR, 3);
+  renderStatsTableRows(resonancesBody, resonances, 3);
 
   // Ouverture directe via ?rune=<id> si présent dans l'URL
   const requestedRune = new URLSearchParams(window.location.search).get("rune");

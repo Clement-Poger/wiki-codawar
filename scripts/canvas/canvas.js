@@ -6,17 +6,8 @@ import {
   loadCanvasToolsData,
   loadPaletteData,
 } from "../shared/site.js";
+import { RARITY_ORDER } from "../shared/rarities.js";
 
-const rarityOrder = [
-  "common",
-  "uncommon",
-  "rare",
-  "epic",
-  "legendary",
-  "mythic",
-  "secret",
-  "limited",
-];
 const nameCollator = new Intl.Collator("fr", { sensitivity: "base" });
 
 async function renderPalette() {
@@ -58,8 +49,8 @@ async function renderCanvasCatalog(
 
     const items = [...(await loadData())].sort((first, second) => {
       const rarityDifference =
-        rarityOrder.indexOf(getRarityKey(first.rarity)) -
-        rarityOrder.indexOf(getRarityKey(second.rarity));
+        RARITY_ORDER.indexOf(getRarityKey(first.rarity)) -
+        RARITY_ORDER.indexOf(getRarityKey(second.rarity));
       return rarityDifference || nameCollator.compare(first.name, second.name);
     });
     container.replaceChildren(...items.map(createCanvasItemCard));

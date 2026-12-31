@@ -1,6 +1,7 @@
 import { setIcons } from "./icons.js";
+import { loadGameData } from "./game-data.js";
+import { findRarity } from "./rarities.js";
 const siteRoot = new URL("../../", import.meta.url);
-const towersDataFile = new URL("data/towers.json", siteRoot);
 const bugsDataFile = new URL("data/bugs.json", siteRoot);
 const paletteDataFile = new URL("data/codawar-palette.json", siteRoot);
 const canvasToolsDataFile = new URL("data/canvas-tools.json", siteRoot);
@@ -43,13 +44,7 @@ export async function loadCanvasInventoryData() {
 }
 
 export async function loadTowersData() {
-  towersDataPromise ??= fetch(towersDataFile).then(response => {
-    if (!response.ok) {
-      throw new Error(`Impossible de charger les données des tours : ${response.status}`);
-    }
-
-    return response.json();
-  }).then(data => {
+  towersDataPromise ??= loadGameData("data/towers.json").then(data => {
     if (!data || typeof data !== "object" || Array.isArray(data)) {
       throw new Error("Le fichier towers.json doit contenir un objet de tours.");
     }
@@ -61,22 +56,21 @@ export async function loadTowersData() {
       && typeof tower.name === "string"
       && typeof tower.rarity === "string"
       && typeof tower.gif === "string"
-      && typeof tower.dps === "number"
-      && typeof tower.sps === "number"
-      && typeof tower.critic_percentage === "number"
-      && typeof tower.portee === "number";
+      && typeof tower.portee === "number"
+      && (tower.support || typeof tower.critic_percentage === "number");
 
     towers.forEach(tower => {
       if (!isValidTower(tower)) {
-        throw new Error(`La Tour ${tower.name} pose probleme (${typeof tower.id},
-          ${typeof tower.name}, ${typeof tower.rarity}, ${typeof tower.gif},
-          ${typeof tower.dps}, ${typeof tower.sps}, ${typeof tower.critic_percentage},
-          ${typeof tower.portee})`);
-        
+        throw new Error(`La tour ${tower?.name || "inconnue"} est incomplète dans towers.json.`);
       }
-    })
+    });
 
-    return towers;
+    // Le DPS de base se déduit des dégâts et de la cadence.
+    return towers.map(tower => ({
+      ...tower,
+      dps: tower.damage ? Math.round(tower.damage * tower.attack_speed) : tower.dps || 0,
+      sps: tower.attack_speed ?? tower.sps ?? 0
+    }));
   });
 
   return towersDataPromise;
@@ -182,31 +176,7 @@ export function formatBugArrival(bug, bugsById = {}) {
 }
 
 export function getRarityKey(rarity) {
-  const normalized = (rarity || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLocaleLowerCase("fr")
-    .trim();
-
-  const rarityKeys = {
-    commune: "common",
-    common: "common",
-    "peu commune": "uncommon",
-    uncommon: "uncommon",
-    rare: "rare",
-    epique: "epic",
-    epic: "epic",
-    legendaire: "legendary",
-    legendary: "legendary",
-    mythique: "mythic",
-    mythic: "mythic",
-    secrete: "secret",
-    secret: "secret",
-    limitee: "limited",
-    limited: "limited"
-  };
-
-  return rarityKeys[normalized] || "common";
+  return findRarity(rarity)?.key || "common";
 }
 
 export function createTowerCard(tower) {

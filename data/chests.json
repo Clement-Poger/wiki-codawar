@@ -1,0 +1,44 @@
+[
+  {
+    "key": "Petite lootbox",
+    "label": "Petite lootbox",
+    "temporary": false,
+    "accent": "var(--color-rarity-rare)",
+    "image": "assets/img/Boutique/Asset_boutique/buyable_box_open.png"
+  },
+  {
+    "key": "Lootbox standard",
+    "label": "Lootbox standard",
+    "temporary": false,
+    "accent": "var(--color-rarity-epic)",
+    "image": "assets/img/Boutique/Asset_boutique/buyable_box_open.png"
+  },
+  {
+    "key": "Grande lootbox",
+    "label": "Grande lootbox",
+    "temporary": false,
+    "accent": "var(--color-rarity-legendary)",
+    "image": "assets/img/Boutique/Asset_boutique/buyable_box_open.png"
+  },
+  {
+    "key": "Lootbox ultime",
+    "label": "Lootbox ultime",
+    "temporary": false,
+    "accent": "var(--color-rarity-mythic)",
+    "image": "assets/img/Boutique/Asset_boutique/buyable_box_open.png"
+  },
+  {
+    "key": "1h",
+    "label": "Coffre 1 h",
+    "temporary": true,
+    "accent": "var(--color-rarity-uncommon)",
+    "image": "assets/img/Boutique/Asset_boutique/hour_box_open.png"
+  },
+  {
+    "key": "quotidien",
+    "label": "Coffre journalier",
+    "temporary": true,
+    "accent": "var(--accent)",
+    "image": "assets/img/Boutique/Asset_boutique/day_box_open.png"
+  }
+]

@@ -1,3 +1,6 @@
+import { loadGameData } from "../shared/game-data.js";
+import { findRarity } from "../shared/rarities.js";
+import { DIFFICULTIES, TOTAL_WAVES } from "../shared/tower-data.js";
 import { setIcons } from "../shared/icons.js";
 import { resolveSiteAsset } from "../shared/site.js";
 import {
@@ -19,191 +22,29 @@ const CRAFTS_URL = resolveSiteAsset("wiki/fonderie/crafts/index.html");
 
 const FARM_DIFFICULTIES = [
   { key: "any", label: "N'importe", urlParam: null, rank: 0 },
-  { key: "facile", label: "Facile", urlParam: "facile", rank: 1 },
-  { key: "moyen", label: "Moyen", urlParam: "moyen", rank: 2 },
-  { key: "difficile", label: "Difficile", urlParam: "difficile", rank: 3 },
-  { key: "hardcore", label: "Hardcore", urlParam: "hardcore", rank: 4 },
+  ...DIFFICULTIES.map(({ mode, label }, index) => ({
+    key: mode,
+    label,
+    urlParam: mode,
+    rank: index + 1,
+  })),
 ];
 
 const CONCRETE_DIFFICULTIES = FARM_DIFFICULTIES.filter((d) => d.key !== "any");
 const CONCRETE_DIFF_KEYS = CONCRETE_DIFFICULTIES.map((d) => d.key);
 const DIFFICULTY_BY_KEY = new Map(FARM_DIFFICULTIES.map((d) => [d.key, d]));
 
-const ALL_MOBS_DROP_IDS = new Set(["scrap", "core-dump", "affinity-debris"]);
+const catalog = await loadGameData("data/item-catalog.json");
+const MOB_DROP_CATALOG = catalog.mob_drops;
+// Drops communs à tous les mobs
+const ALL_MOBS_DROP_IDS = new Set(
+  Object.keys(MOB_DROP_CATALOG).filter(
+    (id) => MOB_DROP_CATALOG[id].category === "all",
+  ),
+);
 
-const RARITY_COLOR_MAP = new Map([
-  ["common", "var(--color-rarity-common, #b4b4bc)"],
-  ["commun", "var(--color-rarity-common, #b4b4bc)"],
-  ["uncommon", "var(--color-rarity-uncommon, #6fd16f)"],
-  ["peu commun", "var(--color-rarity-uncommon, #6fd16f)"],
-  ["rare", "var(--color-rarity-rare, #5aa9ff)"],
-  ["epic", "var(--color-rarity-epic, #c77dff)"],
-  ["epique", "var(--color-rarity-epic, #c77dff)"],
-  ["legendary", "var(--color-rarity-legendary, #ffa43c)"],
-  ["legendaire", "var(--color-rarity-legendary, #ffa43c)"],
-  ["mythic", "var(--color-rarity-mythic, #ff6b6b)"],
-  ["mythique", "var(--color-rarity-mythic, #ff6b6b)"],
-  ["limited", "var(--color-rarity-limited, #45d4c8)"],
-  ["secret", "var(--color-rarity-secret, #9fb3c0)"],
-]);
-
-const BOSS_NAME_ALIASES = new Map([
-  ["legacy-code", ["legacy-code", "legacy"]],
-  ["spaghetti-code", ["spaghetti-code", "spaghetti"]],
-  ["blue-screen", ["blue-screen"]],
-  ["zero-day", ["zero-day"]],
-  [
-    "la-reine-du-backlog",
-    [
-      "backlog-queen",
-      "reine-du-backlog",
-      "la-reine-du-backlog",
-      "reine",
-      "queen",
-    ],
-  ],
-  ["end-of-life", ["end-of-life"]],
-]);
-
-const MOB_DROP_CATALOG = {
-  scrap: {
-    name: "Limaille",
-    file: "big_limaille_sprite.png",
-    category: "all",
-  },
-  "core-dump": {
-    name: "Carotte de core dump",
-    file: "big_carotte_de_core_dump_sprite.png",
-    category: "all",
-  },
-  "affinity-debris": {
-    name: "Débris d'affinité",
-    file: "big_debris_affinite_sprite.png",
-    category: "all",
-  },
-  "stack-trace-curl": {
-    name: "Copeau de stack trace",
-    file: "big_copeau_de_stack_trace_sprite.png",
-  },
-  "thread-spool": {
-    name: "Fil de thread",
-    file: "big_fil_de_thread_sprite.png",
-  },
-  "shell-scale": {
-    name: "Écaille de carapace",
-    file: "big_ecaille_de_carapace_sprite.png",
-  },
-  "swarm-cluster": {
-    name: "Grappe d'essaim",
-    file: "big_grappe_d_essaim_sprite.png",
-  },
-  "forked-branch": {
-    name: "Branche fourchue",
-    file: "big_branche_fourchue_sprite.png",
-  },
-  "private-key": {
-    name: "Clé privée",
-    file: "big_cle_privee_sprite.png",
-  },
-  "zombie-residue": {
-    name: "Résidu de zombie",
-    file: "big_residu_de_zombie_sprite.png",
-  },
-  "uncertain-quark": {
-    name: "Quark incertain",
-    file: "big_quark_incertain_sprite.png",
-  },
-  "jammed-semaphore": {
-    name: "Sémaphore grippé",
-    file: "notsurebig_semaphore_grippe_sprite.png",
-  },
-  "wild-patch": {
-    name: "Rustine sauvage",
-    file: "notsurebig_rustine_sauvage_sprite.png",
-  },
-  "spam-bundle": {
-    name: "Paquet de pourriel",
-    file: "big_paquet_de_pourriel_sprite.png",
-  },
-  "null-pointer": {
-    name: "Pointeur nul",
-    file: "notsurebig_pointeur_null_sprite.png",
-  },
-  "rootkit-root": {
-    name: "Racine root",
-    file: "notsurebig_racine_root_sprite.png",
-  },
-  "core-legacy-code": {
-    name: "Noyau de Legacy Code",
-    file: "big_noyau_de_legacy_code_sprite.png",
-    category: "boss",
-  },
-  "core-spaghetti-code": {
-    name: "Noyau de Spaghetti Code",
-    file: "big_noyau_de_spaguetti_code_sprite.png",
-    category: "boss",
-  },
-  "core-blue-screen": {
-    name: "Noyau de Blue Screen",
-    file: "big_noyau_de_blue_screen_sprite.png",
-    category: "boss",
-  },
-  "core-zero-day": {
-    name: "Noyau de Zero Day",
-    file: "big_noyau_de_zero_day_sprite.png",
-    category: "boss",
-  },
-  "core-backlog-queen": {
-    name: "Noyau de la Reine",
-    file: "big_noyau_de_la_reine_sprite.png",
-    category: "boss",
-  },
-  "core-end-of-life": {
-    name: "Noyau de End of Life",
-    file: "big_noyau_de_end_of_life_sprite.png",
-    category: "boss",
-  },
-};
-
-const CRAFT_NAME_CATALOG = {
-  scrap: "Limaille",
-  ingot: "Lingot",
-  "alloy-power": "Alliage de braise",
-  "alloy-cadence": "Alliage de foudre",
-  "alloy-range": "Alliage de verre",
-  "alloy-critical": "Alliage de cristal",
-  "alloy-control": "Alliage de givre",
-  "alloy-area": "Alliage de soufre",
-  "refined-alloy-power": "Alliage raffiné de braise",
-  "refined-alloy-cadence": "Alliage raffiné de foudre",
-  "refined-alloy-range": "Alliage raffiné de verre",
-  "refined-alloy-critical": "Alliage raffiné de cristal",
-  "refined-alloy-control": "Alliage raffiné de givre",
-  "refined-alloy-area": "Alliage raffiné de soufre",
-  report: "Rapport d'autopsie",
-  "shards-legacy-code": "Éclats de Legacy Code",
-  "shards-spaghetti-code": "Éclats de Spaghetti Code",
-  "shards-blue-screen": "Éclats de Blue Screen",
-  "shards-zero-day": "Éclats de Zero Day",
-  "shards-backlog-queen": "Éclats de Reine",
-  "shards-end-of-life": "Éclats de End of Life",
-  flux: "Flux",
-  rivet: "Rivet",
-  "master-rivet": "Rivet de maître",
-  patch: "Correctif",
-  script: "Script",
-  library: "Bibliothèque",
-  microservice: "Microservice",
-  "release-candidate": "Release Candidate",
-  "template-ricochet": "Gabarit Ricochet",
-  "template-overcharge": "Gabarit Surcharge",
-  "template-burn": "Gabarit Brûlure",
-  "template-echo": "Gabarit Écho",
-  "template-momentum": "Gabarit Élan",
-  "template-freeze": "Gabarit Gel",
-  "template-fracture": "Gabarit Fracture",
-  "template-plunder": "Gabarit Pillage",
-};
+// Écritures possibles du nom de chaque boss, d'après bugs.json
+const BOSS_NAME_ALIASES = new Map();
 
 const nameCollator = new Intl.Collator("fr", { sensitivity: "base" });
 
@@ -240,8 +81,8 @@ function resolveBugAccentColor(bug, isBoss) {
     if (/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(raw) || raw.startsWith("rgb")) {
       return raw;
     }
-    const mapped = RARITY_COLOR_MAP.get(normalizeKey(raw));
-    if (mapped) return mapped;
+    const rarity = findRarity(raw);
+    if (rarity) return `var(--color-rarity-${rarity.key}, ${rarity.color})`;
   }
   return isBoss
     ? "var(--color-rarity-mythic, #ff6b6b)"
@@ -438,13 +279,23 @@ function getDropCountInWave(waveRecord, drop, bugLabelLookup) {
   return count;
 }
 
+function registerBossAliases(bugsData) {
+  for (const bug of Object.values(bugsData || {})) {
+    if (bug?.type !== "Boss") continue;
+    const slugs = [bug.name, bug.id.replace(/^boss-/, ""), ...(bug.aliases || [])].map(
+      normalizeSlug,
+    );
+    for (const slug of slugs) BOSS_NAME_ALIASES.set(slug, slugs);
+  }
+}
+
 function buildDropsCatalog(bugsData, foundryData) {
+  registerBossAliases(bugsData);
   const itemImages = buildItemImagesMap(foundryData);
   const dropsById = new Map();
 
   // 1. Drops globaux (tous les mobs)
-  const globalOrder = ["scrap", "core-dump", "affinity-debris"];
-  for (const id of globalOrder) {
+  for (const id of ALL_MOBS_DROP_IDS) {
     const meta = MOB_DROP_CATALOG[id];
     dropsById.set(id, {
       id,
@@ -592,7 +443,7 @@ function buildRecipePresets(foundryData, dropsById) {
         if (!id) continue;
         recipesById.set(normalizeKey(id), {
           id,
-          name: CRAFT_NAME_CATALOG[id] || formatSlugName(id),
+          name: catalog.foundry_items[id]?.name || formatSlugName(id),
           machineKey,
           ingredients: Array.isArray(recipe.ingredients)
             ? recipe.ingredients
@@ -659,7 +510,7 @@ function buildRecipePresets(foundryData, dropsById) {
 }
 
 function getGlobalMaxWave(wavesBugsData) {
-  let maxWave = 51;
+  let maxWave = TOTAL_WAVES;
   for (const diff of CONCRETE_DIFFICULTIES) {
     const waves = wavesBugsData?.modes?.[diff.key]?.waves;
     if (!Array.isArray(waves)) continue;
@@ -1307,17 +1158,9 @@ async function initFarmOptimizer() {
         "Sélectionnez un ou plusieurs débris ci-dessus (ou choisissez une recette à pré-remplir) pour trouver la vague la plus rentable dans vos limites.";
       empty.append(msg);
 
-      const examples = [
-        { label: "Limaille (tous les mobs)", ids: ["scrap"] },
-        {
-          label: "Copeau + Écaille (multi-farm)",
-          ids: ["stack-trace-curl", "shell-scale"],
-        },
-        {
-          label: "Grappe + Branche + Clé privée",
-          ids: ["swarm-cluster", "forked-branch", "private-key"],
-        },
-      ].filter((ex) => ex.ids.every((id) => dropsById.has(id)));
+      const examples = catalog.farm_examples.filter((ex) =>
+        ex.ids.every((id) => dropsById.has(id)),
+      );
 
       if (examples.length > 0) {
         const exWrap = document.createElement("div");

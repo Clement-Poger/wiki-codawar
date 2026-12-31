@@ -1,3 +1,5 @@
+import { loadGameData } from "../shared/game-data.js";
+import { findRarity } from "../shared/rarities.js";
 import { setIcons } from "../shared/icons.js";
 import { resolveSiteAsset } from "../shared/site.js";
 import {
@@ -17,357 +19,19 @@ const rateFormatter = new Intl.NumberFormat("fr-FR", {
   maximumFractionDigits: 2,
 });
 
-const MACHINE_META = {
-  Goulotte: {
-    label: "Goulotte",
-    description: "Production autonome de limaille sans ingrédient requis.",
-    accent: "#B8ABA2",
-    rank: 1,
-  },
-  "Compilo-Fourneau": {
-    label: "Compilo-Fourneau",
-    description: "Fusionne la limaille en lingots pour les assemblages.",
-    accent: "#FF5722",
-    rank: 2,
-  },
-  Alambic: {
-    label: "Alambic",
-    description: "Transforme les débris d’affinité en alliages spécialisés.",
-    accent: "#FFB300",
-    rank: 3,
-  },
-  Raffinage: {
-    label: "Raffinage",
-    description: "Raffine les alliages d’affinité en versions supérieures.",
-    accent: "#C77DFF",
-    rank: 4,
-  },
-  "Banc de Test": {
-    label: "Banc de Test",
-    description: "Analyse les carottes de core dump pour générer des rapports.",
-    accent: "#45D4C8",
-    rank: 5,
-  },
-  Presse: {
-    label: "Presse",
-    description: "Comprime les noyaux de boss en éclats exploitables.",
-    accent: "#FF6B6B",
-    rank: 6,
-  },
-  Etabli: {
-    label: "Établi",
-    description: "Assemble composants, modules et gabarits avancés.",
-    accent: "#FFA43C",
-    rank: 7,
-  },
-};
-
-const FOUNDRY_ITEM_CATALOG = {
-  scrap: {
-    name: "Limaille",
-    file: "big_limaille_sprite.png",
-    kind: "Ressource Forge",
-  },
-  ingot: {
-    name: "Lingot",
-    file: "big_lingot_sprite.png",
-    kind: "Métal forgé",
-  },
-  "alloy-power": {
-    name: "Alliage de braise",
-    file: "big_alliage_de_braise_sprite.png",
-    kind: "Alliage · Puissance",
-  },
-  "alloy-cadence": {
-    name: "Alliage de foudre",
-    file: "big_alliage_de_foudre_sprite.png",
-    kind: "Alliage · Cadence",
-  },
-  "alloy-range": {
-    name: "Alliage de verre",
-    file: "big_alliage_de_verre_sprite.png",
-    kind: "Alliage · Portée",
-  },
-  "alloy-critical": {
-    name: "Alliage de cristal",
-    file: "big_alliage_de_cristal_sprite.png",
-    kind: "Alliage · Critique",
-  },
-  "alloy-control": {
-    name: "Alliage de givre",
-    file: "big_alliage_de_givre_sprite.png",
-    kind: "Alliage · Contrôle",
-  },
-  "alloy-area": {
-    name: "Alliage de soufre",
-    file: "big_alliage_de_souffre_sprite.png",
-    kind: "Alliage · Zone",
-  },
-  "refined-alloy-power": {
-    name: "Alliage raffiné de braise",
-    file: "big_alliage_raffine_de_braise_sprite.png",
-    kind: "Alliage raffiné · Puissance",
-  },
-  "refined-alloy-cadence": {
-    name: "Alliage raffiné de foudre",
-    file: "big_alliage_raffine_de_foudre_sprite.png",
-    kind: "Alliage raffiné · Cadence",
-  },
-  "refined-alloy-range": {
-    name: "Alliage raffiné de verre",
-    file: "big_alliage_raffine_de_verre_sprite.png",
-    kind: "Alliage raffiné · Portée",
-  },
-  "refined-alloy-critical": {
-    name: "Alliage raffiné de cristal",
-    file: "big_alliage_raffine_de_cristal_sprite.png",
-    kind: "Alliage raffiné · Critique",
-  },
-  "refined-alloy-control": {
-    name: "Alliage raffiné de givre",
-    file: "big_alliage_raffine_de_givre_sprite.png",
-    kind: "Alliage raffiné · Contrôle",
-  },
-  "refined-alloy-area": {
-    name: "Alliage raffiné de soufre",
-    file: "big_alliage_raffine_de_souffre_sprite.png",
-    kind: "Alliage raffiné · Zone",
-  },
-  report: {
-    name: "Rapport d'autopsie",
-    file: "big_rapport_d_autopsie_sprite.png",
-    kind: "Analyse",
-  },
-  "shards-legacy-code": {
-    name: "Éclats de Legacy Code",
-    file: "big_eclats_de_legacy_code_sprite.png",
-    kind: "Éclats de boss",
-  },
-  "shards-spaghetti-code": {
-    name: "Éclats de Spaghetti Code",
-    file: "big_eclats_de_spaguetti_code_sprite.png",
-    kind: "Éclats de boss",
-  },
-  "shards-blue-screen": {
-    name: "Éclats de Blue Screen",
-    file: "big_eclats_de_blue_screen_sprite.png",
-    kind: "Éclats de boss",
-  },
-  "shards-zero-day": {
-    name: "Éclats de Zero Day",
-    file: "big_eclats_de_zero-day_sprite.png",
-    kind: "Éclats de boss",
-  },
-  "shards-backlog-queen": {
-    name: "Éclats de Reine",
-    file: "big_eclats_de_reine_sprite.png",
-    kind: "Éclats de boss",
-  },
-  "shards-end-of-life": {
-    name: "Éclats de End of Life",
-    file: "big_eclats_de_end_of_life_sprite.png",
-    kind: "Éclats de boss",
-  },
-  flux: {
-    name: "Flux",
-    file: "big_flux_sprite.png",
-    kind: "Composant Forge",
-  },
-  rivet: {
-    name: "Rivet",
-    file: "big_rivet_sprite.png",
-    kind: "Composant Forge",
-  },
-  "master-rivet": {
-    name: "Rivet de maître",
-    file: "big_rivet_de_maitre_sprite.png",
-    kind: "Composant avancé",
-  },
-  patch: {
-    name: "Correctif",
-    file: "big_correctif_sprite.png",
-    kind: "Module",
-  },
-  script: {
-    name: "Script",
-    file: "big_script_sprite.png",
-    kind: "Module",
-  },
-  library: {
-    name: "Bibliothèque",
-    file: "big_bibliotheque_sprite.png",
-    kind: "Module",
-  },
-  microservice: {
-    name: "Microservice",
-    file: "big_microservice_sprite.png",
-    kind: "Module avancé",
-  },
-  "release-candidate": {
-    name: "Release Candidate",
-    file: "notsurebig_release_candidate_sprite.png",
-    kind: "Module ultime",
-  },
-  "template-ricochet": {
-    name: "Gabarit Ricochet",
-    file: "big_gabarit_1_sprite.png",
-    kind: "Gabarit",
-  },
-  "template-overcharge": {
-    name: "Gabarit Surcharge",
-    file: "big_gabarit_2_sprite.png",
-    kind: "Gabarit",
-  },
-  "template-burn": {
-    name: "Gabarit Brûlure",
-    file: "big_gabarit_3_sprite.png",
-    kind: "Gabarit",
-  },
-  "template-echo": {
-    name: "Gabarit Écho",
-    file: "big_gabarit_4_sprite.png",
-    kind: "Gabarit",
-  },
-  "template-momentum": {
-    name: "Gabarit Élan",
-    file: "big_gabarit_5_sprite.png",
-    kind: "Gabarit",
-  },
-  "template-freeze": {
-    name: "Gabarit Gel",
-    file: "big_gabarit_6_sprite.png",
-    kind: "Gabarit",
-  },
-  "template-fracture": {
-    name: "Gabarit Fracture",
-    file: "big_gabarit_7_sprite.png",
-    kind: "Gabarit",
-  },
-  "template-plunder": {
-    name: "Gabarit Pillage",
-    file: "big_gabarit_8_sprite.png",
-    kind: "Gabarit",
-  },
-};
-
-const MOB_DROP_CATALOG = {
-  "stack-trace-curl": {
-    name: "Copeau de stack trace",
-    file: "big_copeau_de_stack_trace_sprite.png",
-  },
-  "thread-spool": {
-    name: "Fil de thread",
-    file: "big_fil_de_thread_sprite.png",
-  },
-  "shell-scale": {
-    name: "Écaille de carapace",
-    file: "big_ecaille_de_carapace_sprite.png",
-  },
-  "swarm-cluster": {
-    name: "Grappe d'essaim",
-    file: "big_grappe_d_essaim_sprite.png",
-  },
-  "forked-branch": {
-    name: "Branche fourchue",
-    file: "big_branche_fourchue_sprite.png",
-  },
-  "private-key": {
-    name: "Clé privée",
-    file: "big_cle_privee_sprite.png",
-  },
-  "zombie-residue": {
-    name: "Résidu de zombie",
-    file: "big_residu_de_zombie_sprite.png",
-  },
-  "uncertain-quark": {
-    name: "Quark incertain",
-    file: "big_quark_incertain_sprite.png",
-  },
-  "jammed-semaphore": {
-    name: "Sémaphore grippé",
-    file: "notsurebig_semaphore_grippe_sprite.png",
-  },
-  "wild-patch": {
-    name: "Rustine sauvage",
-    file: "notsurebig_rustine_sauvage_sprite.png",
-  },
-  "spam-bundle": {
-    name: "Paquet de pourriel",
-    file: "big_paquet_de_pourriel_sprite.png",
-  },
-  "null-pointer": {
-    name: "Pointeur nul",
-    file: "notsurebig_pointeur_null_sprite.png",
-  },
-  "rootkit-root": {
-    name: "Racine root",
-    file: "notsurebig_racine_root_sprite.png",
-  },
-  "core-legacy-code": {
-    name: "Noyau de Legacy Code",
-    file: "big_noyau_de_legacy_code_sprite.png",
-  },
-  "core-spaghetti-code": {
-    name: "Noyau de Spaghetti Code",
-    file: "big_noyau_de_spaguetti_code_sprite.png",
-  },
-  "core-blue-screen": {
-    name: "Noyau de Blue Screen",
-    file: "big_noyau_de_blue_screen_sprite.png",
-  },
-  "core-zero-day": {
-    name: "Noyau de Zero Day",
-    file: "big_noyau_de_zero_day_sprite.png",
-  },
-  "core-backlog-queen": {
-    name: "Noyau de la Reine",
-    file: "big_noyau_de_la_reine_sprite.png",
-  },
-  "core-end-of-life": {
-    name: "Noyau de End of Life",
-    file: "big_noyau_de_end_of_life_sprite.png",
-  },
-  "core-dump": {
-    name: "Carotte de core dump",
-    file: "big_carotte_de_core_dump_sprite.png",
-  },
-};
-
-const AFFINITY_VARIANT_LABELS = {
-  power: "Braise (Puissance)",
-  cadence: "Foudre (Cadence)",
-  range: "Verre (Portée)",
-  critical: "Cristal (Critique)",
-  control: "Givre (Contrôle)",
-  area: "Soufre (Zone)",
-};
-
-const WILDCARD_INGREDIENT_LABELS = {
-  "alloy-*": "Alliage au choix",
-  "refined-alloy-*": "Alliage raffiné au choix",
-  "shards-*": "Éclats de boss au choix",
-};
-
-const RARITY_ALIASES = new Map([
-  ["common", "common"],
-  ["commun", "common"],
-  ["commune", "common"],
-  ["uncommon", "uncommon"],
-  ["peu commun", "uncommon"],
-  ["peu commune", "uncommon"],
-  ["rare", "rare"],
-  ["epic", "epic"],
-  ["epique", "epic"],
-  ["legendary", "legendary"],
-  ["legendaire", "legendary"],
-  ["mythic", "mythic"],
-  ["mythique", "mythic"],
-  ["limited", "limited"],
-  ["limite", "limited"],
-  ["limitee", "limited"],
-  ["secret", "secret"],
-  ["secrete", "secret"],
+const [catalog, foundryStats] = await Promise.all([
+  loadGameData("data/item-catalog.json"),
+  loadGameData("data/foundry-stats.json"),
 ]);
+const MACHINE_META = foundryStats.machine_info;
+
+const FOUNDRY_ITEM_CATALOG = catalog.foundry_items;
+
+const MOB_DROP_CATALOG = catalog.mob_drops;
+
+const AFFINITY_VARIANT_LABELS = catalog.affinity_variants;
+
+const WILDCARD_INGREDIENT_LABELS = catalog.wildcard_ingredients;
 
 function getMachineInfo(machineKey) {
   return (
@@ -547,7 +211,7 @@ function parseMobDropsLookup(bugsData, foundryData, imageConfig) {
         : Number.POSITIVE_INFINITY;
       const isSpawn = bug.arrival?.kind === "spawn";
       const visualRarity =
-        RARITY_ALIASES.get(normalizeKey(bug["glint-color"])) || "mob-drop";
+        findRarity(bug["glint-color"])?.key || "mob-drop";
 
       for (const rawDrop of rawDrops) {
         const dropSlug =
@@ -695,9 +359,8 @@ function parseCraftCatalog(foundryData, imageConfig) {
       FOUNDRY_ITEM_CATALOG[normalizedId] ||
       null;
     const recipe = recipesByItemId.get(itemId) || null;
-    const isRefinedAlloy = itemId.startsWith("refined-alloy-");
     const machineKey =
-      recipe?.machineKey || (isRefinedAlloy ? "Raffinage" : "Fonderie");
+      recipe?.machineKey || catalogEntry?.machine || "Fonderie";
     const machineInfo = getMachineInfo(machineKey);
 
     const jsonImage = imageConfig.itemImages[itemId] || "";
