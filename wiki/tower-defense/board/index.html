@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Générez un board Tower-Defense à partir de votre inventaire de tours."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#191916" />
+    <title>Générateur de board — Codawar Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" sizes="48x48" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="../../../assets/img/favicon.svg"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../../../assets/img/favicon-32.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="../../../assets/img/apple-touch-icon.png"
+    />
+    <link rel="stylesheet" href="../../../styles/shared/style.css" />
+    <link rel="stylesheet" href="../../../styles/shared/responsive.css" />
+    <link rel="stylesheet" href="../../../styles/shared/polish.css" />
+    <link rel="stylesheet" href="../../../styles/tower-defense/board.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-brand" href="../../../" aria-label="Codawar Wiki, accueil">
+        <span class="site-logo" aria-hidden="true">
+          <i class="site-logo-square site-logo-square--upper-left"></i>
+          <i class="site-logo-square site-logo-square--upper-right"></i>
+          <i class="site-logo-square site-logo-square--bottom-left"></i>
+          <i class="site-logo-square site-logo-square--bottom-right"></i>
+        </span>
+        <h1>Codawar Wiki</h1>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="../" aria-current="page" class="active">Tower-Defense</a>
+        <a href="../../canvas/">Canvas</a>
+        <a href="../../fonderie/">Fonderie</a>
+        <a href="../../items/">Items</a>
+        <a href="../../talents/">Talents (Beta)</a>
+        <a href="../../player/">Mon profil</a>
+      </nav>
+    </header>
+
+    <main class="wiki-page board-page">
+      <section class="wiki-page-intro" aria-labelledby="board-title">
+        <p class="wiki-eyebrow">Tower-Defense · Depuis votre inventaire</p>
+        <h2 id="board-title">Générateur de board</h2>
+        <p>
+          Choisissez la carte et vos tours, le meilleur placement est calculé
+          automatiquement.
+        </p>
+      </section>
+
+      <section class="wiki-section" aria-labelledby="options-title">
+        <header class="wiki-section-heading">
+          <h2 id="options-title">Réglages</h2>
+        </header>
+        <div class="board-card board-controls">
+          <label class="board-field"
+            >Carte
+            <select id="map"></select
+          ></label>
+          <label class="board-field"
+            >Tours posées au maximum
+            <input type="number" id="max" min="1" max="10"
+          /></label>
+          <label class="board-check"
+            ><input type="checkbox" id="bonus" /> Appliquer mes bonus de
+            profil</label
+          >
+          <label class="board-check"
+            ><input type="checkbox" id="stack" /> Canards et Nightly se
+            cumulent</label
+          >
+        </div>
+      </section>
+
+      <section class="wiki-section" aria-labelledby="towers-title">
+        <header class="wiki-section-heading">
+          <h2 id="towers-title">Mes tours utilisées</h2>
+          <div class="board-actions">
+            <button type="button" class="board-btn" id="all">
+              Tout cocher
+            </button>
+            <button type="button" class="board-btn" id="none">
+              Tout décocher
+            </button>
+          </div>
+        </header>
+        <div class="board-towers" id="towers"></div>
+        <p class="wiki-empty" id="empty" hidden>
+          Votre inventaire est vide :
+          <a href="../../player/">ajoutez vos tours dans Mon profil</a>.
+        </p>
+      </section>
+
+      <section class="wiki-section" aria-labelledby="plan-title">
+        <header class="wiki-section-heading">
+          <h2 id="plan-title">Plateau</h2>
+          <button type="button" class="board-btn" id="reset">
+            Réinitialiser les emplacements
+          </button>
+        </header>
+        <p class="board-status" id="status" role="status"></p>
+        <svg
+          id="board"
+          viewBox="0 0 24 12"
+          role="group"
+          aria-label="Plateau"
+        ></svg>
+        <p class="board-help">
+          Cliquez sur un emplacement pour le bloquer ou le débloquer.
+          Survolez-le pour voir la portée. Le tableau permet d’imposer une tour.
+        </p>
+        <div class="board-card board-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Slot</th>
+                <th>Choix</th>
+                <th>Niveau</th>
+                <th>Étoiles</th>
+                <th>Augments</th>
+                <th>Chemin couvert</th>
+                <th>Contribution</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <section>
+        <a class="brand footer-brand" href="../../../"
+          ><span>Codawar <b>Wiki</b></span></a
+        >
+        <p>
+          Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie
+          de CodaWar.
+        </p>
+        <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
+      </section>
+      <section aria-label="Liens utiles">
+        <h2>Navigation</h2>
+        <a href="../../../">Accueil</a>
+        <a href="../">Tower-Defense</a>
+        <a href="../../canvas/">Canvas</a>
+        <a href="../../fonderie/">Fonderie</a>
+        <a href="../../items/">Items</a>
+        <a href="../../talents/">Talents (Beta)</a>
+        <a href="../../player/">Mon profil</a>
+      </section>
+    </footer>
+
+    <script src="../../../scripts/shared/menu.js" defer></script>
+    <script
+      type="module"
+      src="../../../scripts/tower-defense/board.js"
+    ></script>
+  </body>
+</html>
