@@ -1051,8 +1051,13 @@ details.player-bonus-group[open] > summary.player-bonus-group-head h3::before {
   flex-shrink: 0;
   place-items: center;
   border: 2px solid var(--augment-accent);
-  color: var(--text);
-  font: 700 0.62rem var(--display-font);
+}
+
+.augment-icon .icon,
+.augment-kind .icon {
+  --icon-size: 20px;
+  margin-inline: 0;
+  color: var(--augment-accent);
 }
 
 .augment-icon img {
@@ -1106,6 +1111,9 @@ details.player-bonus-group[open] > summary.player-bonus-group-head h3::before {
 }
 
 .augment-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   min-height: 40px;
   padding: 6px 14px;
   border: 2px solid var(--border);

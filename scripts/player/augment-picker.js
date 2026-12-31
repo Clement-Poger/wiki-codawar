@@ -1,5 +1,4 @@
 import { AUGMENT_KINDS, augmentKey } from "../shared/augments.js";
-import { getInitials } from "../shared/utils.js";
 
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
@@ -10,6 +9,13 @@ const el = (tag, className, text) => {
 const kindLabel = (kind) =>
   AUGMENT_KINDS.find((item) => item.id === kind)?.label || "";
 
+const createKindIcon = (kind) => {
+  const icon = el("span", `icon icon-${kind}`);
+  icon.setAttribute("aria-hidden", "true");
+  return icon;
+};
+
+/** Image propre à l'augment, sinon l'icône de son type. */
 export function createAugmentIcon(spec) {
   const box = el("span", "augment-icon");
   box.dataset.kind = spec.kind;
@@ -18,12 +24,12 @@ export function createAugmentIcon(spec) {
     const img = document.createElement("img");
     img.src = spec.imageUrl;
     img.alt = "";
-    img.addEventListener("error", () => {
-      box.textContent = getInitials(spec.name);
-    });
+    img.addEventListener("error", () =>
+      img.replaceWith(createKindIcon(spec.kind)),
+    );
     box.appendChild(img);
   } else {
-    box.textContent = getInitials(spec.name);
+    box.appendChild(createKindIcon(spec.kind));
   }
   return box;
 }
@@ -91,8 +97,9 @@ export function createAugmentPicker(catalog) {
   const renderTabs = () => {
     tabs.replaceChildren(
       ...AUGMENT_KINDS.map((item) => {
-        const btn = el("button", "augment-kind", item.plural);
+        const btn = el("button", "augment-kind");
         btn.type = "button";
+        btn.append(createKindIcon(item.id), item.plural);
         btn.dataset.kind = item.id;
         btn.setAttribute("aria-pressed", String(item.id === kind));
         btn.addEventListener("click", () => {

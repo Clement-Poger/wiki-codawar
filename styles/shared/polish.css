@@ -40,6 +40,18 @@
     --icon: url("../../assets/img/icons/star.svg")
 }
 
+.icon-rune {
+    --icon: url("../../assets/img/icons/rune.svg")
+}
+
+.icon-resonance {
+    --icon: url("../../assets/img/icons/resonance.svg")
+}
+
+.icon-engraving {
+    --icon: url("../../assets/img/icons/engraving.svg")
+}
+
 .tower-star-inputs .icon {
     --icon-size: 22px
 }
