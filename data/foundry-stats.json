@@ -256,18 +256,6 @@
     "floor": {
       "sheet": "../../assets/img/Machine/deco/floors.png"
     },
-    "example": {
-      "item": "template-burn",
-      "amount": 1
-    },
-    "machine_fields": [
-      {
-        "key": "count",
-        "label": "Nombre",
-        "step": 1,
-        "max": 999
-      }
-    ],
     "upgrades": [
       {
         "key": "size",
@@ -394,6 +382,51 @@
         "step": 1,
         "max": 10,
         "percent_per_level": 2
+      },
+      {
+        "key": "testBench",
+        "label": "Banc de test",
+        "help": "Fabrique les rapports d’autopsie.",
+        "step": 1,
+        "max": 1,
+        "base": 0,
+        "machine": "Banc de Test",
+        "options": [
+          {
+            "value": 1,
+            "label": "Débloqué"
+          }
+        ]
+      },
+      {
+        "key": "workbench",
+        "label": "Établi",
+        "help": "Fabrique les flux, rivets, gabarits et livrables.",
+        "step": 1,
+        "max": 1,
+        "base": 0,
+        "machine": "Etabli",
+        "options": [
+          {
+            "value": 1,
+            "label": "Débloqué"
+          }
+        ]
+      },
+      {
+        "key": "press",
+        "label": "Presse",
+        "help": "Écrase les noyaux de boss en éclats.",
+        "step": 1,
+        "max": 1,
+        "base": 0,
+        "machine": "Presse",
+        "options": [
+          {
+            "value": 1,
+            "label": "Débloquée"
+          }
+        ]
       }
     ],
     "merger": {

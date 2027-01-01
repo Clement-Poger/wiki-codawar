@@ -22,7 +22,6 @@ export const toCosts = (total) => [...total].map(([item, amount]) => ({ item, am
 
 /** Niveau déjà acheté d'après la fonderie de « Mon profil ». */
 export function getProfileLevel(upgrade, foundry) {
-  if (upgrade.profile_machine) return foundry.machines?.[upgrade.profile_machine]?.count > 0 ? 1 : 0;
   const value = foundry[upgrade.profile_key] || 0;
   if (upgrade.max_level === 1) return upgrade.profile_from && value >= upgrade.profile_from ? 1 : 0;
   let level = value;

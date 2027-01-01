@@ -1,4 +1,4 @@
-// Moteur du Générateur de fonderie : besoins, machines et temps. Aucun accès à la page.
+// Moteur du Générateur de fonderie : besoins et machines, par minute. Aucun accès à la page.
 
 const EPSILON = 1e-9;
 const ceil = (value) => Math.ceil(value - EPSILON);
@@ -39,7 +39,8 @@ export function createRules({ meta, factory }) {
     chutes: upgrade("chutes").base,
     lifts: upgrade("lifts").base,
     chutePerMinute: factory.chute_per_minute,
-    belts: factory.belts.map(({ level, per_minute }) => ({ level, perMinute: per_minute })),
+    // Machine → amélioration qui la débloque. Les autres sont disponibles dès le départ.
+    unlocks: new Map(factory.upgrades.filter((field) => field.machine).map((field) => [field.machine, field.key])),
   };
 }
 
@@ -53,8 +54,6 @@ export function getChoiceFamilies(book) {
   return families;
 }
 
-const getOwned = (foundry, machine) => foundry?.machines?.[machine]?.count || 0;
-
 /** Durée d'une fabrication : comme le jeu, le Graissage arrondit chaque cycle au pas entier. */
 function getSeconds(way, foundry, rules) {
   const speed = 100 + (foundry?.speedLevel || 0) * rules.speedPercent;
@@ -64,23 +63,21 @@ function getSeconds(way, foundry, rules) {
 
 /**
  * Calcule la chaîne de production.
- * targets : [{ item, amount }] en objets entiers ;
- * period : durée en secondes d'un débit (60 ou 3600), ou null pour une quantité unique ;
+ * targets : [{ item, amount }] en objets par minute ;
  * choices : { "alloy-*": "alloy-power" } ; wayChoices : { "alloy-power": "wild-patch" } ;
  * supplied : objets déjà en stock, non fabriqués ;
  * foundry : fonderie du joueur (voir player-data.js), ou null ; rules : voir createRules ;
- * limits : goulottes, monte-charges et niveau de convoyeur permis.
+ * limits : goulottes, monte-charges et machines débloquées (0 ou 1).
  */
 export function createPlan({
   book,
   rules,
   targets,
-  period = null,
   choices = {},
   wayChoices = {},
   supplied = new Set(),
   foundry = null,
-  limits = { chutes: rules.chutes, lifts: rules.lifts, beltLevel: rules.belts[0].level },
+  limits = { chutes: rules.chutes, lifts: rules.lifts },
 }) {
   const isTarget = new Set(targets.map((target) => target.item));
   const recipeOf = (item) => {
@@ -124,20 +121,16 @@ export function createPlan({
     const recipe = recipeOf(item);
     if (!recipe) {
       // Une ressource sort du stock par une ou plusieurs goulottes.
-      const machines = period
-        ? Math.max(1, ceil((amount * 60) / period / rules.chutePerMinute))
-        : 1;
+      const machines = Math.max(1, ceil(amount / rules.chutePerMinute));
       nodes.push({ item, amount, kind: "raw", craftable: book.has(item), machines });
       continue;
     }
     const seconds = getSeconds(recipe, foundry, rules);
     const bonus = 1 + ((foundry?.yieldLevel || 0) * rules.yieldPercent) / 100;
     const output = recipe.output * (recipe.yieldOnByproduct ? 1 : bonus);
-    // Un débit est une moyenne ; une quantité unique demande des fabrications entières.
-    const crafts = period ? amount / output : ceil(amount / output);
-    const produced = crafts * output;
-    const exactMachines = period ? (crafts * seconds) / period : 1;
-    const machines = period ? Math.max(1, ceil(exactMachines)) : 1;
+    const crafts = amount / output;
+    const exactMachines = (crafts * seconds) / 60;
+    const machines = Math.max(1, ceil(exactMachines));
     const ingredients = ingredientsOf(recipe).map((entry) => ({
       ...entry,
       amount: entry.quantity * crafts,
@@ -155,12 +148,9 @@ export function createPlan({
       crafts,
       seconds,
       output,
-      produced,
-      surplus: produced - amount > 1e-6 ? produced - amount : 0,
       exactMachines,
       machines,
       load: exactMachines / machines,
-      workSeconds: crafts * seconds,
       wayKey: getWayKey(recipe),
       yieldOnByproduct: recipe.yieldOnByproduct,
       byproduct: recipe.byproduct && {
@@ -174,14 +164,11 @@ export function createPlan({
   const machines = [];
   for (const machine of new Set(crafted.map((node) => node.machine))) {
     const group = crafted.filter((node) => node.machine === machine);
-    const owned = getOwned(foundry, machine);
     const needed = group.reduce((sum, node) => sum + node.machines, 0);
     machines.push({
       machine,
       needed,
-      owned,
-      missing: period ? Math.max(0, needed - owned) : owned ? 0 : 1,
-      workSeconds: group.reduce((sum, node) => sum + node.workSeconds, 0),
+      locked: limits[rules.unlocks.get(machine)] === 0,
     });
   }
   const raws = nodes.filter((node) => node.kind === "raw");
@@ -190,8 +177,7 @@ export function createPlan({
     kind,
     needed,
     limit,
-    // En quantité unique, on peut régler une goulotte puis la suivante.
-    missing: period ? Math.max(0, needed - limit) : 0,
+    missing: Math.max(0, needed - limit),
   });
   return {
     nodes,
@@ -203,77 +189,5 @@ export function createPlan({
       createPort("input", raws.reduce((sum, node) => sum + node.machines, 0), limits.chutes),
       createPort("output", outputs, limits.lifts),
     ],
-    belt: period ? getBelt(nodes, period, limits.beltLevel, rules) : null,
-    minSeconds: period ? null : getMinSeconds(crafted, machines),
   };
-}
-
-/** Tapis le plus chargé du plan, et niveau de convoyeur qu'il demande (null si aucun ne suffit). */
-function getBelt(nodes, period, owned, rules) {
-  const perMinute = Math.max(
-    ...nodes.map((node) => {
-      const arriving = (node.ingredients || []).reduce((sum, entry) => sum + entry.amount, 0);
-      const leaving = (node.produced ?? node.amount) + (node.byproduct?.amount || 0);
-      return (Math.max(arriving, leaving) * 60) / period;
-    }),
-  );
-  const fits = (belt) => perMinute <= belt.perMinute + EPSILON;
-  return {
-    perMinute,
-    neededLevel: rules.belts.find(fits)?.level ?? null,
-    owned,
-    fits: fits(rules.belts.find((belt) => belt.level === owned)),
-  };
-}
-
-/**
- * Durée minimale d'une quantité unique, avec les machines possédées (une au moins) :
- * soit le type de machine le plus chargé, soit la plus longue suite d'étapes.
- */
-function getMinSeconds(crafted, machines) {
-  const available = new Map(
-    machines.map(({ machine, owned }) => [machine, Math.max(1, owned)]),
-  );
-  const busiest = Math.max(
-    0,
-    ...machines.map(
-      ({ machine, workSeconds }) => workSeconds / available.get(machine),
-    ),
-  );
-  const byItem = new Map(crafted.map((node) => [node.item, node]));
-  // Temps avant d'obtenir `quantity` exemplaires en partant de zéro.
-  const readyAfter = (item, quantity) => {
-    const node = byItem.get(item);
-    if (!node) return 0;
-    const crafts = ceil(quantity / node.output);
-    const rounds = Math.ceil(crafts / available.get(node.machine));
-    const wait = Math.max(
-      0,
-      ...node.ingredients.map((entry) => readyAfter(entry.item, entry.quantity)),
-    );
-    return wait + rounds * node.seconds;
-  };
-  return Math.max(busiest, ...crafted.map((node) => readyAfter(node.item, 1)));
-}
-
-/** La fonderie est renseignée dès qu'une machine est déclarée. */
-export const hasFoundry = (foundry) =>
-  Object.values(foundry?.machines || {}).some((machine) => machine.count > 0);
-
-/** Plus grande quantité entière d'un seul objet que la fonderie du joueur peut tenir. */
-export function getMaxAmount(options, limit = 99999) {
-  const { targets, foundry, period } = options;
-  if (!period || targets.length !== 1 || !hasFoundry(foundry)) return null;
-  const fits = (amount) => {
-    const plan = createPlan({ ...options, targets: [{ ...targets[0], amount }] });
-    return plan.belt.fits && [...plan.machines, ...plan.ports].every((entry) => entry.missing === 0);
-  };
-  let low = 0;
-  let high = limit;
-  while (low < high) {
-    const middle = Math.ceil((low + high) / 2);
-    if (fits(middle)) low = middle;
-    else high = middle - 1;
-  }
-  return low;
 }

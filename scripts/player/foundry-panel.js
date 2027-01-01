@@ -1,6 +1,5 @@
-// Onglet « Ma fonderie » du profil : améliorations, machines possédées et contrats.
+// Onglet « Ma fonderie » du profil : améliorations, déblocages et contrats.
 import { loadGameData } from "../shared/game-data.js";
-import { resolveSiteAsset } from "../shared/site.js";
 import { $, el, fillStats, format, media } from "../shared/guide.js";
 import {
   addCosts,
@@ -11,8 +10,6 @@ import {
   upgradesData,
 } from "../shared/foundry-costs.js";
 import {
-  FOUNDRY_MACHINES,
-  FOUNDRY_MACHINE_FIELDS,
   FOUNDRY_UPGRADES,
   clearFoundry,
   updateFoundry,
@@ -20,13 +17,16 @@ import {
 } from "../shared/player-data.js";
 import { bindProgress } from "./alliance-panel.js";
 
-const [{ machine_info: machineInfo, factory }, contracts] = await Promise.all([
+const [{ machine_info: machineInfo }, contracts] = await Promise.all([
   loadGameData("data/foundry-stats.json"),
   loadGameData("data/contracts.json"),
 ]);
 
-const assetUrl = (path) => resolveSiteAsset(path.replace(/^(\.\.\/)+/, ""));
-const { upgrades } = upgradesData;
+const { upgrades, blocks } = upgradesData;
+const isUnlock = (field) => field.max === 1;
+/** Machines de production disponibles sans rien débloquer. */
+const STARTERS = blocks.filter(({ building, unlocked_by: unlock }) => building && !unlock)
+  .map(({ building }) => machineInfo[building].label);
 
 /** Part des améliorations déjà achetées, en niveaux. */
 export function getFoundryProgress(foundry) {
@@ -74,28 +74,35 @@ export function createFoundryPanel({ getData, onSave }) {
       el("div", {}, el("h3", {}, field.label), el("p", {}, field.help),
         el("label", { class: "player-field" }, el("span", { class: "sr-only" }, field.label), input), next));
   };
-  $("foundry-upgrades").replaceChildren(...FOUNDRY_UPGRADES.map(createUpgradeCard));
-
-  const createMachineCard = (machine) => {
-    const { label } = machineInfo[machine];
-    return el("li", { class: "guide-card guide-tile" },
-      el("span", { class: "guide-media player-machine-media" },
-        el("img", { src: assetUrl(factory.buildings[machine].preview), alt: "", loading: "lazy" })),
-      el("div", {}, el("h3", {}, label), ...FOUNDRY_MACHINE_FIELDS.map((field) => {
-        const input = createInput(field);
-        inputs.push({
-          input,
-          read: (foundry) => foundry.machines[machine][field.key],
-          write: (foundry, value) => (foundry.machines[machine][field.key] = value),
-        });
-        return el("label", { class: "player-field" }, el("span", {}, field.label), input);
-      })));
+  /** Déblocage : toute la carte est une case à cocher. */
+  const createUnlockCard = (field) => {
+    const upgrade = upgrades.find((entry) => entry.profile_key === field.key);
+    const input = el("input", { type: "checkbox", class: "sr-only" });
+    const state = el("span", { class: "player-next-cost" });
+    inputs.push({
+      input,
+      read: (foundry) => foundry[field.key],
+      write: (foundry, value) => (foundry[field.key] = value),
+    });
+    nextCosts.push((foundry) => state.replaceChildren(...(foundry[field.key]
+      ? [el("b", { class: "guide-value" }, field.options[0].label)]
+      : ["À débloquer :", createCosts(getCosts(upgrade, 1), 24)])));
+    return el("li", {}, el("label", { class: "guide-pick" }, input, media(upgrade.image),
+      el("span", { class: "guide-fold-text" }, el("strong", {}, field.label), el("span", {}, field.help), state)));
   };
-  $("foundry-machines").replaceChildren(...FOUNDRY_MACHINES.map(createMachineCard));
+
+  $("foundry-upgrades").replaceChildren(
+    ...FOUNDRY_UPGRADES.filter((field) => !isUnlock(field)).map(createUpgradeCard));
+  $("foundry-unlocks").replaceChildren(...FOUNDRY_UPGRADES.filter(isUnlock).map(createUnlockCard));
+  $("foundry-starters").textContent =
+    `Cochez ce que vous avez débloqué. Disponibles dès le départ : ${STARTERS.join(" et ")}.`;
 
   const render = () => {
     const { foundry, progress } = getData();
-    for (const { input, read } of inputs) input.value = read(foundry) || "";
+    for (const { input, read } of inputs) {
+      if (input.type === "checkbox") input.checked = Boolean(read(foundry));
+      else input.value = read(foundry) || "";
+    }
     for (const update of nextCosts) update(foundry);
     renderReputation();
 
@@ -113,14 +120,14 @@ export function createFoundryPanel({ getData, onSave }) {
       ["Niveau suivant", level === contracts.reputation.max_level ? "—" : `${format(contracts.reputation.points_step * level)} points`,
         level === contracts.reputation.max_level ? "Niveau maximal" : `Du niveau ${level} au ${level + 1}`],
     ]);
-    badge.textContent = format(
-      FOUNDRY_MACHINES.reduce((sum, machine) => sum + foundry.machines[machine].count, 0));
+    const { owned, total } = getFoundryProgress(foundry);
+    badge.textContent = `${owned}/${total}`;
   };
 
   for (const { input, write } of inputs)
     input.addEventListener("change", () => {
       const foundry = structuredClone(getData().foundry);
-      write(foundry, input.value);
+      write(foundry, input.type === "checkbox" ? Number(input.checked) : input.value);
       onSave(updateFoundry(foundry), "Fonderie enregistrée");
     });
 

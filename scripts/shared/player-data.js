@@ -80,36 +80,21 @@ export function createDefaultWaveProgress() {
   };
 }
 
-// Fonderie du joueur : machines possédées et améliorations (champs dans foundry-stats.json).
+// Fonderie du joueur : améliorations et machines débloquées (champs dans foundry-stats.json).
 export const FOUNDRY_UPGRADES = foundryData.factory.upgrades;
-export const FOUNDRY_MACHINES = Object.keys(foundryData.machines);
-export const FOUNDRY_MACHINE_FIELDS = foundryData.factory.machine_fields;
 
 export function createDefaultFoundry() {
-  const zeros = (fields) =>
-    Object.fromEntries(fields.map((field) => [field.key, 0]));
-  return {
-    ...zeros(FOUNDRY_UPGRADES),
-    machines: Object.fromEntries(
-      FOUNDRY_MACHINES.map((machine) => [
-        machine,
-        zeros(FOUNDRY_MACHINE_FIELDS),
-      ]),
-    ),
-  };
+  return Object.fromEntries(FOUNDRY_UPGRADES.map((field) => [field.key, 0]));
 }
 
 export function normalizeFoundry(raw) {
   const base = createDefaultFoundry();
   if (!isPlainObject(raw)) return base;
-  for (const field of FOUNDRY_UPGRADES)
-    base[field.key] = parseBonusFieldValue(field, raw[field.key]);
-  for (const machine of FOUNDRY_MACHINES)
-    for (const field of FOUNDRY_MACHINE_FIELDS)
-      base.machines[machine][field.key] = parseBonusFieldValue(
-        field,
-        raw.machines?.[machine]?.[field.key],
-      );
+  for (const field of FOUNDRY_UPGRADES) {
+    // Les anciens profils gardaient un nombre de machines : en avoir une, c'est l'avoir débloquée.
+    const value = raw[field.key] ?? raw.machines?.[field.machine]?.count;
+    base[field.key] = parseBonusFieldValue(field, value);
+  }
   return base;
 }
 

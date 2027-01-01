@@ -4,10 +4,10 @@ import { resolveSiteAsset } from "../shared/site.js";
 import { buildBigItemImageUrl, formatSlugName, normalizeKey } from "../shared/utils.js";
 import { loadPlayerData } from "../shared/player-data.js";
 import {
-  createPlan, createRecipeBook, createRules, getChoiceFamilies, getMaxAmount, getWayKey, hasFoundry,
+  createPlan, createRecipeBook, createRules, getChoiceFamilies, getWayKey,
 } from "./planner.js";
 import { createLayers } from "./layers.js";
-import { createFactoryLayout, getLayoutBlocker } from "./factory-layout.js";
+import { MIN_AMOUNT } from "./factory-search.js";
 import { createPlanFile, getPlanFileName } from "./plan-export.js";
 import { createFactoryView } from "./factory-view.js";
 import { renderChain } from "./chain-view.js";
@@ -22,12 +22,6 @@ const families = getChoiceFamilies(book);
 const rules = createRules(foundryData);
 
 const MAX_AMOUNT = 99999;
-const MAX_MACHINES = 400; // au-delà, aucune usine du jeu n’a la place
-const UNITS = {
-  min: { period: 60, suffix: "/min" },
-  hour: { period: 3600, suffix: "/h" },
-  batch: { period: null, suffix: "" },
-};
 
 const $ = (name) => document.querySelector(`[data-${name}]`);
 const assetUrl = (path) => resolveSiteAsset(path.replace(/^(\.\.\/)+/, ""));
@@ -39,18 +33,6 @@ const machineName = (machine) => machineInfo[machine]?.label || machine;
 const numberFormat = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
 const formatNumber = (value) =>
   value > 0 && value < 0.01 ? "< 0,01" : numberFormat.format(value);
-
-function formatTime(seconds) {
-  if (seconds < 60) return `${formatNumber(seconds)} s`;
-  const total = Math.ceil(seconds);
-  const parts = [
-    [Math.floor(total / 86400), "j"],
-    [Math.floor(total / 3600) % 24, "h"],
-    [Math.floor(total / 60) % 60, "min"],
-    [total % 60, "s"],
-  ].filter(([value]) => value);
-  return parts.slice(0, 2).map(([value, unit]) => `${value} ${unit}`).join(" ");
-}
 
 /** Petit utilitaire de création : el("div", { class: "x" }, enfant, "texte"). */
 function el(tag, attributes = {}, ...children) {
@@ -68,10 +50,13 @@ const sprite = (id, size = 40) =>
 const machineSprite = (building) =>
   el("img", { src: assetUrl(factory.buildings[building].preview), alt: "", class: "gen-machine" });
 
+/** Quantité par minute, au dixième près. */
 const clampAmount = (value) => {
-  const amount = Math.round(Number(value));
-  return Number.isFinite(amount) ? Math.min(MAX_AMOUNT, Math.max(1, amount)) : 1;
+  const amount = Math.round(Number(value) * 10) / 10;
+  return Number(value) > 0 ? Math.min(MAX_AMOUNT, Math.max(MIN_AMOUNT, amount)) : 1;
 };
+// Anciens liens : une quantité par heure est ramenée à la minute, une quantité unique repart de 1.
+const OLD_UNITS = { hour: (amount) => amount / 60, batch: () => 1 };
 
 // --- État, lu depuis l'adresse de la page ---
 
@@ -79,9 +64,10 @@ function readState() {
   const params = new URLSearchParams(window.location.search);
   const list = (name) => (params.get(name) || "").split(",").filter(Boolean);
   const targets = new Map();
+  const convert = OLD_UNITS[params.get("u")] || ((amount) => amount);
   for (const entry of list("t")) {
     const [item, amount] = entry.split(":");
-    if (book.has(item)) targets.set(item, { item, amount: clampAmount(amount) });
+    if (book.has(item)) targets.set(item, { item, amount: clampAmount(convert(Number(amount))) });
   }
   const choices = {};
   for (const item of list("c"))
@@ -93,8 +79,7 @@ function readState() {
     if (book.get(item)?.ways.some((way) => getWayKey(way) === key)) wayChoices[item] = key;
   }
   return {
-    targets: targets.size ? [...targets.values()] : [{ ...factory.example }],
-    unit: Object.hasOwn(UNITS, params.get("u")) ? params.get("u") : "min",
+    targets: [...targets.values()],
     choices,
     wayChoices,
     supplied: new Set(list("s").filter((item) => book.has(item))),
@@ -105,9 +90,12 @@ function readState() {
 const state = readState();
 
 function writeState() {
+  if (!state.targets.length) {
+    window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+    return;
+  }
   const params = new URLSearchParams();
   params.set("t", state.targets.map(({ item, amount }) => `${item}:${amount}`).join(","));
-  params.set("u", state.unit);
   const choices = Object.values(state.choices);
   if (choices.length) params.set("c", choices.join(","));
   const ways = Object.entries(state.wayChoices).map(([item, key]) => `${key}@${item}`);
@@ -124,9 +112,8 @@ const getFoundry = () => {
   const { foundry } = loadPlayerData();
   return state.useFoundry && isFilled(foundry) ? foundry : null;
 };
-/** Vrai dès qu'une machine ou un bonus utile au calcul est renseigné. */
-const isFilled = (foundry) =>
-  hasFoundry(foundry) || factory.upgrades.some((field) => foundry[field.key] > 0);
+/** Vrai dès qu'une amélioration ou un déblocage est renseigné. */
+const isFilled = (foundry) => factory.upgrades.some((field) => foundry[field.key] > 0);
 
 /** Place et équipement permis : ceux du profil, sinon le maximum du jeu. */
 const getLimits = (foundry) =>
@@ -136,22 +123,35 @@ const getOptions = (foundry) => ({
   book,
   rules,
   targets: state.targets,
-  period: UNITS[state.unit].period,
   choices: state.choices,
   wayChoices: state.wayChoices,
   supplied: state.supplied,
   foundry,
   limits: getLimits(foundry),
 });
-const formatAmount = (amount) => `${formatNumber(amount)}${UNITS[state.unit].suffix}`;
+/** Noms des machines du plan que le joueur n'a pas débloquées. */
+const getLocked = (plan) => plan.machines.filter((entry) => entry.locked).map(({ machine }) => machineName(machine));
+const formatAmount = (amount) => `${formatNumber(amount)}/min`;
 
 function update({ keepTargets = false } = {}) {
   writeState();
+  // Sans objet choisi, la page demande d'abord quoi fabriquer.
+  const isEmpty = !state.targets.length;
+  $("ask").hidden = !isEmpty;
+  $("results").hidden = isEmpty;
+  if (isEmpty) {
+    renderItems($("ask-list"), $("ask-search").value, (item) => {
+      $("ask-search").value = "";
+      pick(item);
+      window.scrollTo({ top: 0 });
+      $("targets").querySelector("input").focus({ preventScroll: true });
+    });
+    return;
+  }
   const foundry = getFoundry();
   const plan = createPlan(getOptions(foundry));
   const layers = createLayers(plan);
   if (!keepTargets) renderTargets();
-  renderUnits();
   renderChoices(plan);
   renderSupplied();
   renderFoundry(foundry);
@@ -169,8 +169,8 @@ function renderTargets() {
   $("targets").replaceChildren(
     ...state.targets.map((target) => {
       const input = el("input", {
-        type: "number", min: 1, max: MAX_AMOUNT, step: 1, inputmode: "numeric",
-        value: target.amount, "aria-label": `Quantité de ${itemName(target.item)}`,
+        type: "number", min: MIN_AMOUNT, max: MAX_AMOUNT, step: "any", inputmode: "decimal",
+        value: target.amount, "aria-label": `Quantité de ${itemName(target.item)} par minute`,
       });
       const set = (value) => {
         target.amount = clampAmount(value);
@@ -178,11 +178,17 @@ function renderTargets() {
         update({ keepTargets: true });
       };
       input.addEventListener("change", () => set(input.value));
+      // Sous 1 par minute, on avance par dixième.
+      const getNext = (delta) => {
+        const { amount } = target;
+        if (delta > 0) return amount < 1 ? amount + 0.1 : amount + 1;
+        return amount > 1 ? Math.max(1, amount - 1) : Math.max(MIN_AMOUNT, amount - 0.1);
+      };
       const step = (delta, label) =>
         el("button", {
           type: "button", class: "gen-step",
           "aria-label": `${label} la quantité de ${itemName(target.item)}`,
-          onclick: () => set(target.amount + delta),
+          onclick: () => set(getNext(delta)),
         }, delta > 0 ? "+" : "−");
       return el("li", { class: "gen-target" },
         el("button", {
@@ -190,23 +196,18 @@ function renderTargets() {
           "aria-label": `Remplacer ${itemName(target.item)}`,
           onclick: () => openPicker(target),
         }, sprite(target.item, 48), el("span", {}, itemName(target.item), el("small", {}, "Changer"))),
-        el("div", { class: "gen-stepper" }, step(-1, "Baisser"), input, step(1, "Augmenter")),
-        state.targets.length > 1 && el("button", {
+        el("div", { class: "gen-stepper" }, step(-1, "Baisser"), input, step(1, "Augmenter"), el("span", { class: "gen-per" }, "/min")),
+        el("button", {
           type: "button", class: "gen-remove", "aria-label": `Retirer ${itemName(target.item)}`,
           onclick: () => {
             state.targets.splice(state.targets.indexOf(target), 1);
             update();
-            $("add-target").focus();
+            $(state.targets.length ? "add-target" : "ask-search").focus();
           },
         }, el("span", { class: "icon icon-close", "aria-hidden": "true" })),
       );
     }),
   );
-}
-
-function renderUnits() {
-  for (const button of document.querySelectorAll("[data-unit]"))
-    button.setAttribute("aria-pressed", String(button.dataset.unit === state.unit));
 }
 
 function renderChoices(plan) {
@@ -277,18 +278,6 @@ function renderFoundry(foundry) {
   $("foundry-status").textContent = foundry
     ? `Votre usine : ${place}, ${bridges ? "avec" : "sans"} passerelles, ${sorter ? "avec" : "sans"} trieuse. Vitesse +${foundry.speedLevel * rules.speedPercent} %, rendement +${foundry.yieldLevel * rules.yieldPercent} %.`
     : `${filled ? "" : "Votre fonderie n’est pas encore renseignée. "}Usine la plus grande du jeu : ${place}. Vitesse et rendement sans amélioration.`;
-  const max = foundry && getMaxAmount(getOptions(foundry), MAX_AMOUNT);
-  const button = $("max");
-  button.hidden = max === null || max === undefined;
-  if (button.hidden) return;
-  button.disabled = max === 0;
-  button.textContent = max
-    ? `Avec mes machines : ${formatAmount(max)}`
-    : "Votre fonderie ne suffit pas pour 1";
-  button.onclick = () => {
-    state.targets[0].amount = max;
-    update();
-  };
 }
 
 // --- Résultats ---
@@ -297,60 +286,53 @@ const stat = (label, value, note) =>
   el("article", { class: "gen-stat" }, el("span", {}, label), el("strong", {}, value), note && el("small", {}, note));
 
 function renderSummary(plan, foundry) {
-  const rate = UNITS[state.unit].period;
   const machines = plan.machines.reduce((sum, entry) => sum + entry.needed, 0);
-  const missing = [...plan.machines, ...plan.ports].reduce((sum, entry) => sum + entry.missing, 0);
+  const missing = plan.ports.reduce((sum, entry) => sum + entry.missing, 0);
+  const locked = getLocked(plan);
   const raws = plan.raws.reduce((sum, node) => sum + node.amount, 0);
   $("summary").replaceChildren(
-    stat(rate ? "Machines nécessaires" : "Machines, une par étape", formatNumber(machines),
-      foundry && hasFoundry(foundry)
-        ? missing ? `${formatNumber(missing)} à ajouter` : "Vous avez tout ce qu’il faut"
-        : null),
+    stat("Machines nécessaires", formatNumber(machines),
+      locked.length ? `À débloquer : ${locked.join(", ")}`
+        : missing ? "Il manque des goulottes ou des monte-charges"
+          : foundry && "Vous avez tout débloqué"),
     stat("Étapes de fabrication", formatNumber(plan.nodes.length - plan.raws.length)),
     stat("Ressources à apporter", formatAmount(raws)),
-    rate
-      ? stat("Usage moyen des machines", `${formatNumber(Math.round(
-          (100 * plan.nodes.reduce((sum, node) => sum + (node.exactMachines || 0), 0)) / machines))} %`)
-      : stat("Temps minimum", formatTime(plan.minSeconds),
-          foundry && hasFoundry(foundry) ? "Avec vos machines, sans attente" : "Avec 1 machine de chaque type"),
+    stat("Usage moyen des machines", `${formatNumber(Math.round(
+      (100 * plan.nodes.reduce((sum, node) => sum + (node.exactMachines || 0), 0)) / machines))} %`),
   );
 }
 
 function renderMachines(plan, foundry) {
-  const owned = foundry && hasFoundry(foundry);
-  const rate = UNITS[state.unit].period;
   const ports = plan.ports.filter((port) => port.needed).map(({ kind, needed, limit, missing }) => {
     const name = factory.buildings[kind].label;
     return el("li", { class: "gen-machine-card" },
       el("div", { class: "gen-machine-stage" }, machineSprite(kind)),
       el("div", {}, el("h4", {}, name), el("p", {}, el("b", {}, `× ${formatNumber(needed)}`)),
-        rate && el("small", { class: missing ? "is-missing" : owned ? "is-ok" : null },
-          owned || missing ? `${formatNumber(limit)} autorisé${limit > 1 ? "s" : ""}${missing ? `, il en manque ${formatNumber(missing)}` : ""}` : "")));
+        el("small", { class: missing ? "is-missing" : foundry ? "is-ok" : null },
+          foundry || missing ? `${formatNumber(limit)} autorisé${limit > 1 ? "s" : ""}${missing ? `, il en manque ${formatNumber(missing)}` : ""}` : "")));
   });
   $("machines").replaceChildren(
     ...plan.machines
       .sort((a, b) => machineInfo[a.machine].rank - machineInfo[b.machine].rank)
-      .map(({ machine, needed, owned: count, missing, workSeconds }) =>
+      .map(({ machine, needed, locked }) =>
         el("li", { class: "gen-machine-card" },
           el("div", { class: "gen-machine-stage" }, machineSprite(machine)),
           el("div", {},
             el("h4", {}, machineName(machine)),
-            el("p", {}, el("b", {}, rate ? `× ${formatNumber(needed)}` : formatTime(workSeconds)),
-              rate ? "" : " de travail"),
-            owned && el("small", { class: missing ? "is-missing" : "is-ok" },
-              missing ? `Vous en avez ${formatNumber(count)}, il en manque ${formatNumber(missing)}` : `Vous en avez ${formatNumber(count)}`),
-            rate && createPrice(machine, needed, owned ? count : 0))),
+            el("p", {}, el("b", {}, `× ${formatNumber(needed)}`)),
+            foundry && el("small", { class: locked ? "is-missing" : "is-ok" }, locked ? "À débloquer" : "Disponible"),
+            createPrice(machine, needed))),
       ),
     ...ports,
   );
 }
 
 /** Prix des machines à acheter : la première de chaque type est offerte. */
-function createPrice(machine, needed, owned) {
-  const bought = needed - Math.max(1, owned);
+function createPrice(machine, needed) {
+  const bought = needed - 1;
   if (bought <= 0) return null;
   const price = bought * factory.buildings[machine].ingot_price;
-  return el("small", {}, `${owned ? "À acheter" : "Après la première, offerte"} : ${formatNumber(price)} lingots`);
+  return el("small", {}, `Après la première, offerte : ${formatNumber(price)} lingots`);
 }
 
 function renderRaws(plan) {
@@ -369,7 +351,6 @@ function renderRaws(plan) {
 }
 
 function renderSteps(plan) {
-  const rate = UNITS[state.unit].period;
   const steps = plan.nodes.filter((node) => node.kind === "craft").reverse();
   $("steps").replaceChildren(
     ...steps.map((node) => {
@@ -380,19 +361,16 @@ function renderSteps(plan) {
             el("h4", {}, el("a", {
               href: `${resolveSiteAsset("wiki/fonderie/crafts/index.html")}?item=${encodeURIComponent(node.item)}`,
             }, itemName(node.item))),
-            el("p", {}, el("b", {}, formatAmount(node.amount)),
-              node.surplus > 0 && ` + ${formatNumber(node.surplus)} en trop`))),
+            el("p", {}, el("b", {}, formatAmount(node.amount))))),
         el("ul", { class: "gen-ingredients" },
           ...(node.ingredients.length
             ? node.ingredients.map((entry) => el("li", {}, sprite(entry.item, 28), `${formatAmount(entry.amount)} ${itemName(entry.item)}`))
             : [el("li", {}, "Aucun ingrédient")])),
         el("div", { class: "gen-stepcard-machine" }, machineSprite(node.machine),
           el("div", {},
-            el("b", {}, rate ? `${formatNumber(node.machines)} × ${machineName(node.machine)}` : machineName(node.machine)),
-            el("small", {}, rate
-              ? `${formatNumber(node.output)} toutes les ${formatNumber(node.seconds)} s par machine`
-              : `${formatNumber(node.crafts)} × ${formatNumber(node.seconds)} s = ${formatTime(node.workSeconds)}`),
-            rate && createLoad(node))),
+            el("b", {}, `${formatNumber(node.machines)} × ${machineName(node.machine)}`),
+            el("small", {}, `${formatNumber(node.output)} toutes les ${formatNumber(node.seconds)} s par machine`),
+            createLoad(node))),
         node.byproduct && el("p", { class: "gen-byproduct" }, sprite(node.byproduct.item, 28),
           `En plus : ${formatAmount(node.byproduct.amount)} ${itemName(node.byproduct.item)}`),
         !isTarget && el("button", { type: "button", class: "gen-link", onclick: () => toggleSupplied(node.item) }, "J’en ai déjà"),
@@ -414,10 +392,10 @@ function createChainCard(block) {
         el("small", {}, block.kind === "raw" ? "À apporter" : block.bonus ? "En plus" : "Objectif")));
   return el("article", { class: "is-craft", style: `--machine:${machineInfo[block.machine].accent}` },
     sprite(block.item, 40),
-    el("div", {}, el("h4", {}, itemName(block.item)), el("p", {}, el("b", {}, formatAmount(block.produced)))),
+    el("div", {}, el("h4", {}, itemName(block.item)), el("p", {}, el("b", {}, formatAmount(block.amount)))),
     el("footer", {}, machineSprite(block.machine),
-      el("small", {}, UNITS[state.unit].period ? `${formatNumber(block.machines)} × ${machineName(block.machine)}` : machineName(block.machine)),
-      UNITS[state.unit].period && createLoad(block)));
+      el("small", {}, `${formatNumber(block.machines)} × ${machineName(block.machine)}`),
+      createLoad(block)));
 }
 
 // --- Plan de l'usine ---
@@ -428,25 +406,24 @@ const view = createFactoryView({
   factory,
   assetUrl,
   itemUrl,
-  describe({ building, blocked, routes }) {
+  describe({ building, blocked, routes, type }) {
+    if (type === "sorter") return [el("strong", {}, "Trieuse")];
     if (routes) {
       const seen = new Map(routes.map((route) => [`${route.item}>${route.to}`, route]));
-      return [el("strong", {}, "Tapis"),
+      return [el("strong", {}, type === "splitter" ? "Aiguillage" : "Tapis"),
         ...[...seen.values()].slice(0, 6).map((route) =>
           el("span", {}, sprite(route.item, 20), `${itemName(route.item)} · ${formatAmount(route.amount)}`))];
     }
     const { block } = building;
     if (block.kind !== "craft")
       return [el("strong", {}, block.kind === "raw"
-        ? `Goulotte ${building.index + 1} sur ${block.machines}`
+        ? "Goulotte"
         : block.bonus ? "Monte-charge (en plus)" : "Monte-charge"),
         el("span", {}, sprite(block.item, 20), `${itemName(block.item)} · ${formatAmount(block.amount)}`),
         blocked && el("span", { class: "is-missing" }, "Dépasse votre limite")].filter(Boolean);
     return [el("strong", {}, machineName(block.machine)),
       el("span", {}, sprite(block.item, 20), itemName(block.item)),
-      el("span", {}, UNITS[state.unit].period
-        ? `Machine ${building.index + 1} sur ${block.machines} · ${Math.round(block.load * 100)} % d’usage`
-        : `${formatNumber(block.crafts)} fabrications · ${formatTime(block.workSeconds)}`),
+      el("span", {}, formatAmount(block.amount)),
       blocked && el("span", { class: "is-missing" }, "Il vous manque cette machine")].filter(Boolean);
   },
 });
@@ -460,34 +437,25 @@ function describeBelt({ perMinute, cells }) {
 }
 
 const FACTORY_SIZES = factory.upgrades.find((field) => field.key === "size").options.map((option) => option.value);
+const LARGEST = getLimits(null);
+const beltsFor = (limits) => factory.belts.filter((belt) => belt.level <= limits.beltLevel);
 let playable = null; // plan jouable affiché, celui que l'on exporte
-let lastLayout = { key: "", layout: null };
+let shownTargets = null; // production de ce plan
+let worker = null;
+let searchKey = "";
 
-const countMachines = (plan) => plan.machines.reduce((sum, entry) => sum + entry.needed, 0);
-
-function getLayoutOptions(plan, foundry) {
-  const { period } = UNITS[state.unit];
-  const limits = getLimits(foundry);
-  return {
-    plan,
-    columns: createLayers(plan).columns,
-    buildings: factory.buildings,
-    belts: factory.belts.filter((belt) => belt.level <= limits.beltLevel),
-    // En jeu, les goulottes se posent sur les murs : il faut la taille exacte du joueur.
-    sizes: foundry ? [limits.size] : FACTORY_SIZES,
-    limits,
-    perMinute: period ? 60 / period : 0,
-    chutePerMinute: factory.chute_per_minute,
+/** Calcule l'usine dans un worker ; une demande plus récente annule la précédente. */
+function searchFactory(request, onResult) {
+  worker?.terminate();
+  worker = new Worker(new URL("./factory-worker.js", import.meta.url), { type: "module" });
+  const finish = (result) => {
+    worker.terminate();
+    worker = null;
+    onResult(result);
   };
-}
-
-/** Usine jouable dans la place permise, ou null. */
-function getPlayableLayout(plan, foundry) {
-  if (countMachines(plan) > MAX_MACHINES) return null;
-  const options = getLayoutOptions(plan, foundry);
-  const key = JSON.stringify([plan.nodes, plan.targets, options.limits, options.sizes, options.perMinute]);
-  if (lastLayout.key !== key) lastLayout = { key, layout: createFactoryLayout(options) };
-  return lastLayout.layout;
+  worker.addEventListener("message", ({ data }) => finish(data));
+  worker.addEventListener("error", () => finish(null));
+  worker.postMessage(request);
 }
 
 /** Ce que le plan demande en plus : machines ajoutées et passerelles. */
@@ -500,93 +468,99 @@ function describeExtras({ added, bridges }, foundry) {
   ].filter(Boolean).join(" ");
 }
 
-/** Pourquoi la production ne rentre pas dans l'usine. */
-function describeBlocker(plan, foundry) {
-  const options = getLayoutOptions(plan, foundry);
-  const { limits } = options;
+/** Pourquoi la production demandée ne rentre pas dans l'usine. */
+function describeBlocker(blocker, foundry) {
+  const limits = getLimits(foundry);
   const owner = foundry ? "votre usine" : "la plus grande usine du jeu";
-  const blocker = countMachines(plan) > MAX_MACHINES ? null : getLayoutBlocker(options);
   const reasons = {
     chutes: () => `il faut ${formatNumber(blocker.needed)} goulottes et ${owner} en permet ${limits.chutes}`,
     lifts: () => `il faut ${formatNumber(blocker.needed)} monte-charges et ${owner} en permet ${limits.lifts}`,
     beltLevel: () => `un tapis devrait porter ${formatNumber(blocker.needed)} objets par minute, c’est trop pour ${foundry ? "votre convoyeur" : "le meilleur convoyeur"}`,
     sorter: () => "il faut une trieuse, que vous n’avez pas débloquée",
+    place: () => `les machines et leurs tapis ne tiennent pas dans ${owner}, ${limits.size} × ${limits.size} cases${foundry && !limits.bridges ? " et sans passerelles" : ""}`,
   };
-  const reason = blocker
-    ? reasons[blocker.kind]()
-    : `les machines et leurs tapis ne tiennent pas dans ${owner}, ${limits.size} × ${limits.size} cases${foundry && !limits.bridges ? " et sans passerelles" : ""}`;
-  return `Cette production ne rentre pas : ${reason}.`;
+  return reasons[blocker?.kind || "place"]();
 }
 
-const scaleTargets = (targets, amount) => {
-  const largest = Math.max(...targets.map((target) => target.amount));
-  return targets.map((target) => ({ ...target, amount: Math.max(1, Math.round((target.amount * amount) / largest)) }));
-};
+const listTargets = (targets) =>
+  targets.map(({ item, amount }) => `${formatAmount(amount)} ${itemName(item)}`).join(", ");
 
-/** Plus grande production, aux mêmes proportions, qui tient dans l'usine. Null si aucune. */
-async function findFittingTargets(foundry) {
-  const targets = state.targets.map((target) => ({ ...target }));
-  let low = 0;
-  let high = Math.max(...targets.map((target) => target.amount)) - 1;
-  while (low < high) {
-    const middle = Math.ceil((low + high) / 2);
-    const plan = createPlan({ ...getOptions(foundry), targets: scaleTargets(targets, middle) });
-    if (getPlayableLayout(plan, foundry)) low = middle;
-    else high = middle - 1;
-    await new Promise((resolve) => setTimeout(resolve)); // laisse la page respirer
-  }
-  return low ? scaleTargets(targets, low) : null;
+/** Message au-dessus du plan quand il ne montre pas exactement la demande. */
+function describeDifference({ kind, blocker, targets }, foundry) {
+  const list = listTargets(targets);
+  if (kind === "exact") return "";
+  if (kind === "more") return `Le plan produit un peu plus que demandé : ${list}. À la quantité exacte, les tapis ne trouvent pas de passage.`;
+  const reason = describeBlocker(blocker, foundry);
+  if (kind === "less") return `La quantité demandée ne rentre pas : ${reason}. Le plan montre le maximum trouvé : ${list}.`;
+  if (kind === "larger") return `Votre usine ne peut pas fabriquer cela, même en petite quantité : ${reason}. Le plan montre une usine plus grande que la vôtre : ${list}.`;
+  const several = `Ces objets ne tiennent pas ensemble dans une usine : ${reason}.`;
+  return kind === "partial" ? `${several} Le plan montre seulement : ${list}.` : `${several} Retirez un objet.`;
 }
 
-const reduceButton = $("reduce");
-reduceButton.addEventListener("click", async () => {
-  const address = window.location.search;
-  reduceButton.disabled = true;
-  reduceButton.textContent = "Recherche…";
-  const targets = await findFittingTargets(getFoundry());
-  if (address !== window.location.search) return; // la demande a changé entre-temps
-  if (targets) {
-    state.targets = targets;
-    update();
-    return;
-  }
-  reduceButton.hidden = true;
-  $("factory-note").textContent += " Même en plus petite quantité, elle ne tient pas : retirez un objectif ou agrandissez l’usine.";
+const useShown = $("use-shown");
+useShown.addEventListener("click", () => {
+  state.targets = shownTargets.map((target) => ({ ...target }));
+  update();
 });
 
 function renderFactory(plan, foundry) {
+  const limits = getLimits(foundry);
+  const request = {
+    planOptions: getOptions(foundry),
+    layoutOptions: {
+      buildings: factory.buildings,
+      belts: beltsFor(limits),
+      // En jeu, les goulottes se posent sur les murs : il faut la taille exacte du joueur.
+      sizes: foundry ? [limits.size] : FACTORY_SIZES,
+      limits,
+      chutePerMinute: factory.chute_per_minute,
+    },
+    largest: foundry && { limits: LARGEST, sizes: FACTORY_SIZES, belts: beltsFor(LARGEST) },
+  };
+  const key = JSON.stringify([plan.nodes, plan.targets, limits, Boolean(foundry)]);
+  if (key === searchKey) return;
+  searchKey = key;
+  playable = null;
+  $("export").disabled = true;
+  $("factory-stage").setAttribute("aria-busy", "true");
+  searchFactory(request, (result) => {
+    $("factory-stage").removeAttribute("aria-busy");
+    if (!result) searchKey = ""; // une nouvelle demande relancera le calcul
+    showFactory(result, plan, foundry);
+  });
+}
+
+function showFactory(result, plan, foundry) {
   const { size } = getLimits(foundry);
-  const note = $("factory-note");
-  playable = getPlayableLayout(plan, foundry);
+  const alert = $("factory-alert");
+  playable = result?.layout || null;
+  shownTargets = result?.targets;
+  const difference = result ? describeDifference(result, foundry) : "Le calcul du plan a échoué. Rechargez la page pour réessayer.";
+  alert.hidden = !difference;
+  $("factory-alert-text").textContent = difference;
+  useShown.hidden = !["more", "less"].includes(result?.kind);
+  useShown.textContent = result?.targets.length === 1 ? `Produire ${formatAmount(result.targets[0].amount)}` : "Produire ces quantités";
   $("export").disabled = !playable;
   $("export-help").hidden = !playable;
-  note.classList.toggle("is-missing", !playable);
-  // En quantité unique, l'usine est la même quelle que soit la quantité.
-  reduceButton.hidden = Boolean(playable) || !UNITS[state.unit].period || state.targets.every((target) => target.amount === 1);
-  reduceButton.disabled = false;
-  reduceButton.textContent = "Réduire à ce qui tient";
+  const note = $("factory-note");
+  const locked = getLocked(plan);
+  note.classList.toggle("is-missing", Boolean(playable) && locked.length > 0);
   if (!playable) {
-    note.textContent = describeBlocker(plan, foundry);
+    note.textContent = "";
     view.setPlan({ width: size, height: size, buildings: [], cells: [], routes: [] });
     return;
   }
+  const isOwn = foundry && !["larger", "partial"].includes(result.kind);
   note.textContent = [
-    `Ce plan est fait pour une usine de ${playable.gridSize} × ${playable.gridSize} cases${foundry ? ", la vôtre" : ""}.`,
-    describeExtras(playable, foundry),
-    UNITS[state.unit].period ? describeBelt(playable) : "",
+    locked.length && `À débloquer avant d’utiliser ce plan : ${locked.join(", ")}.`,
+    `Ce plan est fait pour une usine de ${playable.gridSize} × ${playable.gridSize} cases${isOwn ? ", la vôtre" : ""}.`,
+    describeExtras(playable, isOwn),
+    describeBelt(playable),
   ].filter(Boolean).join(" ");
 
-  // Les machines que le joueur ne possède pas portent le « ! » du jeu.
-  const blocked = new Set();
-  if (foundry && hasFoundry(foundry)) {
-    const left = Object.fromEntries(plan.machines.map(({ machine, owned }) => [machine, owned]));
-    for (const building of playable.buildings) {
-      const { machine } = building.block;
-      if (!machine) continue;
-      // En quantité unique, une seule machine peut faire plusieurs étapes.
-      if (UNITS[state.unit].period ? left[machine]-- <= 0 : left[machine] === 0) blocked.add(building);
-    }
-  }
+  // Les machines pas encore débloquées portent le « ! » du jeu.
+  const lockedMachines = new Set(plan.machines.filter((entry) => entry.locked).map((entry) => entry.machine));
+  const blocked = new Set(playable.buildings.filter(({ block }) => lockedMachines.has(block.machine)));
   view.setPlan(playable, { blocked });
 }
 
@@ -602,21 +576,24 @@ function openPicker(target) {
   picker.showModal();
 }
 
-function renderPicker() {
-  const search = normalizeKey($("picker-search").value);
+const renderPicker = () => renderItems($("picker-list"), $("picker-search").value, pick);
+
+/** Tous les objets fabricables, rangés par machine. */
+function renderItems(root, query, onPick) {
+  const search = normalizeKey(query);
   const taken = new Set(state.targets.filter((t) => t !== pickedFor).map((t) => t.item));
   const groups = Object.entries(foundryData.machines).map(([machine, recipes]) => ({
     machine,
     items: Object.values(recipes).map((recipe) => recipe.result.item)
       .filter((item) => !search || normalizeKey(`${itemName(item)} ${itemInfo(item)?.kind || ""}`).includes(search)),
   })).filter((group) => group.items.length);
-  $("picker-list").replaceChildren(
+  root.replaceChildren(
     ...groups.map(({ machine, items }) =>
       el("section", {}, el("h4", {}, machineSprite(machine), machineName(machine)),
         el("div", { class: "gen-picker-grid" },
           ...items.map((item) => el("button", {
             type: "button", disabled: taken.has(item), "aria-pressed": String(pickedFor?.item === item),
-            onclick: () => pick(item),
+            onclick: () => onPick(item),
           }, sprite(item, 48), itemName(item)))))),
     ...(groups.length ? [] : [el("p", { class: "wiki-empty" }, "Aucun objet ne porte ce nom.")]),
   );
@@ -625,6 +602,7 @@ function renderPicker() {
 function pick(item) {
   if (pickedFor) pickedFor.item = item;
   else state.targets.push({ item, amount: 1 });
+  pickedFor = null;
   state.supplied.delete(item);
   picker.close();
   update();
@@ -634,15 +612,13 @@ function pick(item) {
 
 $("add-target").addEventListener("click", () => openPicker(null));
 $("picker-search").addEventListener("input", renderPicker);
+$("ask-search").addEventListener("input", () => update());
 $("picker-close").addEventListener("click", () => picker.close());
+// Fermée sans choix, la fenêtre oublie l’objet à remplacer.
+picker.addEventListener("close", () => (pickedFor = null));
 picker.addEventListener("click", (event) => {
   if (event.target === picker) picker.close();
 });
-for (const button of document.querySelectorAll("[data-unit]"))
-  button.addEventListener("click", () => {
-    state.unit = button.dataset.unit;
-    update();
-  });
 for (const button of document.querySelectorAll("[data-foundry-mode]"))
   button.addEventListener("click", () => {
     state.useFoundry = button.dataset.foundryMode === "profile";

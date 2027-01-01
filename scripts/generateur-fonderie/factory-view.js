@@ -57,6 +57,7 @@ export function createFactoryView({ canvas, tooltip, factory, assetUrl, itemUrl,
   let lastTime = 0;
   let dirty = true; // une action du joueur attend d’être affichée
   let loadId = 0;
+  let fittedSize = 0;
 
   const project = (x, y) => [(x - y) * halfW, (x + y) * halfH];
   const scenery = createScenery({ factory, project, assetUrl, loadImage });
@@ -122,8 +123,10 @@ export function createFactoryView({ canvas, tooltip, factory, assetUrl, itemUrl,
       height: plan.height,
     };
     tooltip.hidden = true;
-    fit();
-    schedule();
+    // À taille égale, on garde le zoom et la position choisis.
+    if (fittedSize !== plan.width) fit();
+    fittedSize = plan.width;
+    redraw();
   }
 
   /** Zone à montrer pour voir l'usine entière avec ses murs. */
@@ -363,7 +366,7 @@ export function createFactoryView({ canvas, tooltip, factory, assetUrl, itemUrl,
     const x = Math.floor((wx / halfW + lifted / halfH) / 2);
     const y = Math.floor((lifted / halfH - wx / halfW) / 2);
     const cells = scene.byPlace.get(`${x},${y}`);
-    return cells ? { routes: cells.flatMap((cell) => cell.routes) } : null;
+    return cells ? { type: cells[0].type, routes: cells.flatMap((cell) => cell.routes) } : null;
   }
 
   function showTooltip(event) {

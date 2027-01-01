@@ -1409,18 +1409,6 @@ body.light-theme .player-inv-thumb {
 .player-next-cost b {
   color: var(--text);
 }
-.player-machine-media,
-.player-machine-media img {
-  width: 96px;
-  height: 96px;
-}
-.player-machine-media img {
-  width: 78px;
-  height: 78px;
-}
-.guide-tile:has(.player-machine-media) {
-  grid-template-columns: 96px minmax(0, 1fr);
-}
 .guide-page #alliance-stats {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
 }

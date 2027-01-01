@@ -7,6 +7,7 @@ const EAST = 1;
 const opposite = (dir) => (dir + 2) % 4;
 
 const PLACEMENTS = 24; // dispositions essayées pour une taille d'usine
+const LAST_PLACEMENTS = 80; // et pour la dernière, quand il n'y a pas plus grand
 const ORDERS = 7; // ordres de pose des tapis essayés par disposition
 const KEPT = 3; // on garde la moins chère des premières réussies
 const BRIDGE_COST = 6;
@@ -27,22 +28,24 @@ function createRandom(seed) {
  * plan : résultat de createPlan ; columns : colonnes de createLayers ;
  * buildings : « factory.buildings » ; belts : « factory.belts » ; sizes : côtés d'usine permis ;
  * limits : goulottes, monte-charges, ponts et trieuse permis ;
- * perMinute : facteur qui ramène les quantités du plan à une minute, 0 pour une quantité unique.
+ * maxWork : cases explorées au plus par taille d'usine, pour borner le temps de calcul.
  * Renvoie null si aucune taille ne convient.
  */
 export function createFactoryLayout(options) {
-  const { belts, sizes, limits = NO_LIMITS } = options;
+  const { belts, sizes, limits = NO_LIMITS, maxWork = Infinity } = options;
   const model = createModel(options);
-  if (findBlocker(model, belts, limits)) return null;
+  if (findBlocker(model, options)) return null;
   for (const size of sizes) {
-    if (model.area * 1.5 > size * size) continue;
+    if (!hasRoom(model, size)) continue;
+    const placements = size === sizes.at(-1) ? LAST_PLACEMENTS : PLACEMENTS;
     let best = null;
     let found = 0;
-    for (let attempt = 0; attempt < PLACEMENTS && found < KEPT; attempt++) {
+    const work = { left: maxWork };
+    for (let attempt = 0; attempt < placements && found < KEPT && work.left > 0; attempt++) {
       const random = createRandom(size * 1000 + attempt);
       const spots = placeMachines(model, size, random);
       if (!spots) continue;
-      const grid = routeAll(model, spots, size, random, limits.bridges);
+      const grid = routeAll(model, spots, size, random, limits.bridges, work);
       if (!grid) continue;
       found += 1;
       if (!best || grid.cost < best.cost) best = grid;
@@ -54,10 +57,13 @@ export function createFactoryLayout(options) {
 
 /** Ce qui empêche le plan avant même de chercher la place : { kind, needed }, ou null. */
 export function getLayoutBlocker(options) {
-  return findBlocker(createModel(options), options.belts, options.limits || NO_LIMITS);
+  return findBlocker(createModel(options), options);
 }
 
-function findBlocker({ nets, machines }, belts, limits) {
+const hasRoom = (model, size) => model.area * 1.5 <= size * size;
+
+function findBlocker(model, { belts, sizes, limits = NO_LIMITS }) {
+  const { nets, machines } = model;
   const chutes = nets.filter((net) => net.sources[0].chute).length;
   const lifts = nets.flatMap((net) => net.sinks).filter((sink) => sink.lift).length;
   const flow = Math.max(...nets.map((net) => net.flow));
@@ -65,6 +71,7 @@ function findBlocker({ nets, machines }, belts, limits) {
   if (lifts > limits.lifts) return { kind: "lifts", needed: lifts };
   if (flow > belts.at(-1).per_minute + 1e-6) return { kind: "beltLevel", needed: flow };
   if (!limits.sorter && machines.some((machine) => machine.sorted)) return { kind: "sorter", needed: 1 };
+  if (!hasRoom(model, sizes.at(-1))) return { kind: "place" };
   return null;
 }
 
@@ -75,7 +82,7 @@ function findBlocker({ nets, machines }, belts, limits) {
  * des étapes suivantes. Un objet livré et réutilisé a donc des machines pour chaque usage, et
  * une étape partagée entre plusieurs objectifs suit ses clients à leur pleine vitesse.
  */
-function getLines(plan, perMinute, chutePerMinute) {
+function getLines(plan, chutePerMinute) {
   const lines = new Map();
   const ceil = (value) => Math.max(1, Math.ceil(value - 1e-6));
   const raws = new Set(plan.raws.map((node) => node.item));
@@ -85,19 +92,15 @@ function getLines(plan, perMinute, chutePerMinute) {
     const goals = new Set(target ? [node.item] : []);
     for (const edge of edges) for (const goal of lines.get(edge.to).goals) goals.add(goal);
     const capacity = node.kind === "raw" ? chutePerMinute : getCapacity(node, raws, chutePerMinute);
-    if (!perMinute) {
-      lines.set(node.item, { goals, capacity, delivered: target ? 1 : 0, used: edges.length ? 1 : 0, pace: 0 });
-      continue;
-    }
-    const delivered = target ? ceil((target.amount * perMinute) / capacity) : 0;
-    const planned = edges.reduce((sum, edge) => sum + edge.amount * perMinute, 0);
-    const fastest = edges.reduce((sum, edge) => sum + edge.amount * perMinute * lines.get(edge.to).pace, 0);
+    const delivered = target ? ceil(target.amount / capacity) : 0;
+    const planned = edges.reduce((sum, edge) => sum + edge.amount, 0);
+    const fastest = edges.reduce((sum, edge) => sum + edge.amount * lines.get(edge.to).pace, 0);
     const isShared = goals.size > 1 || edges.length > 1;
     const needed = isShared ? fastest : planned;
     const used = edges.length ? ceil(needed / capacity) : 0;
     const made = delivered * capacity + Math.min(used * capacity, fastest);
     // pace : vitesse possible par rapport au débit prévu.
-    lines.set(node.item, { isShared, goals, capacity, delivered, used, pace: made / (node.amount * perMinute) });
+    lines.set(node.item, { isShared, goals, capacity, delivered, used, pace: made / node.amount });
   }
   return lines;
 }
@@ -128,9 +131,9 @@ function splitChutes(block, sinks, capacity) {
   return parts;
 }
 
-function createModel({ plan, columns, buildings, belts, perMinute = 1, chutePerMinute }) {
+function createModel({ plan, columns, buildings, belts, chutePerMinute }) {
   const consumed = new Set(plan.edges.map((edge) => edge.from));
-  const lines = getLines(plan, perMinute, chutePerMinute);
+  const lines = getLines(plan, chutePerMinute);
   const machines = [];
   const groups = new Map();
   const machineColumns = [];
@@ -175,7 +178,7 @@ function createModel({ plan, columns, buildings, belts, perMinute = 1, chutePerM
       .filter((edge) => edge.from === node.item)
       .flatMap((edge) => {
         const users = groups.get(edge.to);
-        const amount = (edge.amount * perMinute * (line.isShared ? lines.get(edge.to).pace : 1)) / users.length;
+        const amount = (edge.amount * (line.isShared ? lines.get(edge.to).pace : 1)) / users.length;
         return users.map((machine) => ({ machine, amount }));
       });
     if (node.kind === "raw") {
@@ -186,12 +189,12 @@ function createModel({ plan, columns, buildings, belts, perMinute = 1, chutePerM
     }
     const toSource = (machine) => ({ machine, capacity: line.capacity });
     const group = groups.get(node.item);
-    const extra = node.byproduct && perMinute ? (node.byproduct.amount / node.amount) * line.capacity : 0;
+    const extra = node.byproduct ? (node.byproduct.amount / node.amount) * line.capacity : 0;
     const target = plan.targets.find((entry) => entry.item === node.item);
     if (target) {
       const lift = { kind: "output", item: node.item, amount: target.amount };
       const makers = group.filter((machine) => machine.forLift);
-      addNets(node.item, makers.map(toSource), [{ lift, amount: target.amount * perMinute }], extra * makers.length);
+      addNets(node.item, makers.map(toSource), [{ lift, amount: target.amount }], extra * makers.length);
     }
     const makers = group.filter((machine) => !machine.forLift);
     addNets(node.item, makers.map(toSource), uses);
@@ -207,7 +210,7 @@ function createModel({ plan, columns, buildings, belts, perMinute = 1, chutePerM
     const name = kind === "raw" ? "input" : machine;
     if (delivered + used > count) added[name] = (added[name] || 0) + delivered + used - count;
   }
-  return { machines, machineColumns, nets, area, perMinute, added };
+  return { machines, machineColumns, nets, area, added };
 }
 
 /** Sépare une liaison en groupes indépendants quand c'est possible : moins d'aiguillages. */
@@ -275,13 +278,13 @@ function placeMachines(model, size, random) {
 
 // --- Tapis ---
 
-function routeAll(model, spots, size, random, bridges) {
+function routeAll(model, spots, size, random, bridges, work) {
   const rank = (net) => (net.sources[0].chute ? 2 : net.sinks.some((sink) => sink.lift) ? 1 : 0) + random();
   let order = model.nets.map((net) => [rank(net), net]).sort((a, b) => a[0] - b[0]).map(([, net]) => net);
-  for (let attempt = 0; attempt < ORDERS; attempt++) {
+  for (let attempt = 0; attempt < ORDERS && work.left > 0; attempt++) {
     const grid = createGrid(model, spots, size);
+    grid.work = work;
     grid.maxBridge = bridges ? MAX_BRIDGE : 0;
-    grid.perMinute = model.perMinute;
     const failed = order.find((net) => !routeNet(grid, net));
     if (!failed) return grid;
     order = [failed, ...order.filter((net) => net !== failed)];
@@ -468,6 +471,7 @@ function search(grid, net, starts, { pending = new Set(), joins = null }) {
   let goal = null;
   while (queue.size()) {
     const [cost, state] = queue.pop();
+    grid.work.left -= 1;
     if (goal && cost >= goal.cost) break;
     if (cost > costs[state]) continue;
     const cell = state >> 2;
@@ -667,7 +671,7 @@ function traceRoutes(grid, net) {
       if (next >= 0 && (own(ground[next]) || own(deck[next]))) follow(next, cells, enter);
       else
         routes.push({
-          item: net.item, to: net.id, amount: net.flow / (grid.perMinute || 1),
+          item: net.item, to: net.id, amount: net.flow,
           cells, track: `net:${net.id}`, enter, leave: STEP[exit],
         });
     }

@@ -227,7 +227,6 @@
       "name": "Banc de test",
       "effect": "Fabrique les rapports d’autopsie.",
       "max_level": 1,
-      "profile_machine": "Banc de Test",
       "costs": [
         {
           "item": "ingot",
@@ -240,14 +239,15 @@
           "power": 0
         }
       ],
-      "image": "assets/img/Machine/Asset_machine/Preview/banc_de_test.png"
+      "image": "assets/img/Machine/Asset_machine/Preview/banc_de_test.png",
+      "profile_key": "testBench",
+      "profile_from": 1
     },
     {
       "id": "unlock-workbench",
       "name": "Établi",
       "effect": "Fabrique les flux, rivets, gabarits et livrables.",
       "max_level": 1,
-      "profile_machine": "Etabli",
       "costs": [
         {
           "item": "ingot",
@@ -260,14 +260,15 @@
           "power": 0
         }
       ],
-      "image": "assets/img/Machine/Asset_machine/Preview/etabli.png"
+      "image": "assets/img/Machine/Asset_machine/Preview/etabli.png",
+      "profile_key": "workbench",
+      "profile_from": 1
     },
     {
       "id": "unlock-press",
       "name": "Presse",
       "effect": "Écrase les noyaux de boss en éclats.",
       "max_level": 1,
-      "profile_machine": "Presse",
       "costs": [
         {
           "item": "report",
@@ -280,7 +281,9 @@
           "power": 0
         }
       ],
-      "image": "assets/img/Machine/Asset_machine/Preview/presse.png"
+      "image": "assets/img/Machine/Asset_machine/Preview/presse.png",
+      "profile_key": "press",
+      "profile_from": 1
     }
   ],
   "blocks": [
