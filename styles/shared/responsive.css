@@ -64,10 +64,6 @@
         width: 100%;
     }
 
-    .site-header {
-        flex-wrap: wrap;
-    }
-
     .wiki-page-intro {
         padding: 22px 18px;
     }
@@ -75,6 +71,33 @@
     .catalog-section,
     .topic-section {
         padding: 18px;
+    }
+
+    .tower-detail-page .enemy-role {
+        max-height: 3em;
+        opacity: 1;
+        transform: none;
+    }
+    .item-card:hover, .item-card:focus-visible {
+        border-color: var(--border, rgba(184, 180, 255, 0.28));
+    }
+    .item-card:hover::after,
+    .item-card:focus-visible::after {
+        opacity: 0;
+    }
+    .item-card:hover .item-card-content,
+    .item-card:focus-visible .item-card-content {
+        transform: translateX(-12px);
+        opacity: 0;
+        visibility: hidden;
+        transition-delay: 0s;
+    }
+}
+
+/* Barre du haut : le menu se replie dès que ses liens ne tiennent plus sur une ligne. */
+@media (max-width: 1180px) {
+    .site-header {
+        flex-wrap: wrap;
     }
 
     .menu-toggle {
@@ -155,8 +178,7 @@
         right: 0;
         left: 0;
         display: none;
-        flex-direction: column;
-        align-items: stretch;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
         gap: 4px;
         padding: 8px;
         border: 3px solid var(--border);
@@ -170,37 +192,18 @@
     }
 
     .site-header.menu-open .site-nav {
-        display: flex;
+        display: grid;
     }
 
     .site-nav a {
-        width: 100%;
+        justify-content: center;
+        min-height: 44px;
         padding: 12px;
         text-align: center;
     }
-
-    .tower-detail-page .enemy-role {
-        max-height: 3em;
-        opacity: 1;
-        transform: none;
-    }
-    .item-card:hover, .item-card:focus-visible {
-        border-color: var(--border, rgba(184, 180, 255, 0.28));
-    }
-    .item-card:hover::after,
-    .item-card:focus-visible::after {
-        opacity: 0;
-    }
-    .item-card:hover .item-card-content,
-    .item-card:focus-visible .item-card-content {
-        transform: translateX(-12px);
-        opacity: 0;
-        visibility: hidden;
-        transition-delay: 0s;
-    }
 }
 
-@media (min-width: 701px) {
+@media (min-width: 1181px) {
     .menu-toggle {
         display: none;
     }
@@ -344,13 +347,6 @@
 
     .site-nav {
         gap: 2px;
-    }
-
-    .site-nav a {
-        padding: 8px;
-        font-size: 13px;
-        width: auto;
-        margin: 0 auto;
     }
 
     main {

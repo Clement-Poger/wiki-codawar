@@ -61,15 +61,15 @@
     "Coffre supérieur": {
       "Global": 5
     },
-    "Lot de consolation (8 à 15 bits)": {
+    "Lot de consolation (6 à 15 bits)": {
       "Global": 30
     },
     "Commun": {
-      "Global": 37,
-      "Pioche": 29.6,
-      "Curl": 2.5,
-      "Proxy": 2.5,
-      "Timeout": 2.5
+      "Global": 40.3,
+      "Pioche": 32.2,
+      "Curl": 2.7,
+      "Proxy": 2.7,
+      "Timeout": 2.7
     },
     "Peu commun": {
       "Global": 18.2,
@@ -80,14 +80,14 @@
       "Rubber Duck": 1.8
     },
     "Rare": {
-      "Global": 9.8,
-      "Bombe": 3.3,
-      "Pierre d'alliance": 1.6,
-      "Pixel scintillant": 0.82,
-      "Pixel arc-en-ciel": 0.82,
-      "Antivirus": 1.1,
-      "Garbage Collector": 1.1,
-      "Mutex": 1.1
+      "Global": 6.5,
+      "Bombe": 2.2,
+      "Pierre d'alliance": 1.1,
+      "Pixel scintillant": 0.54,
+      "Pixel arc-en-ciel": 0.54,
+      "Antivirus": 0.72,
+      "Garbage Collector": 0.72,
+      "Mutex": 0.72
     }
   },
   "Lootbox standard": {
@@ -97,15 +97,15 @@
     "Coffre supérieur": {
       "Global": 5
     },
-    "Lot de consolation (16 à 30 bits)": {
+    "Lot de consolation (12 à 30 bits)": {
       "Global": 30
     },
     "Commun": {
-      "Global": 31.5,
-      "Pioche": 25.2,
-      "Curl": 2.1,
-      "Proxy": 2.1,
-      "Timeout": 2.1
+      "Global": 34.7,
+      "Pioche": 27.7,
+      "Curl": 2.3,
+      "Proxy": 2.3,
+      "Timeout": 2.3
     },
     "Peu commun": {
       "Global": 15.8,
@@ -126,13 +126,13 @@
       "Mutex": 0.91
     },
     "Épique": {
-      "Global": 7.6,
-      "Napalm": 1,
-      "Nuke": 1,
-      "Jeu de la mort": 1,
-      "CI/CD Pipeline": 1.5,
-      "Rollback": 1.5,
-      "Scanner": 1.5
+      "Global": 4.4,
+      "Napalm": 0.59,
+      "Nuke": 0.59,
+      "Jeu de la mort": 0.59,
+      "CI/CD Pipeline": 0.88,
+      "Rollback": 0.88,
+      "Scanner": 0.88
     },
     "Saut dans le temps": {
       "Global": 2,
@@ -150,16 +150,16 @@
     "Coffre supérieur": {
       "Global": 5
     },
-    "Lot de consolation (40 à 75 bits)": {
+    "Lot de consolation (30 à 75 bits)": {
       "Global": 30
     },
     "Peu commun": {
-      "Global": 22.6,
-      "Dynamite": 7.9,
-      "Barricade": 7.9,
-      "Broadcast": 2.3,
-      "Hotfix": 2.3,
-      "Rubber Duck": 2.3
+      "Global": 25.9,
+      "Dynamite": 9.1,
+      "Barricade": 9.1,
+      "Broadcast": 2.6,
+      "Hotfix": 2.6,
+      "Rubber Duck": 2.6
     },
     "Rare": {
       "Global": 22.6,
@@ -172,26 +172,26 @@
       "Mutex": 2.5
     },
     "Épique": {
-      "Global": 14.3,
-      "Napalm": 1.9,
-      "Nuke": 1.9,
-      "Jeu de la mort": 1.9,
-      "CI/CD Pipeline": 2.9,
-      "Rollback": 2.9,
-      "Scanner": 2.9
+      "Global": 11.6,
+      "Napalm": 1.6,
+      "Nuke": 1.6,
+      "Jeu de la mort": 1.6,
+      "CI/CD Pipeline": 2.3,
+      "Rollback": 2.3,
+      "Scanner": 2.3
     },
     "Légendaire": {
-      "Global": 3.6,
-      "Auto (masque)": 0.28,
-      "Ouverture rapide": 0.28,
-      "Multi ouvertures": 0.28,
-      "Crayon": 0.28,
-      "Pinceau": 0.28,
-      "Trait": 0.28,
-      "Texte": 0.28,
-      "Vitesse x2": 0.28,
-      "Cluster": 0.67,
-      "Rm -rf": 0.67
+      "Global": 2.9,
+      "Auto (masque)": 0.23,
+      "Ouverture rapide": 0.23,
+      "Multi ouvertures": 0.23,
+      "Crayon": 0.23,
+      "Pinceau": 0.23,
+      "Trait": 0.23,
+      "Texte": 0.23,
+      "Vitesse x2": 0.23,
+      "Cluster": 0.54,
+      "Rm -rf": 0.54
     },
     "Saut dans le temps": {
       "Global": 2,
@@ -207,44 +207,44 @@
       "Légendaire": 300,
       "Mythique": 600
     },
-    "Lot de consolation (108 à 200 bits)": {
+    "Lot de consolation (80 à 200 bits)": {
       "Global": 35
     },
     "Rare": {
-      "Global": 27.7,
-      "Bombe": 9.2,
-      "Pierre d'alliance": 4.6,
-      "Pixel scintillant": 2.3,
-      "Pixel arc-en-ciel": 2.3,
-      "Antivirus": 3.1,
-      "Garbage Collector": 3.1,
-      "Mutex": 3.1
+      "Global": 31.2,
+      "Bombe": 10.4,
+      "Pierre d'alliance": 5.2,
+      "Pixel scintillant": 2.6,
+      "Pixel arc-en-ciel": 2.6,
+      "Antivirus": 3.5,
+      "Garbage Collector": 3.5,
+      "Mutex": 3.5
     },
     "Épique": {
-      "Global": 25.4,
-      "Napalm": 3.4,
-      "Nuke": 3.4,
-      "Jeu de la mort": 3.4,
-      "CI/CD Pipeline": 5.1,
-      "Rollback": 5.1,
-      "Scanner": 5.1
+      "Global": 22.9,
+      "Napalm": 3.1,
+      "Nuke": 3.1,
+      "Jeu de la mort": 3.1,
+      "CI/CD Pipeline": 4.6,
+      "Rollback": 4.6,
+      "Scanner": 4.6
     },
     "Légendaire": {
-      "Global": 8.4,
-      "Auto (masque)": 0.65,
-      "Ouverture rapide": 0.65,
-      "Multi ouvertures": 0.65,
-      "Crayon": 0.65,
-      "Pinceau": 0.65,
-      "Trait": 0.65,
-      "Texte": 0.65,
-      "Vitesse x2": 0.65,
-      "Cluster": 1.6,
-      "Rm -rf": 1.6
+      "Global": 7.5,
+      "Auto (masque)": 0.59,
+      "Ouverture rapide": 0.59,
+      "Multi ouvertures": 0.59,
+      "Crayon": 0.59,
+      "Pinceau": 0.59,
+      "Trait": 0.59,
+      "Texte": 0.59,
+      "Vitesse x2": 0.59,
+      "Cluster": 1.4,
+      "Rm -rf": 1.4
     },
     "Mythique": {
-      "Global": 1.5,
-      "Oracle": 1.5
+      "Global": 1.4,
+      "Oracle": 1.4
     },
     "Saut dans le temps": {
       "Global": 2,

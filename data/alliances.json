@@ -1,0 +1,475 @@
+{
+  "level": {
+    "max": 50,
+    "xp_step": 500
+  },
+  "xp_sources": [
+    {
+      "label": "Pixel posé",
+      "xp": 1,
+      "note": "300 pixels par joueur et par jour au plus",
+      "image": "assets/img/canvas/pixel_rainbow.png"
+    },
+    {
+      "label": "Nouvelle vague record au Tower-Defense",
+      "xp": 20,
+      "image": "assets/img/Alliances/coupe.svg"
+    },
+    {
+      "label": "Coffre gratuit ouvert",
+      "xp": 10,
+      "image": "assets/img/Boutique/Asset_boutique/day_box.png"
+    },
+    {
+      "label": "Lootbox ouverte",
+      "xp": 1,
+      "note": "pour 3 bits de son prix",
+      "image": "assets/img/Boutique/Asset_boutique/buyable_box.png"
+    },
+    {
+      "label": "Bit versé au trésor",
+      "xp": 1,
+      "note": "et 1 commit pour vous",
+      "image": "assets/img/Alliances/bits.png"
+    }
+  ],
+  "boosts": [
+    {
+      "id": "places",
+      "name": "Places",
+      "required_levels": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30
+      ],
+      "base_price": 100,
+      "growth": 1.15,
+      "per_level": 1,
+      "unit": "place(s)",
+      "description": "Des membres en plus, 20 au maximum.",
+      "image": "assets/img/Alliances/places.svg"
+    },
+    {
+      "id": "creditCap",
+      "name": "Capacité de crédits",
+      "required_levels": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        34,
+        38,
+        42,
+        46,
+        50
+      ],
+      "base_price": 150,
+      "growth": 1.4,
+      "per_level": 10,
+      "unit": "crédits",
+      "description": "Plus de crédits gardés sur chaque canvas.",
+      "image": "assets/img/Boutique/Asset_boutique/Bourse_de_credit.png"
+    },
+    {
+      "id": "luck",
+      "name": "Chance aux lootboxes",
+      "required_levels": [
+        4,
+        8,
+        12,
+        16,
+        20
+      ],
+      "base_price": 200,
+      "growth": 1.4,
+      "per_level": 1,
+      "unit": "point(s)",
+      "description": "Plus d’objets Épiques et au-dessus dans les lootboxes achetées.",
+      "image": "assets/img/Boutique/Asset_boutique/chance_amelioree.png"
+    },
+    {
+      "id": "creditRate",
+      "name": "Génération de crédits",
+      "required_levels": [
+        3,
+        6,
+        9,
+        12,
+        15
+      ],
+      "base_price": 150,
+      "growth": 1.4,
+      "per_level": 1,
+      "unit": "%",
+      "description": "Plus de crédits gagnés avec le temps.",
+      "image": "assets/img/Boutique/Asset_boutique/gains_ameliores.png"
+    },
+    {
+      "id": "bitRate",
+      "name": "Génération de bits",
+      "required_levels": [
+        4,
+        8,
+        12,
+        16,
+        20
+      ],
+      "base_price": 200,
+      "growth": 1.4,
+      "per_level": 1,
+      "unit": "%",
+      "description": "Plus de bits gagnés avec le temps.",
+      "image": "assets/img/Alliances/bits.png"
+    },
+    {
+      "id": "tdWindow",
+      "name": "Rendement du TD",
+      "required_levels": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "base_price": 100,
+      "growth": 1.3,
+      "per_level": 10,
+      "unit": "min",
+      "description": "Le rendement du Tower-Defense s’accumule plus longtemps.",
+      "image": "assets/img/Boutique/Asset_boutique/rallonge_de_temps.png"
+    },
+    {
+      "id": "towers",
+      "name": "Stats des tourelles",
+      "required_levels": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30
+      ],
+      "base_price": 150,
+      "growth": 1.3,
+      "per_level": 0.5,
+      "unit": "%",
+      "description": "Toutes vos tourelles sont plus puissantes.",
+      "image": "assets/img/Alliances/tourelles.png"
+    },
+    {
+      "id": "rampart",
+      "name": "Rempart",
+      "required_levels": [
+        31,
+        35,
+        39,
+        43,
+        47
+      ],
+      "base_price": 769.2307692307692,
+      "growth": 1.3,
+      "per_level": 2,
+      "unit": "%",
+      "description": "Une protection achetée peut donner un niveau de plus.",
+      "image": "assets/img/canvas/barricade.png"
+    },
+    {
+      "id": "salvage",
+      "name": "Récupération",
+      "required_levels": [
+        32,
+        36,
+        40,
+        44,
+        48
+      ],
+      "base_price": 769.2307692307692,
+      "growth": 1.3,
+      "per_level": 2,
+      "unit": "%",
+      "description": "Plus de débris du Tower-Defense pour la Fonderie.",
+      "image": "assets/img/Alliances/recuperation.svg"
+    }
+  ],
+  "missions": [
+    {
+      "label": "Poser des pixels",
+      "easy": 30,
+      "medium": 100,
+      "hard": 250,
+      "image": "assets/img/canvas/pixel_rainbow.png"
+    },
+    {
+      "label": "Gagner des vagues",
+      "easy": 3,
+      "medium": 8,
+      "hard": 15,
+      "image": "assets/img/Bugs/Asset/Asset_gif/resistant.gif"
+    },
+    {
+      "label": "Éliminer des Bugs",
+      "easy": 300,
+      "medium": 800,
+      "hard": 1500,
+      "image": "assets/img/Bugs/Asset/Asset_gif/classique.gif"
+    },
+    {
+      "label": "Ajouter des niveaux de protection",
+      "easy": 5,
+      "medium": 15,
+      "hard": 40,
+      "image": "assets/img/canvas/barricade.png"
+    },
+    {
+      "label": "Améliorer des tourelles",
+      "easy": 1,
+      "medium": 3,
+      "hard": 6,
+      "image": "assets/img/Alliances/fusion.png"
+    },
+    {
+      "label": "Ouvrir des coffres 1 h",
+      "easy": 2,
+      "medium": 4,
+      "hard": 5,
+      "image": "assets/img/Boutique/Asset_boutique/hour_box.png"
+    },
+    {
+      "label": "Ouvrir des lootboxes",
+      "medium": 1,
+      "hard": 3,
+      "image": "assets/img/Boutique/Asset_boutique/buyable_box.png"
+    },
+    {
+      "label": "Fusionner des tourelles",
+      "medium": 1,
+      "image": "assets/img/Alliances/fusion.png"
+    }
+  ],
+  "shop": {
+    "max_slots": 10,
+    "default_slots": 3,
+    "token": {
+      "name": "1 token",
+      "price": 200,
+      "weekly_limit": 10,
+      "image": "assets/img/Alliances/token.svg"
+    },
+    "rarities": [
+      {
+        "id": "common",
+        "label": "Commun",
+        "price": 10,
+        "stock": 10,
+        "weight": 40
+      },
+      {
+        "id": "uncommon",
+        "label": "Peu commun",
+        "price": 20,
+        "stock": 6,
+        "weight": 28
+      },
+      {
+        "id": "rare",
+        "label": "Rare",
+        "price": 40,
+        "stock": 4,
+        "weight": 20
+      },
+      {
+        "id": "epic",
+        "label": "Épique",
+        "price": 100,
+        "stock": 2,
+        "weight": 10
+      },
+      {
+        "id": "legendary",
+        "label": "Légendaire",
+        "price": 400,
+        "stock": 1,
+        "weight": 2
+      }
+    ],
+    "items": [
+      {
+        "name": "Pioche",
+        "rarity": "common",
+        "image": "assets/img/canvas/pioche.png"
+      },
+      {
+        "name": "Saut dans le temps (2 h)",
+        "rarity": "common",
+        "image": "assets/img/TowerDefense/Asset_item/saut_dans_le_temps_2h.png"
+      },
+      {
+        "name": "Dynamite",
+        "rarity": "uncommon",
+        "image": "assets/img/canvas/dynamite.png"
+      },
+      {
+        "name": "Barricade",
+        "rarity": "uncommon",
+        "image": "assets/img/canvas/barricade.png"
+      },
+      {
+        "name": "Saut dans le temps (6 h)",
+        "rarity": "uncommon",
+        "image": "assets/img/TowerDefense/Asset_item/saut_dans_le_temps_6h.png"
+      },
+      {
+        "name": "Petite lootbox",
+        "rarity": "uncommon",
+        "image": "assets/img/Boutique/Asset_boutique/buyable_box.png",
+        "price": 30
+      },
+      {
+        "name": "Bombe",
+        "rarity": "rare",
+        "image": "assets/img/canvas/bombe.png"
+      },
+      {
+        "name": "Pixel Shiny",
+        "rarity": "rare",
+        "image": "assets/img/canvas/pixel_shiny.png",
+        "quantity": 10
+      },
+      {
+        "name": "Pixel Rainbow",
+        "rarity": "rare",
+        "image": "assets/img/canvas/pixel_rainbow.png",
+        "quantity": 10
+      },
+      {
+        "name": "Saut dans le temps (12 h)",
+        "rarity": "rare",
+        "image": "assets/img/TowerDefense/Asset_item/saut_dans_le_temps_12h.png"
+      },
+      {
+        "name": "Lootbox standard",
+        "rarity": "rare",
+        "image": "assets/img/Boutique/Asset_boutique/buyable_box.png",
+        "price": 60
+      },
+      {
+        "name": "Napalm",
+        "rarity": "epic",
+        "image": "assets/img/canvas/napalm.png"
+      },
+      {
+        "name": "Nuke",
+        "rarity": "epic",
+        "image": "assets/img/canvas/nuke.png"
+      },
+      {
+        "name": "Jeu de la Mort",
+        "rarity": "epic",
+        "image": "assets/img/canvas/jeu_de_la_mort.png"
+      },
+      {
+        "name": "Saut dans le temps (1 jour)",
+        "rarity": "epic",
+        "image": "assets/img/TowerDefense/Asset_item/saut_dans_le_temps_24h.png"
+      },
+      {
+        "name": "Grande lootbox",
+        "rarity": "epic",
+        "image": "assets/img/Boutique/Asset_boutique/buyable_box.png",
+        "price": 150
+      },
+      {
+        "name": "Lootbox ultime",
+        "rarity": "legendary",
+        "image": "assets/img/Boutique/Asset_boutique/buyable_box.png",
+        "price": 400
+      }
+    ]
+  },
+  "rules": [
+    {
+      "title": "Créer ou rejoindre",
+      "items": [
+        "Il faut une Pierre d’alliance, trouvée dans les coffres et les lootboxes. Elle est consommée.",
+        "5 places au départ, chef compris, puis 20 au maximum.",
+        "Nom de 3 à 24 caractères et trigramme de 3 lettres ou chiffres, uniques dans tout le jeu.",
+        "Sans alliance, vous pouvez envoyer 3 demandes à la fois. Invitations et demandes expirent après 7 jours."
+      ]
+    },
+    {
+      "title": "Rôles",
+      "items": [
+        "Chef : tous les droits. Après 30 jours d’inactivité, un membre peut le remplacer.",
+        "Trésorier (3 au plus) : achète les boosts et améliore la boutique avec le trésor.",
+        "Modérateur (2 au plus) : comme un trésorier, et gère aussi les invitations et les demandes."
+      ]
+    },
+    {
+      "title": "Trésor",
+      "items": [
+        "Un bit versé n’est jamais rendu.",
+        "Les boosts valent pour tous les membres, tant qu’ils restent dans l’alliance.",
+        "Le trésor paie aussi le blason, le Prestige, le canvas et les emplacements de la boutique."
+      ]
+    },
+    {
+      "title": "Canvas d’alliance",
+      "items": [
+        "À partir de la Saison 2, un canvas réservé aux membres, avec des crédits illimités.",
+        "Ni outils ni protections, et rien n’y compte pour les classements ou les missions.",
+        "Il s’agrandit par zones de 100 × 100 cases."
+      ]
+    },
+    {
+      "title": "Guerre des alliances",
+      "items": [
+        "Une zone de 10 × 10 cases revient à l’alliance qui y a le plus de pixels, 25 au minimum.",
+        "Chaque zone tenue rapporte 1 point toutes les 15 minutes, pendant l’ouverture du jeu.",
+        "En fin de saison, les membres des trois premières alliances reçoivent des tokens."
+      ]
+    },
+    {
+      "title": "Fin de saison",
+      "items": [
+        "L’alliance est dissoute : niveau, trésor, boosts, blason et Prestige sont perdus.",
+        "Son nom reste réservé au dernier chef pendant toute la saison suivante.",
+        "Le Prestige est sans fin et ne donne aucun bonus : il décore le blason."
+      ]
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "easy",
+      "label": "Facile",
+      "rarity": "uncommon"
+    },
+    {
+      "id": "medium",
+      "label": "Moyenne",
+      "rarity": "legendary"
+    },
+    {
+      "id": "hard",
+      "label": "Difficile",
+      "rarity": "mythic"
+    }
+  ]
+}

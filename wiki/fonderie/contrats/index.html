@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Contrats de la Fonderie de CodaWar : réputation, clients et règles."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#191916" />
+    <title>Contrats — Codawar Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" sizes="48x48" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="../../../assets/img/favicon.svg"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../../../assets/img/favicon-32.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="../../../assets/img/apple-touch-icon.png"
+    />
+    <link rel="stylesheet" href="../../../styles/shared/style.css" />
+    <link rel="stylesheet" href="../../../styles/shared/responsive.css" />
+    <link rel="stylesheet" href="../../../styles/shared/polish.css" />
+    <link rel="stylesheet" href="../../../styles/shared/guide.css" />
+    <link rel="stylesheet" href="../../../styles/contracts/contracts.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-brand" href="../../../" aria-label="Codawar Wiki, accueil">
+        <span class="site-logo" aria-hidden="true">
+          <i class="site-logo-square site-logo-square--upper-left"></i>
+          <i class="site-logo-square site-logo-square--upper-right"></i>
+          <i class="site-logo-square site-logo-square--bottom-left"></i>
+          <i class="site-logo-square site-logo-square--bottom-right"></i>
+        </span>
+        <h1>Codawar Wiki</h1>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="../../tower-defense/">Tower-Defense</a>
+        <a href="../../canvas/">Canvas</a>
+        <a href="../../fonderie/">Fonderie</a>
+        <a href="../../generateur-fonderie/">Générateur de fonderie</a>
+        <a href="../../items/">Items</a>
+        <a href="../../talents/">Talents (Beta)</a>
+        <a href="../../alliances/">Alliances</a>
+        <a href="../../defis/">Défis</a>
+        <a href="../../player/">Mon profil</a>
+      </nav>
+    </header>
+
+    <main class="wiki-page guide-page">
+      <section class="wiki-page-intro guide-hero" aria-labelledby="page-title">
+        <h2 id="page-title">Contrats</h2>
+        <p>
+          Les clients, la réputation à gagner et ce que rapportent les commandes.
+        </p>
+        <img
+          src="../../../assets/img/Machine/Asset_items/Asset_big_item/big_flux_sprite.png"
+          alt=""
+          decoding="async"
+        />
+      </section>
+
+      <div data-app hidden>
+        <section
+          class="wiki-section catalog-section"
+          aria-labelledby="reputation-title"
+        >
+          <header class="wiki-section-heading">
+            <h2 id="reputation-title">Réputation</h2>
+          </header>
+          <div class="guide-fields">
+            <label
+              >Niveau<input
+                id="reputation-level"
+                type="number"
+                min="1"
+                value="5"
+                inputmode="numeric"
+            /></label>
+          </div>
+          <div
+            class="guide-stats"
+            id="reputation-stats"
+            aria-live="polite"
+          ></div>
+        </section>
+
+        <section
+          class="wiki-section catalog-section"
+          aria-labelledby="clients-title"
+        >
+          <header class="wiki-section-heading">
+            <h2 id="clients-title">Clients</h2>
+          </header>
+          <ul class="guide-cards" id="clients"></ul>
+        </section>
+
+        <section
+          class="wiki-section catalog-section"
+          aria-labelledby="samples-title"
+        >
+          <header class="wiki-section-heading">
+            <h2 id="samples-title">Tailles et récompenses</h2>
+          </header>
+          <p class="guide-note">
+            Quatre tailles : <span id="sizes"></span>. Récompenses possibles :
+            <span id="rewards"></span>. Voici trois vrais contrats de niveau 1.
+          </p>
+          <div class="guide-table-wrap">
+            <table class="guide-table">
+              <caption class="sr-only">
+                Exemples de contrats
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Client</th>
+                  <th scope="col">Taille</th>
+                  <th scope="col">Commande</th>
+                  <th scope="col">Récompense</th>
+                </tr>
+              </thead>
+              <tbody id="samples"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          class="wiki-section catalog-section"
+          aria-labelledby="rules-title"
+        >
+          <header class="wiki-section-heading">
+            <h2 id="rules-title">Règles utiles</h2>
+          </header>
+          <ul class="guide-rules" id="rules"></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <section>
+        <a class="brand footer-brand" href="../../../"
+          ><span>Codawar <b>Wiki</b></span></a
+        >
+        <p>
+          Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie
+          de CodaWar.
+        </p>
+        <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
+      </section>
+      <section aria-label="Liens utiles">
+        <h2>Navigation</h2>
+        <a href="../../../">Accueil</a>
+        <a href="../../tower-defense/">Tower-Defense</a>
+        <a href="../../canvas/">Canvas</a>
+        <a href="../../fonderie/">Fonderie</a>
+        <a href="../../generateur-fonderie/">Générateur de fonderie</a>
+        <a href="../../items/">Items</a>
+        <a href="../../talents/">Talents (Beta)</a>
+        <a href="../../alliances/">Alliances</a>
+        <a href="../../defis/">Défis</a>
+        <a href="../../player/">Mon profil</a>
+      </section>
+    </footer>
+
+    <script src="../../../scripts/shared/menu.js" defer></script>
+    <script
+      type="module"
+      src="../../../scripts/contracts/contracts.js"
+    ></script>
+  </body>
+</html>

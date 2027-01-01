@@ -6,7 +6,7 @@
   "machine_info": {
     "Goulotte": {
       "label": "Goulotte",
-      "description": "Production autonome de limaille sans ingrédient requis.",
+      "description": "Sort du stock la ressource choisie et la pose sur un tapis.",
       "accent": "#B8ABA2",
       "rank": 1
     },
@@ -18,15 +18,9 @@
     },
     "Alambic": {
       "label": "Alambic",
-      "description": "Transforme les débris d’affinité en alliages spécialisés.",
+      "description": "Coule les débris d’affinité en alliages. Les débris rares donnent en plus des alliages raffinés.",
       "accent": "#FFB300",
       "rank": 3
-    },
-    "Raffinage": {
-      "label": "Raffinage",
-      "description": "Raffine les alliages d’affinité en versions supérieures.",
-      "accent": "#C77DFF",
-      "rank": 4
     },
     "Banc de Test": {
       "label": "Banc de Test",
@@ -105,64 +99,80 @@
     }
   },
   "factory": {
-    "tile": {"width": 56, "height": 28},
+    "tile": {
+      "width": 56,
+      "height": 28
+    },
     "buildings": {
-      "Goulotte": {
+      "Compilo-Fourneau": {
+        "game_id": "furnace",
+        "inputs": 2,
+        "output_row": 0,
+        "sheet": "../../assets/img/Machine/Asset_machine/Asset_complet/compilo_fourneau.png",
+        "preview": "../../assets/img/Machine/Asset_machine/Preview/compilo_fourneau.png",
+        "frames": 21,
+        "frame_width": 116,
+        "size": 2,
+        "ingot_price": 20
+      },
+      "Alambic": {
+        "game_id": "still",
+        "inputs": 2,
+        "output_row": 0,
+        "sheet": "../../assets/img/Machine/Asset_machine/Asset_complet/alambic.png",
+        "preview": "../../assets/img/Machine/Asset_machine/Preview/alambic.png",
+        "frames": 20,
+        "frame_width": 116,
+        "size": 2,
+        "ingot_price": 30
+      },
+      "Banc de Test": {
+        "game_id": "test-bench",
+        "inputs": 2,
+        "output_row": 0,
+        "sheet": "../../assets/img/Machine/Asset_machine/Asset_complet/banc_de_test.png",
+        "preview": "../../assets/img/Machine/Asset_machine/Preview/banc_de_test.png",
+        "frames": 21,
+        "frame_width": 116,
+        "size": 2,
+        "ingot_price": 50
+      },
+      "Presse": {
+        "game_id": "press",
+        "inputs": 3,
+        "output_row": 1,
+        "sheet": "../../assets/img/Machine/Asset_machine/Asset_complet/presse.png",
+        "preview": "../../assets/img/Machine/Asset_machine/Preview/presse.png",
+        "frames": 21,
+        "frame_width": 176,
+        "size": 3,
+        "ingot_price": 100
+      },
+      "Etabli": {
+        "game_id": "workbench",
+        "inputs": 3,
+        "output_row": 1,
+        "sheet": "../../assets/img/Machine/Asset_machine/Asset_complet/etabli.png",
+        "preview": "../../assets/img/Machine/Asset_machine/Preview/etabli.png",
+        "frames": 21,
+        "frame_width": 176,
+        "size": 3,
+        "ingot_price": 100
+      },
+      "input": {
+        "label": "Goulotte",
         "sheet": "../../assets/img/Machine/Asset_machine/Asset_complet/goulotte.png",
         "preview": "../../assets/img/Machine/Asset_machine/Preview/goulotte.png",
         "frames": 21,
         "frame_width": 58,
         "size": 1
       },
-      "Compilo-Fourneau": {
-        "sheet": "../../assets/img/Machine/Asset_machine/Asset_complet/compilo_fourneau.png",
-        "preview": "../../assets/img/Machine/Asset_machine/Preview/compilo_fourneau.png",
-        "frames": 21,
-        "frame_width": 116,
-        "size": 2
-      },
-      "Alambic": {
-        "sheet": "../../assets/img/Machine/Asset_machine/Asset_complet/alambic.png",
-        "preview": "../../assets/img/Machine/Asset_machine/Preview/alambic.png",
-        "frames": 20,
-        "frame_width": 116,
-        "size": 2
-      },
-      "Banc de Test": {
-        "sheet": "../../assets/img/Machine/Asset_machine/Asset_complet/banc_de_test.png",
-        "preview": "../../assets/img/Machine/Asset_machine/Preview/banc_de_test.png",
-        "frames": 21,
-        "frame_width": 116,
-        "size": 2
-      },
-      "Presse": {
-        "sheet": "../../assets/img/Machine/Asset_machine/Asset_complet/presse.png",
-        "preview": "../../assets/img/Machine/Asset_machine/Preview/presse.png",
-        "frames": 21,
-        "frame_width": 176,
-        "size": 3
-      },
-      "Etabli": {
-        "sheet": "../../assets/img/Machine/Asset_machine/Asset_complet/etabli.png",
-        "preview": "../../assets/img/Machine/Asset_machine/Preview/etabli.png",
-        "frames": 21,
-        "frame_width": 176,
-        "size": 3
-      },
-      "input": {
+      "output": {
         "label": "Monte-charge",
         "sheet": "../../assets/img/Machine/Asset_machine/Asset_complet/monte_charge.png",
         "preview": "../../assets/img/Machine/Asset_machine/Preview/monte_charge.png",
         "frames": 21,
         "frame_width": 58,
-        "size": 1
-      },
-      "output": {
-        "label": "Silo",
-        "sheet": "../../assets/img/Machine/Asset_machine/Asset_complet/silo.png",
-        "preview": "../../assets/img/Machine/Asset_machine/Preview/silo.png",
-        "frames": 21,
-        "frame_width": 54,
         "size": 1
       }
     },
@@ -189,7 +199,8 @@
           "frames": 21,
           "frame_width": 62,
           "size": 1
-        }
+        },
+        "per_minute": 120
       },
       {
         "level": 2,
@@ -213,7 +224,8 @@
           "frames": 21,
           "frame_width": 62,
           "size": 1
-        }
+        },
+        "per_minute": 240
       },
       {
         "level": 3,
@@ -237,59 +249,805 @@
           "frames": 21,
           "frame_width": 62,
           "size": 1
-        }
+        },
+        "per_minute": 480
       }
     ],
-    "floor": { "sheet": "../../assets/img/Machine/deco/floors.png" },
-    "example": { "item": "template-burn", "amount": 1 },
+    "floor": {
+      "sheet": "../../assets/img/Machine/deco/floors.png"
+    },
+    "example": {
+      "item": "template-burn",
+      "amount": 1
+    },
     "machine_fields": [
-      { "key": "count", "label": "Nombre", "step": 1, "max": 999 },
-      { "key": "speedPct", "label": "Vitesse en plus (%)", "step": 0.1, "max": 1000 }
+      {
+        "key": "count",
+        "label": "Nombre",
+        "step": 1,
+        "max": 999
+      }
     ],
     "upgrades": [
       {
-        "key": "beltLevel",
-        "label": "Niveau des tapis (1 à 3)",
-        "help": "Change seulement l’aspect des tapis sur le plan : leur débit n’est pas connu du wiki.",
-        "step": 1,
-        "max": 3
-      },
-      {
         "key": "size",
-        "label": "Taille de l’usine (cases par côté)",
-        "help": "Laissez vide si vous ne la connaissez pas : le plan est alors dessiné sans limite.",
+        "label": "Taille de l’usine",
+        "help": "Amélioration « Creuser ».",
         "step": 1,
-        "max": 200
+        "max": 32,
+        "options": [
+          {
+            "value": 12,
+            "label": "12 × 12 cases"
+          },
+          {
+            "value": 16,
+            "label": "16 × 16 cases"
+          },
+          {
+            "value": 20,
+            "label": "20 × 20 cases"
+          },
+          {
+            "value": 24,
+            "label": "24 × 24 cases"
+          },
+          {
+            "value": 32,
+            "label": "32 × 32 cases"
+          }
+        ],
+        "base": 12
       },
       {
-        "key": "speedPct",
-        "label": "Graissage (vitesse en plus, %)",
-        "help": "Appliqué à toutes les machines.",
-        "step": 0.1,
-        "max": 1000
+        "key": "beltLevel",
+        "label": "Meilleur convoyeur",
+        "help": "Fixe le débit maximal d’un tapis.",
+        "step": 1,
+        "max": 3,
+        "options": [
+          {
+            "value": 1,
+            "label": "Convoyeur (120/min)"
+          },
+          {
+            "value": 2,
+            "label": "Convoyeur renforcé (240/min)"
+          },
+          {
+            "value": 3,
+            "label": "Convoyeur express (480/min)"
+          }
+        ],
+        "base": 1
       },
       {
-        "key": "yieldPct",
-        "label": "Rendement (objets en plus, %)",
-        "help": "Objets obtenus en plus pour les mêmes ingrédients, en moyenne.",
-        "step": 0.1,
-        "max": 1000
+        "key": "chutes",
+        "label": "Goulottes autorisées",
+        "help": "2 au départ, 16 au maximum. Une goulotte sort 120 objets par minute.",
+        "step": 1,
+        "max": 16,
+        "base": 2
+      },
+      {
+        "key": "lifts",
+        "label": "Monte-charges autorisés",
+        "help": "2 au départ, 16 au maximum.",
+        "step": 1,
+        "max": 16,
+        "base": 2
+      },
+      {
+        "key": "bridges",
+        "label": "Passerelles",
+        "help": "Un tapis peut passer au-dessus d’un autre.",
+        "step": 1,
+        "max": 1,
+        "base": 0,
+        "options": [
+          {
+            "value": 1,
+            "label": "Débloquées"
+          }
+        ]
+      },
+      {
+        "key": "sorter",
+        "label": "Trieuse",
+        "help": "Sépare deux objets qui sortent de la même machine.",
+        "step": 1,
+        "max": 1,
+        "base": 0,
+        "options": [
+          {
+            "value": 1,
+            "label": "Débloquée"
+          }
+        ]
+      },
+      {
+        "key": "silo",
+        "label": "Silo",
+        "help": "Garde des objets en réserve quand la suite du tapis est pleine.",
+        "step": 1,
+        "max": 1,
+        "base": 0,
+        "options": [
+          {
+            "value": 1,
+            "label": "Débloqué"
+          }
+        ]
+      },
+      {
+        "key": "speedLevel",
+        "label": "Niveau de Graissage",
+        "help": "+10 % de vitesse par niveau, pour toutes les machines.",
+        "step": 1,
+        "max": 10,
+        "percent_per_level": 10
+      },
+      {
+        "key": "yieldLevel",
+        "label": "Niveau de Rendement",
+        "help": "+2 % d’objets par niveau. Ne s’applique pas aux alliages raffinés.",
+        "step": 1,
+        "max": 10,
+        "percent_per_level": 2
       }
-    ]
+    ],
+    "merger": {
+      "sheet": "../../assets/img/Machine/Asset_machine/Asset_complet/jonction.png",
+      "preview": "../../assets/img/Machine/Asset_machine/Preview/jonction.png",
+      "frames": 21,
+      "frame_width": 60,
+      "size": 1
+    },
+    "splitter": {
+      "sheet": "../../assets/img/Machine/Asset_machine/Asset_complet/aiguillage.png",
+      "preview": "../../assets/img/Machine/Asset_machine/Preview/aiguillage.png",
+      "frames": 21,
+      "frame_width": 60,
+      "size": 1
+    },
+    "sorter": {
+      "sheet": "../../assets/img/Machine/Asset_machine/Asset_complet/trieuse.png",
+      "preview": "../../assets/img/Machine/Asset_machine/Preview/trieuse.png",
+      "frames": 21,
+      "frame_width": 60,
+      "size": 1
+    },
+    "chute_per_minute": 120,
+    "scenery": {
+      "tile_width": 64,
+      "walls_sheet": "../../assets/img/Machine/deco/walls.png",
+      "themes": [
+        {
+          "size": 12,
+          "floors": [
+            {
+              "x": 134,
+              "y": 0,
+              "width": 66,
+              "height": 36,
+              "anchor_x": 33,
+              "anchor_y": 17
+            },
+            {
+              "x": 201,
+              "y": 0,
+              "width": 66,
+              "height": 36,
+              "anchor_x": 33,
+              "anchor_y": 17
+            }
+          ],
+          "walls": {
+            "x": [
+              {
+                "x": 400,
+                "y": 0,
+                "width": 39,
+                "height": 137,
+                "anchor_x": 6,
+                "anchor_y": 134
+              },
+              {
+                "x": 440,
+                "y": 0,
+                "width": 42,
+                "height": 137,
+                "anchor_x": 9,
+                "anchor_y": 134
+              }
+            ],
+            "y": [
+              {
+                "x": 0,
+                "y": 139,
+                "width": 39,
+                "height": 137,
+                "anchor_x": 33,
+                "anchor_y": 134
+              },
+              {
+                "x": 40,
+                "y": 139,
+                "width": 42,
+                "height": 137,
+                "anchor_x": 33,
+                "anchor_y": 134
+              }
+            ]
+          }
+        },
+        {
+          "size": 16,
+          "floors": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 66,
+              "height": 36,
+              "anchor_x": 33,
+              "anchor_y": 17
+            },
+            {
+              "x": 67,
+              "y": 0,
+              "width": 66,
+              "height": 36,
+              "anchor_x": 33,
+              "anchor_y": 17
+            }
+          ],
+          "walls": {
+            "x": [
+              {
+                "x": 240,
+                "y": 0,
+                "width": 39,
+                "height": 137,
+                "anchor_x": 6,
+                "anchor_y": 134
+              },
+              {
+                "x": 280,
+                "y": 0,
+                "width": 39,
+                "height": 137,
+                "anchor_x": 6,
+                "anchor_y": 134
+              }
+            ],
+            "y": [
+              {
+                "x": 320,
+                "y": 0,
+                "width": 39,
+                "height": 137,
+                "anchor_x": 33,
+                "anchor_y": 134
+              },
+              {
+                "x": 360,
+                "y": 0,
+                "width": 39,
+                "height": 137,
+                "anchor_x": 33,
+                "anchor_y": 134
+              }
+            ]
+          }
+        },
+        {
+          "size": 20,
+          "floors": [
+            {
+              "x": 268,
+              "y": 0,
+              "width": 66,
+              "height": 36,
+              "anchor_x": 33,
+              "anchor_y": 17
+            },
+            {
+              "x": 335,
+              "y": 0,
+              "width": 66,
+              "height": 36,
+              "anchor_x": 33,
+              "anchor_y": 17
+            }
+          ],
+          "walls": {
+            "x": [
+              {
+                "x": 83,
+                "y": 139,
+                "width": 41,
+                "height": 137,
+                "anchor_x": 8,
+                "anchor_y": 134
+              },
+              {
+                "x": 125,
+                "y": 139,
+                "width": 41,
+                "height": 137,
+                "anchor_x": 8,
+                "anchor_y": 134
+              }
+            ],
+            "y": [
+              {
+                "x": 0,
+                "y": 0,
+                "width": 39,
+                "height": 138,
+                "anchor_x": 33,
+                "anchor_y": 134
+              },
+              {
+                "x": 40,
+                "y": 0,
+                "width": 39,
+                "height": 138,
+                "anchor_x": 33,
+                "anchor_y": 134
+              }
+            ]
+          }
+        },
+        {
+          "size": 24,
+          "floors": [
+            {
+              "x": 67,
+              "y": 37,
+              "width": 66,
+              "height": 36,
+              "anchor_x": 33,
+              "anchor_y": 17
+            },
+            {
+              "x": 134,
+              "y": 37,
+              "width": 66,
+              "height": 36,
+              "anchor_x": 33,
+              "anchor_y": 17
+            }
+          ],
+          "walls": {
+            "x": [
+              {
+                "x": 251,
+                "y": 139,
+                "width": 41,
+                "height": 137,
+                "anchor_x": 8,
+                "anchor_y": 134
+              },
+              {
+                "x": 293,
+                "y": 139,
+                "width": 41,
+                "height": 137,
+                "anchor_x": 8,
+                "anchor_y": 134
+              }
+            ],
+            "y": [
+              {
+                "x": 160,
+                "y": 0,
+                "width": 39,
+                "height": 138,
+                "anchor_x": 33,
+                "anchor_y": 134
+              },
+              {
+                "x": 200,
+                "y": 0,
+                "width": 39,
+                "height": 138,
+                "anchor_x": 33,
+                "anchor_y": 134
+              }
+            ]
+          }
+        },
+        {
+          "size": 32,
+          "floors": [
+            {
+              "x": 402,
+              "y": 0,
+              "width": 66,
+              "height": 36,
+              "anchor_x": 33,
+              "anchor_y": 17
+            },
+            {
+              "x": 0,
+              "y": 37,
+              "width": 66,
+              "height": 36,
+              "anchor_x": 33,
+              "anchor_y": 17
+            }
+          ],
+          "walls": {
+            "x": [
+              {
+                "x": 167,
+                "y": 139,
+                "width": 41,
+                "height": 137,
+                "anchor_x": 8,
+                "anchor_y": 134
+              },
+              {
+                "x": 209,
+                "y": 139,
+                "width": 41,
+                "height": 137,
+                "anchor_x": 8,
+                "anchor_y": 134
+              }
+            ],
+            "y": [
+              {
+                "x": 80,
+                "y": 0,
+                "width": 39,
+                "height": 138,
+                "anchor_x": 33,
+                "anchor_y": 134
+              },
+              {
+                "x": 120,
+                "y": 0,
+                "width": 39,
+                "height": 138,
+                "anchor_x": 33,
+                "anchor_y": 134
+              }
+            ]
+          }
+        }
+      ],
+      "props": [
+        {
+          "sheet": "../../assets/img/Machine/deco/haut_fourneau.png",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "width": 98,
+            "height": 228,
+            "anchor_x": 52,
+            "anchor_y": 202
+          },
+          "lift": 0,
+          "along": 0.25,
+          "behind": "north",
+          "distance": 5
+        },
+        {
+          "sheet": "../../assets/img/Machine/deco/cheminee.png",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "width": 38,
+            "height": 212,
+            "anchor_x": 19,
+            "anchor_y": 203
+          },
+          "lift": 0,
+          "along": 0.6,
+          "behind": "north",
+          "distance": 4
+        },
+        {
+          "sheet": "../../assets/img/Machine/deco/cheminee.png",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "width": 38,
+            "height": 212,
+            "anchor_x": 19,
+            "anchor_y": 203
+          },
+          "lift": 0,
+          "along": 0.88,
+          "behind": "north",
+          "distance": 6
+        },
+        {
+          "sheet": "../../assets/img/Machine/deco/haut_fourneau.png",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "width": 98,
+            "height": 228,
+            "anchor_x": 52,
+            "anchor_y": 202
+          },
+          "lift": 0,
+          "along": 0.62,
+          "behind": "west",
+          "distance": 5
+        },
+        {
+          "sheet": "../../assets/img/Machine/deco/cheminee.png",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "width": 38,
+            "height": 212,
+            "anchor_x": 19,
+            "anchor_y": 203
+          },
+          "lift": 0,
+          "along": 0.9,
+          "behind": "west",
+          "distance": 4
+        },
+        {
+          "sheet": "../../assets/img/Machine/deco/pont_roulant.png",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "width": 144,
+            "height": 101,
+            "anchor_x": 72,
+            "anchor_y": 41
+          },
+          "lift": 150,
+          "along": 0.45,
+          "behind": "north",
+          "distance": 1,
+          "over_walls": true
+        },
+        {
+          "sheet": "../../assets/img/Machine/deco/chaudiere.png",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "width": 36,
+            "height": 86,
+            "anchor_x": 18,
+            "anchor_y": 73
+          },
+          "lift": 0,
+          "along": 0.42,
+          "behind": "north",
+          "distance": 3
+        },
+        {
+          "sheet": "../../assets/img/Machine/deco/chaudiere.png",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "width": 36,
+            "height": 86,
+            "anchor_x": 18,
+            "anchor_y": 73
+          },
+          "lift": 0,
+          "along": 0.3,
+          "behind": "west",
+          "distance": 3
+        },
+        {
+          "sheet": "../../assets/img/Machine/deco/chaines.png",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "width": 18,
+            "height": 61,
+            "anchor_x": 9,
+            "anchor_y": 104
+          },
+          "lift": 0,
+          "along": 0.72,
+          "behind": "north",
+          "distance": 3,
+          "over_walls": true
+        },
+        {
+          "sheet": "../../assets/img/Machine/deco/cartons.png",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "width": 43,
+            "height": 48,
+            "anchor_x": 20,
+            "anchor_y": 41
+          },
+          "lift": 0,
+          "along": 0.15,
+          "behind": "south",
+          "distance": 6
+        },
+        {
+          "sheet": "../../assets/img/Machine/deco/cartons.png",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "width": 43,
+            "height": 48,
+            "anchor_x": 20,
+            "anchor_y": 41
+          },
+          "lift": 0,
+          "along": 0.85,
+          "behind": "south",
+          "distance": 6
+        },
+        {
+          "sheet": "../../assets/img/Machine/deco/chaudiere.png",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "width": 36,
+            "height": 86,
+            "anchor_x": 18,
+            "anchor_y": 73
+          },
+          "lift": 0,
+          "along": 0.5,
+          "behind": "south",
+          "distance": 7
+        },
+        {
+          "sheet": "../../assets/img/Machine/deco/cartons.png",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "width": 43,
+            "height": 48,
+            "anchor_x": 20,
+            "anchor_y": 41
+          },
+          "lift": 0,
+          "along": 0.2,
+          "behind": "east",
+          "distance": 6
+        },
+        {
+          "sheet": "../../assets/img/Machine/deco/chaudiere.png",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "width": 36,
+            "height": 86,
+            "anchor_x": 18,
+            "anchor_y": 73
+          },
+          "lift": 0,
+          "along": 0.65,
+          "behind": "east",
+          "distance": 7
+        }
+      ],
+      "crew": [
+        {
+          "sheet": "../../assets/img/Machine/deco/mecanicien_a.png",
+          "frame_width": 38,
+          "frame_height": 52,
+          "anchor_y": 41,
+          "frames": 20,
+          "actions": [
+            "carry",
+            "coffee",
+            "idle",
+            "repair",
+            "sleep",
+            "walk"
+          ],
+          "side": "south",
+          "walk": "carry",
+          "rest": [
+            "coffee",
+            "repair",
+            "idle"
+          ],
+          "phase": 0
+        },
+        {
+          "sheet": "../../assets/img/Machine/deco/mecanicien_b.png",
+          "frame_width": 38,
+          "frame_height": 52,
+          "anchor_y": 41,
+          "frames": 20,
+          "actions": [
+            "carry",
+            "coffee",
+            "idle",
+            "repair",
+            "sleep",
+            "walk"
+          ],
+          "side": "east",
+          "walk": "walk",
+          "rest": [
+            "coffee",
+            "repair",
+            "idle"
+          ],
+          "phase": 7
+        },
+        {
+          "sheet": "../../assets/img/Machine/deco/mecanicien_c.png",
+          "frame_width": 38,
+          "frame_height": 52,
+          "anchor_y": 41,
+          "frames": 20,
+          "actions": [
+            "carry",
+            "coffee",
+            "idle",
+            "repair",
+            "sleep",
+            "walk"
+          ],
+          "side": "north",
+          "walk": "walk",
+          "rest": [
+            "coffee",
+            "repair",
+            "idle"
+          ],
+          "phase": 13
+        },
+        {
+          "sheet": "../../assets/img/Machine/deco/mecanicien_b.png",
+          "frame_width": 38,
+          "frame_height": 52,
+          "anchor_y": 41,
+          "frames": 20,
+          "actions": [
+            "carry",
+            "coffee",
+            "idle",
+            "repair",
+            "sleep",
+            "walk"
+          ],
+          "side": "west",
+          "spot": "start",
+          "rest": [
+            "sleep"
+          ],
+          "phase": 0
+        },
+        {
+          "sheet": "../../assets/img/Machine/deco/canard_de_chantier.png",
+          "frame_width": 32,
+          "frame_height": 37,
+          "anchor_y": 34,
+          "frames": 20,
+          "actions": [
+            "idle",
+            "point",
+            "talk",
+            "walk"
+          ],
+          "side": "west",
+          "spot": "end",
+          "rest": [
+            "point",
+            "talk",
+            "idle"
+          ],
+          "phase": 0
+        }
+      ]
+    }
   },
   "machines": {
-    "Goulotte": {
-      "scrap": {
-        "ingredients": [],
-        "result": {
-          "item": "scrap",
-          "quantity": 1
-        },
-        "steps": 4,
-        "unlock": null,
-        "time_seconds": 0.5
-      }
-    },
     "Compilo-Fourneau": {
       "ingot": {
         "ingredients": [
@@ -321,7 +1079,37 @@
         },
         "steps": 48,
         "unlock": null,
-        "time_seconds": 6
+        "time_seconds": 6,
+        "variants": [
+          {
+            "ingredients": [
+              {
+                "item": "wild-patch",
+                "quantity": 2
+              }
+            ],
+            "steps": 48,
+            "time_seconds": 6.0,
+            "byproduct": {
+              "item": "refined-alloy-power",
+              "quantity": 0.2
+            }
+          },
+          {
+            "ingredients": [
+              {
+                "item": "null-pointer",
+                "quantity": 1
+              }
+            ],
+            "steps": 48,
+            "time_seconds": 6.0,
+            "byproduct": {
+              "item": "refined-alloy-power",
+              "quantity": 1
+            }
+          }
+        ]
       },
       "alloy-cadence": {
         "ingredients": [
@@ -336,7 +1124,23 @@
         },
         "steps": 48,
         "unlock": null,
-        "time_seconds": 6
+        "time_seconds": 6,
+        "variants": [
+          {
+            "ingredients": [
+              {
+                "item": "zombie-residue",
+                "quantity": 2
+              }
+            ],
+            "steps": 48,
+            "time_seconds": 6.0,
+            "byproduct": {
+              "item": "refined-alloy-cadence",
+              "quantity": 0.2
+            }
+          }
+        ]
       },
       "alloy-range": {
         "ingredients": [
@@ -351,7 +1155,23 @@
         },
         "steps": 48,
         "unlock": null,
-        "time_seconds": 6
+        "time_seconds": 6,
+        "variants": [
+          {
+            "ingredients": [
+              {
+                "item": "heap-puddle",
+                "quantity": 2
+              }
+            ],
+            "steps": 48,
+            "time_seconds": 6.0,
+            "byproduct": {
+              "item": "refined-alloy-range",
+              "quantity": 0.2
+            }
+          }
+        ]
       },
       "alloy-critical": {
         "ingredients": [
@@ -366,7 +1186,37 @@
         },
         "steps": 48,
         "unlock": null,
-        "time_seconds": 6
+        "time_seconds": 6,
+        "variants": [
+          {
+            "ingredients": [
+              {
+                "item": "uncertain-quark",
+                "quantity": 2
+              }
+            ],
+            "steps": 48,
+            "time_seconds": 6.0,
+            "byproduct": {
+              "item": "refined-alloy-critical",
+              "quantity": 0.2
+            }
+          },
+          {
+            "ingredients": [
+              {
+                "item": "rootkit-root",
+                "quantity": 1
+              }
+            ],
+            "steps": 48,
+            "time_seconds": 6.0,
+            "byproduct": {
+              "item": "refined-alloy-critical",
+              "quantity": 1
+            }
+          }
+        ]
       },
       "alloy-control": {
         "ingredients": [
@@ -381,7 +1231,23 @@
         },
         "steps": 48,
         "unlock": null,
-        "time_seconds": 6
+        "time_seconds": 6,
+        "variants": [
+          {
+            "ingredients": [
+              {
+                "item": "jammed-semaphore",
+                "quantity": 2
+              }
+            ],
+            "steps": 48,
+            "time_seconds": 6.0,
+            "byproduct": {
+              "item": "refined-alloy-control",
+              "quantity": 0.2
+            }
+          }
+        ]
       },
       "alloy-area": {
         "ingredients": [
@@ -396,97 +1262,180 @@
         },
         "steps": 48,
         "unlock": null,
-        "time_seconds": 6
+        "time_seconds": 6,
+        "variants": [
+          {
+            "ingredients": [
+              {
+                "item": "spam-bundle",
+                "quantity": 1
+              }
+            ],
+            "steps": 48,
+            "time_seconds": 6.0,
+            "byproduct": {
+              "item": "refined-alloy-area",
+              "quantity": 1
+            }
+          }
+        ]
       },
       "refined-alloy-power": {
         "ingredients": [
           {
-            "item": "wild-patch",
-            "quantity": 4
+            "item": "null-pointer",
+            "quantity": 1
           }
         ],
+        "steps": 48,
+        "time_seconds": 6.0,
+        "byproduct": {
+          "item": "alloy-power",
+          "quantity": 1
+        },
         "result": {
           "item": "refined-alloy-power",
           "quantity": 1
         },
-        "steps": 48,
         "unlock": null,
-        "time_seconds": 6
+        "yield_on_byproduct": true,
+        "variants": [
+          {
+            "ingredients": [
+              {
+                "item": "wild-patch",
+                "quantity": 10
+              }
+            ],
+            "steps": 240,
+            "time_seconds": 30.0,
+            "cycles": 5,
+            "byproduct": {
+              "item": "alloy-power",
+              "quantity": 5
+            }
+          }
+        ]
       },
       "refined-alloy-cadence": {
         "ingredients": [
           {
             "item": "zombie-residue",
-            "quantity": 4
+            "quantity": 10
           }
         ],
+        "steps": 240,
+        "time_seconds": 30.0,
+        "cycles": 5,
+        "byproduct": {
+          "item": "alloy-cadence",
+          "quantity": 5
+        },
         "result": {
           "item": "refined-alloy-cadence",
           "quantity": 1
         },
-        "steps": 48,
         "unlock": null,
-        "time_seconds": 6
+        "yield_on_byproduct": true
       },
       "refined-alloy-range": {
         "ingredients": [
           {
             "item": "heap-puddle",
-            "quantity": 4
+            "quantity": 10
           }
         ],
+        "steps": 240,
+        "time_seconds": 30.0,
+        "cycles": 5,
+        "byproduct": {
+          "item": "alloy-range",
+          "quantity": 5
+        },
         "result": {
           "item": "refined-alloy-range",
           "quantity": 1
         },
-        "steps": 48,
         "unlock": null,
-        "time_seconds": 6
+        "yield_on_byproduct": true
       },
       "refined-alloy-critical": {
         "ingredients": [
           {
             "item": "rootkit-root",
-            "quantity": 4
+            "quantity": 1
           }
         ],
+        "steps": 48,
+        "time_seconds": 6.0,
+        "byproduct": {
+          "item": "alloy-critical",
+          "quantity": 1
+        },
         "result": {
           "item": "refined-alloy-critical",
           "quantity": 1
         },
-        "steps": 48,
         "unlock": null,
-        "time_seconds": 6
+        "yield_on_byproduct": true,
+        "variants": [
+          {
+            "ingredients": [
+              {
+                "item": "uncertain-quark",
+                "quantity": 10
+              }
+            ],
+            "steps": 240,
+            "time_seconds": 30.0,
+            "cycles": 5,
+            "byproduct": {
+              "item": "alloy-critical",
+              "quantity": 5
+            }
+          }
+        ]
       },
       "refined-alloy-control": {
         "ingredients": [
           {
             "item": "jammed-semaphore",
-            "quantity": 4
+            "quantity": 10
           }
         ],
+        "steps": 240,
+        "time_seconds": 30.0,
+        "cycles": 5,
+        "byproduct": {
+          "item": "alloy-control",
+          "quantity": 5
+        },
         "result": {
           "item": "refined-alloy-control",
           "quantity": 1
         },
-        "steps": 48,
         "unlock": null,
-        "time_seconds": 6
+        "yield_on_byproduct": true
       },
       "refined-alloy-area": {
         "ingredients": [
           {
             "item": "spam-bundle",
-            "quantity": 4
+            "quantity": 1
           }
         ],
+        "steps": 48,
+        "time_seconds": 6.0,
+        "byproduct": {
+          "item": "alloy-area",
+          "quantity": 1
+        },
         "result": {
           "item": "refined-alloy-area",
           "quantity": 1
         },
-        "steps": 48,
         "unlock": null,
-        "time_seconds": 6
+        "yield_on_byproduct": true
       }
     },
     "Banc de Test": {

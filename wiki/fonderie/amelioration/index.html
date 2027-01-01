@@ -2,66 +2,123 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Prix des machines, des convoyeurs et de chaque niveau d’amélioration de la Fonderie de CodaWar."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <meta name="theme-color" content="#191916" />
-    <title>Améliorations — Codawar Wiki</title>
-    <link rel="icon" href="../../../favicon.ico" sizes="48x48">
-  <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/img/favicon-32.png">
-  <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png">
+    <title>Blocs et améliorations — Codawar Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../../../assets/img/favicon-32.png"
+    />
+    <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png" />
     <link rel="stylesheet" href="../../../styles/shared/style.css" />
     <link rel="stylesheet" href="../../../styles/shared/responsive.css" />
-    <link rel="stylesheet" href="../../../styles/fonderie/fonderie.css" />
-  <link rel="stylesheet" href="../../../styles/shared/polish.css">
-</head>
+    <link rel="stylesheet" href="../../../styles/shared/polish.css" />
+    <link rel="stylesheet" href="../../../styles/shared/guide.css" />
+  </head>
   <body>
     <header class="site-header">
-    <a class="site-brand" href="../../../" aria-label="Codawar Wiki, accueil">
-      <span class="site-logo" aria-hidden="true">
-        <i class="site-logo-square site-logo-square--upper-left"></i>
-        <i class="site-logo-square site-logo-square--upper-right"></i>
-        <i class="site-logo-square site-logo-square--bottom-left"></i>
-        <i class="site-logo-square site-logo-square--bottom-right"></i>
-      </span>
-      <h1>Codawar Wiki</h1>
-    </a>
-    <nav class="site-nav" aria-label="Navigation principale">
-      <a href="../../tower-defense/">Tower-Defense</a>
-      <a href="../../canvas/">Canvas</a>
-      <a href="../" aria-current="page" class="active">Fonderie</a>
-      <a href="../../generateur-fonderie/">Générateur de fonderie</a>
-      <a href="../../items/">Items</a>
-      <a href="../../talents/">Talents (Beta)</a>
-      <a href="../../player/">Mon profil</a>
-    </nav>
-  </header>
+      <a class="site-brand" href="../../../" aria-label="Codawar Wiki, accueil">
+        <span class="site-logo" aria-hidden="true">
+          <i class="site-logo-square site-logo-square--upper-left"></i>
+          <i class="site-logo-square site-logo-square--upper-right"></i>
+          <i class="site-logo-square site-logo-square--bottom-left"></i>
+          <i class="site-logo-square site-logo-square--bottom-right"></i>
+        </span>
+        <h1>Codawar Wiki</h1>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="../../tower-defense/">Tower-Defense</a>
+        <a href="../../canvas/">Canvas</a>
+        <a href="../../fonderie/">Fonderie</a>
+        <a href="../../generateur-fonderie/">Générateur de fonderie</a>
+        <a href="../../items/">Items</a>
+        <a href="../../talents/">Talents (Beta)</a>
+        <a href="../../alliances/">Alliances</a>
+        <a href="../../defis/">Défis</a>
+        <a href="../../player/">Mon profil</a>
+      </nav>
+    </header>
 
-    <main class="wiki-page">
-      <section class="wiki-page-intro" aria-labelledby="upgrades-title">
-        <h2 id="upgrades-title">Améliorations de la Forge</h2>
-        <p>Cette documentation est en préparation.</p>
+    <main class="wiki-page guide-page">
+      <section class="wiki-page-intro guide-hero" aria-labelledby="page-title">
+        <h2 id="page-title">Blocs et améliorations</h2>
+        <p>Le prix de chaque niveau, et ce qu’il vous reste à payer.</p>
+        <img src="../../../assets/img/Machine/Asset_machine/Preview/etabli.png" alt="" decoding="async" />
       </section>
+
+      <div data-app hidden>
+        <section class="wiki-section catalog-section" aria-labelledby="upgrades-title">
+          <header class="wiki-section-heading"><h2 id="upgrades-title">Améliorations</h2></header>
+          <div class="guide-actions">
+            <button class="guide-button" type="button" data-start="profile" aria-pressed="true">Partir de mon profil</button>
+            <button class="guide-button" type="button" data-start="zero" aria-pressed="false">Partir de zéro</button>
+          </div>
+          <div class="guide-total" aria-live="polite">
+            <h3>Total à payer</h3>
+            <div id="total"></div>
+          </div>
+          <p class="guide-note">Cliquez sur une amélioration pour choisir vos niveaux et voir tous les prix.</p>
+          <ul class="guide-cards" id="upgrades-multi"></ul>
+          <h3 class="guide-subtitle">À débloquer une seule fois</h3>
+          <p class="guide-note">Cliquez sur une carte pour l’ajouter au total ou l’en retirer.</p>
+          <ul class="guide-cards" id="upgrades-single"></ul>
+        </section>
+
+        <section class="wiki-section catalog-section" aria-labelledby="blocks-title">
+          <header class="wiki-section-heading"><h2 id="blocks-title">Machines et blocs</h2></header>
+          <ul class="guide-cards guide-stages" id="blocks"></ul>
+        </section>
+
+        <section class="wiki-section catalog-section" aria-labelledby="belts-title">
+          <header class="wiki-section-heading"><h2 id="belts-title">Convoyeurs, par case</h2></header>
+          <ul class="guide-cards guide-stages" id="belts"></ul>
+        </section>
+
+        <section class="wiki-section catalog-section" aria-labelledby="notes-title">
+          <header class="wiki-section-heading"><h2 id="notes-title">Bon à savoir</h2></header>
+          <ul class="guide-list guide-card" id="notes"></ul>
+        </section>
+      </div>
     </main>
 
-  <footer class="site-footer">
-    <section>
-      <a class="brand footer-brand" href="../../../"><span>Codawar <b>Wiki</b></span></a>
-      <p>Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie de CodaWar.</p>
-      <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
-    </section>
-    <section aria-label="Liens utiles">
-      <h2>Navigation</h2>
-      <a href="../../../">Accueil</a>
-      <a href="../../tower-defense/">Tower-Defense</a>
-      <a href="../../canvas/">Canvas</a>
-      <a href="../">Fonderie</a>
-      <a href="../../generateur-fonderie/">Générateur de fonderie</a>
-      <a href="../../items/">Items</a>
-      <a href="../../talents/">Talents (Beta)</a>
-      <a href="../../player/">Mon profil</a>
-    </section>
-  </footer>
+    <footer class="site-footer">
+      <section>
+        <a class="brand footer-brand" href="../../../"
+          ><span>Codawar <b>Wiki</b></span></a
+        >
+        <p>
+          Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie
+          de CodaWar.
+        </p>
+        <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
+      </section>
+      <section aria-label="Liens utiles">
+        <h2>Navigation</h2>
+        <a href="../../../">Accueil</a>
+        <a href="../../tower-defense/">Tower-Defense</a>
+        <a href="../../canvas/">Canvas</a>
+        <a href="../../fonderie/">Fonderie</a>
+        <a href="../../generateur-fonderie/">Générateur de fonderie</a>
+        <a href="../../items/">Items</a>
+        <a href="../../talents/">Talents (Beta)</a>
+        <a href="../../alliances/">Alliances</a>
+        <a href="../../defis/">Défis</a>
+        <a href="../../player/">Mon profil</a>
+      </section>
+    </footer>
 
     <script src="../../../scripts/shared/menu.js" defer></script>
+    <script type="module" src="../../../scripts/fonderie/upgrades.js"></script>
   </body>
 </html>

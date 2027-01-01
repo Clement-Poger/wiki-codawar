@@ -44,6 +44,8 @@
         <a href="./" aria-current="page" class="active">Générateur de fonderie</a>
         <a href="../items/">Items</a>
         <a href="../talents/">Talents (Beta)</a>
+        <a href="../alliances/">Alliances</a>
+        <a href="../defis/">Défis</a>
         <a href="../player/">Mon profil</a>
       </nav>
     </header>
@@ -88,7 +90,11 @@
                 <div class="gen-chips" data-supplied></div>
               </div>
               <div class="gen-foundry">
-                <label><input type="checkbox" data-use-foundry /> Utiliser ma fonderie</label>
+                <h3 id="foundry-mode">Utiliser les améliorations de mon profil ?</h3>
+                <div class="gen-units" role="group" aria-labelledby="foundry-mode">
+                  <button type="button" data-foundry-mode="profile">Oui, mon usine</button>
+                  <button type="button" data-foundry-mode="max">Non, usine maximale</button>
+                </div>
                 <p><span data-foundry-status></span>
                   <a href="../player/#foundry">Modifier dans mon profil</a></p>
               </div>
@@ -116,12 +122,14 @@
                 <button type="button" data-fit>Recentrer</button>
                 <button type="button" data-pause>Pause</button>
                 <button type="button" data-download>Image</button>
+                <button type="button" data-export>Exporter le plan (JSON)</button>
                 <button type="button" data-fullscreen>Plein écran</button>
               </div>
             </div>
-            <p class="gen-note"><span data-factory-note></span> C’est une
-              proposition : chaque machine garde une seule recette, et le débit des tapis n’est pas connu du wiki et n’est
-              pas pris en compte. Cliquez sur le plan pour zoomer à la molette.</p>
+            <button type="button" class="gen-btn gen-reduce" data-reduce hidden></button>
+            <p class="gen-note"><span data-factory-note aria-live="polite"></span>
+              <span data-export-help>Pour l’utiliser en jeu, exportez-le puis importez le fichier dans les plans de votre fonderie.</span>
+              Cliquez sur le plan pour zoomer à la molette.</p>
           </div>
           <div id="panel-chain" role="tabpanel" aria-labelledby="view-chain" hidden>
             <div class="chain-scroll" tabindex="0" role="region" aria-label="Schéma de production" data-chain></div>
@@ -179,6 +187,8 @@
         <a href="./">Générateur de fonderie</a>
         <a href="../items/">Items</a>
         <a href="../talents/">Talents (Beta)</a>
+        <a href="../alliances/">Alliances</a>
+        <a href="../defis/">Défis</a>
         <a href="../player/">Mon profil</a>
       </section>
     </footer>

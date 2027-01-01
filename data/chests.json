@@ -4,41 +4,97 @@
     "label": "Petite lootbox",
     "temporary": false,
     "accent": "var(--color-rarity-rare)",
-    "image": "assets/img/Boutique/Asset_boutique/buyable_box_open.png"
+    "image": "assets/img/Boutique/Asset_boutique/buyable_box_open.png",
+    "price": "30 bits",
+    "odds": {
+      "weights": {
+        "Commun": 62,
+        "Peu commun": 28,
+        "Rare": 10
+      },
+      "luck_rarities": [
+        "Rare"
+      ],
+      "time_skip_pct": 0
+    }
   },
   {
     "key": "Lootbox standard",
     "label": "Lootbox standard",
     "temporary": false,
     "accent": "var(--color-rarity-epic)",
-    "image": "assets/img/Boutique/Asset_boutique/buyable_box_open.png"
+    "image": "assets/img/Boutique/Asset_boutique/buyable_box_open.png",
+    "price": "60 bits",
+    "odds": {
+      "weights": {
+        "Commun": 55,
+        "Peu commun": 25,
+        "Rare": 13,
+        "Épique": 7
+      },
+      "luck_rarities": [
+        "Épique"
+      ],
+      "time_skip_pct": 3
+    }
   },
   {
     "key": "Grande lootbox",
     "label": "Grande lootbox",
     "temporary": false,
     "accent": "var(--color-rarity-legendary)",
-    "image": "assets/img/Boutique/Asset_boutique/buyable_box_open.png"
+    "image": "assets/img/Boutique/Asset_boutique/buyable_box_open.png",
+    "price": "150 bits",
+    "odds": {
+      "weights": {
+        "Peu commun": 40,
+        "Rare": 35,
+        "Épique": 18,
+        "Légendaire": 4.48
+      },
+      "luck_rarities": [
+        "Épique",
+        "Légendaire"
+      ],
+      "time_skip_pct": 3
+    }
   },
   {
     "key": "Lootbox ultime",
     "label": "Lootbox ultime",
     "temporary": false,
     "accent": "var(--color-rarity-mythic)",
-    "image": "assets/img/Boutique/Asset_boutique/buyable_box_open.png"
+    "image": "assets/img/Boutique/Asset_boutique/buyable_box_open.png",
+    "price": "400 bits",
+    "odds": {
+      "weights": {
+        "Rare": 45,
+        "Épique": 33,
+        "Légendaire": 10.88,
+        "Mythique": 2
+      },
+      "luck_rarities": [
+        "Épique",
+        "Légendaire",
+        "Mythique"
+      ],
+      "time_skip_pct": 3
+    }
   },
   {
     "key": "1h",
     "label": "Coffre 1 h",
     "temporary": true,
     "accent": "var(--color-rarity-uncommon)",
-    "image": "assets/img/Boutique/Asset_boutique/hour_box_open.png"
+    "image": "assets/img/Boutique/Asset_boutique/hour_box_open.png",
+    "price": "Gratuit"
   },
   {
     "key": "quotidien",
     "label": "Coffre journalier",
     "temporary": true,
     "accent": "var(--accent)",
-    "image": "assets/img/Boutique/Asset_boutique/day_box_open.png"
+    "image": "assets/img/Boutique/Asset_boutique/day_box_open.png",
+    "price": "Gratuit"
   }
 ]

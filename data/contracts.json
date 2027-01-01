@@ -1,0 +1,219 @@
+{
+  "portraits": {
+    "sheet": "assets/img/Contracts/clients.png",
+    "width": 512,
+    "height": 201
+  },
+  "clients": [
+    {
+      "id": "cto-presse",
+      "name": "Le CTO pressé",
+      "line": "Je le veux pour hier. Mais pas de pression.",
+      "frame": {
+        "x": 0,
+        "y": 109,
+        "width": 94,
+        "height": 92
+      }
+    },
+    {
+      "id": "startup",
+      "name": "La startup en levée de fonds",
+      "line": "C’est pour une démo aux investisseurs. Mettez-y de la blockchain.",
+      "frame": {
+        "x": 190,
+        "y": 0,
+        "width": 96,
+        "height": 94
+      }
+    },
+    {
+      "id": "petit-truc",
+      "name": "Le client « juste un petit truc »",
+      "line": "C’est vraiment rien, une petite modif.",
+      "frame": {
+        "x": 190,
+        "y": 109,
+        "width": 94,
+        "height": 85
+      }
+    },
+    {
+      "id": "cheffe-de-projet",
+      "name": "La cheffe de projet",
+      "line": "J’ai fait un diagramme de Gantt. Il est en retard.",
+      "frame": {
+        "x": 95,
+        "y": 0,
+        "width": 94,
+        "height": 106
+      }
+    },
+    {
+      "id": "dsi",
+      "name": "La DSI d’un grand groupe",
+      "line": "Nous validerons après trois comités.",
+      "frame": {
+        "x": 95,
+        "y": 109,
+        "width": 94,
+        "height": 90
+      }
+    },
+    {
+      "id": "agence-web",
+      "name": "L’agence web",
+      "line": "Le client a changé d’avis. Encore.",
+      "frame": {
+        "x": 287,
+        "y": 0,
+        "width": 94,
+        "height": 93
+      }
+    },
+    {
+      "id": "prof-de-coda",
+      "name": "Le prof de Coda",
+      "line": "C’est pour la démo de demain matin, 8h30.",
+      "frame": {
+        "x": 382,
+        "y": 0,
+        "width": 94,
+        "height": 93
+      }
+    },
+    {
+      "id": "mysterieux-commanditaire",
+      "name": "Le Mystérieux Commanditaire",
+      "line": "…",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "width": 94,
+        "height": 108
+      }
+    }
+  ],
+  "orderable": [
+    "ingot",
+    "alloy-power",
+    "alloy-cadence",
+    "alloy-range",
+    "alloy-critical",
+    "alloy-control",
+    "alloy-area",
+    "patch",
+    "script",
+    "library",
+    "microservice",
+    "release-candidate"
+  ],
+  "speed_bonus": {
+    "seconds": 3600,
+    "multiplier": 1.5
+  },
+  "reputation": {
+    "points_step": 100,
+    "max_level": 30
+  },
+  "slots": [
+    {
+      "slot": 1,
+      "level": 1
+    },
+    {
+      "slot": 2,
+      "level": 1
+    },
+    {
+      "slot": 3,
+      "level": 1
+    },
+    {
+      "slot": 4,
+      "level": 5
+    },
+    {
+      "slot": 5,
+      "level": 12
+    }
+  ],
+  "sizes": [
+    {
+      "id": "S",
+      "name": "Petit contrat"
+    },
+    {
+      "id": "M",
+      "name": "Contrat moyen"
+    },
+    {
+      "id": "L",
+      "name": "Gros contrat"
+    },
+    {
+      "id": "XL",
+      "name": "Contrat géant"
+    }
+  ],
+  "rewards": [
+    "Bits",
+    "Produits de la Fonderie",
+    "Objets",
+    "Une Chance améliorée",
+    "Une lootbox"
+  ],
+  "samples": [
+    {
+      "client": "cto-presse",
+      "size": "S",
+      "item": "alloy-range",
+      "amount": 11,
+      "reward": "15 bits"
+    },
+    {
+      "client": "cto-presse",
+      "size": "S",
+      "item": "patch",
+      "amount": 4,
+      "reward": "2 Flux"
+    },
+    {
+      "client": "agence-web",
+      "size": "S",
+      "item": "ingot",
+      "amount": 22,
+      "reward": "14 bits"
+    }
+  ],
+  "rules": [
+    {
+      "title": "Livrer",
+      "items": [
+        "Vous livrez depuis votre stock, en une ou plusieurs fois.",
+        "Rempli dans l’heure qui suit son arrivée, un contrat rapporte une fois et demie sa récompense."
+      ]
+    },
+    {
+      "title": "Abandonner",
+      "items": [
+        "Ce qui a déjà été livré n’est pas rendu.",
+        "Le contrat suivant arrive 30 minutes plus tard."
+      ]
+    },
+    {
+      "title": "Réputation",
+      "items": [
+        "Chaque contrat rempli donne des points de réputation.",
+        "Un niveau plus haut ouvre des contrats plus gros et de nouveaux emplacements."
+      ]
+    },
+    {
+      "title": "Limites",
+      "items": [
+        "Les bits des contrats sont plafonnés chaque jour : 60 au niveau 1, puis plus à chaque niveau.",
+        "Contrats et réputation repartent de zéro à chaque fin de saison."
+      ]
+    }
+  ]
+}

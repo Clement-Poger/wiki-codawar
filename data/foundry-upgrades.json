@@ -1,0 +1,370 @@
+{
+  "cost_rule": "Prix du niveau n = base × n^power",
+  "wildcards": {
+    "alloy-any": {
+      "name": "Alliage au choix",
+      "image_item": "alloy-power"
+    },
+    "refined-alloy-any": {
+      "name": "Alliage raffiné au choix",
+      "image_item": "refined-alloy-power"
+    },
+    "core-any": {
+      "name": "Noyau de boss au choix",
+      "image_item": "core-legacy-code"
+    }
+  },
+  "upgrades": [
+    {
+      "id": "grid-size",
+      "name": "Creuser",
+      "effect": "Agrandit l’usine.",
+      "max_level": 4,
+      "profile_key": "size",
+      "level_values": [
+        12,
+        16,
+        20,
+        24,
+        32
+      ],
+      "value_label": "{value} × {value} cases",
+      "costs": [
+        {
+          "item": "ingot",
+          "base": 50,
+          "power": 2
+        },
+        {
+          "item": "report",
+          "base": 5,
+          "power": 1
+        }
+      ],
+      "image": "assets/img/canvas/pioche.png"
+    },
+    {
+      "id": "chute-count",
+      "name": "Percer une goulotte",
+      "effect": "Une goulotte de plus pour sortir vos ressources du stock.",
+      "max_level": 14,
+      "profile_key": "chutes",
+      "first_value": 2,
+      "step_value": 1,
+      "value_label": "{value} goulottes",
+      "costs": [
+        {
+          "item": "ingot",
+          "base": 30,
+          "power": 1
+        },
+        {
+          "item": "report",
+          "base": 1,
+          "power": 1
+        }
+      ],
+      "image": "assets/img/Machine/Asset_machine/Preview/goulotte.png"
+    },
+    {
+      "id": "lift-count",
+      "name": "Installer un monte-charge",
+      "effect": "Un monte-charge de plus pour ranger vos objets dans le stock.",
+      "max_level": 14,
+      "profile_key": "lifts",
+      "first_value": 2,
+      "step_value": 1,
+      "value_label": "{value} monte-charges",
+      "costs": [
+        {
+          "item": "ingot",
+          "base": 30,
+          "power": 1
+        }
+      ],
+      "image": "assets/img/Machine/Asset_machine/Preview/monte_charge.png"
+    },
+    {
+      "id": "machine-speed",
+      "name": "Graissage",
+      "effect": "Toutes les machines vont plus vite.",
+      "max_level": 10,
+      "profile_key": "speedLevel",
+      "first_value": 0,
+      "step_value": 10,
+      "value_label": "+{value} % de vitesse",
+      "costs": [
+        {
+          "item": "ingot",
+          "base": 40,
+          "power": 1
+        },
+        {
+          "item": "refined-alloy-any",
+          "base": 1,
+          "power": 1
+        }
+      ],
+      "profile_is_level": true,
+      "image": "assets/img/TowerDefense/Asset_item/vitesse_X2.png"
+    },
+    {
+      "id": "productivity",
+      "name": "Rendement",
+      "effect": "Plus d’objets pour les mêmes ressources, sauf pour les alliages raffinés.",
+      "max_level": 10,
+      "profile_key": "yieldLevel",
+      "first_value": 0,
+      "step_value": 2,
+      "value_label": "+{value} % d’objets",
+      "costs": [
+        {
+          "item": "report",
+          "base": 5,
+          "power": 1
+        },
+        {
+          "item": "refined-alloy-any",
+          "base": 2,
+          "power": 1
+        }
+      ],
+      "profile_is_level": true,
+      "image": "assets/img/Boutique/Asset_boutique/extension_de_la_limite.png"
+    },
+    {
+      "id": "conveyor-tier-2",
+      "name": "Convoyeur renforcé",
+      "effect": "Un tapis qui porte 240 objets par minute.",
+      "max_level": 1,
+      "profile_key": "beltLevel",
+      "profile_from": 2,
+      "costs": [
+        {
+          "item": "ingot",
+          "base": 200,
+          "power": 0
+        }
+      ],
+      "image": "assets/img/Machine/Asset_machine/Preview/belt_lvl2_droit.png"
+    },
+    {
+      "id": "conveyor-tier-3",
+      "name": "Convoyeur express",
+      "effect": "Un tapis qui porte 480 objets par minute.",
+      "max_level": 1,
+      "profile_key": "beltLevel",
+      "profile_from": 3,
+      "costs": [
+        {
+          "item": "ingot",
+          "base": 600,
+          "power": 0
+        },
+        {
+          "item": "report",
+          "base": 10,
+          "power": 0
+        }
+      ],
+      "image": "assets/img/Machine/Asset_machine/Preview/belt_lvl3_droit.png"
+    },
+    {
+      "id": "bridges",
+      "name": "Passerelles",
+      "effect": "Un tapis peut passer au-dessus d’un autre.",
+      "max_level": 1,
+      "profile_key": "bridges",
+      "profile_from": 1,
+      "costs": [
+        {
+          "item": "ingot",
+          "base": 400,
+          "power": 0
+        },
+        {
+          "item": "report",
+          "base": 10,
+          "power": 0
+        }
+      ],
+      "image": "assets/img/Machine/Asset_machine/Preview/belt_lvl1_virage_droit.png"
+    },
+    {
+      "id": "unlock-sorter",
+      "name": "Trieuse",
+      "effect": "Sépare une ressource des autres sur un tapis.",
+      "max_level": 1,
+      "profile_key": "sorter",
+      "profile_from": 1,
+      "costs": [
+        {
+          "item": "ingot",
+          "base": 100,
+          "power": 0
+        }
+      ],
+      "image": "assets/img/Machine/Asset_machine/Preview/trieuse.png"
+    },
+    {
+      "id": "unlock-silo",
+      "name": "Silo",
+      "effect": "Garde des objets en réserve quand la suite du tapis est pleine.",
+      "max_level": 1,
+      "costs": [
+        {
+          "item": "ingot",
+          "base": 100,
+          "power": 0
+        }
+      ],
+      "image": "assets/img/Machine/Asset_machine/Preview/silo.png",
+      "profile_key": "silo",
+      "profile_from": 1
+    },
+    {
+      "id": "unlock-test-bench",
+      "name": "Banc de test",
+      "effect": "Fabrique les rapports d’autopsie.",
+      "max_level": 1,
+      "profile_machine": "Banc de Test",
+      "costs": [
+        {
+          "item": "ingot",
+          "base": 150,
+          "power": 0
+        },
+        {
+          "item": "core-dump",
+          "base": 3,
+          "power": 0
+        }
+      ],
+      "image": "assets/img/Machine/Asset_machine/Preview/banc_de_test.png"
+    },
+    {
+      "id": "unlock-workbench",
+      "name": "Établi",
+      "effect": "Fabrique les flux, rivets, gabarits et livrables.",
+      "max_level": 1,
+      "profile_machine": "Etabli",
+      "costs": [
+        {
+          "item": "ingot",
+          "base": 300,
+          "power": 0
+        },
+        {
+          "item": "alloy-any",
+          "base": 20,
+          "power": 0
+        }
+      ],
+      "image": "assets/img/Machine/Asset_machine/Preview/etabli.png"
+    },
+    {
+      "id": "unlock-press",
+      "name": "Presse",
+      "effect": "Écrase les noyaux de boss en éclats.",
+      "max_level": 1,
+      "profile_machine": "Presse",
+      "costs": [
+        {
+          "item": "report",
+          "base": 10,
+          "power": 0
+        },
+        {
+          "item": "core-any",
+          "base": 2,
+          "power": 0
+        }
+      ],
+      "image": "assets/img/Machine/Asset_machine/Preview/presse.png"
+    }
+  ],
+  "blocks": [
+    {
+      "building": "Compilo-Fourneau"
+    },
+    {
+      "building": "Alambic"
+    },
+    {
+      "building": "Banc de Test",
+      "unlocked_by": "unlock-test-bench"
+    },
+    {
+      "building": "Presse",
+      "unlocked_by": "unlock-press"
+    },
+    {
+      "building": "Etabli",
+      "unlocked_by": "unlock-workbench"
+    },
+    {
+      "name": "Aiguillage",
+      "image": "assets/img/Machine/Asset_machine/Preview/aiguillage.png",
+      "size": 1,
+      "ingot_price": 5,
+      "description": "Partage un tapis entre deux sorties, un objet sur deux."
+    },
+    {
+      "name": "Jonction",
+      "image": "assets/img/Machine/Asset_machine/Preview/jonction.png",
+      "size": 1,
+      "ingot_price": 5,
+      "description": "Réunit deux tapis en un seul, chacun à son tour."
+    },
+    {
+      "name": "Trieuse",
+      "image": "assets/img/Machine/Asset_machine/Preview/trieuse.png",
+      "size": 1,
+      "ingot_price": 10,
+      "unlocked_by": "unlock-sorter",
+      "description": "Envoie la ressource choisie par sa sortie de côté. Le reste continue tout droit."
+    },
+    {
+      "name": "Silo",
+      "image": "assets/img/Machine/Asset_machine/Preview/silo.png",
+      "size": 1,
+      "ingot_price": 20,
+      "unlocked_by": "unlock-silo",
+      "description": "Garde jusqu’à 50 objets en réserve quand la suite du tapis est pleine."
+    }
+  ],
+  "belts": [
+    {
+      "level": 1,
+      "name": "Convoyeur",
+      "ingot_price": 0,
+      "image": "assets/img/Machine/Asset_machine/Preview/belt_lvl1_droit.png"
+    },
+    {
+      "level": 2,
+      "name": "Convoyeur renforcé",
+      "ingot_price": 2,
+      "unlocked_by": "conveyor-tier-2",
+      "image": "assets/img/Machine/Asset_machine/Preview/belt_lvl2_droit.png"
+    },
+    {
+      "level": 3,
+      "name": "Convoyeur express",
+      "ingot_price": 5,
+      "unlocked_by": "conveyor-tier-3",
+      "image": "assets/img/Machine/Asset_machine/Preview/belt_lvl3_droit.png"
+    },
+    {
+      "name": "Passerelle",
+      "ingot_price": 3,
+      "unlocked_by": "bridges",
+      "note": "en plus du tapis",
+      "image": "assets/img/Machine/Asset_machine/Preview/belt_lvl1_virage_droit.png"
+    }
+  ],
+  "notes": [
+    "Le premier exemplaire de chaque machine est offert. Les suivants coûtent toujours le même prix.",
+    "Supprimer une machine ou un tapis rend la moitié du prix payé. Le ranger à l’entrepôt ne fait rien perdre.",
+    "Les prix affichés sont ceux du jeu le 1er janvier 2027."
+  ]
+}

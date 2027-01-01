@@ -102,8 +102,7 @@
     display: grid;
     place-items: center;
     height: 150px;
-    background: color-mix(in srgb, var(--hub, var(--accent)), var(--surface) 80%);
-    border-bottom: 4px solid var(--hub, var(--accent))
+    background: color-mix(in srgb, var(--hub, var(--accent)), var(--surface) 80%)
 }
 
 .hub-stage img {
@@ -177,14 +176,12 @@
 .hub-sub a:focus-visible {
     border-color: var(--hub, var(--accent));
     background: color-mix(in srgb, var(--hub, var(--accent)), transparent 82%);
-    translate: 0 -3px
+    translate: 0 3px
 }
 
 /* Items & Tours : barre de rareté */
 .items-forge-title {
     margin: 48px 0 8px;
-    padding-top: 24px;
-    border-top: 4px solid var(--item-rarity-forge, #ff7043);
     font: 800 clamp(1.2rem, 4vw, 1.7rem)/1.3 var(--display-font);
     text-transform: uppercase
 }
@@ -215,36 +212,17 @@ body:has(.rarity-bar) {
     flex: 1 0 auto;
     min-width: 96px;
     min-height: 48px;
-    padding: 10px 8px 4px;
-    border: 0;
+    padding: 8px;
+    border: 3px solid color-mix(in srgb, var(--step), var(--border) 75%);
     background: var(--surface);
     color: var(--muted);
     font: 700 1rem var(--body-font);
     cursor: pointer;
-    transition: background-color .25s, color .25s
+    transition: border-color .25s, background-color .25s, color .25s
 }
 
-.rarity-bar button::before,
-.rarity-bar button::after {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 6px;
-    transform-origin: left
-}
-
-.rarity-bar button::before {
-    background: color-mix(in srgb, var(--step), transparent 75%)
-}
-
-.rarity-bar button::after {
-    background: var(--step);
-    scale: 0 1;
-    transition: scale .35s ease
-}
-
-.rarity-bar button.is-reached::after {
-    scale: 1 1
+.rarity-bar button.is-reached {
+    border-color: var(--step)
 }
 
 .rarity-bar button[aria-current] {
@@ -284,6 +262,75 @@ body:has(.rarity-bar) {
     translate: 0 6px;
     box-shadow: 0 0 0 transparent;
     border-color: var(--accent)
+}
+
+/* Bloc dépliant : s'enfonce au survol, garde son contour de couleur une fois ouvert */
+.fold {
+    border: 4px solid var(--border);
+    background:
+        radial-gradient(circle at 100% 0, color-mix(in srgb, var(--fold, var(--accent)), transparent 88%), transparent 46%),
+        linear-gradient(145deg, var(--surface-light), var(--surface));
+    box-shadow: var(--card-shadow);
+    transition: transform .2s, border-color .2s, box-shadow .2s
+}
+
+.fold:is([open], :has(> summary:is(:hover, :focus-visible))) {
+    transform: translateY(8px);
+    border-color: var(--fold, var(--accent));
+    box-shadow: none
+}
+
+.fold > summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    outline: none;
+    list-style: none;
+    cursor: pointer
+}
+
+.fold > summary::-webkit-details-marker {
+    display: none
+}
+
+.fold > summary::after {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    background: var(--fold, var(--accent));
+    mask: url("../../assets/img/icons/arrow-down.svg") center / contain no-repeat;
+    content: "";
+    transition: rotate .2s
+}
+
+.fold[open] > summary::after {
+    rotate: 180deg
+}
+
+.fold > :not(summary) {
+    margin: 0 16px 16px;
+    padding-top: 16px;
+    border-top: 2px solid var(--border)
+}
+
+/* Boutons qui n'avaient pas l'enfoncement du site */
+body :is(.player-tab, .augment-slot, .item-modal-back, .item-ingredient-pill, .farm-clear-btn, .farm-alert-btn, .farm-chip, .forge-filter-pill, .rune-craft-link, .rune-simulate-btn, .recipe-back-button) {
+    box-shadow: 0 4px 0 rgba(0, 0, 0, .34);
+    transition: transform .18s, border-color .18s, background-color .18s, color .18s, box-shadow .18s
+}
+
+body :is(.player-tab, .augment-slot, .item-modal-back, .item-ingredient-pill, .farm-clear-btn, .farm-alert-btn, .farm-chip, .forge-filter-pill, .rune-craft-link, .rune-simulate-btn, .recipe-back-button):is(:hover, :focus-visible, [aria-selected=true], .is-active, .is-open):not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: none
+}
+
+/* Carte dont la fenêtre est ouverte (classe posée par menu.js) */
+body :is(.item-card, .rune-tile, .recipe-card, .augment-slot).is-open {
+    border-color: var(--item-accent, var(--tile-accent, var(--lobby-accent, var(--accent))));
+    box-shadow: none;
+    transform: translateY(8px)
 }
 
 /* Listes des sélecteurs */
@@ -346,7 +393,6 @@ body:has(.rarity-bar) {
     padding: 6px;
     overflow-y: auto;
     border: 3px solid var(--border);
-    border-top-color: var(--accent);
     background: var(--surface);
     box-shadow: 0 8px 0 rgba(0, 0, 0, .42), 0 18px 32px rgba(0, 0, 0, .48)
 }
@@ -363,13 +409,11 @@ body:has(.rarity-bar) {
     background: transparent;
     color: var(--text);
     font: 600 1rem var(--body-font);
-    border-left: 3px solid var(--border);
     text-align: left;
     cursor: pointer
 }
 
 .custom-select-option:is(:hover, :focus-visible) {
-    border-left-color: var(--accent);
     background: var(--border) var(--bg);
     outline: none
 }
@@ -473,28 +517,9 @@ body {
     font-size: clamp(1.6rem, 7vw, 5rem)
 }
 
-@media (min-width:701px) and (max-width:860px) {
-    .site-header {
-        padding-inline: 12px
-    }
-
-    .site-nav {
-        gap: 2px
-    }
-
-    .site-nav a {
-        padding: 8px 6px;
-        letter-spacing: 0
-    }
-}
-
 @media (max-width:700px) {
     main {
         padding-inline: 12px
-    }
-
-    .site-nav a {
-        min-height: 44px
     }
 
     input:not([type=checkbox]):not([type=range]),
@@ -544,8 +569,7 @@ body {
 
     .hub-stage {
         height: auto;
-        border: 0;
-        border-right: 4px solid var(--hub, var(--accent))
+        border: 0
     }
 
     .hub-stage img {

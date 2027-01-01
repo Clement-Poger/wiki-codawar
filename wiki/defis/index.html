@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Défis du jour, de la semaine et de la saison dans CodaWar : objectifs, tokens, bonus de série et échange de bits."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#191916" />
+    <title>Défis — Codawar Wiki</title>
+    <link rel="icon" href="../../favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../../assets/img/favicon-32.png"
+    />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles/shared/style.css" />
+    <link rel="stylesheet" href="../../styles/shared/responsive.css" />
+    <link rel="stylesheet" href="../../styles/shared/polish.css" />
+    <link rel="stylesheet" href="../../styles/shared/guide.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-brand" href="../../" aria-label="Codawar Wiki, accueil">
+        <span class="site-logo" aria-hidden="true">
+          <i class="site-logo-square site-logo-square--upper-left"></i>
+          <i class="site-logo-square site-logo-square--upper-right"></i>
+          <i class="site-logo-square site-logo-square--bottom-left"></i>
+          <i class="site-logo-square site-logo-square--bottom-right"></i>
+        </span>
+        <h1>Codawar Wiki</h1>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="../tower-defense/">Tower-Defense</a>
+        <a href="../canvas/">Canvas</a>
+        <a href="../fonderie/">Fonderie</a>
+        <a href="../generateur-fonderie/">Générateur de fonderie</a>
+        <a href="../items/">Items</a>
+        <a href="../talents/">Talents (Beta)</a>
+        <a href="../alliances/">Alliances</a>
+        <a href="./">Défis</a>
+        <a href="../player/">Mon profil</a>
+      </nav>
+    </header>
+
+    <main class="wiki-page guide-page">
+      <section class="wiki-page-intro guide-hero" aria-labelledby="page-title">
+        <h2 id="page-title">Défis</h2>
+        <p>Ce qu’il faut faire, et les tokens que ça rapporte.</p>
+        <img src="../../assets/img/Alliances/token.svg" alt="" decoding="async" />
+      </section>
+
+      <div data-app hidden>
+        <section class="wiki-section catalog-section" aria-labelledby="quests-title">
+          <header class="wiki-section-heading"><h2 id="quests-title">Tous les défis</h2></header>
+          <div class="guide-quest-board" id="rhythms"></div>
+        </section>
+
+        <section class="wiki-section catalog-section" aria-labelledby="exchange-title">
+          <header class="wiki-section-heading"><h2 id="exchange-title">Autres façons d’avoir des tokens</h2></header>
+          <div id="exchange"></div>
+          <h3 class="guide-subtitle">En fin de saison, selon votre classement</h3>
+          <p class="guide-note">Le rang retenu est votre meilleur à l’Intercampus : bits gagnés, pixels posés, vagues passées ou coffres ouverts.</p>
+          <ul class="guide-cards" id="ranking"></ul>
+        </section>
+
+        <section class="wiki-section catalog-section" aria-labelledby="rules-title">
+          <header class="wiki-section-heading"><h2 id="rules-title">Règles utiles</h2></header>
+          <ul class="guide-rules" id="rules"></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <section>
+        <a class="brand footer-brand" href="../../"
+          ><span>Codawar <b>Wiki</b></span></a
+        >
+        <p>
+          Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie
+          de CodaWar.
+        </p>
+        <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
+      </section>
+      <section aria-label="Liens utiles">
+        <h2>Navigation</h2>
+        <a href="../../">Accueil</a>
+        <a href="../tower-defense/">Tower-Defense</a>
+        <a href="../canvas/">Canvas</a>
+        <a href="../fonderie/">Fonderie</a>
+        <a href="../generateur-fonderie/">Générateur de fonderie</a>
+        <a href="../items/">Items</a>
+        <a href="../talents/">Talents (Beta)</a>
+        <a href="../alliances/">Alliances</a>
+        <a href="./">Défis</a>
+        <a href="../player/">Mon profil</a>
+      </section>
+    </footer>
+
+    <script src="../../scripts/shared/menu.js" defer></script>
+    <script type="module" src="../../scripts/challenges/challenges.js"></script>
+  </body>
+</html>

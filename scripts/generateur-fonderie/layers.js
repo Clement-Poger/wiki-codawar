@@ -14,6 +14,12 @@ export function createLayers(plan) {
     blocks.set(id, { id, item, amount, kind: "output" });
     edges.push({ from: item, to: id, amount, item });
   }
+  for (const { item: from, byproduct } of plan.nodes) {
+    if (!byproduct) continue;
+    const id = `${OUTPUT_PREFIX}bonus:${from}`;
+    blocks.set(id, { id, ...byproduct, kind: "output", bonus: true });
+    edges.push({ from, to: id, ...byproduct });
+  }
 
   // Rang = plus longue distance jusqu'à une sortie ; les nœuds sont déjà triés.
   const rank = new Map();

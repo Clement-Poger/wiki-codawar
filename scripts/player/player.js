@@ -46,7 +46,10 @@ import {
   augmentKey,
 } from "../shared/augments.js";
 import { createAugmentPicker, createSlotButton } from "./augment-picker.js";
-import { createFoundryPanel } from "./foundry-panel.js";
+import { createAlliancePanel } from "./alliance-panel.js";
+import { createFoundryPanel, getFoundryProgress } from "./foundry-panel.js";
+import { media } from "../shared/guide.js";
+import { getLuckPoints } from "../shared/lootbox-odds.js";
 
 // DPS affichés à part car ils dépendent des Bugs présents.
 const SITUATION_LABELS = {
@@ -137,6 +140,10 @@ async function initPlayerPage() {
   const kpiBonuses = document.querySelector("[data-kpi-bonuses]");
   const kpiPower = document.querySelector("[data-kpi-power]");
   const kpiDps = document.querySelector("[data-kpi-dps]");
+  const kpiAlliance = document.querySelector("[data-kpi-alliance]");
+  const kpiLuck = document.querySelector("[data-kpi-luck]");
+  const kpiFoundry = document.querySelector("[data-kpi-foundry]");
+  const kpiReputation = document.querySelector("[data-kpi-reputation]");
 
   const tabButtons = [...document.querySelectorAll("[data-player-tab]")];
   const panels = [...document.querySelectorAll("[data-player-panel]")];
@@ -285,10 +292,18 @@ async function initPlayerPage() {
   window.addEventListener("hashchange", openTabFromHash);
   openTabFromHash();
 
-  const foundryPanel = createFoundryPanel({
-    getFoundry: () => playerData.foundry,
-    onSave: announceSave,
-  });
+  // Les onglets Alliance et Fonderie enregistrent, puis toute la page se met à jour.
+  const panelOptions = {
+    getData: () => playerData,
+    onSave: (result, label) => {
+      announceSave(result, label);
+      renderSummaryAndKpis();
+      renderAddPreview();
+      renderInventory();
+    },
+  };
+  const alliancePanel = createAlliancePanel(panelOptions);
+  const foundryPanel = createFoundryPanel(panelOptions);
 
   // Construction des groupes de bonus (repliables via <details>)
   const bonusInputs = new Map();
@@ -406,7 +421,8 @@ async function initPlayerPage() {
     groupCountBadges.clear();
     bonusInputs.clear();
 
-    for (const group of BONUS_GROUPS) {
+    // Les groupes avec « tab » ont leur propre onglet.
+    for (const group of BONUS_GROUPS.filter(({ tab }) => !tab)) {
       const card = document.createElement("details");
       card.className = "player-bonus-group player-bonus-group--collapsible";
       if (group.fullWidth) card.classList.add("player-bonus-group--full");
@@ -430,7 +446,9 @@ async function initPlayerPage() {
 
       const sub = document.createElement("p");
       sub.textContent = group.subtitle;
-      head.append(titleRow, sub);
+      const headText = document.createElement("div");
+      headText.append(titleRow, sub);
+      head.append(media(group.image), headText);
 
       card.appendChild(head);
 
@@ -548,7 +566,14 @@ async function initPlayerPage() {
     tabBonusesCount.textContent = formatNumber(activeFields.length);
     tabInventoryCount.textContent = formatNumber(playerData.inventory.length);
     renderWaveProgress();
+    alliancePanel.render();
     foundryPanel.render();
+
+    const { owned, total } = getFoundryProgress(playerData.foundry);
+    kpiAlliance.textContent = `Niv. ${playerData.progress.allianceLevel}`;
+    kpiLuck.textContent = `+${formatNumber(getLuckPoints(playerData.bonuses), 2)} pts`;
+    kpiFoundry.textContent = `${owned} / ${total}`;
+    kpiReputation.textContent = `Niv. ${playerData.progress.reputationLevel}`;
 
     if (activeFields.length === 0) {
       activeBonusesWrap.hidden = true;
@@ -1154,7 +1179,7 @@ async function initPlayerPage() {
   });
 
   clearBonusesBtn.addEventListener("click", () => {
-    if (!window.confirm("Remettre tous vos bonus à 0 ?")) return;
+    if (!window.confirm("Remettre tous vos bonus à 0, y compris les boosts d’alliance ?")) return;
     announceSave(clearPlayerBonuses(), "Bonus réinitialisés");
     syncBonusInputsFromState();
     renderSummaryAndKpis();
@@ -1179,7 +1204,7 @@ async function initPlayerPage() {
   resetAllBtn.addEventListener("click", () => {
     if (
       !window.confirm(
-        "Effacer l’ensemble de votre profil local (bonus + inventaire + vague + fonderie) ?",
+        "Effacer l’ensemble de votre profil local (bonus + alliance + inventaire + vague + fonderie) ?",
       )
     )
       return;

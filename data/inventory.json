@@ -8,18 +8,18 @@
     "rarityLabel": "Légendaire",
     "kind": "Boutique",
     "price": "",
-    "desc": "Ouvre les lootboxes instantanément, sans animation de roulette."
+    "desc": "Réduit l’ouverture de tous les coffres à 3 secondes au lieu de 6."
   },
   {
     "id": "multi-ouvertures",
     "name": "Multi-ouvertures",
     "image": "../../assets/img/TowerDefense/Asset_item/triple_open.png",
-    "fallback": "x10",
+    "fallback": "x3",
     "rarity": "legendary",
     "rarityLabel": "Légendaire",
     "kind": "Boutique",
     "price": "",
-    "desc": "Ouvre 10 lootboxes d'un coup.",
+    "desc": "Ouvre 3 lootboxes d’un seul clic.",
     "aliases": ["Multi ouvertures"]
   },
   {

@@ -3,7 +3,7 @@
     {
       "id": "alliance",
       "title": "Boosts de l’alliance",
-      "subtitle": "Actifs tant que vous êtes membre de votre alliance (plafonds max enregistrés).",
+      "subtitle": "Actifs tant que vous êtes membre de votre alliance.",
       "accent": "var(--color-rarity-legendary)",
       "fields": [
         {
@@ -13,7 +13,8 @@
           "sign": "+",
           "step": 0.1,
           "max": 5,
-          "placeholder": "0"
+          "placeholder": "0",
+          "boost": "towers"
         },
         {
           "key": "allianceTdYieldPct",
@@ -22,7 +23,8 @@
           "sign": "+",
           "step": 0.1,
           "max": 5,
-          "placeholder": "0"
+          "placeholder": "0",
+          "boost": "bitRate"
         },
         {
           "key": "alliancePassiveCreditsPct",
@@ -31,7 +33,8 @@
           "sign": "+",
           "step": 0.1,
           "max": 5,
-          "placeholder": "0"
+          "placeholder": "0",
+          "boost": "creditRate"
         },
         {
           "key": "alliancePassiveCreditsCap",
@@ -39,8 +42,9 @@
           "unit": "crédits",
           "sign": "+",
           "step": 1,
-          "max": 50,
-          "placeholder": "0"
+          "max": 100,
+          "placeholder": "0",
+          "boost": "creditCap"
         },
         {
           "key": "allianceEpicLuckPts",
@@ -49,7 +53,8 @@
           "sign": "+",
           "step": 0.1,
           "max": 5,
-          "placeholder": "0"
+          "placeholder": "0",
+          "boost": "luck"
         },
         {
           "key": "allianceYieldWindowMin",
@@ -58,7 +63,8 @@
           "sign": "+",
           "step": 1,
           "max": 60,
-          "placeholder": "0"
+          "placeholder": "0",
+          "boost": "tdWindow"
         },
         {
           "key": "allianceSlots",
@@ -67,9 +73,31 @@
           "sign": "+",
           "step": 1,
           "max": 15,
-          "placeholder": "0"
+          "placeholder": "0",
+          "boost": "places"
+        },
+        {
+          "key": "allianceProtectionBoostPct",
+          "label": "Rempart : protection renforcée",
+          "unit": "%",
+          "sign": "+",
+          "step": 0.1,
+          "max": 10,
+          "placeholder": "0",
+          "boost": "rampart"
+        },
+        {
+          "key": "allianceDebrisPct",
+          "label": "Débris du Tower Defense",
+          "unit": "%",
+          "sign": "+",
+          "step": 0.1,
+          "max": 10,
+          "placeholder": "0",
+          "boost": "salvage"
         }
-      ]
+      ],
+      "tab": "alliance"
     },
     {
       "id": "towers",
@@ -149,12 +177,14 @@
           "step": 0.1,
           "placeholder": "0"
         }
-      ]
+      ],
+      "image": "assets/img/Alliances/tourelles.png"
     },
     {
       "id": "bugs",
       "title": "Talents : Bugs",
       "subtitle": "Bonus permanents contre les vagues et les boss.",
+      "image": "assets/img/Bugs/Asset/Asset_gif/boss_blue_screen.gif",
       "accent": "var(--color-rarity-mythic)",
       "fields": [
         {
@@ -237,7 +267,8 @@
           "step": 1,
           "placeholder": "0"
         }
-      ]
+      ],
+      "image": "assets/img/Boutique/Asset_boutique/gains_ameliores.png"
     },
     {
       "id": "loot",
@@ -285,7 +316,8 @@
           "step": 0.1,
           "placeholder": "0"
         }
-      ]
+      ],
+      "image": "assets/img/Boutique/Asset_boutique/buyable_box_open.png"
     },
     {
       "id": "canvas",
@@ -309,7 +341,8 @@
           "step": 0.1,
           "placeholder": "0"
         }
-      ]
+      ],
+      "image": "assets/img/canvas/barricade.png"
     },
     {
       "id": "allianceTalents",
@@ -333,7 +366,8 @@
           "step": 0.1,
           "placeholder": "0"
         }
-      ]
+      ],
+      "image": "assets/img/TowerDefense/Asset_item/pierre_alliance.png"
     },
     {
       "id": "specialties",
@@ -470,12 +504,14 @@
           "step": 0.05,
           "placeholder": "0"
         }
-      ]
+      ],
+      "image": "assets/img/TowerDefense/Asset/gif_gallery/rubber_duck.gif"
     },
     {
       "id": "weaknesses",
       "title": "Talents : faiblesses des Bugs",
       "subtitle": "Saisissez la valeur affichée dans l’arbre (laisser vide si non acquis).",
+      "image": "assets/img/Bugs/Asset/Asset_gif/classique.gif",
       "accent": "var(--color-rarity-mythic)",
       "collapsible": true,
       "fields": [
@@ -680,7 +716,8 @@
           "label": "Enchantement des tourelles (à venir — +1 emplacement)",
           "type": "boolean"
         }
-      ]
+      ],
+      "image": "assets/img/Boutique/Asset_boutique/rallonge_de_temps.png"
     },
     {
       "id": "canvasTools",
@@ -1017,7 +1054,8 @@
             }
           ]
         }
-      ]
+      ],
+      "image": "assets/img/canvas/pioche.png"
     }
   ],
   "merged": [
@@ -1080,6 +1118,7 @@
     "allianceYieldWindowMin",
     "bitsPerBugPct",
     "bugBitsDailyCap",
+    "allianceDebrisPct",
     "passiveCreditsRatePct",
     "passiveCreditsGainPct",
     "alliancePassiveCreditsPct",
@@ -1093,6 +1132,7 @@
     "timeSkipChancePct",
     "canvasToolResistancePct",
     "canvasProtectionBoostPct",
+    "allianceProtectionBoostPct",
     "allianceXpPct",
     "allianceMissionCommitsPct",
     "allianceSlots",

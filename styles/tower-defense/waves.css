@@ -182,7 +182,6 @@
     margin: 16px 0 0;
     padding: 12px 16px;
     border: 3px solid var(--border);
-    border-left: 6px solid var(--accent);
     background: var(--surface);
     color: var(--muted);
     font-size: 0.96rem;
@@ -696,7 +695,6 @@ body.light-theme .wave-detail-stats-wrap {
     background:
         radial-gradient(circle at 0 50%, color-mix(in srgb, var(--bug-accent), transparent 82%), transparent 56%),
         #17151c;
-    border-bottom: 3px solid var(--bug-accent);
 }
 
 .wave-bug-stage {

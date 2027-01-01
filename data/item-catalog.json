@@ -44,37 +44,37 @@
       "name": "Alliage raffiné de braise",
       "file": "big_alliage_raffine_de_braise_sprite.png",
       "kind": "Alliage raffiné · Puissance",
-      "machine": "Raffinage"
+      "machine": "Alambic"
     },
     "refined-alloy-cadence": {
       "name": "Alliage raffiné de foudre",
       "file": "big_alliage_raffine_de_foudre_sprite.png",
       "kind": "Alliage raffiné · Cadence",
-      "machine": "Raffinage"
+      "machine": "Alambic"
     },
     "refined-alloy-range": {
       "name": "Alliage raffiné de verre",
       "file": "big_alliage_raffine_de_verre_sprite.png",
       "kind": "Alliage raffiné · Portée",
-      "machine": "Raffinage"
+      "machine": "Alambic"
     },
     "refined-alloy-critical": {
       "name": "Alliage raffiné de cristal",
       "file": "big_alliage_raffine_de_cristal_sprite.png",
       "kind": "Alliage raffiné · Critique",
-      "machine": "Raffinage"
+      "machine": "Alambic"
     },
     "refined-alloy-control": {
       "name": "Alliage raffiné de givre",
       "file": "big_alliage_raffine_de_givre_sprite.png",
       "kind": "Alliage raffiné · Contrôle",
-      "machine": "Raffinage"
+      "machine": "Alambic"
     },
     "refined-alloy-area": {
       "name": "Alliage raffiné de soufre",
       "file": "big_alliage_raffine_de_souffre_sprite.png",
       "kind": "Alliage raffiné · Zone",
-      "machine": "Raffinage"
+      "machine": "Alambic"
     },
     "report": {
       "name": "Rapport d'autopsie",

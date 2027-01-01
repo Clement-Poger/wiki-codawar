@@ -40,6 +40,13 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.bug-separation-toggle:has(input:disabled) {
+  opacity: 0.55;
+  pointer-events: none;
 }
 
 .chests-grid,
@@ -161,6 +168,17 @@
   font: 800 0.9rem/1.2 var(--display-font);
   text-transform: uppercase;
   overflow-wrap: anywhere;
+}
+
+.chest-stat-price {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.chests-note {
+  max-width: 75ch;
+  margin: 0 0 16px;
+  color: var(--muted);
 }
 
 .chest-stat-list {

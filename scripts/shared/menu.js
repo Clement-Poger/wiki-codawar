@@ -14,14 +14,12 @@ document.querySelectorAll(".site-header").forEach((header) => {
   // Normalise les chemins afin que l'accueil soit reconnu comme sa page index.
   const normalizePath = path => path.endsWith("/") ? `${path}index.html` : path;
   const currentPath = normalizePath(window.location.pathname);
-  const isTowerDefensePage = currentPath.includes("/tower-defense/");
 
   // Marque le lien correspondant à la page actuellement consultée.
   header.querySelectorAll("a[href]").forEach(link => {
     const linkPath = normalizePath(new URL(link.href).pathname);
     const isCurrentPage = linkPath === currentPath
-      || (currentPath.includes("/items/") && linkPath.endsWith("/items/index.html"))
-      || (isTowerDefensePage && linkPath.endsWith("/tower-defense/index.html"));
+      || (link.closest(".site-nav") && currentPath.startsWith(linkPath.replace(/index\.html$/, "")));
     link.classList.toggle("active", isCurrentPage);
 
     if (isCurrentPage) {
@@ -77,9 +75,7 @@ document.querySelectorAll(".site-header").forEach((header) => {
 
   // Évite qu'un menu mobile reste ouvert après passage sur ordinateur.
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 700) {
-      setOpen(false);
-    }
+    if (getComputedStyle(button).display === "none") setOpen(false);
   });
 });
 
@@ -222,3 +218,15 @@ const selectObserver = new MutationObserver(records => {
   });
 });
 selectObserver.observe(document.body, { childList: true, subtree: true });
+
+// La carte qui ouvre une fenêtre garde son contour de couleur jusqu'à la fermeture.
+document.addEventListener("click", (event) => {
+  const opener = event.target.closest?.("button, a, [role='button']");
+  if (!opener || opener.closest("dialog") || document.querySelector("dialog[open]")) return;
+  setTimeout(() => {
+    const dialog = document.querySelector("dialog[open]");
+    if (!dialog) return;
+    opener.classList.add("is-open");
+    dialog.addEventListener("close", () => opener.classList.remove("is-open"), { once: true });
+  });
+}, true);

@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="../../styles/shared/style.css" />
     <link rel="stylesheet" href="../../styles/shared/responsive.css" />
     <link rel="stylesheet" href="../../styles/shared/polish.css" />
+    <link rel="stylesheet" href="../../styles/shared/guide.css" />
     <link rel="stylesheet" href="../../styles/player/player.css" />
   </head>
   <body>
@@ -44,6 +45,8 @@
         <a href="../generateur-fonderie/">Générateur de fonderie</a>
         <a href="../items/">Items</a>
         <a href="../talents/">Talents (Beta)</a>
+        <a href="../alliances/">Alliances</a>
+        <a href="../defis/">Défis</a>
         <a href="./" aria-current="page" class="active">Mon profil</a>
       </nav>
     </header>
@@ -117,6 +120,22 @@
           <span>DPS cumulé inventaire</span>
           <strong data-kpi-dps>0</strong>
         </article>
+        <article class="player-kpi-card">
+          <span>Mon alliance</span>
+          <strong data-kpi-alliance>Niv. 1</strong>
+        </article>
+        <article class="player-kpi-card">
+          <span>Chance aux lootbox</span>
+          <strong data-kpi-luck>+0 pts</strong>
+        </article>
+        <article class="player-kpi-card">
+          <span>Améliorations de fonderie</span>
+          <strong data-kpi-foundry>0</strong>
+        </article>
+        <article class="player-kpi-card">
+          <span>Réputation des contrats</span>
+          <strong data-kpi-reputation>Niv. 1</strong>
+        </article>
       </div>
 
       <div
@@ -135,6 +154,18 @@
         >
           Mes bonus
           <span class="player-tab-badge" data-tab-bonuses-count>0</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-alliance"
+          class="player-tab"
+          aria-selected="false"
+          aria-controls="panel-alliance"
+          data-player-tab="alliance"
+        >
+          Mon alliance
+          <span class="player-tab-badge" data-tab-alliance-count>…</span>
         </button>
         <button
           type="button"
@@ -225,6 +256,47 @@
         </details>
 
         <div class="player-bonus-groups" data-bonus-groups></div>
+      </section>
+
+      <!-- ONGLET : MON ALLIANCE -->
+      <section
+        id="panel-alliance"
+        class="wiki-section player-panel guide-page"
+        role="tabpanel"
+        aria-labelledby="tab-alliance"
+        data-player-panel="alliance"
+        hidden
+      >
+        <header class="wiki-section-heading player-section-head">
+          <div>
+            <h2>Mon alliance</h2>
+            <p class="player-section-sub">
+              Entrez le niveau de chaque boost acheté : leurs bonus s’ajoutent à
+              votre profil. La page <a href="../alliances/">Alliances</a> part
+              de ces niveaux.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="player-btn player-btn-ghost"
+            data-clear-alliance-btn
+          >
+            Réinitialiser
+          </button>
+        </header>
+
+        <div class="guide-fields">
+          <label>Niveau de l’alliance<input id="alliance-level" type="number" inputmode="numeric" /></label>
+          <label>Emplacements de boutique<input id="alliance-slots" type="number" inputmode="numeric" /></label>
+        </div>
+        <div class="guide-stats" id="alliance-stats" aria-live="polite"></div>
+        <div class="player-panel-title">
+          <h3>Mes boosts</h3>
+          <button type="button" class="player-btn" id="alliance-fill">
+            Tout mettre au max de mon niveau
+          </button>
+        </div>
+        <ul class="guide-cards" id="alliance-boosts"></ul>
       </section>
 
       <!-- ONGLET 2 : MES TOURS -->
@@ -497,7 +569,7 @@
       <!-- ONGLET 4 : MA FONDERIE -->
       <section
         id="panel-foundry"
-        class="wiki-section player-panel"
+        class="wiki-section player-panel guide-page"
         role="tabpanel"
         aria-labelledby="tab-foundry"
         data-player-panel="foundry"
@@ -507,9 +579,10 @@
           <div>
             <h2>Ma fonderie</h2>
             <p class="player-section-sub">
-              Indiquez vos machines et les bonus affichés dans votre jeu. Le
-              <a href="../generateur-fonderie/">Générateur de fonderie</a> s’en
-              sert pour adapter ses calculs.
+              Indiquez vos améliorations et vos machines. Le
+              <a href="../generateur-fonderie/">Générateur de fonderie</a> et la
+              page <a href="../fonderie/amelioration/">Améliorations</a> s’en
+              servent pour adapter leurs calculs.
             </p>
           </div>
           <button
@@ -521,9 +594,19 @@
           </button>
         </header>
 
-        <div class="player-foundry-upgrades" data-foundry-upgrades></div>
-        <h3 class="player-foundry-title">Mes machines</h3>
-        <div class="player-foundry-machines" data-foundry-machines></div>
+        <div class="guide-total" aria-live="polite">
+          <h3>Reste à payer pour tout améliorer</h3>
+          <div id="foundry-remaining"></div>
+        </div>
+        <div class="player-panel-title"><h3>Mes améliorations</h3></div>
+        <ul class="guide-cards" id="foundry-upgrades"></ul>
+        <div class="player-panel-title"><h3>Mes machines</h3></div>
+        <ul class="guide-cards" id="foundry-machines"></ul>
+        <div class="player-panel-title"><h3>Mes contrats</h3></div>
+        <div class="guide-fields">
+          <label>Niveau de réputation<input id="reputation-level" type="number" inputmode="numeric" /></label>
+        </div>
+        <div class="guide-stats" id="reputation-stats" aria-live="polite"></div>
       </section>
     </main>
 
@@ -547,6 +630,8 @@
         <a href="../generateur-fonderie/">Générateur de fonderie</a>
         <a href="../items/">Items</a>
         <a href="../talents/">Talents (Beta)</a>
+        <a href="../alliances/">Alliances</a>
+        <a href="../defis/">Défis</a>
         <a href="./">Mon profil</a>
       </section>
     </footer>

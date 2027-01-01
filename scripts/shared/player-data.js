@@ -18,6 +18,8 @@ export { TOTAL_WAVES };
 
 const foundryData = await loadGameData("data/foundry-stats.json");
 const bonusData = await loadGameData("data/player-bonuses.json");
+const allianceRules = await loadGameData("data/alliances.json");
+const contractRules = await loadGameData("data/contracts.json");
 const VALID_WAVE_DIFFICULTIES = new Set(DIFFICULTIES.map((d) => d.key));
 
 export const PLAYER_STORAGE_KEY = "codawar-wiki:player-data:v1";
@@ -111,6 +113,26 @@ export function normalizeFoundry(raw) {
   return base;
 }
 
+// Niveaux du joueur hors Tower Defense : alliance, sa boutique et réputation des contrats.
+export const PROGRESS_FIELDS = [
+  { key: "allianceLevel", min: 1, max: allianceRules.level.max },
+  {
+    key: "allianceShopSlots",
+    min: allianceRules.shop.default_slots,
+    max: allianceRules.shop.max_slots,
+  },
+  { key: "reputationLevel", min: 1, max: contractRules.reputation.max_level },
+];
+
+export function normalizeProgress(raw) {
+  return Object.fromEntries(
+    PROGRESS_FIELDS.map(({ key, min, max }) => [
+      key,
+      Math.min(max, Math.max(min, Math.floor(Number(raw?.[key])) || min)),
+    ]),
+  );
+}
+
 export function createDefaultPlayerData() {
   return {
     version: PLAYER_DATA_VERSION,
@@ -119,6 +141,7 @@ export function createDefaultPlayerData() {
     inventory: [],
     waveProgress: createDefaultWaveProgress(),
     foundry: createDefaultFoundry(),
+    progress: normalizeProgress(null),
   };
 }
 
@@ -288,6 +311,7 @@ export function normalizePlayerData(raw) {
 
   base.waveProgress = normalizeWaveProgress(raw.waveProgress);
   base.foundry = normalizeFoundry(raw.foundry);
+  base.progress = normalizeProgress(raw.progress);
 
   if (typeof raw.updatedAt === "string") {
     base.updatedAt = raw.updatedAt;
@@ -351,6 +375,12 @@ export function updateWaveProgress(patch) {
 export function clearWaveProgress() {
   const data = loadPlayerData();
   data.waveProgress = createDefaultWaveProgress();
+  return savePlayerData(data);
+}
+
+export function updateProgress(patch) {
+  const data = loadPlayerData();
+  data.progress = normalizeProgress({ ...data.progress, ...patch });
   return savePlayerData(data);
 }
 

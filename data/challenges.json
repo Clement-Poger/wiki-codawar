@@ -1,0 +1,209 @@
+{
+  "rhythms": [
+    {
+      "id": "daily",
+      "title": "Défis du jour",
+      "drawn": 3,
+      "tokens": 2,
+      "series_bonus": 3,
+      "reset": "Renouvelés chaque jour.",
+      "challenges": [
+        {
+          "label": "Posez {goal} pixels",
+          "goal": 300,
+          "first_season_goal": 30,
+          "image": "assets/img/canvas/pixel_rainbow.png"
+        },
+        {
+          "label": "Récupérez {goal} coffres d’1 h",
+          "goal": 4,
+          "first_season_goal": 2,
+          "image": "assets/img/Boutique/Asset_boutique/hour_box.png"
+        },
+        {
+          "label": "Gagnez {goal} vagues du Tower-Defense",
+          "goal": 60,
+          "first_season_goal": 3,
+          "image": "assets/img/Bugs/Asset/Asset_gif/resistant.gif"
+        },
+        {
+          "label": "Vainquez {goal} bugs",
+          "goal": 4000,
+          "first_season_goal": 300,
+          "image": "assets/img/Bugs/Asset/Asset_gif/classique.gif"
+        },
+        {
+          "label": "Ajoutez {goal} niveaux de protection",
+          "goal": 30,
+          "first_season_goal": 5,
+          "image": "assets/img/canvas/barricade.png"
+        },
+        {
+          "label": "Améliorez vos tourelles {goal} fois",
+          "goal": 10,
+          "first_season_goal": 1,
+          "single_label": "Améliorez une tourelle",
+          "image": "assets/img/Alliances/fusion.png"
+        },
+        {
+          "label": "Ouvrez {goal} lootboxes",
+          "goal": 3,
+          "first_season_goal": null,
+          "note": "Absent pendant la première saison",
+          "image": "assets/img/Boutique/Asset_boutique/buyable_box.png"
+        }
+      ]
+    },
+    {
+      "id": "weekly",
+      "title": "Défis de la semaine",
+      "drawn": 3,
+      "tokens": 10,
+      "series_bonus": 15,
+      "reset": "Du lundi au dimanche.",
+      "challenges": [
+        {
+          "label": "Posez {goal} pixels",
+          "goal": 3000,
+          "first_season_goal": 300,
+          "image": "assets/img/canvas/pixel_rainbow.png"
+        },
+        {
+          "label": "Gagnez {goal} vagues du Tower-Defense",
+          "goal": 500,
+          "first_season_goal": 20,
+          "image": "assets/img/Bugs/Asset/Asset_gif/resistant.gif"
+        },
+        {
+          "label": "Battez votre record {goal} fois",
+          "goal": 5,
+          "first_season_goal": 1,
+          "single_label": "Battez votre record dans un mode",
+          "note": "Il faut un record à battre",
+          "image": "assets/img/Alliances/coupe.svg"
+        },
+        {
+          "label": "Ouvrez {goal} lootboxes",
+          "goal": 30,
+          "first_season_goal": 1,
+          "single_label": "Ouvrez une lootbox",
+          "image": "assets/img/Boutique/Asset_boutique/buyable_box.png"
+        },
+        {
+          "label": "Fusionnez vos tourelles {goal} fois",
+          "goal": 5,
+          "first_season_goal": 1,
+          "single_label": "Fusionnez une tourelle",
+          "image": "assets/img/Alliances/fusion.png"
+        },
+        {
+          "label": "Déposez {goal} bits au trésor de votre alliance",
+          "goal": 500,
+          "first_season_goal": 100,
+          "note": "Il faut être dans une alliance",
+          "image": "assets/img/Alliances/bits.png"
+        },
+        {
+          "label": "Remplissez {goal} défis du jour",
+          "goal": 18,
+          "first_season_goal": 10,
+          "image": "assets/img/Alliances/token.svg"
+        }
+      ]
+    },
+    {
+      "id": "season",
+      "title": "Défis de la saison",
+      "drawn": 4,
+      "tokens": 50,
+      "series_bonus": 100,
+      "reset": "Une fois par saison.",
+      "challenges": [
+        {
+          "label": "Posez {goal} pixels",
+          "goal": 50000,
+          "first_season_goal": 2000,
+          "image": "assets/img/canvas/pixel_rainbow.png"
+        },
+        {
+          "label": "Gagnez {goal} nouvelles vagues de record",
+          "goal": 100,
+          "first_season_goal": 15,
+          "note": "Il faut un record à battre",
+          "image": "assets/img/Alliances/coupe.svg"
+        },
+        {
+          "label": "Découvrez {goal} types de tourelle",
+          "goal": 12,
+          "first_season_goal": 5,
+          "image": "assets/img/Alliances/tourelles.png"
+        },
+        {
+          "label": "Remplissez {goal} défis du jour",
+          "goal": 150,
+          "first_season_goal": 60,
+          "image": "assets/img/Alliances/token.svg"
+        },
+        {
+          "label": "Rencontrez {goal} nouveaux bugs",
+          "goal": 18,
+          "first_season_goal": 5,
+          "image": "assets/img/Bugs/Asset/Asset_gif/rapide.gif"
+        }
+      ]
+    }
+  ],
+  "days_per_week": 7,
+  "exchange": {
+    "weekly_limit": 10,
+    "first_price": 100,
+    "growth_percent": 10
+  },
+  "ranking": [
+    {
+      "label": "1re place",
+      "tokens": 350
+    },
+    {
+      "label": "2e et 3e places",
+      "tokens": 300
+    },
+    {
+      "label": "4e à 10e place",
+      "tokens": 200
+    },
+    {
+      "label": "Au-delà, si vous êtes classé",
+      "tokens": 50
+    }
+  ],
+  "rules": [
+    {
+      "title": "Récompenses",
+      "items": [
+        "Réclamez les tokens de chaque défi depuis la page « Défis » du jeu.",
+        "Une fois tous les défis d’une même période réclamés, réclamez aussi le bonus de série : la moitié de leurs tokens en plus."
+      ]
+    },
+    {
+      "title": "Changer un défi",
+      "items": [
+        "Un défi du jour sans aucune progression peut être changé, une fois par jour.",
+        "Le talent « Changement supplémentaire » en donne un deuxième."
+      ]
+    },
+    {
+      "title": "Garder ses tokens",
+      "items": [
+        "Les tokens restent d’une saison à l’autre et servent dans l’arbre de talents.",
+        "Un bannissement fait perdre les tokens restants."
+      ]
+    },
+    {
+      "title": "Nouveaux joueurs",
+      "items": [
+        "Au début, chaque défi rapporte 50 % de tokens en plus, tant que cette aide n’est pas épuisée."
+      ]
+    }
+  ]
+}

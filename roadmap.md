@@ -4,15 +4,16 @@ Tower Defense:
 Fonderie:
 
 - Bloc et Amélioration:
-  - Faire la page 🟥
+  - Faire la page 🟩
 
 Talents:
 - Rework. 🟥
 
 A AJOUTER:
 
-- Alliances 🟥
-- Contracts 🟥
+- Alliances 🟩
+- Contracts 🟩
 - Fonderie calculator 🟩
 - Finir la béta des talents 🟥
-- Blocs et améliorations de l'onglet fonderie 🟥
+- Blocs et améliorations de l'onglet fonderie 🟩
+- Défis 🟩

@@ -1,4 +1,5 @@
 // Dessine le plan de l'usine en vue isométrique, avec les sprites du jeu.
+import { createScenery } from "./factory-scenery.js";
 
 const FRAME_MS = 50;
 const BELT_SPEED = 1.4; // cases par seconde, purement décoratif
@@ -6,10 +7,9 @@ const ITEM_SPACING = 3;
 const ITEM_SIZE = 20;
 const BELT_HEIGHT = 12; // le tapis dépasse du sol de 12 px
 const BRIDGE_HEIGHT = 7;
-const FLOOR_CHUNK = 8;
 const LARGE_PLAN = 1200; // au-delà, l’animation est ralentie
 const MAX_EXPORT_WIDTH = 4000;
-const FLOOR_TILE = { width: 66, height: 36, plain: [402, 0], lava: [0, 37] };
+const MARGIN = { cells: 7, top: 170 }; // place du décor autour de l’usine
 const ZOOM = { min: 0.15, max: 3 };
 
 const images = new Map();
@@ -27,27 +27,20 @@ function loadImage(url) {
   return images.get(url);
 }
 
-const isAxis = (dirs, axis) => dirs.every((dir) => dir[1 - axis] === 0);
+const isSame = (a, b) => a[0] === b[0] && a[1] === b[1];
 
-/** Choisit le sprite d'une case de tapis selon ses voisins. */
-function getBeltShape(cell) {
-  const dirs = [...cell.in, ...cell.out].filter(
-    (dir, i, all) =>
-      all.findIndex((d) => d[0] === dir[0] && d[1] === dir[1]) === i,
-  );
-  if (isAxis(dirs, 0)) return { type: "straight", mirror: false };
-  if (isAxis(dirs, 1)) return { type: "straight", mirror: true };
-  const has = (x, y) => dirs.some((dir) => dir[0] === x && dir[1] === y);
-  if (dirs.length === 2) {
-    if (has(-1, 0) && has(0, -1)) return { type: "turn_left", flip: false };
-    if (has(1, 0) && has(0, 1)) return { type: "turn_left", flip: true };
-    return { type: "turn_right", mirror: has(1, 0) };
-  }
-  const alongX = has(-1, 0) && has(1, 0);
-  return {
-    type: cell.in.length > 1 ? "merger" : "splitter",
-    mirror: !alongX,
-  };
+/** Sprite d'une case, comme dans le jeu : droit si un objet arrive de derrière, sinon virage. */
+function getCellShape({ type, in: entries, out: [exit] }) {
+  const mirror = exit[0] === 0;
+  // Un aiguillage sort sur ses côtés, une trieuse devant elle.
+  if (type === "splitter") return { type, mirror: !mirror };
+  if (type !== "belt") return { type, mirror };
+  const behind = [-exit[0], -exit[1]];
+  if (!entries.length || entries.some((dir) => isSame(dir, behind))) return { type: "straight", mirror };
+  const has = (x, y) => [entries[0], exit].some((dir) => isSame(dir, [x, y]));
+  if (has(-1, 0) && has(0, -1)) return { type: "turn_left" };
+  if (has(1, 0) && has(0, 1)) return { type: "turn_left", flip: true };
+  return { type: "turn_right", mirror: has(1, 0) };
 }
 
 export function createFactoryView({ canvas, tooltip, factory, assetUrl, itemUrl, describe }) {
@@ -64,195 +57,94 @@ export function createFactoryView({ canvas, tooltip, factory, assetUrl, itemUrl,
   let lastTime = 0;
   let dirty = true; // une action du joueur attend d’être affichée
   let loadId = 0;
-  let floorChunk = null;
 
   const project = (x, y) => [(x - y) * halfW, (x + y) * halfH];
+  const scenery = createScenery({ factory, project, assetUrl, loadImage });
 
-  function createFloorChunk(sheet) {
-    const chunk = document.createElement("canvas");
-    chunk.width = FLOOR_CHUNK * factory.tile.width + 8;
-    chunk.height = FLOOR_CHUNK * factory.tile.height + 12;
-    const paint = chunk.getContext("2d");
-    paint.imageSmoothingEnabled = false;
-    for (let y = 0; y < FLOOR_CHUNK; y++)
-      for (let x = 0; x < FLOOR_CHUNK; x++) {
-        const cracked = (x * 7 + y * 13) % 29 === 5;
-        const [sx, sy] = cracked ? FLOOR_TILE.lava : FLOOR_TILE.plain;
-        const [px, py] = project(x, y);
-        paint.drawImage(
-          sheet,
-          sx,
-          sy,
-          FLOOR_TILE.width,
-          FLOOR_TILE.height,
-          px + chunk.width / 2 - halfW - 1,
-          py,
-          factory.tile.width + 2,
-          factory.tile.height + 4,
-        );
-      }
-    return chunk;
-  }
-
-  /** Affiche un plan. floorSize : côté de l'usine du joueur, ou 0. */
-  async function setPlan(plan, { floorSize = 0, beltLevel = 1, blocked = new Set() } = {}) {
+  /** Affiche un plan ; blocked : machines que le joueur n'a pas. */
+  async function setPlan(plan, { blocked = new Set() } = {}) {
     const id = ++loadId;
-    const belts =
-      factory.belts.find((belt) => belt.level === beltLevel) || factory.belts[0];
-    const sprites = { ...belts, merger: factory.merger, splitter: factory.splitter };
+    const spriteOfCell = (cell, type) =>
+      cell.type === "belt" ? factory.belts.find((belt) => belt.level === cell.beltLevel)[type] : factory[type];
     const spriteOf = (block) =>
       factory.buildings[
         block.kind === "raw" ? "input" : block.kind === "output" ? "output" : block.machine
       ];
 
-    const sheets = new Map();
-    const items = new Map();
-    const used = [
-      ...Object.values(sprites).filter((sprite) => sprite?.sheet),
-      ...plan.buildings.map((building) => spriteOf(building.block)),
-    ];
-    const names = new Set([
-      ...plan.buildings.map((building) => building.block.item),
-      ...plan.routes.map((route) => route.item),
-    ]);
-    const [floor] = await Promise.all([
-      loadImage(assetUrl(factory.floor.sheet)),
-      ...used.map(async (sprite) =>
-        sheets.set(sprite, await loadImage(assetUrl(sprite.sheet))),
-      ),
-      ...[...names].map(async (item) =>
-        items.set(item, await loadImage(itemUrl(item))),
-      ),
-    ]);
-    if (id !== loadId) return; // un plan plus récent a été demandé entre-temps
-    if (floor && !floorChunk) floorChunk = createFloorChunk(floor);
-
     const byPlace = new Map();
-    for (const cell of plan.cells) {
+    const belt = plan.cells.map((source) => {
+      const cell = { ...source, routes: [] };
       const key = `${cell.x},${cell.y}`;
-      if (!byPlace.has(key)) byPlace.set(key, []);
-      byPlace.get(key).push({ ...cell, in: [...cell.in], out: [...cell.out], routes: [] });
-    }
-    // Relie chaque tapis à la machine d'où il part et à celle où il arrive.
-    const paths = plan.routes.map((route, index) => {
-      const cells = route.cells.map(([x, y]) => {
-        const stack = byPlace.get(`${x},${y}`);
-        return (
-          stack.find((cell) => cell.track === `net:${index}`) ||
-          stack.find((cell) => !cell.track.startsWith("net:"))
-        );
-      });
-      cells[0].in.push([-1, 0]);
-      cells.at(-1).out.push([1, 0]);
-      cells.forEach((cell) => cell.routes.push(route));
-      return { route, cells, offset: (index * 1.27) % ITEM_SPACING };
-    });
-    const belt = [...byPlace.values()].flat().map((cell) => {
-      const shape = getBeltShape(cell);
+      byPlace.set(key, [...(byPlace.get(key) || []), cell]);
+      const shape = getCellShape(cell);
       return {
         depth: cell.x + cell.y + cell.level * 0.1,
         cell,
         shape,
-        sprite: sprites[shape.type],
-        lift: cell.crossing && cell.level ? BRIDGE_HEIGHT : 0,
+        sprite: spriteOfCell(cell, shape.type),
+        lift: cell.crossing ? BRIDGE_HEIGHT : 0,
       };
     });
-    const liftOf = new Map(belt.map((entry) => [entry.cell, entry.lift]));
+    const paths = plan.routes.map((route, index) => {
+      const cells = route.cells.map(([x, y, level]) =>
+        byPlace.get(`${x},${y}`).find((cell) => cell.track === route.track && cell.level === level));
+      cells.forEach((cell) => cell.routes.push(route));
+      return { route, cells, offset: (index * 1.27) % ITEM_SPACING };
+    });
     const buildings = plan.buildings.map((building) => ({
       depth: building.x + building.y + building.size - 1,
       building,
       sprite: spriteOf(building.block),
       blocked: blocked.has(building),
     }));
-    const width = Math.max(plan.width, floorSize);
-    const height = Math.max(plan.height, floorSize);
+
+    const sheets = new Map();
+    const items = new Map();
+    const names = new Set([...plan.buildings.map(({ block }) => block.item), ...plan.routes.map(({ item }) => item)]);
+    const ports = plan.buildings.filter(({ block }) => block.kind !== "craft");
+    const [decor] = await Promise.all([
+      scenery.load(plan.width, ports),
+      ...[...new Set([...belt, ...buildings].map(({ sprite }) => sprite))].map(async (sprite) =>
+        sheets.set(sprite, await loadImage(assetUrl(sprite.sheet)))),
+      ...[...names].map(async (item) => items.set(item, await loadImage(itemUrl(item)))),
+    ]);
+    if (id !== loadId) return; // un plan plus récent a été demandé entre-temps
     scene = {
       statics: [...belt, ...buildings].sort((a, b) => a.depth - b.depth),
       buildings,
       byPlace,
       paths,
-      liftOf,
+      liftOf: new Map(belt.map((entry) => [entry.cell, entry.lift])),
       sheets,
       items,
-      width,
-      height,
+      decor,
+      width: plan.width,
+      height: plan.height,
     };
+    tooltip.hidden = true;
     fit();
     schedule();
   }
 
+  /** Zone à montrer pour voir l'usine entière avec ses murs. */
+  function getFrame() {
+    const { width, height } = scene;
+    const [cx, cy] = project(width / 2, height / 2);
+    const cells = width + height + MARGIN.cells;
+    return { spanX: cells * halfW, spanY: cells * halfH + MARGIN.top, cx, cy: cy - MARGIN.top / 2 + halfH };
+  }
+
   function fit() {
     if (!scene) return;
-    const { width, height } = scene;
-    const spanX = (width + height + 5) * halfW;
-    const spanY = (width + height + 5) * halfH + 90;
+    const { spanX, spanY, cx, cy } = getFrame();
     const { clientWidth, clientHeight } = canvas;
     camera.zoom = Math.min(
       2,
       Math.max(ZOOM.min, Math.min(clientWidth / spanX, clientHeight / spanY)),
     );
-    const [cx, cy] = project(width / 2, height / 2);
     camera.x = cx;
-    camera.y = cy - 30;
+    camera.y = cy;
     draw();
-  }
-
-  function outline(margin, drop = 0) {
-    const { width, height } = scene;
-    context.beginPath();
-    for (const [x, y] of [
-      [-margin, -margin],
-      [width + margin, -margin],
-      [width + margin, height + margin],
-      [-margin, height + margin],
-    ]) {
-      const [px, py] = project(x, y);
-      context.lineTo(px, py + drop);
-    }
-    context.closePath();
-  }
-
-  function drawFloor() {
-    const { width, height } = scene;
-    const pulse = 0.5 + 0.5 * Math.sin(clock * 1.6);
-    outline(2.1, 12);
-    context.fillStyle = "#0e0a09";
-    context.fill();
-    outline(2.1);
-    context.fillStyle = "#33241f";
-    context.fill();
-    // Coulée de lave autour du sol, comme dans le jeu.
-    outline(1.05);
-    context.lineJoin = "miter";
-    for (const [size, color] of [
-      [46, `rgba(255, 87, 34, ${0.1 + 0.08 * pulse})`],
-      [30, "#8f2408"],
-      [22, "#e8480f"],
-      [12, "#ff8a1f"],
-    ]) {
-      context.lineWidth = size;
-      context.strokeStyle = color;
-      context.stroke();
-    }
-    context.lineWidth = 4;
-    context.strokeStyle = "#ffd75a";
-    context.setLineDash([26, 38, 10, 30]);
-    context.lineDashOffset = -clock * 14;
-    context.stroke();
-    context.setLineDash([]);
-
-    context.save();
-    outline(0.15);
-    context.fillStyle = "#2a1d22";
-    context.fill();
-    context.clip();
-    if (floorChunk)
-      for (let y = 0; y < height; y += FLOOR_CHUNK)
-        for (let x = 0; x < width; x += FLOOR_CHUNK) {
-          const [px, py] = project(x, y);
-          context.drawImage(floorChunk, px - floorChunk.width / 2, py);
-        }
-    context.restore();
   }
 
   function drawBelt({ cell, shape, sprite, lift }) {
@@ -300,10 +192,15 @@ export function createFactoryView({ canvas, tooltip, factory, assetUrl, itemUrl,
     const frame =
       (Math.floor((clock * 1000) / FRAME_MS) + entry.building.index * 5) %
       entry.sprite.frames;
+    // Les goulottes et monte-charges des murs haut et bas sont dessinés en miroir.
+    context.save();
+    context.translate(box.x + box.width / 2, box.y);
+    if (entry.building.mirror) context.scale(-1, 1);
     context.drawImage(
       sheet, frame * box.width, 0, box.width, box.height,
-      box.x, box.y, box.width, box.height,
+      -box.width / 2, 0, box.width, box.height,
     );
+    context.restore();
   }
 
   function drawItem(item, x, y, size) {
@@ -347,8 +244,9 @@ export function createFactoryView({ canvas, tooltip, factory, assetUrl, itemUrl,
         const part = at - index;
         const cell = cells[index];
         // Entre dans la case par un bord et en sort par l'autre.
-        const before = cells[index - 1] || { x: cell.x - 1, y: cell.y };
-        const after = cells[index + 1] || { x: cell.x + 1, y: cell.y };
+        const { enter = [-1, 0], leave = [1, 0] } = route;
+        const before = cells[index - 1] || { x: cell.x + enter[0], y: cell.y + enter[1] };
+        const after = cells[index + 1] || { x: cell.x + leave[0], y: cell.y + leave[1] };
         const other = part < 0.5 ? before : after;
         const weight = Math.abs(part - 0.5);
         const x = cell.x + (other.x - cell.x) * weight;
@@ -356,13 +254,11 @@ export function createFactoryView({ canvas, tooltip, factory, assetUrl, itemUrl,
         const [px, py] = project(x, y);
         moving.push({
           depth: cell.x + cell.y + cell.level * 0.1 + 0.05,
-          item: route.item,
-          x: px,
-          y: py + halfH - BELT_HEIGHT - scene.liftOf.get(cell) + 6,
+          draw: () => drawItem(route.item, px, py + halfH - BELT_HEIGHT - scene.liftOf.get(cell) + 6, ITEM_SIZE),
         });
       }
     }
-    return moving.sort((a, b) => a.depth - b.depth);
+    return moving;
   }
 
   function draw() {
@@ -384,7 +280,7 @@ export function createFactoryView({ canvas, tooltip, factory, assetUrl, itemUrl,
     if (!scene) return;
     context.setTransform(scale, 0, 0, scale, width / 2 - view.x * scale, height / 2 - view.y * scale);
     context.imageSmoothingEnabled = scale < 1;
-    drawFloor();
+    scenery.drawBack(context, scene.decor, clock);
     const left = view.x - width / 2 / scale - 200;
     const right = view.x + width / 2 / scale + 200;
     const top = view.y - height / 2 / scale - 200;
@@ -393,11 +289,11 @@ export function createFactoryView({ canvas, tooltip, factory, assetUrl, itemUrl,
       const [x, y] = project((cell || building).x, (cell || building).y);
       return x > left && x < right && y > top && y < bottom;
     };
-    const moving = getMovingItems();
+    const moving = [...getMovingItems(), ...scenery.getCrew(scene.decor, clock)].sort((a, b) => a.depth - b.depth);
     let next = 0;
     const flush = (depth) => {
       for (; next < moving.length && moving[next].depth < depth; next++)
-        drawItem(moving[next].item, moving[next].x, moving[next].y, ITEM_SIZE);
+        moving[next].draw(context);
     };
     for (const entry of scene.statics) {
       flush(entry.depth);
@@ -406,6 +302,7 @@ export function createFactoryView({ canvas, tooltip, factory, assetUrl, itemUrl,
       else drawBuilding(entry);
     }
     flush(Infinity);
+    scenery.drawFront(context, scene.decor);
     if (scale > 0.45) scene.buildings.filter(seen).forEach(drawBadge);
   }
 
@@ -545,12 +442,6 @@ export function createFactoryView({ canvas, tooltip, factory, assetUrl, itemUrl,
 
   return {
     setPlan,
-    clear() {
-      loadId += 1;
-      scene = null;
-      tooltip.hidden = true;
-      draw();
-    },
     fit,
     zoomBy,
     isPaused: () => paused,
@@ -560,14 +451,11 @@ export function createFactoryView({ canvas, tooltip, factory, assetUrl, itemUrl,
     },
     /** Image PNG du plan entier, à taille réelle quand elle reste raisonnable. */
     toBlob() {
-      const { width, height } = scene;
-      const spanX = (width + height + 6) * halfW;
-      const spanY = (width + height + 6) * halfH + 100;
+      const { spanX, spanY, cx, cy } = getFrame();
       const scale = Math.min(2, MAX_EXPORT_WIDTH / spanX);
-      const [cx, cy] = project(width / 2, height / 2);
       canvas.width = Math.round(spanX * scale);
       canvas.height = Math.round(spanY * scale);
-      paint(canvas.width, canvas.height, { x: cx, y: cy - 35 }, scale);
+      paint(canvas.width, canvas.height, { x: cx, y: cy }, scale);
       return new Promise((resolve) => {
         canvas.toBlob((blob) => {
           draw();

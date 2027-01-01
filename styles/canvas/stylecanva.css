@@ -250,7 +250,6 @@
   margin-top: 16px;
   padding: 20px 22px;
   border: 3px solid var(--border, rgba(184, 180, 255, 0.28));
-  border-left: 8px solid var(--accent, #eab308);
   background:
     radial-gradient(
       circle at 100% 0,
@@ -504,13 +503,12 @@
 .converter-status[data-state] {
   padding: 12px 16px;
   border: 3px solid var(--border, rgba(184, 180, 255, 0.28));
-  border-left: 8px solid var(--accent, #eab308);
   background: var(--surface, #252522);
   box-shadow: 0 6px 0 rgba(0, 0, 0, 0.28);
 }
 
 .converter-status[data-state="error"] {
-  border-left-color: #ff6b6b;
+  border-color: #ff6b6b;
   background: color-mix(in srgb, #ff6b6b, var(--surface, #252522) 92%);
   color: #ff8b8b;
 }
@@ -519,7 +517,6 @@
   margin: 10px 0 0;
   padding: 14px 16px;
   border: 2px solid var(--border, rgba(184, 180, 255, 0.28));
-  border-left: 6px solid var(--accent, #eab308);
   background: var(--surface, #252522);
   color: var(--muted, rgba(255, 255, 255, 0.68));
   font-size: 0.9rem;

@@ -1,0 +1,15 @@
+/* Page Contrats */
+.contract-client {
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 16px;
+}
+.contract-client > div {
+  display: grid;
+  gap: 8px;
+}
+.contract-portrait {
+  justify-self: center;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}

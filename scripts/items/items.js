@@ -1,6 +1,8 @@
 import { loadGameData } from "../shared/game-data.js";
 import { ITEM_CATEGORIES, RARITIES } from "../shared/rarities.js";
 import { resolveSiteAsset } from "../shared/site.js";
+import { applyLootboxBonuses, hasLootboxBonus } from "../shared/lootbox-odds.js";
+import { loadPlayerData } from "../shared/player-data.js";
 import { setIcons } from "../shared/icons.js";
 import {
   buildBigItemImageUrl,
@@ -425,11 +427,11 @@ function parseFoundryItems(foundryData, metadataCatalog, matchedMetaKeys) {
     }
   }
 
-  // Inclut toutes les recettes de machines (y compris scrap / Goulotte) + craftable_items (y compris alliages raffinés)
+  // Toutes les recettes de machines, les craftable_items et les ressources sans recette (Limaille)
   const orderedIds = [];
   const seenIds = new Set();
 
-  for (const id of recipesByItemId.keys()) {
+  for (const id of [...Object.keys(FOUNDRY_ITEM_CATALOG), ...recipesByItemId.keys()]) {
     if (!seenIds.has(id)) {
       seenIds.add(id);
       orderedIds.push(id);
@@ -494,7 +496,7 @@ function parseFoundryItems(foundryData, metadataCatalog, matchedMetaKeys) {
       obtain: `Forge · ${machineLabel}`,
       obtainNote: recipe
         ? `Fabriqué dans la machine ${machineLabel}.`
-        : "Objet de la Fonderie (recette détaillée à venir).",
+        : "Ressource lâchée par les Bugs, sans recette.",
       isMobDrop: false,
       isForgeItem: true,
       forge: {
@@ -892,6 +894,12 @@ function createChestStatCard(chest, isSelected, onToggleSelect) {
   title.textContent = chest.label;
 
   headText.append(tag, title);
+  if (chest.price) {
+    const price = document.createElement("span");
+    price.className = "chest-stat-price";
+    price.textContent = chest.price;
+    headText.append(price);
+  }
   header.append(headText);
   card.append(header);
 
@@ -1515,6 +1523,23 @@ async function initItemsPage() {
     foundryData
   );
 
+  // « Avec mes bonus » : seuls les taux changent, le catalogue reste le même.
+  const bonusToggle = document.querySelector("[data-items-bonus]");
+  const { bonuses } = loadPlayerData();
+  const applyRates = () => {
+    const stats = bonusToggle?.checked
+      ? applyLootboxBonuses(chestStats, CHEST_DEFINITIONS, bonuses)
+      : chestStats;
+    const source = parseCatalog(stats, metadataCatalog, bugsData, foundryData);
+    for (const [index, chest] of source.chests.entries()) Object.assign(allChests[index], chest);
+    for (const [index, item] of source.items.entries()) allItems[index].drops = item.drops;
+  };
+  if (bonusToggle) {
+    bonusToggle.disabled = !hasLootboxBonus(bonuses);
+    bonusToggle.checked = !bonusToggle.disabled;
+    applyRates();
+  }
+
   // Chaque page n'affiche que sa partie du catalogue.
   const scope = document.querySelector("[data-items-scope]")?.dataset.itemsScope || "chests";
   const isResource = (item) => !item.drops.length && (item.isMobDrop || item.isForgeItem);
@@ -1965,6 +1990,11 @@ async function initItemsPage() {
   };
 
   syncOriginSelect(getActiveChests());
+
+  bonusToggle?.addEventListener("change", () => {
+    applyRates();
+    render();
+  });
 
   tempChestsToggle?.addEventListener("change", () => {
     syncOriginSelect(getActiveChests());

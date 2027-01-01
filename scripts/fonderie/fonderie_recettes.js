@@ -325,6 +325,8 @@ function parseCraftCatalog(foundryData, imageConfig) {
           ingredientCount,
           outputQuantity: Number(recipe.result?.quantity) || 1,
           timeSeconds: Number(recipe.time_seconds) || 0,
+          byproduct: recipe.byproduct || null,
+          variants: recipe.variants || [],
         });
       }
     }
@@ -381,6 +383,8 @@ function parseCraftCatalog(foundryData, imageConfig) {
       outputQuantity: recipe?.outputQuantity || 1,
       timeSeconds: recipe?.timeSeconds || 0,
       hasRecipe: Boolean(recipe),
+      byproduct: recipe?.byproduct || null,
+      variants: recipe?.variants || [],
       visualRarity: "forge",
       isMobDrop: false,
       usedIn: [],
@@ -795,6 +799,34 @@ function renderModalContent(
     }
 
     modalBody.append(recipeList);
+
+    const getName = (id) =>
+      lookupById.get(normalizeKey(id))?.name ||
+      FOUNDRY_ITEM_CATALOG[id]?.name ||
+      MOB_DROP_CATALOG[id]?.name ||
+      formatSlugName(id);
+    const describeBonus = (byproduct) =>
+      `${rateFormatter.format(byproduct.quantity)} × ${getName(byproduct.item)}`;
+    const notes = item.byproduct
+      ? [`Donne aussi en moyenne : ${describeBonus(item.byproduct)}.`]
+      : [];
+    for (const variant of item.variants) {
+      const needs = variant.ingredients
+        .map((entry) => `${entry.quantity} × ${getName(entry.item)}`)
+        .join(", ");
+      notes.push(
+        `Autre façon : ${needs} en ${formatDuration(variant.time_seconds, 3)}` +
+          (variant.byproduct
+            ? `, avec en moyenne ${describeBonus(variant.byproduct)} en plus.`
+            : "."),
+      );
+    }
+    for (const text of notes) {
+      const note = document.createElement("p");
+      note.className = "item-modal-note";
+      note.textContent = text;
+      modalBody.append(note);
+    }
   } else {
     const note = document.createElement("p");
     note.className = "item-modal-note";
