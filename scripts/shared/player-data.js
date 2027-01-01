@@ -542,6 +542,8 @@ export function computeTowerStats(
   const critMult = degatsCritiques / 100;
   const multCritMoyen = 1 + (critique / 100) * (critMult - 1);
   let dpsMoyenExact = dpsBaseExact * multCritMoyen;
+  // Part due à la Surcharge, qui part à intervalle fixe quelle que soit la cadence.
+  let dpsSurchargeExact = 0;
   if (effects) {
     // Moyenne en combat continu des runes qui se déclenchent pendant le tir.
     dpsMoyenExact *=
@@ -553,7 +555,9 @@ export function computeTowerStats(
         1,
         tirsParSecondeExact * effects.overchargeInterval,
       );
-      dpsMoyenExact *= 1 + (effects.overchargeMult - 1) / tirsParCharge;
+      dpsSurchargeExact =
+        (dpsMoyenExact * (effects.overchargeMult - 1)) / tirsParCharge;
+      dpsMoyenExact += dpsSurchargeExact;
     }
   }
 
@@ -587,6 +591,7 @@ export function computeTowerStats(
     dps: Math.round(dpsBaseExact),
     dpsMoyen: Math.round(dpsMoyenExact),
     dpsMoyenExact,
+    dpsSurchargeExact,
     situations,
   };
 }

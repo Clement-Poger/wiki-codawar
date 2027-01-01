@@ -11,31 +11,20 @@ import {
   getAugmentEffects,
   getSlotCount,
 } from "../shared/augments.js";
+import { optimizeBoard, samplePath } from "./board-optimizer.js";
 
 // Géométrie logique du jeu (data/maps.json) : grille 24 × 12, chemin et emplacements.
-const MAPS = Object.values(await loadGameData("data/maps.json")).map((entry) => {
-  const { from, to, path: points } = entry;
-  const samples = [];
-  for (let i = 1; i < points.length; i++) {
-    const [ax, ay] = points[i - 1],
-      [bx, by] = points[i];
-    const n = Math.round((Math.abs(bx - ax) + Math.abs(by - ay)) * 10);
-    for (let k = 0; k < n; k++)
-      samples.push([
-        ax + ((bx - ax) * (k + 0.5)) / n,
-        ay + ((by - ay) * (k + 0.5)) / n,
-      ]);
-  }
-  // Le centre d'un emplacement 2 × 2 est à (colonne + 1, ligne + 1).
-  return {
-    name: `${entry.name} (${from === to ? from : `${from}-${to}`})`,
-    image: resolveSiteAsset(entry.board_image),
-    banner: resolveSiteAsset(entry.src),
-    points,
-    samples,
-    slots: entry.slots.map(([c, r]) => [c + 1, r + 1]),
-  };
-});
+const MAPS = Object.values(await loadGameData("data/maps.json")).map(
+  ({ name, from, to, board_image, path, slots }) => ({
+    name: `${name} (${from === to ? from : `${from}-${to}`})`,
+    image: resolveSiteAsset(board_image),
+    points: path,
+    samples: samplePath(path),
+    // Le centre d'un emplacement 2 × 2 est à (colonne + 1, ligne + 1).
+    slots: slots.map(([column, row]) => [column + 1, row + 1]),
+  }),
+);
+const MAX_TOWERS = Math.max(...MAPS.map((map) => map.slots.length));
 
 // Projection isométrique 2:1 des images 1920 × 960 (commune aux 6 cartes).
 const VIEW_W = 1920;
@@ -59,40 +48,54 @@ const padPoints = (gx, gy) =>
     .join(" ");
 
 const $ = (id) => document.getElementById(id);
-const store = "codawar-wiki:board-settings:v1";
-let settings = {
-  map: 0,
-  max: 10,
-  bonus: true,
-  stack: false,
-  excluded: [],
-  slots: {},
-};
-try {
-  settings = { ...settings, ...JSON.parse(localStorage.getItem(store)) };
-} catch {}
-const save = () => {
-  try {
-    localStorage.setItem(store, JSON.stringify(settings));
-  } catch {}
-};
 
+const STORAGE_KEY = "codawar-wiki:board-settings:v1";
+const BLOCKED = "blocked";
+const AUTO = "auto";
+
+const clampMax = (value) =>
+  Math.min(MAX_TOWERS, Math.max(1, Math.round(Number(value)) || MAX_TOWERS));
+
+/** Réglages enregistrés ; une valeur absente ou invalide reprend sa valeur par défaut. */
+function loadSettings() {
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  } catch {}
+  const { map, max, bonus, stack, excluded, slots } = saved || {};
+  return {
+    map: MAPS[map] ? Number(map) : 0,
+    max: clampMax(max),
+    bonus: bonus !== false,
+    stack: stack === true,
+    excluded: Array.isArray(excluded) ? excluded : [],
+    // Par carte : { emplacement: "blocked" ou uid de la tour imposée }.
+    slots: slots && typeof slots === "object" ? slots : {},
+  };
+}
+
+const settings = loadSettings();
 const data = loadPlayerData();
-const nameOf = (t) => t.towerId.replace(/_/g, " ");
+
+// Sans catalogue (chargement impossible), le board se calcule sans augments.
+const orEmpty = (error) => {
+  console.error(error);
+  return new Map();
+};
+const [catalog, towersById] = await Promise.all([
+  loadAugmentCatalog().catch(orEmpty),
+  loadTowersData().then(
+    (list) => new Map(list.map((tower) => [tower.id, tower])),
+    orEmpty,
+  ),
+]);
+
+const nameOf = (t) => towersById.get(t.towerId)?.name || t.towerId;
+const describe = (t) => `${nameOf(t)} (niv. ${t.level}, ${t.stars}★)`;
 const gifOf = (t) => resolveSiteAsset(towersById.get(t.towerId)?.gif || "");
 const previewOf = (t) =>
   gifOf(t).replace("/gif_gallery/", "/previews/").replace(/\.gif$/, ".png");
-// Sans catalogue (chargement impossible), le board se calcule sans augments.
-const [catalog, towersById] = await Promise.all([
-  loadAugmentCatalog(),
-  loadTowersData().then(
-    (list) => new Map(list.map((t) => [t.id, t])),
-  ),
-]).catch((error) => {
-  console.error(error);
-  return [new Map(), new Map()];
-});
-const isResonance = (a) => a.kind === "resonance";
+
 // Les résonances viennent de toutes les tours posées, le reste de la tour elle-même.
 const statsOf = (t, resonances = []) =>
   computeTowerStats(
@@ -101,10 +104,11 @@ const statsOf = (t, resonances = []) =>
     t.stars,
     settings.bonus ? data.bonuses : null,
     getAugmentEffects([
-      ...t.resolved.filter((a) => !isResonance(a)),
+      ...t.resolved.filter((augment) => augment.kind !== "resonance"),
       ...resonances,
     ]),
   );
+
 const inventory = data.inventory
   .map((t) => ({
     ...t,
@@ -116,141 +120,12 @@ const inventory = data.inventory
   }))
   .filter((t) => statsOf(t));
 
-function optimize(towers, map, free, pins, stack, max) {
-  // free : emplacements automatiques ; pins : tour imposée (index) par emplacement.
-  const active = [...free, ...Object.keys(pins).map(Number)];
-  const pinned = new Set(Object.values(pins));
-  const pool = towers.map((_, i) => i).filter((i) => !pinned.has(i));
-  const start0 = map.slots.map((_, s) => pins[s] ?? -1);
-  // Longueur de chemin couverte par emplacement, selon la portée.
-  const coverByRange = new Map();
-  const coverOf = (portee) => {
-    if (!coverByRange.has(portee))
-      coverByRange.set(
-        portee,
-        map.slots.map(([x, y]) =>
-          portee === null
-            ? map.samples.length / 10
-            : map.samples.filter(
-                ([px, py]) => Math.hypot(px - x, py - y) <= portee,
-              ).length / 10,
-        ),
-      );
-    return coverByRange.get(portee);
-  };
-  // Total des résonances posées par type : deux boards de même total partagent leurs stats.
-  const types = [
-    ...new Set(
-      towers.flatMap((t) => t.resolved.filter(isResonance).map((a) => a.id)),
-    ),
-  ];
-  const resonancesOf = towers.map((t) =>
-    t.resolved.filter(isResonance).map((a) => [types.indexOf(a.id), a.value]),
-  );
-  const contexts = new Map();
-  const contextOf = (board) => {
-    const totals = types.map(() => 0);
-    for (const s of active)
-      if (board[s] >= 0)
-        for (const [type, value] of resonancesOf[board[s]])
-          totals[type] += value;
-    const key = totals.join();
-    let context = contexts.get(key);
-    if (!context) {
-      const placed = active.filter((s) => board[s] >= 0);
-      const resonances = placed.flatMap((s) =>
-        towers[board[s]].resolved.filter(isResonance),
-      );
-      context = { resonances, stats: [], cover: [] };
-      contexts.set(key, context);
-    }
-    // Seules les tours réellement posées sont calculées.
-    for (const s of active) {
-      const i = board[s];
-      if (i < 0 || context.stats[i]) continue;
-      context.stats[i] = statsOf(towers[i], context.resonances);
-      context.cover[i] = coverOf(context.stats[i].portee);
-    }
-    return context;
-  };
-  const dist = map.slots.map(([x, y]) =>
-    map.slots.map(([a, b]) => Math.hypot(a - x, b - y)),
-  );
-
-  // Dégâts relatifs sur un Bug qui traverse toute la carte : DPS × longueur couverte.
-  function evaluate(board) {
-    const { stats, cover } = contextOf(board);
-    const parts = board.map(() => 0);
-    let total = 0;
-    for (const s of active) {
-      const i = board[s];
-      if (i < 0 || stats[i].role !== "dps") continue;
-      let power = 0,
-        speed = 0;
-      for (const o of active) {
-        const j = board[o];
-        if (o === s || j < 0) continue;
-        const aura = stats[j];
-        if (aura.role !== "support" || dist[o][s] > aura.portee) continue;
-        if (aura.supportType === "power")
-          power = stack
-            ? power + aura.bonusPuissance
-            : Math.max(power, aura.bonusPuissance);
-        else {
-          // Hypothèse : le gain de cadence est réduit par le risque de plantage.
-          const gain =
-            (1 + aura.bonusCadence / 100) * (1 - aura.risquePlantage / 100) - 1;
-          speed = stack ? speed + gain : Math.max(speed, gain);
-        }
-      }
-      parts[s] =
-        stats[i].dpsMoyenExact *
-        (1 + power / 100) *
-        (1 + speed) *
-        cover[i][s];
-      total += parts[s];
-    }
-    return { total, parts, stats, cover };
-  }
-
-  // Recherche par recuit simulé, à graine fixe pour un résultat reproductible.
-  let seed = 7;
-  const rand = (n) => (seed = (seed * 48271) % 2147483647) % n;
-  let best = { ...evaluate(start0), board: start0 };
-  if (!pool.length || !free.length || pinned.size >= max)
-    return best;
-  for (let run = 0; run < 8; run++) {
-    const board = start0.slice();
-    let score = evaluate(board).total;
-    const start =
-      best.total * 0.05 ||
-      towers.reduce((m, t) => Math.max(m, statsOf(t).dpsMoyenExact || 0), 1);
-    for (let step = 0; step < 25000; step++) {
-      const a = free[rand(free.length)];
-      const next = board.slice();
-      if (rand(2)) {
-        const b = free[rand(free.length)];
-        [next[a], next[b]] = [next[b], next[a]];
-      } else {
-        const i = pool[rand(pool.length)];
-        const at = next.indexOf(i);
-        if (at >= 0) next[at] = next[a];
-        next[a] = i;
-        if (next.filter((t) => t >= 0).length > max) continue;
-      }
-      const result = evaluate(next);
-      const temp = start * (1 - step / 25000) ** 3 + 1e-9;
-      if (
-        result.total >= score ||
-        rand(1000000) / 1000000 < Math.exp((result.total - score) / temp)
-      ) {
-        board.splice(0, board.length, ...next);
-        score = result.total;
-        if (score > best.total) best = { ...result, board: next };
-      }
-    }
-  }
-  return best;
+/** Enregistre les réglages puis recalcule le board. */
+function update() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+  } catch {}
+  render();
 }
 
 const svg = (tag, attrs, text) => {
@@ -262,15 +137,14 @@ const svg = (tag, attrs, text) => {
 
 function setSlot(s, value) {
   const slots = (settings.slots[settings.map] ??= {});
-  if (value === "auto") delete slots[s];
+  if (value === AUTO) delete slots[s];
   else {
     // Une tour ne peut être imposée qu'à un seul emplacement.
-    if (value !== "blocked")
+    if (value !== BLOCKED)
       for (const k in slots) if (slots[k] === value) delete slots[k];
     slots[s] = value;
   }
-  save();
-  render();
+  update();
 }
 
 function renderTowers() {
@@ -285,8 +159,7 @@ function renderTowers() {
       box.addEventListener("change", () => {
         settings.excluded = settings.excluded.filter((id) => id !== t.uid);
         if (!box.checked) settings.excluded.push(t.uid);
-        save();
-        render();
+        update();
       });
       const img = document.createElement("img");
       img.src = previewOf(t);
@@ -336,226 +209,237 @@ function buildMapBackground(map) {
   return [fallback, bg];
 }
 
-function render() {
-  const index = settings.map;
-  const map = MAPS[index];
-  const towers = inventory.filter(
-    (t) => !settings.excluded.includes(t.uid),
-  );
-  const choices = settings.slots[index] || {};
-  const max = settings.max;
-
+/** Répartit les emplacements de la carte : tours imposées et places libres. */
+function readChoices(map, towers) {
+  const choices = settings.slots[settings.map] || {};
   const pins = {};
   map.slots.forEach((_, s) => {
     const i = towers.findIndex((t) => t.uid === choices[s]);
-    if (i >= 0 && Object.keys(pins).length < max) pins[s] = i;
+    if (i >= 0 && Object.keys(pins).length < settings.max) pins[s] = i;
   });
-  const free = map.slots
-    .map((_, i) => i)
-    .filter((s) => choices[s] !== "blocked" && !(s in pins));
-  const { board, parts, total, stats, cover } = optimize(
+  const isBlocked = (s) => choices[s] === BLOCKED;
+  const free = [...map.slots.keys()].filter((s) => !isBlocked(s) && !(s in pins));
+  return { pins, free, isBlocked };
+}
+
+function createRange([px, py], range) {
+  // Portée illimitée : un cercle plus grand que la carte.
+  const r = range ?? 30;
+  return svg("ellipse", {
+    class: "range",
+    cx: px,
+    cy: py,
+    rx: r * ISO.sx * Math.SQRT2,
+    ry: r * ISO.sy * Math.SQRT2,
+  });
+}
+
+function createSprite([px, py], tower) {
+  const image = svg("image", {
+    class: "slot-sprite",
+    href: gifOf(tower),
+    x: px - SPRITE.w / 2,
+    y: py - SPRITE.h * SPRITE.anchorY,
+    width: SPRITE.w,
+    height: SPRITE.h,
+    preserveAspectRatio: "xMidYMax meet",
+  });
+  image.addEventListener(
+    "error",
+    () => image.setAttribute("href", previewOf(tower)),
+    { once: true },
+  );
+  return image;
+}
+
+/** Emplacement cliquable du plateau. */
+function createSlot({ s, center, tower, blocked, pinned, rangeEl }) {
+  const [px, py] = toIso(...center);
+  const content = blocked
+    ? "Bloqué (cliquer pour débloquer)"
+    : tower
+      ? describe(tower)
+      : "Vide";
+  const tooltip = `Slot #${s + 1} : ${content}`;
+  const g = svg("g", {
+    class: `slot${blocked ? " blocked" : ""}${pinned ? " pinned" : ""}`,
+    tabindex: 0,
+    role: "button",
+    "aria-label": tooltip,
+    "data-slot": s,
+  });
+  // Losange cliquable aligné sur le socle 2 × 2 de la carte isométrique.
+  g.append(
+    svg("title", {}, tooltip),
+    svg("polygon", { class: "slot-hit", points: padPoints(...center) }),
+  );
+  if (blocked)
+    g.append(
+      svg("path", {
+        class: "slot-blocked-mark",
+        d: `M${px - 28} ${py - 16} L${px + 28} ${py + 16} M${px + 28} ${py - 16} L${px - 28} ${py + 16}`,
+      }),
+    );
+  else if (tower) g.append(createSprite([px, py], tower));
+
+  if (rangeEl) {
+    const setActive = (active) => () =>
+      rangeEl.classList.toggle("active", active);
+    g.addEventListener("pointerenter", setActive(true));
+    g.addEventListener("pointerleave", setActive(false));
+    g.addEventListener("focus", setActive(true));
+    g.addEventListener("blur", setActive(false));
+  }
+
+  const toggle = () => {
+    setSlot(s, blocked ? AUTO : BLOCKED);
+    $("board").querySelector(`[data-slot="${s}"]`)?.focus();
+  };
+  g.addEventListener("click", toggle);
+  g.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    toggle();
+  });
+  return g;
+}
+
+/** Ligne du tableau : choix de l'emplacement et détail de la tour posée. */
+function createRow({ s, tower, towers, blocked, pinned, cover, share }) {
+  const select = document.createElement("select");
+  select.setAttribute("aria-label", `Choix du slot ${s + 1}`);
+  select.add(
+    new Option(
+      blocked || pinned ? "Auto" : `Auto : ${tower ? nameOf(tower) : "Vide"}`,
+      AUTO,
+    ),
+  );
+  select.add(new Option("Bloqué", BLOCKED));
+  for (const t of towers)
+    select.add(new Option(`Imposer ${describe(t)}`, t.uid));
+  select.value = blocked ? BLOCKED : pinned ? tower.uid : AUTO;
+  select.addEventListener("change", () => {
+    setSlot(s, select.value);
+    $("rows").rows[s]?.querySelector("select").focus();
+  });
+
+  const row = document.createElement("tr");
+  row.insertCell().textContent = s + 1;
+  row.insertCell().append(select);
+  const augments = tower?.resolved
+    .map((augment) => `${augment.spec.name} ${augment.level}`)
+    .join(", ");
+  for (const value of [
+    tower?.level ?? "—",
+    tower?.stars ?? "—",
+    augments || "—",
+    cover,
+    share,
+  ])
+    row.insertCell().textContent = value;
+  return row;
+}
+
+const percent = (value) =>
+  `${(value * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %`;
+
+function render() {
+  const map = MAPS[settings.map];
+  const towers = inventory.filter((t) => !settings.excluded.includes(t.uid));
+  const { pins, free, isBlocked } = readChoices(map, towers);
+  const { board, parts, total, stats, cover, supportGains } = optimizeBoard({
     towers,
     map,
     free,
     pins,
-    settings.stack,
-    max,
-  );
-
-  const banner = $("banner");
-  if (banner) banner.src = map.banner;
-
-  const boardEl = $("board");
-  boardEl.setAttribute("viewBox", `0 0 ${VIEW_W} ${VIEW_H}`);
-
-  // Calque dédié aux ellipses de portée (toujours sous les tourelles).
-  const rangesLayer = svg("g", { class: "ranges-layer" });
-  const slotLayer = svg("g", { class: "slots-layer" });
-  boardEl.replaceChildren(...buildMapBackground(map), rangesLayer, slotLayer);
-  $("rows").replaceChildren();
-
-  const renderQueue = [];
-
-  map.slots.forEach(([gx, gy], s) => {
-    const [px, py] = toIso(gx, gy);
-    const tower = towers[board[s]];
-    const blocked = choices[s] === "blocked";
-    const label = blocked ? "Bloqué" : tower ? nameOf(tower) : "Vide";
-    const tooltip = blocked
-      ? `Slot #${s + 1} : Bloqué (cliquer pour débloquer)`
-      : tower
-        ? `Slot #${s + 1} : ${nameOf(tower)} (niv. ${tower.level}, ${tower.stars}★)`
-        : `Slot #${s + 1} : Vide`;
-
-    let rangeEl = null;
-    if (tower) {
-      const r = stats[board[s]].portee ?? 30;
-      rangeEl = svg("ellipse", {
-        class: "range",
-        cx: px,
-        cy: py,
-        rx: r * ISO.sx * Math.SQRT2,
-        ry: r * ISO.sy * Math.SQRT2,
-      });
-      rangesLayer.append(rangeEl);
-    }
-
-    const g = svg("g", {
-      class: `slot${blocked ? " blocked" : ""}${s in pins ? " pinned" : ""}`,
-      tabindex: 0,
-      role: "button",
-      "aria-label": tooltip,
-      "data-slot": s,
-    });
-    g.append(svg("title", {}, tooltip));
-
-    // Losange cliquable aligné sur le socle 2 × 2 de la carte isométrique.
-    g.append(
-      svg("polygon", {
-        class: "slot-hit",
-        points: padPoints(gx, gy),
-      }),
-    );
-
-    if (blocked) {
-      g.append(
-        svg("path", {
-          class: "slot-blocked-mark",
-          d: `M${px - 28} ${py - 16} L${px + 28} ${py + 16} M${px + 28} ${py - 16} L${px - 28} ${py + 16}`,
-        }),
-      );
-    } else if (tower) {
-      const imgEl = svg("image", {
-        class: "slot-sprite",
-        href: gifOf(tower),
-        x: px - SPRITE.w / 2,
-        y: py - SPRITE.h * SPRITE.anchorY,
-        width: SPRITE.w,
-        height: SPRITE.h,
-        preserveAspectRatio: "xMidYMax meet",
-      });
-      imgEl.addEventListener("error", () => {
-        if (!imgEl.dataset.fallback) {
-          imgEl.dataset.fallback = "1";
-          imgEl.setAttribute("href", previewOf(tower));
-        }
-      });
-      g.append(imgEl);
-    }
-
-    if (rangeEl) {
-      const show = () => rangeEl.classList.add("active");
-      const hide = () => rangeEl.classList.remove("active");
-      g.addEventListener("pointerenter", show);
-      g.addEventListener("pointerleave", hide);
-      g.addEventListener("focus", show);
-      g.addEventListener("blur", hide);
-    }
-
-    const toggle = () => {
-      setSlot(s, blocked ? "auto" : "blocked");
-      boardEl.querySelector(`[data-slot="${s}"]`)?.focus();
-    };
-    g.addEventListener("click", toggle);
-    g.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        toggle();
-      }
-    });
-
-    renderQueue.push({ depth: gx + gy, g });
-
-    // Le tableau conserve l'ordre des slots 1 à 10.
-    const select = document.createElement("select");
-    select.setAttribute("aria-label", `Choix du slot ${s + 1}`);
-    select.add(
-      new Option(!blocked && !(s in pins) ? `Auto : ${label}` : "Auto", "auto"),
-    );
-    select.add(new Option("Bloqué", "blocked"));
-    towers.forEach((t) =>
-      select.add(
-        new Option(
-          `Imposer ${nameOf(t)} (niv. ${t.level}, ${t.stars}★)`,
-          t.uid,
-        ),
-      ),
-    );
-    select.value = blocked ? "blocked" : s in pins ? choices[s] : "auto";
-    select.addEventListener("change", () => setSlot(s, select.value));
-
-    const row = $("rows").insertRow();
-    row.insertCell().textContent = s + 1;
-    row.insertCell().append(select);
-    const share = !tower
-      ? "—"
-      : stats[board[s]].role === "support"
-        ? "Soutien"
-        : `${Math.round((100 * parts[s]) / (total || 1))} %`;
-    for (const value of [
-      tower?.level ?? "—",
-      tower?.stars ?? "—",
-      tower?.resolved
-        .map((a) => `${a.spec.name} ${a.level}`)
-        .join(", ") || "—",
-      tower ? `${cover[board[s]][s].toFixed(1)} tuiles` : "—",
-      share,
-    ]) {
-      row.insertCell().textContent = value;
-    }
+    stack: settings.stack,
+    max: settings.max,
+    statsOf,
   });
 
-  // Tri de l'arrière vers l'avant pour gérer proprement les socles accolés.
-  renderQueue.sort((a, b) => a.depth - b.depth);
-  slotLayer.append(...renderQueue.map((item) => item.g));
+  // Les portées restent sous les tourelles.
+  const rangesLayer = svg("g", { class: "ranges-layer" });
+  const slotLayer = svg("g", { class: "slots-layer" });
+  const slots = [];
+  const rows = [];
 
+  map.slots.forEach((center, s) => {
+    const index = board[s];
+    const tower = towers[index];
+    const common = { s, tower, blocked: isBlocked(s), pinned: s in pins };
+    const rangeEl = tower
+      ? createRange(toIso(...center), stats[index].portee)
+      : null;
+    if (rangeEl) rangesLayer.append(rangeEl);
+    slots.push({
+      depth: center[0] + center[1],
+      g: createSlot({ ...common, center, rangeEl }),
+    });
+
+    const gain = supportGains[s];
+    const isSupport = gain !== null;
+    rows.push(
+      createRow({
+        ...common,
+        towers,
+        cover:
+          tower && !isSupport ? `${cover[index][s].toFixed(1)} tuiles` : "—",
+        share: !tower
+          ? "—"
+          : isSupport
+            ? `Soutien : +${percent(gain)}`
+            : percent(parts[s] / (total || 1)),
+      }),
+    );
+  });
+
+  // De l'arrière vers l'avant, pour bien superposer les socles accolés.
+  slots.sort((a, b) => a.depth - b.depth);
+  slotLayer.append(...slots.map(({ g }) => g));
+  $("board").replaceChildren(
+    ...buildMapBackground(map),
+    rangesLayer,
+    slotLayer,
+  );
+  $("rows").replaceChildren(...rows);
   $("status").textContent = towers.length
     ? `Score du board : ${Math.round(total).toLocaleString("fr-FR")} (DPS × tuiles couvertes)`
     : "Aucune tour sélectionnée.";
 }
 
-MAPS.forEach((m, i) => $("map").add(new Option(m.name, i)));
+$("board").setAttribute("viewBox", `0 0 ${VIEW_W} ${VIEW_H}`);
+MAPS.forEach((map, i) => $("map").add(new Option(map.name, i)));
 $("map").value = settings.map;
+$("max").max = MAX_TOWERS;
 $("max").value = settings.max;
-$("bonus").checked = settings.bonus;
-$("stack").checked = settings.stack;
 $("map").addEventListener("change", () => {
   settings.map = Number($("map").value);
-  save();
-  render();
+  update();
 });
 $("max").addEventListener("change", () => {
-  settings.max = Math.min(
-    10,
-    Math.max(1, Math.round(Number($("max").value)) || 10),
-  );
+  settings.max = clampMax($("max").value);
   $("max").value = settings.max;
-  save();
-  render();
+  update();
 });
 for (const key of ["bonus", "stack"]) {
+  $(key).checked = settings[key];
   $(key).addEventListener("change", () => {
     settings[key] = $(key).checked;
-    save();
-    render();
+    update();
   });
 }
-$("all").addEventListener("click", () => {
-  settings.excluded = [];
-  save();
+const setExcluded = (excluded) => {
+  settings.excluded = excluded;
   renderTowers();
-  render();
-});
-$("none").addEventListener("click", () => {
-  settings.excluded = inventory.map((t) => t.uid);
-  save();
-  renderTowers();
-  render();
-});
+  update();
+};
+$("all").addEventListener("click", () => setExcluded([]));
+$("none").addEventListener("click", () =>
+  setExcluded(inventory.map((t) => t.uid)),
+);
 $("reset").addEventListener("click", () => {
   delete settings.slots[settings.map];
-  save();
-  render();
+  update();
 });
 renderTowers();
 render();
