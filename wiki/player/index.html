@@ -41,6 +41,7 @@
         <a href="../tower-defense/">Tower-Defense</a>
         <a href="../canvas/">Canvas</a>
         <a href="../fonderie/">Fonderie</a>
+        <a href="../generateur-fonderie/">Générateur de fonderie</a>
         <a href="../items/">Items</a>
         <a href="../talents/">Talents (Beta)</a>
         <a href="./" aria-current="page" class="active">Mon profil</a>
@@ -56,7 +57,7 @@
         <h2 id="player-title">Mon profil joueur</h2>
         <p>
           Enregistrez vos bonus d’alliance, vos talents, votre inventaire de
-          tours (niveau et étoiles) et votre vague en cours. Tout est sauvegardé
+          tours (niveau et étoiles), votre vague en cours et votre fonderie. Tout est sauvegardé
           automatiquement dans votre navigateur et conservé entre vos visites.
         </p>
 
@@ -158,6 +159,18 @@
         >
           Ma vague
           <span class="player-tab-badge" data-tab-waves-count>…</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-foundry"
+          class="player-tab"
+          aria-selected="false"
+          aria-controls="panel-foundry"
+          data-player-tab="foundry"
+        >
+          Ma fonderie
+          <span class="player-tab-badge" data-tab-foundry-count>0</span>
         </button>
       </div>
 
@@ -480,6 +493,38 @@
           </div>
         </div>
       </section>
+
+      <!-- ONGLET 4 : MA FONDERIE -->
+      <section
+        id="panel-foundry"
+        class="wiki-section player-panel"
+        role="tabpanel"
+        aria-labelledby="tab-foundry"
+        data-player-panel="foundry"
+        hidden
+      >
+        <header class="wiki-section-heading player-section-head">
+          <div>
+            <h2>Ma fonderie</h2>
+            <p class="player-section-sub">
+              Indiquez vos machines et les bonus affichés dans votre jeu. Le
+              <a href="../generateur-fonderie/">Générateur de fonderie</a> s’en
+              sert pour adapter ses calculs.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="player-btn player-btn-ghost"
+            data-clear-foundry-btn
+          >
+            Réinitialiser
+          </button>
+        </header>
+
+        <div class="player-foundry-upgrades" data-foundry-upgrades></div>
+        <h3 class="player-foundry-title">Mes machines</h3>
+        <div class="player-foundry-machines" data-foundry-machines></div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -499,6 +544,7 @@
         <a href="../tower-defense/">Tower-Defense</a>
         <a href="../canvas/">Canvas</a>
         <a href="../fonderie/">Fonderie</a>
+        <a href="../generateur-fonderie/">Générateur de fonderie</a>
         <a href="../items/">Items</a>
         <a href="../talents/">Talents (Beta)</a>
         <a href="./">Mon profil</a>

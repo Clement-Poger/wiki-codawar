@@ -13,6 +13,6 @@ A AJOUTER:
 
 - Alliances 🟥
 - Contracts 🟥
-- Fonderie calculator 🟥
+- Fonderie calculator 🟩
 - Finir la béta des talents 🟥
 - Blocs et améliorations de l'onglet fonderie 🟥

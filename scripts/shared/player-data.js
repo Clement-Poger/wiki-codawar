@@ -16,6 +16,7 @@ import {
 
 export { TOTAL_WAVES };
 
+const foundryData = await loadGameData("data/foundry-stats.json");
 const bonusData = await loadGameData("data/player-bonuses.json");
 const VALID_WAVE_DIFFICULTIES = new Set(DIFFICULTIES.map((d) => d.key));
 
@@ -77,6 +78,39 @@ export function createDefaultWaveProgress() {
   };
 }
 
+// Fonderie du joueur : machines possédées et améliorations (champs dans foundry-stats.json).
+export const FOUNDRY_UPGRADES = foundryData.factory.upgrades;
+export const FOUNDRY_MACHINES = Object.keys(foundryData.machines);
+export const FOUNDRY_MACHINE_FIELDS = foundryData.factory.machine_fields;
+
+export function createDefaultFoundry() {
+  const zeros = (fields) =>
+    Object.fromEntries(fields.map((field) => [field.key, 0]));
+  return {
+    ...zeros(FOUNDRY_UPGRADES),
+    machines: Object.fromEntries(
+      FOUNDRY_MACHINES.map((machine) => [
+        machine,
+        zeros(FOUNDRY_MACHINE_FIELDS),
+      ]),
+    ),
+  };
+}
+
+export function normalizeFoundry(raw) {
+  const base = createDefaultFoundry();
+  if (!isPlainObject(raw)) return base;
+  for (const field of FOUNDRY_UPGRADES)
+    base[field.key] = parseBonusFieldValue(field, raw[field.key]);
+  for (const machine of FOUNDRY_MACHINES)
+    for (const field of FOUNDRY_MACHINE_FIELDS)
+      base.machines[machine][field.key] = parseBonusFieldValue(
+        field,
+        raw.machines?.[machine]?.[field.key],
+      );
+  return base;
+}
+
 export function createDefaultPlayerData() {
   return {
     version: PLAYER_DATA_VERSION,
@@ -84,6 +118,7 @@ export function createDefaultPlayerData() {
     bonuses: createDefaultBonuses(),
     inventory: [],
     waveProgress: createDefaultWaveProgress(),
+    foundry: createDefaultFoundry(),
   };
 }
 
@@ -252,6 +287,7 @@ export function normalizePlayerData(raw) {
   }
 
   base.waveProgress = normalizeWaveProgress(raw.waveProgress);
+  base.foundry = normalizeFoundry(raw.foundry);
 
   if (typeof raw.updatedAt === "string") {
     base.updatedAt = raw.updatedAt;
@@ -316,6 +352,16 @@ export function clearWaveProgress() {
   const data = loadPlayerData();
   data.waveProgress = createDefaultWaveProgress();
   return savePlayerData(data);
+}
+
+export function updateFoundry(foundry) {
+  const data = loadPlayerData();
+  data.foundry = normalizeFoundry(foundry);
+  return savePlayerData(data);
+}
+
+export function clearFoundry() {
+  return updateFoundry(null);
 }
 
 export function addInventoryTowers(

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Choisissez un objet et une quantité : machines, ressources et plan d’usine de la Fonderie CodaWar sont calculés pour vous."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#191916" />
+    <title>Générateur de fonderie — Codawar Wiki</title>
+    <link rel="icon" href="../../favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../../assets/img/favicon-32.png"
+    />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles/shared/style.css" />
+    <link rel="stylesheet" href="../../styles/shared/responsive.css" />
+    <link rel="stylesheet" href="../../styles/shared/polish.css" />
+    <link rel="stylesheet" href="../../styles/generateur-fonderie/generator.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-brand" href="../../" aria-label="Codawar Wiki, accueil">
+        <span class="site-logo" aria-hidden="true">
+          <i class="site-logo-square site-logo-square--upper-left"></i>
+          <i class="site-logo-square site-logo-square--upper-right"></i>
+          <i class="site-logo-square site-logo-square--bottom-left"></i>
+          <i class="site-logo-square site-logo-square--bottom-right"></i>
+        </span>
+        <h1>Codawar Wiki</h1>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="../tower-defense/">Tower-Defense</a>
+        <a href="../canvas/">Canvas</a>
+        <a href="../fonderie/">Fonderie</a>
+        <a href="./" aria-current="page" class="active">Générateur de fonderie</a>
+        <a href="../items/">Items</a>
+        <a href="../talents/">Talents (Beta)</a>
+        <a href="../player/">Mon profil</a>
+      </nav>
+    </header>
+
+    <main class="wiki-page gen-page">
+      <section class="wiki-page-intro gen-hero" aria-labelledby="gen-title">
+        <h2 id="gen-title">Générateur de fonderie</h2>
+        <p>
+          Choisissez ce que vous voulez produire et en quelle quantité. Vous
+          obtenez les machines, les ressources à apporter et un plan d’usine.
+        </p>
+      </section>
+
+      <p class="wiki-empty" data-loading role="status">Chargement des recettes…</p>
+
+      <div data-app hidden>
+        <section class="wiki-section" aria-labelledby="goal-title">
+          <header class="wiki-section-heading">
+            <h2 id="goal-title">Ma production</h2>
+            <button type="button" class="gen-btn" data-share>Copier le lien</button>
+          </header>
+          <div class="gen-setup">
+            <div class="gen-panel">
+              <ul class="gen-targets" data-targets></ul>
+              <div class="gen-row">
+                <button type="button" class="gen-btn" data-add-target>Ajouter un objet</button>
+                <button type="button" class="gen-btn" data-max hidden></button>
+              </div>
+            </div>
+            <div class="gen-panel">
+              <div class="gen-units" role="group" aria-label="Unité de la quantité">
+                <button type="button" data-unit="min">Par minute</button>
+                <button type="button" data-unit="hour">Par heure</button>
+                <button type="button" data-unit="batch">Quantité unique</button>
+              </div>
+              <div data-choices-block hidden>
+                <h3>Ingrédients au choix</h3>
+                <div class="gen-choices" data-choices></div>
+              </div>
+              <div data-supplied-block hidden>
+                <h3>Déjà en stock</h3>
+                <div class="gen-chips" data-supplied></div>
+              </div>
+              <div class="gen-foundry">
+                <label><input type="checkbox" data-use-foundry /> Utiliser ma fonderie</label>
+                <p><span data-foundry-status></span>
+                  <a href="../player/#foundry">Modifier dans mon profil</a></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="wiki-section" aria-labelledby="plan-title">
+          <header class="wiki-section-heading">
+            <h2 id="plan-title">Mon usine</h2>
+            <div class="gen-units" role="tablist" aria-label="Affichage de l’usine">
+              <button type="button" role="tab" id="view-factory" aria-selected="true" aria-controls="panel-factory" data-view>Plan</button>
+              <button type="button" role="tab" id="view-chain" aria-selected="false" aria-controls="panel-chain" data-view>Schéma</button>
+            </div>
+          </header>
+          <div class="gen-stats grid-4" data-summary aria-live="polite"></div>
+
+          <div id="panel-factory" role="tabpanel" aria-labelledby="view-factory">
+            <div class="gen-stage" data-factory-stage>
+              <canvas tabindex="0" data-factory role="img" aria-label="Plan animé de l’usine. Le détail est repris dans les étapes plus bas."></canvas>
+              <div class="gen-tooltip" data-tooltip hidden></div>
+              <div class="gen-tools">
+                <button type="button" data-zoom-out aria-label="Dézoomer">−</button>
+                <button type="button" data-zoom-in aria-label="Zoomer">+</button>
+                <button type="button" data-fit>Recentrer</button>
+                <button type="button" data-pause>Pause</button>
+                <button type="button" data-download>Image</button>
+                <button type="button" data-fullscreen>Plein écran</button>
+              </div>
+            </div>
+            <p class="gen-note"><span data-factory-note></span> C’est une
+              proposition : chaque machine garde une seule recette, et le débit des tapis n’est pas connu du wiki et n’est
+              pas pris en compte. Cliquez sur le plan pour zoomer à la molette.</p>
+          </div>
+          <div id="panel-chain" role="tabpanel" aria-labelledby="view-chain" hidden>
+            <div class="chain-scroll" tabindex="0" role="region" aria-label="Schéma de production" data-chain></div>
+          </div>
+        </section>
+
+        <div class="gen-columns">
+          <section class="wiki-section" aria-labelledby="machines-title">
+            <header class="wiki-section-heading"><h2 id="machines-title">Machines</h2></header>
+            <ul class="gen-list" data-machines></ul>
+          </section>
+          <section class="wiki-section" aria-labelledby="raws-title">
+            <header class="wiki-section-heading">
+              <h2 id="raws-title">À apporter</h2>
+              <a class="gen-btn" data-farm-link>Où les farmer</a>
+            </header>
+            <ul class="gen-list" data-raws></ul>
+            <p class="wiki-empty" data-raws-empty hidden>Rien à apporter : tout est produit sur place.</p>
+          </section>
+        </div>
+
+        <section class="wiki-section" aria-labelledby="steps-title">
+          <header class="wiki-section-heading"><h2 id="steps-title">Étapes de fabrication</h2></header>
+          <ol class="gen-steps" data-steps></ol>
+        </section>
+      </div>
+
+      <dialog class="gen-picker" data-picker aria-labelledby="picker-title">
+        <header>
+          <h3 id="picker-title">Choisir un objet</h3>
+          <button type="button" class="gen-remove" data-picker-close aria-label="Fermer"><span class="icon icon-close" aria-hidden="true"></span></button>
+        </header>
+        <input type="search" placeholder="Rechercher un objet" aria-label="Rechercher un objet" data-picker-search />
+        <div class="gen-picker-list" data-picker-list></div>
+      </dialog>
+    </main>
+
+    <footer class="site-footer">
+      <section>
+        <a class="brand footer-brand" href="../../"
+          ><span>Codawar <b>Wiki</b></span></a
+        >
+        <p>
+          Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie
+          de CodaWar.
+        </p>
+        <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
+      </section>
+      <section aria-label="Liens utiles">
+        <h2>Navigation</h2>
+        <a href="../../">Accueil</a>
+        <a href="../tower-defense/">Tower-Defense</a>
+        <a href="../canvas/">Canvas</a>
+        <a href="../fonderie/">Fonderie</a>
+        <a href="./">Générateur de fonderie</a>
+        <a href="../items/">Items</a>
+        <a href="../talents/">Talents (Beta)</a>
+        <a href="../player/">Mon profil</a>
+      </section>
+    </footer>
+
+    <script src="../../scripts/shared/menu.js" defer></script>
+    <script type="module" src="../../scripts/generateur-fonderie/generator.js"></script>
+  </body>
+</html>

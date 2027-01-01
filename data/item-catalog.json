@@ -241,6 +241,10 @@
       "name": "Quark incertain",
       "file": "big_quark_incertain_sprite.png"
     },
+    "heap-puddle": {
+      "name": "Flaque de tas",
+      "file": "big_flaque_de_tas_sprite.png"
+    },
     "jammed-semaphore": {
       "name": "Sémaphore grippé",
       "file": "notsurebig_semaphore_grippe_sprite.png"

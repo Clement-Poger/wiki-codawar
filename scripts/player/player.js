@@ -46,6 +46,7 @@ import {
   augmentKey,
 } from "../shared/augments.js";
 import { createAugmentPicker, createSlotButton } from "./augment-picker.js";
+import { createFoundryPanel } from "./foundry-panel.js";
 
 // DPS affichés à part car ils dépendent des Bugs présents.
 const SITUATION_LABELS = {
@@ -274,6 +275,20 @@ async function initPlayerPage() {
   for (const btn of tabButtons) {
     btn.addEventListener("click", () => activateTab(btn.dataset.playerTab));
   }
+
+  // Lien direct vers un onglet, par exemple depuis le Générateur de fonderie.
+  const openTabFromHash = () => {
+    const name = window.location.hash.replace("#", "");
+    if (tabButtons.some((btn) => btn.dataset.playerTab === name))
+      activateTab(name);
+  };
+  window.addEventListener("hashchange", openTabFromHash);
+  openTabFromHash();
+
+  const foundryPanel = createFoundryPanel({
+    getFoundry: () => playerData.foundry,
+    onSave: announceSave,
+  });
 
   // Construction des groupes de bonus (repliables via <details>)
   const bonusInputs = new Map();
@@ -533,6 +548,7 @@ async function initPlayerPage() {
     tabBonusesCount.textContent = formatNumber(activeFields.length);
     tabInventoryCount.textContent = formatNumber(playerData.inventory.length);
     renderWaveProgress();
+    foundryPanel.render();
 
     if (activeFields.length === 0) {
       activeBonusesWrap.hidden = true;
@@ -1163,7 +1179,7 @@ async function initPlayerPage() {
   resetAllBtn.addEventListener("click", () => {
     if (
       !window.confirm(
-        "Effacer l’ensemble de votre profil local (bonus + inventaire + vague) ?",
+        "Effacer l’ensemble de votre profil local (bonus + inventaire + vague + fonderie) ?",
       )
     )
       return;
