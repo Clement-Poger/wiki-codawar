@@ -1,11 +1,16 @@
 import {
   formatBugArrival,
   getRarityKey,
+  getTowerPageUrl,
   loadBugsData,
+  loadTowersData,
   resolveSiteAsset,
   redirectToNotFound
 } from "../shared/site.js";
-import { TOTAL_WAVES } from "../shared/tower-data.js";
+import { loadGameData } from "../shared/game-data.js";
+import { getAverageLoot, getBugLoot, getLootRange } from "../shared/loot.js";
+import { DIFFICULTIES, TOTAL_WAVES } from "../shared/tower-data.js";
+import { getDamageMultiplier, renderPowers, splitMatchups } from "./powers.js";
 
 const numberFormatter = new Intl.NumberFormat("fr-FR");
 
@@ -23,6 +28,43 @@ function formatBugSpeed([num, den]) {
 
 function formatBugValue(valueQuarters) {
   return `${decimalFormatter.format(valueQuarters / 4)}x`;
+}
+
+function createCell(tag, text, note) {
+  const cell = document.createElement(tag);
+  cell.append(text);
+  if (note) {
+    const small = document.createElement("small");
+    small.textContent = note;
+    cell.append(small);
+  }
+  return cell;
+}
+
+/** Tableau du butin : une ligne par ressource, une colonne par difficulté. */
+function renderLoot(bug, { mob_drops: names }) {
+  const head = ["Ressource", "Chance", ...DIFFICULTIES.map(({ label }) => label)].map(text => {
+    const cell = createCell("th", text);
+    cell.scope = "col";
+    return cell;
+  });
+  document.querySelector("[data-loot-head]").replaceChildren(...head);
+  document.querySelector("[data-loot-rows]").replaceChildren(...getBugLoot(bug).map(roll => {
+    const link = document.createElement("a");
+    link.href = `${resolveSiteAsset("wiki/fonderie/farm/index.html")}?drops=${roll.item}`;
+    link.textContent = names[roll.item].name;
+    const row = document.createElement("tr");
+    row.append(
+      createCell("td", link),
+      createCell("td", `${decimalFormatter.format(roll.chance)} %`),
+      ...DIFFICULTIES.map(({ mode }) => {
+        const [min, max] = getLootRange(roll, mode).map(value => decimalFormatter.format(value));
+        return createCell("td", min === max ? min : `${min} à ${max}`,
+          `≈ ${decimalFormatter.format(getAverageLoot(roll, mode) * 100)}`);
+      })
+    );
+    return row;
+  }));
 }
 
 async function loadJson(relativePath) {
@@ -111,8 +153,10 @@ async function renderBugPage() {
     return;
   }
 
-  const [bugs, waveScaling, enemyRatios] = await Promise.all([
+  const [bugs, towers, catalog, waveScaling, enemyRatios] = await Promise.all([
     loadBugsData(),
+    loadTowersData(),
+    loadGameData("data/item-catalog.json"),
     loadJson("data/WaveRatioHPScaling.json").catch(() => null),
     loadJson("data/EnemyHpDenRatio.json").catch(() => null)
   ]);
@@ -148,7 +192,21 @@ async function renderBugPage() {
   speed.textContent = formatBugSpeed(bug.speed);
   value.textContent = formatBugValue(bug.valueQuarters);
   arrival.textContent = formatBugArrival(bug, bugsById);
-  drop.textContent = bug.drop.replace(/-/g, " ");
+  drop.textContent = bug.dropName;
+  renderLoot(bug, catalog);
+  document.querySelector("[data-bug-desc]").textContent = bug.desc || "";
+  renderPowers({
+    powers: bug.powers,
+    tip: bug.tip,
+    matchups: splitMatchups(towers.map(tower => ({
+      name: tower.name,
+      url: getTowerPageUrl(tower.id),
+      multiplier: getDamageMultiplier(tower, bug.id)
+    }))),
+    strongTitle: "Tours efficaces",
+    weakTitle: "Tours peu efficaces",
+    note: "Valeurs de base, sans les talents."
+  });
   document.title = `${bug.name} — Codawar Wiki`;
 
   if (waveScaling) {

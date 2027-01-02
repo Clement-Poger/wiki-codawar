@@ -9,8 +9,14 @@
     "valueQuarters": 4,
     "arrival": { "kind": "wave", "wave": 1 },
     "drop": "stack-trace-curl",
+    "drop_chance_pct": 8,
+    "scrap": [1, 4],
     "glint-color": "Commune",
-    "type": "Bug"
+    "type": "Bug",
+    "desc": "Le Bug de base, sans surprise.",
+    "powers": [
+      "Aucun pouvoir."
+    ]
   },
   "fast": {
     "id": "fast",
@@ -21,8 +27,15 @@
     "valueQuarters": 2,
     "arrival": { "kind": "wave", "wave": 5 },
     "drop": "thread-spool",
+    "drop_chance_pct": 8,
+    "scrap": [3, 5],
     "glint-color": "Commune",
-    "type": "Bug"
+    "type": "Bug",
+    "desc": "Fragile, mais il file vers la sortie.",
+    "powers": [
+      "Aucun pouvoir : c’est sa vitesse qui pose problème."
+    ],
+    "tip": "Ralentissez-le avec Mutex : il reste bloqué 4 s au lieu de 2 s."
   },
   "tough": {
     "id": "tough",
@@ -33,8 +46,14 @@
     "valueQuarters": 10,
     "arrival": { "kind": "wave", "wave": 15 },
     "drop": "shell-scale",
+    "drop_chance_pct": 8,
+    "scrap": [3, 5],
     "glint-color": "Commune",
-    "type": "Bug"
+    "type": "Bug",
+    "desc": "Lent et très solide.",
+    "powers": [
+      "Aucun pouvoir : ce sont ses PV qui posent problème."
+    ]
   },
   "horde": {
     "id": "horde",
@@ -45,8 +64,14 @@
     "valueQuarters": 1,
     "arrival": { "kind": "wave", "wave": 25 },
     "drop": "swarm-cluster",
+    "drop_chance_pct": 3,
+    "scrap": [1, 1],
     "glint-color": "Peu Commune",
-    "type": "Bug"
+    "type": "Bug",
+    "desc": "Un paquet de petits Bugs serrés.",
+    "powers": [
+      "Arrive par lots de 10. Chacun qui sort coûte un cœur."
+    ]
   },
   "fork": {
     "id": "fork",
@@ -57,12 +82,20 @@
     "valueQuarters": 4,
     "arrival": { "kind": "wave", "wave": 35 },
     "drop": "forked-branch",
+    "drop_chance_pct": 8,
+    "scrap": [3, 5],
     "glint-color": "Peu Commune",
-    "type": "Bug"
+    "type": "Bug",
+    "desc": "Le détruire ne suffit pas.",
+    "powers": [
+      "À sa mort, il se divise en 2 Fragments qui repartent aussitôt."
+    ],
+    "tip": "Gardez une tour de zone comme Broadcast pour toucher les deux Fragments."
   },
   "fork-fragment": {
     "id": "fork-fragment",
-    "name": "Fork-Fragment",
+    "name": "Fragment",
+    "aliases": ["Fork-Fragment"],
     "spawn_note": "Invoqués par Fork (2 par Fork)",
     "gif": "./assets/img/Bugs/Asset/Asset_gif/fragment.gif",
     "health": [1, 3],
@@ -70,20 +103,34 @@
     "valueQuarters": 1,
     "arrival": { "kind": "spawn", "parent": "fork", "creature": "fork-fragment" },
     "drop": "forked-branch",
+    "drop_chance_pct": 3,
+    "scrap": [1, 1],
     "glint-color": "Peu Commune",
-    "type": "Bug"
+    "type": "Bug",
+    "desc": "Ce qui reste d’un Fork détruit.",
+    "powers": [
+      "Aucun pouvoir : il est juste plus rapide et plus fragile qu’un Fork."
+    ]
   },
   "encrypted": {
     "id": "encrypted",
-    "name": "Encrypted",
+    "name": "Chiffré",
+    "aliases": ["Encrypted"],
     "gif": "./assets/img/Bugs/Asset/Asset_gif/chiffre.gif",
     "health": [3, 2],
     "speed": [4, 5],
     "valueQuarters": 6,
     "arrival": { "kind": "wave", "wave": 45 },
     "drop": "private-key",
+    "drop_chance_pct": 8,
+    "scrap": [3, 5],
     "glint-color": "Peu Commune",
-    "type": "Bug"
+    "type": "Bug",
+    "desc": "Protégé par un bouclier.",
+    "powers": [
+      "Ses 3 premiers coups reçus ne lui font aucun dégât, quelle que soit leur force."
+    ],
+    "tip": "Cassez le bouclier avec des tirs rapides (Curl, Cluster, CI/CD) et gardez les gros tirs pour la suite."
   },
   "daemon": {
     "id": "daemon",
@@ -94,8 +141,15 @@
     "valueQuarters": 8,
     "arrival": { "kind": "wave", "wave": 55 },
     "drop": "zombie-residue",
+    "drop_chance_pct": 8,
+    "scrap": [3, 5],
     "glint-color": "Rare",
-    "type": "Bug"
+    "type": "Bug",
+    "desc": "Il se soigne dès qu’on l’oublie.",
+    "powers": [
+      "S’il n’est pas touché pendant 2 s, il récupère 3 % de ses PV par seconde."
+    ],
+    "tip": "Évitez les trous dans la couverture de votre board."
   },
   "heisenbug": {
     "id": "heisenbug",
@@ -106,8 +160,15 @@
     "valueQuarters": 4,
     "arrival": { "kind": "wave", "wave": 65 },
     "drop": "uncertain-quark",
+    "drop_chance_pct": 8,
+    "scrap": [3, 5],
     "glint-color": "Rare",
-    "type": "Bug"
+    "type": "Bug",
+    "desc": "Il disparaît quand on le touche.",
+    "powers": [
+      "Après chaque coup reçu, il est impossible à viser pendant 1 s."
+    ],
+    "tip": "Peu de gros tirs valent mieux que beaucoup de petits. Broadcast le touche même quand il est caché."
   },
   "memory-leak": {
     "id": "memory-leak",
@@ -117,9 +178,16 @@
     "speed": [4, 5],
     "valueQuarters": 6,
     "arrival": { "kind": "wave", "wave": 75 },
-    "drop": "zombie-residue",
+    "drop": "heap-puddle",
+    "drop_chance_pct": 8,
+    "scrap": [3, 5],
     "glint-color": "Rare",
-    "type": "Bug"
+    "type": "Bug",
+    "desc": "Il grossit avec le temps.",
+    "powers": [
+      "Gagne chaque seconde 3 % de ses PV de départ, jusqu’à les doubler."
+    ],
+    "tip": "Placez vos grosses tours tôt sur le chemin."
   },
   "race-condition": {
     "id": "race-condition",
@@ -130,8 +198,14 @@
     "valueQuarters": 3,
     "arrival": { "kind": "wave", "wave": 85 },
     "drop": "jammed-semaphore",
+    "drop_chance_pct": 8,
+    "scrap": [3, 5],
     "glint-color": "Rare",
-    "type": "Bug"
+    "type": "Bug",
+    "desc": "Il fait accélérer les autres.",
+    "powers": [
+      "Les Bugs à moins de 1,5 case de lui avancent 20 % plus vite."
+    ]
   },
   "monkey-patch": {
     "id": "monkey-patch",
@@ -142,8 +216,15 @@
     "valueQuarters": 5,
     "arrival": { "kind": "wave", "wave": 95 },
     "drop": "wild-patch",
+    "drop_chance_pct": 8,
+    "scrap": [3, 5],
     "glint-color": "Épique",
-    "type": "Bug"
+    "type": "Bug",
+    "desc": "Il soigne ses voisins.",
+    "powers": [
+      "Chaque seconde, les Bugs à moins de 1,5 case récupèrent 2 % de leurs PV. Il ne se soigne pas lui-même."
+    ],
+    "tip": "Abattez-le avant le reste du groupe."
   },
   "spam": {
     "id": "spam",
@@ -154,8 +235,15 @@
     "valueQuarters": 6,
     "arrival": { "kind": "wave", "wave": 105 },
     "drop": "spam-bundle",
+    "drop_chance_pct": 8,
+    "scrap": [3, 5],
     "glint-color": "Épique",
-    "type": "Bug"
+    "type": "Bug",
+    "desc": "Il pond en marchant.",
+    "powers": [
+      "Pond une Larve toutes les 3 s, 3 au maximum."
+    ],
+    "tip": "Abattu en moins de 3 s, il ne pond rien."
   },
   "spam-larva": {
     "id": "spam-larva",
@@ -167,8 +255,14 @@
     "valueQuarters": 1,
     "arrival": { "kind": "spawn", "parent": "spam", "creature": "spam-larva" },
     "drop": "spam-bundle",
+    "drop_chance_pct": 3,
+    "scrap": [1, 1],
     "glint-color": "Épique",
-    "type": "Bug"
+    "type": "Bug",
+    "desc": "Minuscule et rapide.",
+    "powers": [
+      "Aucun pouvoir, mais chacune qui sort coûte un cœur."
+    ]
   },
   "segfault": {
     "id": "segfault",
@@ -179,8 +273,15 @@
     "valueQuarters": 5,
     "arrival": { "kind": "wave", "wave": 115 },
     "drop": "null-pointer",
+    "drop_chance_pct": 8,
+    "scrap": [3, 5],
     "glint-color": "Légendaire",
-    "type": "Bug"
+    "type": "Bug",
+    "desc": "Il explose en mourant.",
+    "powers": [
+      "À sa mort, il coupe pendant 2 s les tours à moins de 1,5 case."
+    ],
+    "tip": "Abattez-le loin de vos tours, avec une longue portée."
   },
   "rootkit": {
     "id": "rootkit",
@@ -191,8 +292,15 @@
     "valueQuarters": 6,
     "arrival": { "kind": "wave", "wave": 125 },
     "drop": "rootkit-root",
+    "drop_chance_pct": 8,
+    "scrap": [3, 5],
     "glint-color": "Légendaire",
-    "type": "Bug"
+    "type": "Bug",
+    "desc": "Invisible de loin.",
+    "powers": [
+      "Impossible à viser tant qu’aucune tour n’est à moins de 2 cases de lui."
+    ],
+    "tip": "Une seule tour posée au bord du chemin suffit à le révéler à toutes les autres."
   },
   "boss-legacy-code": {
     "id": "boss-legacy-code",
@@ -203,8 +311,16 @@
     "valueQuarters": 20,
     "arrival": { "kind": "boss", "wave": 10, "period": 50 },
     "drop": "core-legacy-code",
+    "drop_chance_pct": 25,
+    "scrap": [8, 15],
     "glint-color": "Mythique",
-    "type": "Boss"
+    "type": "Boss",
+    "desc": "Énorme, lent et bien accompagné.",
+    "powers": [
+      "Lâche 2 Classiques à chaque quart de PV perdu, 6 en tout.",
+      "Insensible aux tours de contrôle et au recul de Rollback.",
+      "S’il sort, la vague est perdue."
+    ]
   },
   "boss-spaghetti-code": {
     "id": "boss-spaghetti-code",
@@ -215,8 +331,16 @@
     "valueQuarters": 20,
     "arrival": { "kind": "boss", "wave": 20, "period": 50 },
     "drop": "core-spaghetti-code",
+    "drop_chance_pct": 25,
+    "scrap": [8, 15],
     "glint-color": "Mythique",
-    "type": "Boss"
+    "type": "Boss",
+    "desc": "Il emmêle les tours qui le touchent.",
+    "powers": [
+      "Chaque tour qui le touche met 25 % de temps en plus à recharger pendant 2 s.",
+      "Insensible aux tours de contrôle et au recul de Rollback.",
+      "S’il sort, la vague est perdue."
+    ]
   },
   "boss-blue-screen": {
     "id": "boss-blue-screen",
@@ -227,26 +351,44 @@
     "valueQuarters": 20,
     "arrival": { "kind": "boss", "wave": 30, "period": 50 },
     "drop": "core-blue-screen",
+    "drop_chance_pct": 25,
+    "scrap": [8, 15],
     "glint-color": "Mythique",
-    "type": "Boss"
+    "type": "Boss",
+    "desc": "Il fige vos tours.",
+    "powers": [
+      "Toutes les 8 s, coupe pendant 1,5 s les tours à moins de 3 cases.",
+      "Insensible aux tours de contrôle et au recul de Rollback.",
+      "S’il sort, la vague est perdue."
+    ],
+    "tip": "Des tours à longue portée, loin du chemin, restent actives."
   },
   "boss-zero-day": {
     "id": "boss-zero-day",
-    "name": "Zero Day",
-    "aliases": ["Zero-Day"],
+    "name": "Zero-Day",
+    "aliases": ["Zero Day"],
     "gif": "./assets/img/Bugs/Asset/Asset_gif/boss_zero_day.gif",
     "health": [5, 1],
     "speed": [3, 5],
     "valueQuarters": 20,
     "arrival": { "kind": "boss", "wave": 40, "period": 50 },
     "drop": "core-zero-day",
+    "drop_chance_pct": 25,
+    "scrap": [8, 15],
     "glint-color": "Mythique",
-    "type": "Boss"
+    "type": "Boss",
+    "desc": "Une faille que personne ne voit venir.",
+    "powers": [
+      "Impossible à viser sur le premier tiers du chemin.",
+      "Insensible aux tours de contrôle et au recul de Rollback.",
+      "S’il sort, la vague est perdue."
+    ],
+    "tip": "Concentrez vos tours sur la fin du chemin."
   },
   "boss-backlog-queen": {
     "id": "boss-backlog-queen",
-    "name": "Backlog Queen",
-    "aliases": ["La Reine du Backlog"],
+    "name": "La Reine du Backlog",
+    "aliases": ["Backlog Queen"],
     "uncounted_spawns": true,
     "gif": "./assets/img/Bugs/Asset/Asset_gif/boss_backlog_queen.gif",
     "health": [5, 1],
@@ -254,8 +396,17 @@
     "valueQuarters": 20,
     "arrival": { "kind": "boss", "wave": 50, "period": 50 },
     "drop": "core-backlog-queen",
+    "drop_chance_pct": 25,
+    "scrap": [8, 15],
     "glint-color": "Mythique",
-    "type": "Boss"
+    "type": "Boss",
+    "desc": "Elle produit sans jamais s’arrêter.",
+    "powers": [
+      "Pond une Larve toutes les 4 s, sans limite.",
+      "Insensible aux tours de contrôle et au recul de Rollback.",
+      "Si elle sort, la vague est perdue."
+    ],
+    "tip": "Prévoyez une tour de zone pour les Larves."
   },
   "boss-end-of-life": {
     "id": "boss-end-of-life",
@@ -267,7 +418,15 @@
     "valueQuarters": 40,
     "arrival": { "kind": "final", "wave": 51 },
     "drop": "core-end-of-life",
+    "drop_chance_pct": 25,
+    "scrap": [16, 30],
     "glint-color": "Mythique",
-    "type": "Boss"
+    "type": "Boss",
+    "desc": "Le dernier boss réunit les cinq autres.",
+    "powers": [
+      "Change de pouvoir toutes les 6 s, dans cet ordre : Legacy Code, Spaghetti Code, Blue Screen, Zero-Day, La Reine du Backlog.",
+      "Insensible aux tours de contrôle et au recul de Rollback.",
+      "S’il sort, la vague est perdue."
+    ]
   }
 }

@@ -10,7 +10,10 @@
     "critic_percentage": 15,
     "critic_damage": 200,
     "portee": 3.3,
-    "ability": 0
+    "role": "precision",
+    "powers": [
+      "Fait 1,5 fois ses dégâts à un Bug isolé, sans aucun autre Bug à moins d’une case."
+    ]
   },
   "broadcast": {
     "id": "broadcast",
@@ -23,7 +26,11 @@
     "critic_percentage": 3,
     "critic_damage": 300,
     "portee": 3,
-    "ability": ""
+    "role": "burst",
+    "powers": [
+      "Touche d’un coup tous les Bugs à sa portée, chacun à 50 % des dégâts d’un tir.",
+      "Touche aussi les Bugs impossibles à viser, comme un Heisenbug ou un Rootkit caché."
+    ]
   },
   "ci_cd": {
     "id": "ci_cd",
@@ -37,7 +44,11 @@
     "critic_damage": 250,
     "portee": 3.6,
     "aliases": ["CI/CD Pipeline"],
-    "ability": ""
+    "against": {"tough": 150},
+    "powers": [
+      "Fait 1,5 fois ses dégâts aux Résistants.",
+      "Chaque tir frappe en trois coups, de plus en plus forts : pratique pour casser le bouclier d’un Chiffré."
+    ]
   },
   "cluster": {
     "id": "cluster",
@@ -51,7 +62,11 @@
     "critic_damage": 300,
     "portee": 3.4,
     "projectiles": 4,
-    "ability": ""
+    "role": "burst",
+    "powers": [
+      "Tire 4 projectiles à la fois, répartis sur 4 Bugs au plus. Chacun fait un quart des dégâts.",
+      "Surchauffe : 13 s de tir, puis 2 s d’arrêt."
+    ]
   },
   "curl": {
     "id": "curl",
@@ -68,7 +83,10 @@
       "bonus": "specCurlDamagePct",
       "effect": "damage"
     },
-    "ability": ""
+    "role": "burst",
+    "powers": [
+      "Vise le Bug le plus proche d’elle, pas le plus avancé."
+    ]
   },
   "garbage_collector": {
     "id": "garbage_collector",
@@ -81,7 +99,11 @@
     "critic_percentage": 8,
     "critic_damage": 250,
     "portee": 3.2,
-    "ability": ""
+    "against": {"horde": 300},
+    "powers": [
+      "Triple ses dégâts contre les Hordes.",
+      "Achève tout Bug qui passe sous 10 % de ses PV après son tir."
+    ]
   },
   "hotfix": {
     "id": "hotfix",
@@ -94,11 +116,15 @@
     "critic_percentage": 18,
     "critic_damage": 200,
     "portee": 3,
-    "ability": ""
+    "role": "heavy",
+    "powers": [
+      "Double ses dégâts sur le Bug le plus avancé de toute la carte."
+    ]
   },
   "kernel": {
     "id": "kernel",
     "name": "Kernel",
+    "desc": "Aucun Bug n’entre dans sa zone sans prendre un coup.",
     "rarity": "Secrète",
     "gif": "../../assets/img/TowerDefense/Asset/gif_gallery/kernel.gif",
     "damage": 3328,
@@ -106,7 +132,11 @@
     "critic_percentage": 12,
     "critic_damage": 250,
     "portee": 3.9,
-    "ability": ""
+    "role": "burst",
+    "powers": [
+      "Frappe chaque Bug qui entre à sa portée avec 3 fois les dégâts d’un tir, même s’il est impossible à viser.",
+      "Une seule fois par Bug, même avec plusieurs Kernel."
+    ]
   },
   "mulex": {
     "id": "mutex",
@@ -119,7 +149,11 @@
     "critic_percentage": 5,
     "critic_damage": 300,
     "portee": 3,
-    "ability": ""
+    "role": "control",
+    "powers": [
+      "Chaque tir verrouille le Bug 2 s, ou 4 s si c’est un Rapide. Il ne peut plus être immobilisé pendant la seconde qui suit.",
+      "Sans effet sur les boss."
+    ]
   },
   "nightly": {
     "id": "nightly",
@@ -135,7 +169,10 @@
       "crash_risk_level_1_pct": 10,
       "crash_risk_max_level_pct": 2
     },
-    "ability": ""
+    "powers": [
+      "Ne tire pas : les tours à moins de 6,1 cases attaquent 20 % plus vite.",
+      "Toutes les 10 s, chaque tour aidée risque de planter pendant 3 s. Le risque baisse avec le niveau de Nightly."
+    ]
   },
   "timeout": {
     "id": "timeout",
@@ -148,7 +185,11 @@
     "critic_percentage": 5,
     "critic_damage": 300,
     "portee": 3,
-    "ability": ""
+    "role": "control",
+    "powers": [
+      "Chaque tir endort le Bug 1 s. Il ne peut plus être immobilisé pendant la seconde qui suit.",
+      "Sans effet sur les boss."
+    ]
   },
   "oracle": {
     "id": "oracle",
@@ -161,7 +202,12 @@
     "critic_percentage": 20,
     "critic_damage": 200,
     "portee": -1,
-    "ability": ""
+    "role": "precision",
+    "against": {"tough": 150},
+    "powers": [
+      "Tire sur toute la carte, sans limite de portée.",
+      "Fait 1,5 fois ses dégâts aux Résistants."
+    ]
   },
   "proxy": {
     "id": "proxy",
@@ -178,7 +224,9 @@
       "bonus": "specProxyDamagePct",
       "effect": "damage"
     },
-    "ability": ""
+    "powers": [
+      "Aucun pouvoir spécial : elle tire sur le Bug le plus avancé à sa portée."
+    ]
   },
   "rm_rf": {
     "id": "rm_rf",
@@ -192,7 +240,11 @@
     "critic_damage": 250,
     "portee": 3.8,
     "aliases": ["Rm -rf"],
-    "ability": ""
+    "role": "heavy",
+    "powers": [
+      "Toutes les 30 s, frappe tous les Bugs à sa portée avec 5 fois les dégâts d’un tir.",
+      "Cette frappe fait encore 1,5 fois plus de dégâts aux Résistants, et touche aussi les Bugs impossibles à viser."
+    ]
   },
   "rollback": {
     "id": "rollback",
@@ -205,7 +257,11 @@
     "critic_percentage": 5,
     "critic_damage": 300,
     "portee": 3.1,
-    "ability": ""
+    "role": "control",
+    "powers": [
+      "Toutes les 15 s, renvoie les Bugs à sa portée en arrière d’un cinquième du chemin.",
+      "Chaque Bug ne recule qu’une fois par Rollback. Sans effet sur les boss."
+    ]
   },
   "rubber_duck": {
     "id": "rubber_duck",
@@ -226,7 +282,10 @@
       "bonus": "specDuckRange",
       "effect": "range"
     },
-    "ability": ""
+    "powers": [
+      "Ne tire pas : elle augmente la puissance des tours à moins de 6,1 cases.",
+      "Plusieurs Rubber Duck ne se cumulent pas : seul le plus gros bonus compte."
+    ]
   },
   "scanner": {
     "id": "scanner",
@@ -239,6 +298,9 @@
     "critic_percentage": 10,
     "critic_damage": 250,
     "portee": 4.4,
-    "ability": ""
+    "role": "precision",
+    "powers": [
+      "Marque sa cible 5 s : elle subit 25 % de dégâts en plus de toutes les tours."
+    ]
   }
 }

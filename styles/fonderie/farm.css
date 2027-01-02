@@ -171,6 +171,13 @@
   align-items: flex-start;
 }
 
+.farm-config-block--boost {
+  grid-column: 1 / -1;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .farm-difficulty-group {
   display: flex;
   flex-wrap: wrap;
@@ -883,6 +890,12 @@
   font-weight: 700;
   color: var(--farm-text);
   line-height: 1.2;
+}
+
+.farm-breakdown-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .farm-breakdown-count {

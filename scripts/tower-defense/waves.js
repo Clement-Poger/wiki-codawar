@@ -768,7 +768,7 @@ function createWaveBugDetailCard(entry) {
   const foot = document.createElement("div");
   foot.className = "wave-bug-card-foot";
   const dropHint = document.createElement("span");
-  dropHint.textContent = `Drop : ${entry.bug.drop.replace(/-/g, " ")}`;
+  dropHint.textContent = `Ressource : ${entry.bug.dropName}`;
   const linkHint = document.createElement("span");
   linkHint.className = "wave-bug-card-link";
   linkHint.append(document.createTextNode("Fiche bug"), createIcon("arrow-up-right"));

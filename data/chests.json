@@ -138,7 +138,9 @@
     "temporary": true,
     "accent": "var(--color-rarity-uncommon)",
     "image": "assets/img/Boutique/Asset_boutique/hour_box_open.png",
-    "price": "Gratuit"
+    "price": "Gratuit",
+    "items_per_box": 1,
+    "bonus_bits": 5
   },
   {
     "key": "quotidien",
@@ -146,6 +148,8 @@
     "temporary": true,
     "accent": "var(--accent)",
     "image": "assets/img/Boutique/Asset_boutique/day_box_open.png",
-    "price": "Gratuit"
+    "price": "Gratuit",
+    "items_per_box": 3,
+    "bonus_bits": 20
   }
 ]

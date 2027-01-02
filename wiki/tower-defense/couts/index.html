@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Calculez le prix en bits des niveaux, des fusions et des emplacements du Tower-Defense de CodaWar."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#191916" />
+    <title>Coûts d’amélioration — Codawar Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../../../assets/img/favicon-32.png"
+    />
+    <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../../styles/shared/style.css" />
+    <link rel="stylesheet" href="../../../styles/shared/responsive.css" />
+    <link rel="stylesheet" href="../../../styles/shared/polish.css" />
+    <link rel="stylesheet" href="../../../styles/shared/guide.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-brand" href="../../../" aria-label="Codawar Wiki, accueil">
+        <span class="site-logo" aria-hidden="true">
+          <i class="site-logo-square site-logo-square--upper-left"></i>
+          <i class="site-logo-square site-logo-square--upper-right"></i>
+          <i class="site-logo-square site-logo-square--bottom-left"></i>
+          <i class="site-logo-square site-logo-square--bottom-right"></i>
+        </span>
+        <h1>Codawar Wiki</h1>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="../" aria-current="page" class="active">Tower-Defense</a>
+        <a href="../../canvas/">Canvas</a>
+        <a href="../../fonderie/">Fonderie</a>
+        <a href="../../items/">Items</a>
+        <a href="../../talents/">Talents (Beta)</a>
+        <a href="../../alliances/">Alliances</a>
+        <a href="../../defis/">Défis</a>
+        <a href="../../player/">Mon profil</a>
+      </nav>
+    </header>
+
+    <main class="wiki-page guide-page">
+      <section class="wiki-page-intro guide-hero" aria-labelledby="costs-title">
+        <h2 id="costs-title">Coûts d’amélioration</h2>
+        <p>Combien de bits prévoir pour vos niveaux, vos fusions et vos emplacements. « Appliquer mes talents » utilise les remises enregistrées dans <a href="../../player/">votre profil</a>.</p>
+        <img src="../../../assets/img/TowerDefense/Asset/previews/scanner.png" alt="" decoding="async" />
+      </section>
+
+      <div data-app hidden>
+        <section class="wiki-section catalog-section" aria-labelledby="level-title">
+          <header class="wiki-section-heading"><h2 id="level-title">Niveaux</h2></header>
+          <p class="guide-note">Prix recalculés avec les valeurs du jeu. En cas d’écart, fiez-vous au prix affiché en jeu.</p>
+          <div class="guide-fields">
+            <label>Niveau actuel<input id="level-from" type="number" inputmode="numeric" /></label>
+            <label>Niveau visé<input id="level-to" type="number" inputmode="numeric" /></label>
+            <label>Nombre de tours<input id="level-count" type="number" inputmode="numeric" /></label>
+            <label class="guide-check"><input id="level-talents" type="checkbox" /><span>Appliquer mes talents <small id="level-talents-note"></small></span></label>
+          </div>
+          <div class="guide-stats" id="level-stats" aria-live="polite"></div>
+          <details class="fold cost-fold">
+            <summary><strong>Tous les prix</strong></summary>
+            <div class="guide-table-wrap">
+              <table class="guide-table">
+                <thead><tr><th scope="col">Niveau</th><th scope="col">Prix</th><th scope="col">Total depuis le niveau 1</th></tr></thead>
+                <tbody id="level-rows"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <section class="wiki-section catalog-section" aria-labelledby="star-title">
+          <header class="wiki-section-heading"><h2 id="star-title">Fusions</h2></header>
+          <p class="guide-note">Une fusion demande des tours identiques, au même nombre d’étoiles. Le résultat garde le plus haut niveau du groupe : améliorez une seule des tours. Les tours Limitées ne fusionnent pas.</p>
+          <div class="guide-fields">
+            <label>Rareté<select id="star-rarity"></select></label>
+            <label>Étoiles actuelles<input id="star-from" type="number" inputmode="numeric" /></label>
+            <label>Étoiles visées<input id="star-to" type="number" inputmode="numeric" /></label>
+            <label class="guide-check"><input id="star-talents" type="checkbox" /><span>Appliquer mes talents <small id="star-talents-note"></small></span></label>
+          </div>
+          <div class="guide-stats" id="star-stats" aria-live="polite"></div>
+          <details class="fold cost-fold">
+            <summary><strong>Tous les prix</strong></summary>
+            <div class="guide-table-wrap">
+              <table class="guide-table">
+                <thead><tr><th scope="col">Étoiles</th><th scope="col">Une fusion</th><th scope="col">Tours à 0 ★</th><th scope="col">Total depuis 0 ★</th></tr></thead>
+                <tbody id="star-rows"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <section class="wiki-section catalog-section" aria-labelledby="slot-title">
+          <header class="wiki-section-heading"><h2 id="slot-title">Emplacements</h2></header>
+          <p class="guide-note">Les deux premiers sont offerts.</p>
+          <div class="guide-fields">
+            <label>Emplacements actuels<input id="slot-from" type="number" inputmode="numeric" /></label>
+            <label>Emplacements visés<input id="slot-to" type="number" inputmode="numeric" /></label>
+            <label class="guide-check"><input id="slot-talents" type="checkbox" /><span>Appliquer mes talents <small id="slot-talents-note"></small></span></label>
+          </div>
+          <div class="guide-stats" id="slot-stats" aria-live="polite"></div>
+          <details class="fold cost-fold">
+            <summary><strong>Tous les prix</strong></summary>
+            <div class="guide-table-wrap">
+              <table class="guide-table">
+                <thead><tr><th scope="col">Emplacement</th><th scope="col">Prix</th><th scope="col">Total</th></tr></thead>
+                <tbody id="slot-rows"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <section>
+        <a class="brand footer-brand" href="../../../"
+          ><span>Codawar <b>Wiki</b></span></a
+        >
+        <p>
+          Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie
+          de CodaWar.
+        </p>
+        <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
+      </section>
+      <section aria-label="Liens utiles">
+        <h2>Navigation</h2>
+        <a href="../../../">Accueil</a>
+        <a href="../">Tower-Defense</a>
+        <a href="../../canvas/">Canvas</a>
+        <a href="../../fonderie/">Fonderie</a>
+        <a href="../../items/">Items</a>
+        <a href="../../talents/">Talents (Beta)</a>
+        <a href="../../alliances/">Alliances</a>
+        <a href="../../defis/">Défis</a>
+        <a href="../../player/">Mon profil</a>
+      </section>
+    </footer>
+
+    <script src="../../../scripts/shared/menu.js" defer></script>
+    <script type="module" src="../../../scripts/tower-defense/costs.js"></script>
+  </body>
+</html>

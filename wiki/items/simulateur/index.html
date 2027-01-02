@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Simulez des ouvertures de coffres et de lootboxes de CodaWar avec les taux du jeu, garanties comprises."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#191916" />
+    <title>Simulateur de coffres — Codawar Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="../../../assets/img/favicon.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../../../assets/img/favicon-32.png"
+    />
+    <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../../styles/shared/style.css" />
+    <link rel="stylesheet" href="../../../styles/shared/responsive.css" />
+    <link rel="stylesheet" href="../../../styles/shared/polish.css" />
+    <link rel="stylesheet" href="../../../styles/shared/guide.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-brand" href="../../../" aria-label="Codawar Wiki, accueil">
+        <span class="site-logo" aria-hidden="true">
+          <i class="site-logo-square site-logo-square--upper-left"></i>
+          <i class="site-logo-square site-logo-square--upper-right"></i>
+          <i class="site-logo-square site-logo-square--bottom-left"></i>
+          <i class="site-logo-square site-logo-square--bottom-right"></i>
+        </span>
+        <h1>Codawar Wiki</h1>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="../../tower-defense/">Tower-Defense</a>
+        <a href="../../canvas/">Canvas</a>
+        <a href="../../fonderie/">Fonderie</a>
+        <a href="../" aria-current="page" class="active">Items</a>
+        <a href="../../talents/">Talents (Beta)</a>
+        <a href="../../alliances/">Alliances</a>
+        <a href="../../defis/">Défis</a>
+        <a href="../../player/">Mon profil</a>
+      </nav>
+    </header>
+
+    <main class="wiki-page guide-page">
+      <section class="wiki-page-intro guide-hero" aria-labelledby="sim-title">
+        <h2 id="sim-title">Simulateur de coffres</h2>
+        <p>Ouvrez des coffres pour de faux, avec les vrais taux du jeu, avant de dépenser vos bits.</p>
+        <img src="../../../assets/img/Boutique/Asset_boutique/buyable_box_open.png" alt="" decoding="async" />
+      </section>
+
+      <nav class="page-switch" aria-label="Pages des objets"><a href="../">Coffres et objets</a><a href="" aria-current="page">Simulateur</a><a href="../drops-forge/">Drops de mobs et Forge</a></nav>
+
+      <div data-app hidden>
+        <section class="wiki-section catalog-section" aria-labelledby="open-title">
+          <header class="wiki-section-heading"><h2 id="open-title">Ouvrir</h2></header>
+          <div class="guide-fields">
+            <label>Coffre<select id="sim-chest"></select></label>
+            <label class="guide-check"><input id="sim-bonus" type="checkbox" />Avec mes bonus (Mon profil)</label>
+            <label class="guide-check"><input id="sim-modes" type="checkbox" />J’ai déjà tous les modes</label>
+          </div>
+          <div class="guide-actions">
+            <button class="guide-button" type="button" data-open="1">Ouvrir 1</button>
+            <button class="guide-button" type="button" data-open="10">Ouvrir 10</button>
+            <button class="guide-button" type="button" data-open="100">Ouvrir 100</button>
+            <button class="guide-button" type="button" id="sim-reset">Remettre à zéro</button>
+          </div>
+          <div class="guide-fields sim-target">
+            <label>Objet visé<select id="sim-target"></select></label>
+            <button class="guide-button" type="button" id="sim-until">Ouvrir jusqu’à l’obtenir</button>
+          </div>
+          <p class="guide-value" id="sim-message" aria-live="polite"></p>
+          <section id="sim-last-section" aria-labelledby="last-title" hidden>
+            <h3 class="guide-subtitle" id="last-title">Dernière ouverture</h3>
+            <ul class="guide-cards" id="sim-last"></ul>
+            <p class="guide-note sim-more" id="sim-more" hidden>Les 6 plus rares. Le reste est dans le tableau des objets.</p>
+          </section>
+        </section>
+
+        <section class="wiki-section catalog-section" aria-labelledby="stats-title">
+          <header class="wiki-section-heading"><h2 id="stats-title">Bilan</h2></header>
+          <div class="guide-stats" id="sim-stats"></div>
+          <div class="guide-table-wrap sim-table" id="sim-results" hidden>
+            <table class="guide-table">
+              <thead><tr><th scope="col">Objet</th><th scope="col">Rareté</th><th scope="col">Obtenus</th><th scope="col">En coffres</th></tr></thead>
+              <tbody id="sim-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="wiki-section catalog-section" aria-labelledby="rules-title">
+          <header class="wiki-section-heading"><h2 id="rules-title">Ce qui est compté</h2></header>
+          <ul class="guide-list">
+            <li>Une lootbox donne 3 objets. Un lot de consolation peut prendre la place d’un objet.</li>
+            <li>Le coffre supérieur remplace celui que vous ouvrez, sans coût en plus.</li>
+            <li>Chaque coffre a son propre compteur de garantie. Une fois plein, le premier objet du coffre suivant est de cette rareté ou mieux.</li>
+            <li>Un mode (dessin, ouverture, masque) ne se débloque qu’une fois. En double, il donne <span id="sim-duplicate"></span> bits.</li>
+            <li>La Chance améliorée n’est pas comptée.</li>
+            <li>Le hasard du simulateur n’a aucun lien avec vos prochains tirages en jeu.</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <section>
+        <a class="brand footer-brand" href="../../../"
+          ><span>Codawar <b>Wiki</b></span></a
+        >
+        <p>
+          Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie
+          de CodaWar.
+        </p>
+        <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
+      </section>
+      <section aria-label="Liens utiles">
+        <h2>Navigation</h2>
+        <a href="../../../">Accueil</a>
+        <a href="../../tower-defense/">Tower-Defense</a>
+        <a href="../../canvas/">Canvas</a>
+        <a href="../../fonderie/">Fonderie</a>
+        <a href="../../items/">Items</a>
+        <a href="../../talents/">Talents (Beta)</a>
+        <a href="../../alliances/">Alliances</a>
+        <a href="../../defis/">Défis</a>
+        <a href="../../player/">Mon profil</a>
+      </section>
+    </footer>
+
+    <script src="../../../scripts/shared/menu.js" defer></script>
+    <script type="module" src="../../../scripts/items/simulator.js"></script>
+  </body>
+</html>

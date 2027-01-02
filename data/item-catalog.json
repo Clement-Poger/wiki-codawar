@@ -97,12 +97,12 @@
       "kind": "Éclats de boss"
     },
     "shards-zero-day": {
-      "name": "Éclats de Zero Day",
+      "name": "Éclats de Zero-Day",
       "file": "big_eclats_de_zero-day_sprite.png",
       "kind": "Éclats de boss"
     },
     "shards-backlog-queen": {
-      "name": "Éclats de Reine",
+      "name": "Éclats de la Reine",
       "file": "big_eclats_de_reine_sprite.png",
       "kind": "Éclats de boss"
     },
@@ -147,47 +147,47 @@
       "kind": "Module avancé"
     },
     "release-candidate": {
-      "name": "Release Candidate",
+      "name": "Release candidate",
       "file": "notsurebig_release_candidate_sprite.png",
       "kind": "Module ultime"
     },
     "template-ricochet": {
-      "name": "Gabarit Ricochet",
+      "name": "Gabarit de Ricochet",
       "file": "big_gabarit_1_sprite.png",
       "kind": "Gabarit"
     },
     "template-overcharge": {
-      "name": "Gabarit Surcharge",
+      "name": "Gabarit de Surcharge",
       "file": "big_gabarit_2_sprite.png",
       "kind": "Gabarit"
     },
     "template-burn": {
-      "name": "Gabarit Brûlure",
+      "name": "Gabarit de Brûlure",
       "file": "big_gabarit_3_sprite.png",
       "kind": "Gabarit"
     },
     "template-echo": {
-      "name": "Gabarit Écho",
+      "name": "Gabarit d'Écho",
       "file": "big_gabarit_4_sprite.png",
       "kind": "Gabarit"
     },
     "template-momentum": {
-      "name": "Gabarit Élan",
+      "name": "Gabarit d'Élan",
       "file": "big_gabarit_5_sprite.png",
       "kind": "Gabarit"
     },
     "template-freeze": {
-      "name": "Gabarit Gel",
+      "name": "Gabarit de Gel",
       "file": "big_gabarit_6_sprite.png",
       "kind": "Gabarit"
     },
     "template-fracture": {
-      "name": "Gabarit Fracture",
+      "name": "Gabarit de Fracture",
       "file": "big_gabarit_7_sprite.png",
       "kind": "Gabarit"
     },
     "template-plunder": {
-      "name": "Gabarit Pillage",
+      "name": "Gabarit de Pillage",
       "file": "big_gabarit_8_sprite.png",
       "kind": "Gabarit"
     }
@@ -234,7 +234,7 @@
       "file": "big_cle_privee_sprite.png"
     },
     "zombie-residue": {
-      "name": "Résidu de zombie",
+      "name": "Résidu zombie",
       "file": "big_residu_de_zombie_sprite.png"
     },
     "uncertain-quark": {
@@ -281,7 +281,7 @@
       "category": "boss"
     },
     "core-zero-day": {
-      "name": "Noyau de Zero Day",
+      "name": "Noyau de Zero-Day",
       "file": "big_noyau_de_zero_day_sprite.png",
       "category": "boss"
     },
@@ -308,6 +308,10 @@
     "alloy-*": "Alliage au choix",
     "refined-alloy-*": "Alliage raffiné au choix",
     "shards-*": "Éclats de boss au choix"
+  },
+  "chest_modes": {
+    "duplicate_bits": 60,
+    "items": ["Auto (masque)", "Ouverture rapide", "Multi ouvertures", "Crayon", "Pinceau", "Trait", "Texte"]
   },
   "farm_examples": [
     {

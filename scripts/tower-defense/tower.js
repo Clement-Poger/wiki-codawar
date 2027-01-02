@@ -1,4 +1,6 @@
 import {
+  getBugPageUrl,
+  loadBugsData,
   loadTowersData,
   resolveSiteAsset,
   redirectToNotFound,
@@ -20,6 +22,7 @@ import {
   supportPowerBase,
   supportStarMult
 } from "../shared/tower-data.js";
+import { getDamageMultiplier, renderPowers, splitMatchups } from "./powers.js";
 
 const MIN_LEVEL = RULES.levels.min;
 const MAX_LEVEL = RULES.levels.max;
@@ -266,7 +269,8 @@ function initTowerRefactorSection(tower, allTowers) {
   const panel = document.querySelector("[data-refactor-panel]");
   if (!section || !toggleBtn || !panel) return null;
 
-  if (!statsTour(tower.id, 1, 0)) {
+  // merge_copies vaut 0 pour les raretés qui ne fusionnent pas.
+  if (!statsTour(tower.id, 1, 0) || !getCopiesRequired(getRarityKey(tower.rarity))) {
     section.hidden = true;
     return null;
   }
@@ -616,7 +620,7 @@ async function renderTowerPage() {
     return;
   }
 
-  const towers = await loadTowersData();
+  const [towers, bugs] = await Promise.all([loadTowersData(), loadBugsData()]);
   const tower = towers.find(item => item.id === towerId);
   if (!tower) {
     redirectToNotFound();
@@ -1064,6 +1068,18 @@ async function renderTowerPage() {
   image.alt = `Illustration de la tour ${tower.name}`;
   name.textContent = tower.name;
   desc.textContent = tower.desc || "";
+  renderPowers({
+    powers: tower.powers,
+    roleId: tower.role,
+    matchups: splitMatchups(bugs.map(bug => ({
+      name: bug.name,
+      url: getBugPageUrl(bug.id),
+      multiplier: getDamageMultiplier(tower, bug.id)
+    }))),
+    strongTitle: "Fort contre",
+    weakTitle: "Faible contre",
+    note: "Valeurs de base, sans les talents. Les statistiques ci-dessous ne comptent pas ces effets."
+  });
   rarity.textContent = tower.rarity || "Non renseignée";
   page.dataset.rarity = getRarityKey(tower.rarity);
   renderConfiguration();

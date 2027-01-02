@@ -52,13 +52,20 @@
         <div class="tower-detail-heading">
           <p class="wiki-eyebrow"><span data-bug-rarity></span></p>
           <h2 id="bug-name" data-bug-name></h2>
-          <p>Statistiques répertoriées pour ce bug.</p>
+          <p data-bug-desc></p>
         </div>
       </section>
 
       <div class="tower-accent-bar" aria-hidden="true"></div>
 
       <section class="tower-stats-panel" aria-labelledby="bug-stats-title">
+        <section class="tower-powers" data-powers aria-labelledby="powers-title" hidden>
+          <header>
+            <h2 id="powers-title">Pouvoirs</h2>
+          </header>
+          <div data-powers-content></div>
+        </section>
+
         <header>
           <h2 id="bug-stats-title">Statistiques</h2>
         </header>
@@ -68,6 +75,18 @@
           <div><dt>Apparition</dt><dd data-bug-arrival></dd></div>
           <div><dt>Ressource obtenue</dt><dd data-bug-drop></dd></div>
         </dl>
+
+        <section class="bug-loot" aria-labelledby="loot-title">
+          <h3 id="loot-title">Butin</h3>
+          <p class="tower-stat-note">Chaque ressource a son propre tirage quand le Bug est détruit. S’il sort, il ne laisse rien.</p>
+          <div class="tower-table-wrap">
+            <table class="tower-table">
+              <thead><tr data-loot-head></tr></thead>
+              <tbody data-loot-rows></tbody>
+            </table>
+          </div>
+          <p class="tower-stat-note">En petit : la quantité moyenne pour 100 Bugs détruits. Sans le boost d’alliance Récupération ni les enchantements de récolte.</p>
+        </section>
 
         <div class="bug-hp-calculator" data-bug-calculator>
           <h3>Calculateur de PV par vague</h3>

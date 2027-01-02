@@ -82,7 +82,7 @@
             <label for="farm-sort-select">Priorité de classement</label>
             <select id="farm-sort-select" data-farm-sort>
               <option value="balanced" selected>Équilibré (recommandé)</option>
-              <option value="total">Maximum de mobs cibles</option>
+              <option value="total">Maximum de débris</option>
               <option value="lowest-wave">Vague la plus basse</option>
             </select>
           </div>
@@ -114,6 +114,24 @@
                 data-farm-max-wave-input
               />
               <span class="farm-wave-cap" data-farm-wave-cap>/ …</span>
+            </div>
+          </div>
+
+          <div class="farm-config-block farm-config-block--boost">
+            <label class="farm-field-label" for="farm-salvage-input">
+              Boost d’alliance Récupération
+            </label>
+            <div class="farm-wave-number-wrap">
+              <span class="farm-wave-prefix">Niveau</span>
+              <input
+                id="farm-salvage-input"
+                class="farm-wave-number"
+                type="number"
+                min="0"
+                inputmode="numeric"
+                data-farm-salvage-input
+              />
+              <span class="farm-wave-cap" data-farm-salvage-note></span>
             </div>
           </div>
         </div>
@@ -243,6 +261,10 @@
           </div>
           <p class="farm-results-meta" data-farm-results-meta></p>
         </div>
+        <p class="farm-meta-note">
+          Quantités moyennes si tous les Bugs de la vague sont détruits, boost
+          Récupération compris, sans les enchantements de récolte.
+        </p>
 
         <div class="farm-results-container" data-farm-results></div>
       </section>

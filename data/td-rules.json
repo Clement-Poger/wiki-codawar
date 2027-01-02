@@ -20,25 +20,44 @@
       "key": "easy",
       "mode": "facile",
       "label": "Facile",
-      "wave_label": "Facile"
+      "wave_label": "Facile",
+      "loot_multiplier": 1
     },
     {
       "key": "medium",
       "mode": "moyen",
       "label": "Moyen",
-      "wave_label": "Moyenne"
+      "wave_label": "Moyenne",
+      "loot_multiplier": 1.5
     },
     {
       "key": "hard",
       "mode": "difficile",
       "label": "Difficile",
-      "wave_label": "Difficile"
+      "wave_label": "Difficile",
+      "loot_multiplier": 2
     },
     {
       "key": "hardcore",
       "mode": "hardcore",
       "label": "Hardcore",
-      "wave_label": "Hardcore"
+      "wave_label": "Hardcore",
+      "loot_multiplier": 3
     }
-  ]
+  ],
+  "loot": {
+    "scrap_chance_pct": 50,
+    "core_dump_chance_pct_per_value_quarter": 0.1
+  },
+  "costs": {
+    "level": { "base": 10, "cubic": 0.05 },
+    "fusion": [100, 200, 400, 800, 1600],
+    "slots": { "start": 2, "max": 10, "base": 100, "growth": 1.7487 }
+  },
+  "roles": {
+    "precision": { "label": "précision", "against": { "tough": 120, "horde": 80 } },
+    "burst": { "label": "tir rapide", "against": { "horde": 120, "tough": 80 } },
+    "heavy": { "label": "tir lourd", "against": { "tough": 120, "fast": 80 } },
+    "control": { "label": "contrôle", "against": { "fast": 120, "tough": 80 } }
+  }
 }

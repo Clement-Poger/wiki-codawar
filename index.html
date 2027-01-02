@@ -39,132 +39,149 @@
   </header>
 
   <main class="wiki-page">
-    <section class="wiki-page-intro" aria-labelledby="hub-title">
+    <section class="wiki-page-intro home-hero" aria-labelledby="hub-title">
       <h2 id="hub-title">Codawar Wiki</h2>
-      <p>Choisissez un mode de jeu pour consulter ses fiches, recettes et outils.</p>
+      <p>Fiches, taux, recettes et outils pour mieux jouer à CodaWar.</p>
+      <form class="home-search" role="search" data-search-form>
+        <input type="search" placeholder="Une tour, un bug, une recette, une rune…" aria-label="Rechercher dans le wiki" autocomplete="off" data-search>
+        <ul class="home-results" data-results hidden></ul>
+        <p class="home-search-status" role="status" data-search-status></p>
+      </form>
     </section>
-    <ul class="hub-grid" aria-label="Sections du wiki">
+
+    <section class="home-tools-section" aria-labelledby="tools-title">
+      <h2 class="home-title" id="tools-title">Outils</h2>
+      <ul class="home-tools">
+        <li><a class="home-tool" href="wiki/fonderie/generateur/" data-page="Générateur de fonderie">
+          <img src="assets/img/Machine/Asset_machine/Preview/compilo_fourneau.png" alt="" decoding="async">
+          <span><strong>Générateur de fonderie</strong>Un plan d’usine pour vos objets</span>
+        </a></li>
+        <li><a class="home-tool" href="wiki/tower-defense/board/" data-page="Générateur de board">
+          <img src="assets/img/TowerDefense/Asset/previews/antivirus.png" alt="" decoding="async">
+          <span><strong>Générateur de board</strong>Le meilleur placement de vos tours</span>
+        </a></li>
+        <li><a class="home-tool" href="wiki/tower-defense/couts/" data-page="Coûts d’amélioration">
+          <img src="assets/img/TowerDefense/Asset/previews/scanner.png" alt="" decoding="async">
+          <span><strong>Prix des tours</strong>Niveaux, fusions et emplacements</span>
+        </a></li>
+        <li><a class="home-tool" href="wiki/items/?sort=cost-asc" data-page="Coffre le plus rentable">
+          <img src="assets/img/Boutique/Asset_boutique/serie_1_hello_world.png" alt="" decoding="async">
+          <span><strong>Coffre le plus rentable</strong>Le coût moyen de chaque objet</span>
+        </a></li>
+        <li><a class="home-tool" href="wiki/items/simulateur/" data-page="Simulateur de coffres">
+          <img src="assets/img/Boutique/Asset_boutique/buyable_box_open.png" alt="" decoding="async">
+          <span><strong>Simulateur de coffres</strong>Ouvrez sans dépenser vos bits</span>
+        </a></li>
+        <li><a class="home-tool" href="wiki/fonderie/farm/" data-page="Optimiseur de farm">
+          <img src="assets/img/Machine/Asset_items/Asset_big_item/big_lingot_sprite.png" alt="" decoding="async">
+          <span><strong>Optimiseur de farm</strong>Où trouver vos ressources</span>
+        </a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="sections-title">
+      <h2 class="home-title" id="sections-title">Tout le wiki</h2>
+      <ul class="hub-grid home-hub">
       <li class="hub-card" style="--hub:var(--color-rarity-uncommon)">
-        <div class="hub-stage"><img src="assets/img/TowerDefense/Asset/gif_gallery/proxy.gif" alt="" decoding="async"></div>
+        <div class="hub-stage">
+          <img src="assets/img/TowerDefense/Asset/gif_gallery/proxy.gif" alt="" decoding="async">
+          <span class="hub-count" data-count="td" hidden></span>
+        </div>
         <div class="hub-body">
-          <h3><a class="hub-link" href="wiki/tower-defense/">Tower-Defense<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
+          <h3><a class="hub-link" href="wiki/tower-defense/" data-page="Tower-Defense">Tower-Defense<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
           <p>Tours, bugs, boss et vie des ennemis vague par vague.</p>
-          <ul class="hub-sub"><li><a href="wiki/tower-defense/towers/">Tours</a></li><li><a href="wiki/tower-defense/bugs/">Bugs</a></li><li><a href="wiki/tower-defense/waves/">Vagues</a></li></ul>
+          <ul class="hub-sub"><li><a href="wiki/tower-defense/towers/" data-page="Encyclopédie des tours">Tours</a></li><li><a href="wiki/tower-defense/bugs/" data-page="Encyclopédie des bugs">Bugs</a></li><li><a href="wiki/tower-defense/waves/" data-page="Bestiaire des vagues">Vagues</a></li></ul>
         </div>
       </li>
       <li class="hub-card" style="--hub:var(--color-rarity-legendary)">
-        <div class="hub-stage"><img src="assets/img/Machine/Asset_machine/Asset_gif/forge.gif" alt="" decoding="async"></div>
+        <div class="hub-stage">
+          <img src="assets/img/Machine/Asset_machine/Asset_gif/forge.gif" alt="" decoding="async">
+          <span class="hub-count" data-count="fonderie" hidden></span>
+        </div>
         <div class="hub-body">
-          <h3><a class="hub-link" href="wiki/fonderie/">Fonderie et Forge<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
-          <p>Recettes, runes, simulateur de moulage et générateur d’usine.</p>
-          <ul class="hub-sub"><li><a href="wiki/fonderie/crafts/">Recettes</a></li><li><a href="wiki/fonderie/generateur/">Générateur</a></li><li><a href="wiki/fonderie/forge/">Forge</a></li><li><a href="wiki/fonderie/amelioration/">Améliorations</a></li><li><a href="wiki/fonderie/contrats/">Contrats</a></li></ul>
+          <h3><a class="hub-link" href="wiki/fonderie/" data-page="Fonderie">Fonderie<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
+          <p>Recettes, runes, prix des améliorations et contrats.</p>
+          <ul class="hub-sub"><li><a href="wiki/fonderie/crafts/" data-page="Recettes de la Fonderie">Recettes</a></li><li><a href="wiki/fonderie/forge/" data-page="Forge et runes">Forge</a></li><li><a href="wiki/fonderie/amelioration/" data-page="Blocs et améliorations">Améliorations</a></li><li><a href="wiki/fonderie/contrats/" data-page="Contrats">Contrats</a></li></ul>
         </div>
       </li>
       <li class="hub-card" style="--hub:var(--color-rarity-rare)">
-        <div class="hub-stage"><img src="assets/img/Boutique/Asset_boutique/buyable_box.png" alt="" decoding="async"></div>
+        <div class="hub-stage">
+          <img src="assets/img/Boutique/Asset_boutique/buyable_box.png" alt="" decoding="async">
+          <span class="hub-count" data-count="items" hidden></span>
+        </div>
         <div class="hub-body">
-          <h3><a class="hub-link" href="wiki/items/">Items et coffres<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
-          <p>Taux de drop des coffres, ressources des mobs et objets.</p>
-          <ul class="hub-sub"><li><a href="wiki/items/drops-forge/">Drops et Forge</a></li></ul>
+          <h3><a class="hub-link" href="wiki/items/" data-page="Items et coffres">Items<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
+          <p>Taux et coût moyen des objets dans chaque coffre.</p>
+          <ul class="hub-sub"><li><a href="wiki/items/drops-forge/" data-page="Drops de mobs et Forge">Drops et Forge</a></li></ul>
         </div>
       </li>
       <li class="hub-card" style="--hub:var(--color-rarity-epic)">
-        <div class="hub-stage"><img src="assets/img/canvas/pinceau.png" alt="" decoding="async"></div>
+        <div class="hub-stage">
+          <img src="assets/img/canvas/pinceau.png" alt="" decoding="async">
+        </div>
         <div class="hub-body">
-          <h3><a class="hub-link" href="wiki/canvas/">Canvas<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
+          <h3><a class="hub-link" href="wiki/canvas/" data-page="Canvas">Canvas<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
           <p>Palette officielle, outils de dessin et inventaire.</p>
-          <ul class="hub-sub"><li><a href="wiki/canvas/masque/">Convertisseur d’image</a></li></ul>
+          <ul class="hub-sub"><li><a href="wiki/canvas/masque/" data-page="Convertisseur d’image">Convertisseur</a></li></ul>
         </div>
       </li>
       <li class="hub-card" style="--hub:var(--accent)">
-        <div class="hub-stage"><img src="assets/img/Bugs/Asset/Asset_gif/classique.gif" alt="" decoding="async"></div>
+        <div class="hub-stage">
+          <img src="assets/img/Bugs/Asset/Asset_gif/classique.gif" alt="" decoding="async">
+        </div>
         <div class="hub-body">
-          <h3><a class="hub-link" href="wiki/talents/">Talents<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
+          <h3><a class="hub-link" href="wiki/talents/" data-page="Talents">Talents<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
           <p>Carte des talents et chemin pour obtenir chacun d’eux.</p>
         </div>
       </li>
-      <li class="hub-card" style="--hub:var(--color-rarity-rare)">
-        <div class="hub-stage"><img src="assets/img/TowerDefense/Asset_item/pierre_alliance.png" alt="" decoding="async"></div>
+      <li class="hub-card" style="--hub:var(--color-rarity-mythic)">
+        <div class="hub-stage">
+          <img src="assets/img/TowerDefense/Asset_item/pierre_alliance.png" alt="" decoding="async">
+        </div>
         <div class="hub-body">
-          <h3><a class="hub-link" href="wiki/alliances/">Alliances<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
+          <h3><a class="hub-link" href="wiki/alliances/" data-page="Alliances">Alliances<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
           <p>Expérience par niveau, boosts, missions et règles.</p>
         </div>
       </li>
-      <li class="hub-card" style="--hub:var(--color-rarity-uncommon)">
-        <div class="hub-stage"><img src="assets/img/Boutique/Asset_boutique/buyable_box.png" alt="" decoding="async"></div>
+      <li class="hub-card" style="--hub:var(--accent)">
+        <div class="hub-stage">
+          <img src="assets/img/Alliances/token.svg" alt="" decoding="async">
+        </div>
         <div class="hub-body">
-          <h3><a class="hub-link" href="wiki/defis/">Défis<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
-          <p>Objectifs du jour, de la semaine et de la saison, et tokens à gagner.</p>
+          <h3><a class="hub-link" href="wiki/defis/" data-page="Défis">Défis<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
+          <p>Objectifs du jour, de la semaine et de la saison.</p>
         </div>
       </li>
       <li class="hub-card" style="--hub:var(--color-rarity-limited)">
-        <div class="hub-stage"><img src="assets/img/TowerDefense/Asset/gif_gallery/rubber_duck.gif" alt="" decoding="async"></div>
+        <div class="hub-stage">
+          <img src="assets/img/TowerDefense/Asset/gif_gallery/rubber_duck.gif" alt="" decoding="async">
+        </div>
         <div class="hub-body">
-          <h3><a class="hub-link" href="wiki/player/">Mon profil<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
-          <p>Enregistrez vos bonus d’alliance, vos talents et votre inventaire de tours en local.</p>
+          <h3><a class="hub-link" href="wiki/player/" data-page="Mon profil">Mon profil<span class="icon icon-arrow-right" aria-hidden="true"></span></a></h3>
+          <p>Vos bonus, talents, tours et machines, gardés dans votre navigateur.</p>
         </div>
       </li>
-    </ul>
-
-    <section class="wiki-section catalog-section home-roadmap-section" aria-labelledby="roadmap-title">
-      <header class="wiki-section-heading">
-        <div>
-          <h2 id="roadmap-title">Derniers ajouts</h2>
-        </div>
-      </header>
-
-      <ul class="home-roadmap">
-        <li class="home-roadmap-item">
-          <h3>Améliorations, contrats et défis</h3>
-          <p>Prix de chaque amélioration de la Fonderie, guide des contrats, et liste des défis avec leurs tokens</p>
-        </li>
-
-        <li class="home-roadmap-item">
-          <h3>Alliances</h3>
-          <p>Calculateur de niveau, boosts, missions du jour, boutique et règles des alliances</p>
-        </li>
-
-        <li class="home-roadmap-item">
-          <h3>Générateur de fonderie</h3>
-          <p>Machines, ressources et plan d’usine pour l’objet et la quantité de votre choix, selon la fonderie enregistrée dans votre profil</p>
-        </li>
-
-        <li class="home-roadmap-item">
-          <h3>Statistiques des tours</h3>
-          <p>Progression complète du niveau 1 à 50 et de 0★ à 5★ : DPS moyen (critiques inclus), dégâts par tir, portée et tableaux interactifs</p>
-        </li>
-
-        <li class="home-roadmap-item">
-          <h3>Vagues &amp; fiches détaillées</h3>
-          <p>Ajout du catalogue des 51 vagues (filtres zone, difficulté et boss) et de la page de détail avec composition, PV totaux et comparatif</p>
-        </li>
-        
-        <li class="home-roadmap-item">
-          <h3>Arbre de talents (béta)</h3>
-          <p>Ouverture de la page des Talents en Béta</p>
-        </li>
       </ul>
     </section>
 
-    <section class="wiki-section catalog-section home-roadmap-section" aria-labelledby="roadmap-title">
+    <section class="wiki-section catalog-section home-patch" aria-labelledby="patch-title">
       <header class="wiki-section-heading">
         <div>
-          <h2 id="roadmap-title">Mise à jour à venir</h2>
+          <h2 id="patch-title">Patch notes</h2>
         </div>
+        <a class="patch-button" href="wiki/patchnotes/" data-page="Patch notes">Tout l’historique</a>
       </header>
-
-      <ul class="home-roadmap">
-        <li class="home-roadmap-item">
-          <h3>Talents</h3>
-          <p>Refonte de la page et fin de la bêta</p>
-        </li>
-      </ul>
+      <div data-latest></div>
+      <div class="home-upcoming">
+        <h3>À venir</h3>
+        <ul data-upcoming></ul>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <section>
-      <a class="brand footer-brand" href=""><span>Codawar <b>Wiki</b></span></a>
+      <a class="brand footer-brand" href="./"><span>Codawar <b>Wiki</b></span></a>
       <p>Un wiki communautaire consacré à Tower-Defense, Canvas et la Fonderie de CodaWar.</p>
       <p>Projet par Nathan Pautrat &amp; Clément Poger.</p>
     </section>
@@ -179,9 +196,11 @@
       <a href="wiki/alliances/">Alliances</a>
       <a href="wiki/defis/">Défis</a>
       <a href="wiki/player/">Mon profil</a>
+      <a href="wiki/patchnotes/">Patch notes</a>
     </section>
   </footer>
 
   <script src="scripts/shared/menu.js" defer></script>
+  <script type="module" src="scripts/shared/home.js"></script>
 </body>
 </html>

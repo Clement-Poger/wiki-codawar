@@ -52,11 +52,15 @@ export function applyLootboxBonuses(stats, chests, bonuses) {
   return result;
 }
 
-/** Bits de consolation reçus en moyenne par tirage, lus dans son libellé : « (6 à 15 bits) ». */
+/** Bits d'un lot de consolation, lus dans son libellé : « (6 à 15 bits) » → [6, 15], sinon null. */
+export const getConsolationRange = (label) =>
+  label.match(/^Lot de consolation \((\d+) à (\d+)/)?.slice(1).map(Number) || null;
+
+/** Bits de consolation reçus en moyenne par tirage. */
 function getConsolationBits(groups) {
   for (const [label, { Global: rate }] of Object.entries(groups)) {
-    const range = label.match(/^Lot de consolation \((\d+) à (\d+)/);
-    if (range) return ((rate / 100) * (Number(range[1]) + Number(range[2]))) / 2;
+    const range = getConsolationRange(label);
+    if (range) return ((rate / 100) * (range[0] + range[1])) / 2;
   }
   return 0;
 }

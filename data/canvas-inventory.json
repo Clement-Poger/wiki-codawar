@@ -2,8 +2,8 @@
   {
     "name": "Bombe",
     "image": "../../assets/img/canvas/bombe.png",
-    "rarity": "uncommon",
-    "rarityLabel": "Peu Commun"
+    "rarity": "rare",
+    "rarityLabel": "Rare"
   },
   {
     "name": "Dynamite",
@@ -26,8 +26,8 @@
   {
     "name": "Nuke",
     "image": "../../assets/img/canvas/nuke.png",
-    "rarity": "legendary",
-    "rarityLabel": "Légendaire"
+    "rarity": "epic",
+    "rarityLabel": "Épique"
   },
   {
     "name": "Pioche",
@@ -38,7 +38,7 @@
   {
     "name": "Barricade",
     "image": "../../assets/img/canvas/barricade.png",
-    "rarity": "common",
-    "rarityLabel": "Commun"
+    "rarity": "uncommon",
+    "rarityLabel": "Peu Commun"
   }
 ]

@@ -77,7 +77,7 @@
       "bar_label": "Limité",
       "color": "#45d4c8",
       "augment_slots": 2,
-      "merge_copies": 2,
+      "merge_copies": 0,
       "aliases": ["limited", "limite", "limitee"]
     }
   ],

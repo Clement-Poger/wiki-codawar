@@ -1,0 +1,248 @@
+{
+  "types": {
+    "new": "Nouveau",
+    "better": "Amélioré",
+    "fixed": "Corrigé"
+  },
+  "upcoming": [
+    {
+      "title": "Talents",
+      "text": "Refonte de la page et fin de la bêta."
+    }
+  ],
+  "releases": [
+    {
+      "date": "2027-01-02",
+      "title": "Usine complète et coffres rentables",
+      "entries": [
+        {
+          "type": "new",
+          "title": "Patch notes et recherche",
+          "text": "L’accueil cherche dans tout le wiki, et chaque mise à jour a sa date et ses liens.",
+          "link": "wiki/patchnotes/"
+        },
+        {
+          "type": "new",
+          "title": "Pouvoirs des tours et des Bugs",
+          "text": "Chaque fiche explique les pouvoirs, les forces et les faiblesses, avec des conseils pour battre les Bugs.",
+          "link": "wiki/tower-defense/bugs/"
+        },
+        {
+          "type": "new",
+          "title": "Coûts d’amélioration",
+          "text": "Un calculateur donne le prix en bits de vos niveaux, fusions et emplacements, avec ou sans vos talents.",
+          "link": "wiki/tower-defense/couts/"
+        },
+        {
+          "type": "new",
+          "title": "Quantités de butin",
+          "text": "Chaque Bug affiche ses chances et ses quantités par difficulté. L’optimiseur de farm classe les vagues selon ce qu’elles rapportent vraiment, boost d’alliance Récupération compris.",
+          "link": "wiki/fonderie/farm/"
+        },
+        {
+          "type": "new",
+          "title": "Fonderie : une usine qui fabrique tout",
+          "text": "Le mode « Peu importe » du générateur partage les ingrédients avec des aiguillages. Les 36 objets tiennent dans une seule usine.",
+          "link": "wiki/fonderie/generateur/"
+        },
+        {
+          "type": "new",
+          "title": "Simulateur de coffres",
+          "text": "Ouvrez 1, 10 ou 100 coffres avec les vrais taux, ou jusqu’à obtenir l’objet visé. Garanties, lots de consolation, modes en double et bonus du profil sont comptés.",
+          "link": "wiki/items/simulateur/"
+        },
+        {
+          "type": "new",
+          "title": "Coffres de série",
+          "text": "Hello World arrive avec ses taux, ses garanties et ses 15 tourelles. Breaking Changes est annoncé.",
+          "link": "wiki/items/"
+        },
+        {
+          "type": "new",
+          "title": "Le coffre le plus rentable",
+          "text": "Chaque objet affiche son coût moyen en bits par coffre, lots de consolation compris, avec un tri par rentabilité.",
+          "link": "wiki/items/?sort=cost-asc"
+        },
+        {
+          "type": "better",
+          "title": "Usines plus compactes",
+          "text": "En mode « Par minute », un objet à la fois livré et réutilisé partage plus souvent une seule machine au lieu d’en demander plusieurs.",
+          "link": "wiki/fonderie/generateur/"
+        },
+        {
+          "type": "fixed",
+          "title": "Débit des usines",
+          "text": "Certains tapis partagés étaient trop justes et faisaient perdre environ 10 % de la production.",
+          "link": "wiki/fonderie/generateur/"
+        },
+        {
+          "type": "fixed",
+          "title": "Ressource de Memory Leak",
+          "text": "Ce bug donne une Flaque de tas, pas un Résidu zombie.",
+          "link": "wiki/tower-defense/bug-detail/?id=memory-leak"
+        },
+        {
+          "type": "fixed",
+          "title": "Objets comparés au jeu",
+          "text": "Bombe, Nuke, Barricade et Vitesse x3 ont la bonne rareté. Les effets des Sauts dans le temps et de la Pierre d’alliance sont corrigés.",
+          "link": "wiki/items/"
+        },
+        {
+          "type": "fixed",
+          "title": "Noms du jeu",
+          "text": "Chiffré, Fragment, Zero-Day, La Reine du Backlog et les Gabarits portent le même nom que dans le jeu, comme les ressources sur les fiches des Bugs.",
+          "link": "wiki/tower-defense/bugs/"
+        },
+        {
+          "type": "better",
+          "title": "Talents du profil",
+          "text": "La spécialité de Kernel est ajoutée, et « Cœurs en plus » s’arrête au niveau 2.",
+          "link": "wiki/player/"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Fonderie, alliances et défis",
+      "entries": [
+        {
+          "type": "new",
+          "title": "Générateur de fonderie",
+          "text": "Choisissez vos objets : vous obtenez les machines, les ressources et un plan d’usine à importer dans le jeu.",
+          "link": "wiki/fonderie/generateur/"
+        },
+        {
+          "type": "new",
+          "title": "Alliances",
+          "text": "Calculateur de niveau, boosts, missions, boutique et règles.",
+          "link": "wiki/alliances/"
+        },
+        {
+          "type": "new",
+          "title": "Défis",
+          "text": "Objectifs du jour, de la semaine et de la saison, avec les tokens à gagner.",
+          "link": "wiki/defis/"
+        },
+        {
+          "type": "new",
+          "title": "Contrats et améliorations",
+          "text": "Guide des contrats et prix de chaque amélioration de la Fonderie.",
+          "link": "wiki/fonderie/amelioration/"
+        },
+        {
+          "type": "better",
+          "title": "Ma fonderie dans le profil",
+          "text": "Enregistrez vos machines et vos améliorations : le générateur s’adapte à votre usine.",
+          "link": "wiki/player/#foundry"
+        },
+        {
+          "type": "fixed",
+          "title": "Taux des lootbox",
+          "text": "Les prix et les chances sont alignés sur ceux du jeu.",
+          "link": "wiki/items/"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "title": "Générateur de board",
+      "entries": [
+        {
+          "type": "new",
+          "title": "Générateur de board",
+          "text": "Trouve le meilleur placement pour les tours enregistrées dans votre profil.",
+          "link": "wiki/tower-defense/board/"
+        },
+        {
+          "type": "new",
+          "title": "Runes, gravures et résonances",
+          "text": "Équipez vos tours dans Mon profil : leurs statistiques en tiennent compte.",
+          "link": "wiki/player/"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Profil, farm et fiches de tours",
+      "entries": [
+        {
+          "type": "new",
+          "title": "Mon profil",
+          "text": "Vos bonus d’alliance, vos talents et vos tours, gardés dans votre navigateur.",
+          "link": "wiki/player/"
+        },
+        {
+          "type": "new",
+          "title": "Optimiseur de farm",
+          "text": "Les meilleures vagues pour obtenir les ressources qu’il vous faut.",
+          "link": "wiki/fonderie/farm/"
+        },
+        {
+          "type": "better",
+          "title": "Statistiques des tours",
+          "text": "Progression du niveau 1 à 50 et de 0★ à 5★ : DPS moyen, dégâts par tir et portée.",
+          "link": "wiki/tower-defense/towers/"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "title": "Vagues détaillées",
+      "entries": [
+        {
+          "type": "better",
+          "title": "Bestiaire des vagues",
+          "text": "Filtres par zone, difficulté et boss, et une fiche par vague avec sa composition et ses PV totaux.",
+          "link": "wiki/tower-defense/waves/"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Vie des bugs",
+      "entries": [
+        {
+          "type": "new",
+          "title": "Calculateur de statistiques",
+          "text": "La fiche de chaque bug calcule ses statistiques selon la vague.",
+          "link": "wiki/tower-defense/bugs/"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Confort d’utilisation",
+      "entries": [
+        {
+          "type": "better",
+          "title": "Palette du Canvas",
+          "text": "Un clic sur une couleur copie son code.",
+          "link": "wiki/canvas/"
+        },
+        {
+          "type": "better",
+          "title": "Recettes de la Fonderie",
+          "text": "Une barre en bas de page pour changer de machine.",
+          "link": "wiki/fonderie/crafts/"
+        },
+        {
+          "type": "better",
+          "title": "Grille des vagues",
+          "text": "Choisissez une vague directement par son numéro.",
+          "link": "wiki/tower-defense/waves/"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "title": "Première version du wiki",
+      "entries": [
+        {
+          "type": "new",
+          "title": "Ouverture",
+          "text": "Tower-Defense, Fonderie, Forge, Items, Canvas et carte des talents en bêta sont réunis sur un seul site."
+        }
+      ]
+    }
+  ]
+}

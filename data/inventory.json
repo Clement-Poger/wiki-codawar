@@ -38,13 +38,13 @@
     "name": "Vitesse x3",
     "image": "../../assets/img/TowerDefense/Asset_item/vitesse_X3.png",
     "fallback": "3x",
-    "rarity": "mythic",
-    "rarityLabel": "Mythique",
+    "rarity": "legendary",
+    "rarityLabel": "Légendaire",
     "kind": "Fusion",
     "price": "",
-    "desc": "Débloque la vitesse ×3 en Tower Defense. (Nécessite Vitesse x2)",
+    "desc": "Débloque la vitesse ×3 en Tower Defense.",
     "obtain": "Fusion",
-    "obtainNote": "Disponible en boutique (nécessite Vitesse x2). Non disponible dans les coffres."
+    "obtainNote": "S’obtient en fusionnant 3 Vitesse x2. Absente des coffres."
   },
   {
     "id": "pierre-alliance",
@@ -55,7 +55,7 @@
     "rarityLabel": "Rare",
     "kind": "Boutique",
     "price": "",
-    "desc": "Permet de créer une alliance ou d'agrandir sa capacité de membres."
+    "desc": "Crée une alliance depuis la page Alliances. Elle est consommée à la création."
   },
   {
     "id": "saut-temps-2h",
@@ -64,10 +64,9 @@
     "fallback": "2H",
     "rarity": "time-skip",
     "rarityLabel": "Saut dans le temps",
-    "shopRarity": "Épique",
     "kind": "Saut dans le temps",
     "price": "",
-    "desc": "Avance le temps de 2 heures pour votre production de bits, vos coffres et vos cookies.",
+    "desc": "Verse aussitôt 2 h de rendement du Tower Defense et de crédits regagnés sur vos canvas, même au-delà du plafond.",
     "aliases": ["Saut dans le temps (2 h)"],
     "order": 1
   },
@@ -78,10 +77,9 @@
     "fallback": "6H",
     "rarity": "time-skip",
     "rarityLabel": "Saut dans le temps",
-    "shopRarity": "Épique",
     "kind": "Saut dans le temps",
     "price": "",
-    "desc": "Avance le temps de 6 heures pour votre production de bits, vos coffres et vos cookies.",
+    "desc": "Verse aussitôt 6 h de rendement du Tower Defense et de crédits regagnés sur vos canvas, même au-delà du plafond.",
     "aliases": ["Saut dans le temps (6 h)"],
     "order": 2
   },
@@ -92,10 +90,9 @@
     "fallback": "12H",
     "rarity": "time-skip",
     "rarityLabel": "Saut dans le temps",
-    "shopRarity": "Légendaire",
     "kind": "Saut dans le temps",
     "price": "",
-    "desc": "Avance le temps de 12 heures pour votre production de bits, vos coffres et vos cookies.",
+    "desc": "Verse aussitôt 12 h de rendement du Tower Defense et de crédits regagnés sur vos canvas, même au-delà du plafond.",
     "aliases": ["Saut dans le temps (12 h)"],
     "order": 3
   },
@@ -106,10 +103,9 @@
     "fallback": "1J",
     "rarity": "time-skip",
     "rarityLabel": "Saut dans le temps",
-    "shopRarity": "Légendaire",
     "kind": "Saut dans le temps",
     "price": "",
-    "desc": "Avance le temps de 1 jour pour votre production de bits, vos coffres et vos cookies.",
+    "desc": "Verse aussitôt 1 jour de rendement du Tower Defense et de crédits regagnés sur vos canvas, même au-delà du plafond.",
     "order": 4
   }
 ]

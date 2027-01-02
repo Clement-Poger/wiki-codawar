@@ -1,5 +1,8 @@
+import { allianceData } from "../shared/alliance-boosts.js";
 import { loadGameData } from "../shared/game-data.js";
+import { loadPlayerData } from "../shared/player-data.js";
 import { findRarity } from "../shared/rarities.js";
+import { getAverageLoot, getBugLoot } from "../shared/loot.js";
 import { DIFFICULTIES, TOTAL_WAVES } from "../shared/tower-data.js";
 import { setIcons } from "../shared/icons.js";
 import { resolveSiteAsset } from "../shared/site.js";
@@ -43,8 +46,15 @@ const ALL_MOBS_DROP_IDS = new Set(
   ),
 );
 
-// Écritures possibles du nom de chaque boss, d'après bugs.json
-const BOSS_NAME_ALIASES = new Map();
+// Boost d'alliance « Récupération » : plus de débris, quel que soit le Bug.
+const SALVAGE = allianceData.boosts.find(({ id }) => id === "salvage");
+const SALVAGE_MAX_LEVEL = SALVAGE.required_levels.length;
+const clampSalvage = (value) =>
+  Math.min(SALVAGE_MAX_LEVEL, Math.max(0, Math.round(Number(value)) || 0));
+
+// Quantités moyennes : plus elles sont petites, plus on garde de décimales.
+const formatAmount = (value) =>
+  new Intl.NumberFormat("fr-FR", { maximumFractionDigits: value < 1 ? 2 : value < 20 ? 1 : 0 }).format(value);
 
 const nameCollator = new Intl.Collator("fr", { sensitivity: "base" });
 
@@ -160,35 +170,6 @@ function createSpriteBox(candidates, name, className = "farm-drop-sprite") {
   return box;
 }
 
-function buildBugLabelLookup(wavesBugsData) {
-  const bySlug = new Map();
-  const labels = wavesBugsData?.meta?.bugLabels;
-  if (labels && typeof labels === "object") {
-    for (const [bugKey, label] of Object.entries(labels)) {
-      bySlug.set(normalizeSlug(bugKey), bugKey);
-      bySlug.set(normalizeSlug(label), bugKey);
-    }
-  }
-  return bySlug;
-}
-
-function resolveWaveBugKey(source, bugsMap, bugLabelLookup) {
-  const candidates = [
-    source.id,
-    normalizeSlug(source.id),
-    normalizeSlug(source.id).replace(/^bug-/, ""),
-    normalizeSlug(source.name),
-    normalizeSlug(source.name).replace(/^bug-/, ""),
-  ].filter(Boolean);
-
-  for (const candidate of candidates) {
-    if (candidate in bugsMap) return candidate;
-    const mapped = bugLabelLookup.get(candidate);
-    if (mapped && mapped in bugsMap) return mapped;
-  }
-  return null;
-}
-
 function getTotalBugsInWave(waveRecord) {
   if (
     Number.isFinite(waveRecord?.totalInGameCounter) &&
@@ -205,92 +186,45 @@ function getTotalBugsInWave(waveRecord) {
   return 0;
 }
 
-function getDropCountInWave(waveRecord, drop, bugLabelLookup) {
-  if (drop.allMobs) {
-    return getTotalBugsInWave(waveRecord);
+/** Retrouve un Bug par son identifiant, et un boss par son nom ou un ancien nom. */
+function buildBugFinder(bugsData) {
+  const bySlug = new Map();
+  for (const bug of Object.values(bugsData)) {
+    for (const name of [bug.id, bug.name, ...(bug.aliases || [])]) bySlug.set(normalizeSlug(name), bug);
   }
-
-  let count = 0;
-  const bugsMap = waveRecord.bugs || {};
-  const bossSlugs = Array.isArray(waveRecord.bossNames)
-    ? waveRecord.bossNames.map((name) => normalizeSlug(name))
-    : [];
-
-  const matchedBosses = new Set();
-
-  for (const source of drop.mobSources) {
-    const slugId = normalizeSlug(source.id);
-    const strippedId = slugId.replace(/^(boss|bug)-/, "");
-    const slugName = normalizeSlug(source.name);
-
-    const waveBugKey = resolveWaveBugKey(source, bugsMap, bugLabelLookup);
-    if (
-      waveBugKey &&
-      Number.isFinite(bugsMap[waveBugKey]) &&
-      bugsMap[waveBugKey] > 0
-    ) {
-      count += bugsMap[waveBugKey];
-    }
-
-    if (
-      (strippedId === "fork-fragment" || slugName === "fragment") &&
-      waveRecord.fragments > 0
-    ) {
-      count += waveRecord.fragments;
-    }
-    if (waveBugKey === "classic" && waveRecord.legacyCodeClassics > 0) {
-      count += waveRecord.legacyCodeClassics;
-    }
-    if (
-      (strippedId === "spam-larva" || strippedId === "larve-spam") &&
-      waveRecord.spamLarvaeMax > 0
-    ) {
-      count += waveRecord.spamLarvaeMax;
-    }
-
-    for (const bossSlug of bossSlugs) {
-      if (matchedBosses.has(bossSlug)) continue;
-      const aliases = BOSS_NAME_ALIASES.get(bossSlug) || [];
-      if (
-        bossSlug === slugName ||
-        bossSlug === slugId ||
-        bossSlug === strippedId ||
-        aliases.includes(slugId) ||
-        aliases.includes(strippedId)
-      ) {
-        matchedBosses.add(bossSlug);
-        count += 1;
-      }
-    }
-  }
-
-  if (count === 0 && drop.category === "boss") {
-    const coreSlug = normalizeSlug(drop.id).replace(/^core-/, "");
-    for (const bossSlug of bossSlugs) {
-      if (matchedBosses.has(bossSlug)) continue;
-      const aliases = BOSS_NAME_ALIASES.get(bossSlug) || [];
-      if (bossSlug === coreSlug || aliases.includes(coreSlug)) {
-        matchedBosses.add(bossSlug);
-        count += 1;
-      }
-    }
-  }
-
-  return count;
+  return (name) => bySlug.get(normalizeSlug(name));
 }
 
-function registerBossAliases(bugsData) {
-  for (const bug of Object.values(bugsData || {})) {
-    if (bug?.type !== "Boss") continue;
-    const slugs = [bug.name, bug.id.replace(/^boss-/, ""), ...(bug.aliases || [])].map(
-      normalizeSlug,
-    );
-    for (const slug of slugs) BOSS_NAME_ALIASES.set(slug, slugs);
+/** Tous les Bugs d'une vague, unités invoquées comprises : [{ bug, count }]. */
+function getWaveBugs(waveRecord, findBug) {
+  return [
+    ...Object.entries(waveRecord.bugs || {}),
+    ["fork-fragment", waveRecord.fragments],
+    ["classic", waveRecord.legacyCodeClassics],
+    ["spam-larva", waveRecord.spamLarvaeMax],
+    ...(waveRecord.bossNames || []).map((name) => [name, 1]),
+  ]
+    .filter(([, count]) => count > 0)
+    .map(([name, count]) => ({ bug: findBug(name), count }))
+    .filter(({ bug }) => bug);
+}
+
+/** Nombre de Bugs qui peuvent donner le débris, et quantité moyenne obtenue si tous sont détruits. */
+function getDropInWave(waveRecord, drop, mode, findBug) {
+  let count = 0;
+  let amount = 0;
+  for (const { bug, count: bugCount } of getWaveBugs(waveRecord, findBug)) {
+    // « Débris d'affinité » : la ressource propre de n'importe quel Bug, sauf les noyaux de boss.
+    const roll = getBugLoot(bug).find(({ item }) =>
+      drop.id === "affinity-debris" ? item === bug.drop && bug.type !== "Boss" : item === drop.id);
+    if (!roll) continue;
+    count += bugCount;
+    amount += bugCount * getAverageLoot(roll, mode);
   }
+  return { count, amount };
 }
 
 function buildDropsCatalog(bugsData, foundryData) {
-  registerBossAliases(bugsData);
   const itemImages = buildItemImagesMap(foundryData);
   const dropsById = new Map();
 
@@ -522,13 +456,13 @@ function getGlobalMaxWave(wavesBugsData) {
   return maxWave;
 }
 
-function findEarliestAppearance(wavesBugsData, bugLabelLookup, drop, diffKeys) {
+function findEarliestAppearance(wavesBugsData, findBug, drop, diffKeys) {
   let earliest = null;
   for (const dk of diffKeys) {
     const waves = wavesBugsData?.modes?.[dk]?.waves;
     if (!Array.isArray(waves)) continue;
     for (const waveRecord of waves) {
-      const count = getDropCountInWave(waveRecord, drop, bugLabelLookup);
+      const { count } = getDropInWave(waveRecord, drop, dk, findBug);
       const wave = Number(waveRecord.wave);
       if (count > 0) {
         const diffRank = DIFFICULTY_BY_KEY.get(dk)?.rank ?? 99;
@@ -564,7 +498,7 @@ function formatDifficultiesLabel(diffKeys) {
 
 function evaluateWaves({
   wavesBugsData,
-  bugLabelLookup,
+  findBug,
   selectedDrops,
   difficultyKeys,
   maxWave,
@@ -583,16 +517,16 @@ function evaluateWaves({
 
       const breakdown = [];
       let matchedCount = 0;
-      let totalTargetMobs = 0;
+      let totalAmount = 0;
 
       for (const drop of selectedDrops) {
-        const count = getDropCountInWave(waveRecord, drop, bugLabelLookup);
-        breakdown.push({ drop, count });
+        const { count, amount } = getDropInWave(waveRecord, drop, dk, findBug);
+        breakdown.push({ drop, count, amount });
         if (count > 0) {
           matchedCount += 1;
-          totalTargetMobs += count;
-          if (count > maxPerDrop.get(drop.id)) {
-            maxPerDrop.set(drop.id, count);
+          totalAmount += amount;
+          if (amount > maxPerDrop.get(drop.id)) {
+            maxPerDrop.set(drop.id, amount);
           }
         }
       }
@@ -611,7 +545,7 @@ function evaluateWaves({
           : [],
         breakdown,
         matchedCount,
-        totalTargetMobs,
+        totalAmount,
       });
     }
   }
@@ -622,7 +556,7 @@ function evaluateWaves({
     for (const b of entry.breakdown) {
       const cap = maxPerDrop.get(b.drop.id) || 0;
       b.maxInScope = cap;
-      b.ratio = cap > 0 ? b.count / cap : 0;
+      b.ratio = cap > 0 ? b.amount / cap : 0;
       ratioSum += b.ratio;
     }
     entry.balancedScore = dropCount > 0 ? ratioSum / dropCount : 0;
@@ -634,8 +568,8 @@ function evaluateWaves({
     }
 
     if (sortMode === "total") {
-      if (b.totalTargetMobs !== a.totalTargetMobs) {
-        return b.totalTargetMobs - a.totalTargetMobs;
+      if (b.totalAmount !== a.totalAmount) {
+        return b.totalAmount - a.totalAmount;
       }
       if (b.balancedScore !== a.balancedScore) {
         return b.balancedScore - a.balancedScore;
@@ -649,8 +583,8 @@ function evaluateWaves({
       if (Math.abs(b.balancedScore - a.balancedScore) > 1e-6) {
         return b.balancedScore - a.balancedScore;
       }
-      if (b.totalTargetMobs !== a.totalTargetMobs) {
-        return b.totalTargetMobs - a.totalTargetMobs;
+      if (b.totalAmount !== a.totalAmount) {
+        return b.totalAmount - a.totalAmount;
       }
       return a.diffRank - b.diffRank;
     }
@@ -658,8 +592,8 @@ function evaluateWaves({
     if (Math.abs(b.balancedScore - a.balancedScore) > 1e-6) {
       return b.balancedScore - a.balancedScore;
     }
-    if (b.totalTargetMobs !== a.totalTargetMobs) {
-      return b.totalTargetMobs - a.totalTargetMobs;
+    if (b.totalAmount !== a.totalAmount) {
+      return b.totalAmount - a.totalAmount;
     }
     if (a.wave !== b.wave) return a.wave - b.wave;
     return a.diffRank - b.diffRank;
@@ -742,6 +676,8 @@ async function initFarmOptimizer() {
   const metaNote = document.querySelector("[data-farm-meta]");
   const diffGroup = document.querySelector("[data-farm-difficulty-group]");
   const maxWaveInput = document.querySelector("[data-farm-max-wave-input]");
+  const salvageInput = document.querySelector("[data-farm-salvage-input]");
+  const salvageNote = document.querySelector("[data-farm-salvage-note]");
   const waveCapEl = document.querySelector("[data-farm-wave-cap]");
   const sortSelect = document.querySelector("[data-farm-sort]");
   const recipeSelect = document.querySelector("[data-farm-recipe-preset]");
@@ -756,7 +692,7 @@ async function initFarmOptimizer() {
   const resultsMeta = document.querySelector("[data-farm-results-meta]");
   const resultsContainer = document.querySelector("[data-farm-results]");
 
-  if (!diffGroup || !maxWaveInput || !dropsGrid || !resultsContainer) {
+  if (!diffGroup || !maxWaveInput || !salvageInput || !dropsGrid || !resultsContainer) {
     throw new Error("La page Optimiseur de Farm est incomplète.");
   }
 
@@ -770,7 +706,7 @@ async function initFarmOptimizer() {
     throw new Error(`Impossible de charger ${WAVES_BUGS_URL}`);
   }
 
-  const bugLabelLookup = buildBugLabelLookup(wavesBugsData);
+  const findBug = buildBugFinder(bugsData);
   const { dropsList, dropsById } = buildDropsCatalog(bugsData, foundryData);
   const recipePresets = buildRecipePresets(foundryData, dropsById);
   const globalMaxWave = getGlobalMaxWave(wavesBugsData);
@@ -806,8 +742,15 @@ async function initFarmOptimizer() {
     }
   }
 
+  const profileSalvage = clampSalvage(
+    loadPlayerData().bonuses.allianceDebrisPct / SALVAGE.per_level,
+  );
+
   const state = {
     difficulties: initialDiffs,
+    salvage: params.has("salvage")
+      ? clampSalvage(params.get("salvage"))
+      : profileSalvage,
     maxWave:
       Number.isFinite(urlMaxWave) &&
       urlMaxWave >= 1 &&
@@ -824,6 +767,12 @@ async function initFarmOptimizer() {
 
   sortSelect.value = state.sortMode;
   maxWaveInput.value = String(state.maxWave);
+  salvageInput.max = String(SALVAGE_MAX_LEVEL);
+  salvageInput.value = String(state.salvage);
+
+  // Le boost augmente tout d'autant : il change les quantités, pas le classement.
+  const showAmount = (amount) =>
+    formatAmount(amount * (1 + (state.salvage * SALVAGE.per_level) / 100));
 
   const getActiveDiffKeys = () =>
     CONCRETE_DIFF_KEYS.filter((k) => state.difficulties.has(k));
@@ -894,6 +843,11 @@ async function initFarmOptimizer() {
     } else {
       next.searchParams.delete("maxWave");
     }
+    if (state.salvage !== profileSalvage) {
+      next.searchParams.set("salvage", String(state.salvage));
+    } else {
+      next.searchParams.delete("salvage");
+    }
     if (state.sortMode !== "balanced") {
       next.searchParams.set("sort", state.sortMode);
     } else {
@@ -934,28 +888,27 @@ async function initFarmOptimizer() {
       return {
         available: false,
         noDiffSelected: true,
-        bestCount: 0,
+        bestAmount: 0,
         earliestInDiff: null,
         earliestAny: null,
       };
     }
 
-    let bestCount = 0;
+    let bestAmount = 0;
     for (const dk of diffs) {
       const waves = wavesBugsData?.modes?.[dk]?.waves;
       if (!Array.isArray(waves)) continue;
       for (const w of waves) {
         if (Number(w.wave) > state.maxWave) continue;
-        const c = getDropCountInWave(w, drop, bugLabelLookup);
-        if (c > bestCount) bestCount = c;
+        bestAmount = Math.max(bestAmount, getDropInWave(w, drop, dk, findBug).amount);
       }
     }
-    if (bestCount > 0) {
-      return { available: true, noDiffSelected: false, bestCount };
+    if (bestAmount > 0) {
+      return { available: true, noDiffSelected: false, bestAmount };
     }
     const earliestInDiff = findEarliestAppearance(
       wavesBugsData,
-      bugLabelLookup,
+      findBug,
       drop,
       diffs,
     );
@@ -963,20 +916,21 @@ async function initFarmOptimizer() {
       earliestInDiff ||
       findEarliestAppearance(
         wavesBugsData,
-        bugLabelLookup,
+        findBug,
         drop,
         CONCRETE_DIFF_KEYS,
       );
     return {
       available: false,
       noDiffSelected: false,
-      bestCount: 0,
+      bestAmount: 0,
       earliestInDiff,
       earliestAny,
     };
   };
 
   const renderControls = () => {
+    salvageNote.textContent = `/ ${SALVAGE_MAX_LEVEL} · +${state.salvage * SALVAGE.per_level} % de débris`;
     const allChecked = areAllDiffsChecked();
     for (const btn of diffButtons) {
       const key = btn.dataset.difficulty;
@@ -1078,9 +1032,7 @@ async function initFarmOptimizer() {
       const statusEl = document.createElement("span");
       statusEl.className = "farm-drop-status";
       if (scope.available) {
-        statusEl.textContent = drop.allMobs
-          ? `Max ×${scope.bestCount} mobs`
-          : `Jusqu'à ×${scope.bestCount} / vague`;
+        statusEl.textContent = `Jusqu’à ≈ ${showAmount(scope.bestAmount)} / vague`;
       } else {
         statusEl.classList.add("is-locked");
         if (scope.noDiffSelected) {
@@ -1185,7 +1137,7 @@ async function initFarmOptimizer() {
 
     const { ranked, maxPerDrop, combinedPlan } = evaluateWaves({
       wavesBugsData,
-      bugLabelLookup,
+      findBug,
       selectedDrops,
       difficultyKeys: activeDiffKeys,
       maxWave: state.maxWave,
@@ -1208,7 +1160,7 @@ async function initFarmOptimizer() {
         const text = document.createElement("span");
         const earliestInDiff = findEarliestAppearance(
           wavesBugsData,
-          bugLabelLookup,
+          findBug,
           drop,
           activeDiffKeys,
         );
@@ -1216,7 +1168,7 @@ async function initFarmOptimizer() {
           earliestInDiff ||
           findEarliestAppearance(
             wavesBugsData,
-            bugLabelLookup,
+            findBug,
             drop,
             CONCRETE_DIFF_KEYS,
           );
@@ -1369,13 +1321,18 @@ async function initFarmOptimizer() {
       countEl.className = "farm-breakdown-count";
       countEl.textContent =
         item.count > 0
-          ? item.drop.allMobs
-            ? `×${item.count} mobs`
-            : `×${item.count}`
+          ? `≈ ${showAmount(item.amount)}`
           : "Absent";
 
       main.append(nameEl, countEl);
       row.append(main);
+
+      if (item.count > 0) {
+        const note = document.createElement("p");
+        note.className = "farm-breakdown-note";
+        note.textContent = `Par vague, pour ${item.count} ${item.count > 1 ? "Bugs détruits" : "Bug détruit"}`;
+        row.append(note);
+      }
 
       if (item.maxInScope > 0) {
         const track = document.createElement("div");
@@ -1457,7 +1414,7 @@ async function initFarmOptimizer() {
           tag.className = "farm-mini-tag";
           tag.append(document.createTextNode(`${b.drop.name} `));
           const strong = document.createElement("strong");
-          strong.textContent = `×${b.count}`;
+          strong.textContent = `≈ ${showAmount(b.amount)}`;
           tag.append(strong);
           tags.append(tag);
         }
@@ -1514,7 +1471,7 @@ async function initFarmOptimizer() {
           tag.append(document.createTextNode(`${b.drop.name} `));
           if (b.count > 0) {
             const strong = document.createElement("strong");
-            strong.textContent = `×${b.count}`;
+            strong.textContent = `≈ ${showAmount(b.amount)}`;
             tag.append(strong);
           }
           tags.append(tag);
@@ -1528,7 +1485,7 @@ async function initFarmOptimizer() {
         scoreEl.textContent =
           selectedDrops.length > 1
             ? `Équilibre : ${Math.round(alt.balancedScore * 100)} %`
-            : `×${alt.totalTargetMobs} cibles`;
+            : `≈ ${showAmount(alt.totalAmount)} par vague`;
 
         const link = document.createElement("a");
         link.className = "farm-cta-btn farm-cta-btn--small";
@@ -1561,6 +1518,14 @@ async function initFarmOptimizer() {
       state.maxWave = val;
       syncAll();
     }
+  });
+
+  salvageInput.addEventListener("input", () => {
+    state.salvage = clampSalvage(salvageInput.value);
+    syncAll();
+  });
+  salvageInput.addEventListener("change", () => {
+    salvageInput.value = String(state.salvage);
   });
 
   sortSelect?.addEventListener("change", () => {

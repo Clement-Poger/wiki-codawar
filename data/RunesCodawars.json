@@ -28,7 +28,7 @@
       ],
       "template": {
         "id": "template-burn",
-        "name": "Gabarit Brûlure",
+        "name": "Gabarit de Brûlure",
         "image": "big_gabarit_3_sprite.png"
       },
       "stat": "burnPct",
@@ -67,7 +67,7 @@
       ],
       "template": {
         "id": "template-momentum",
-        "name": "Gabarit Élan",
+        "name": "Gabarit d'Élan",
         "image": "big_gabarit_5_sprite.png"
       },
       "stat": "attackSpeedPct",
@@ -107,7 +107,7 @@
       ],
       "template": {
         "id": "template-plunder",
-        "name": "Gabarit Pillage",
+        "name": "Gabarit de Pillage",
         "image": "big_gabarit_8_sprite.png"
       },
       "effect": {
@@ -145,7 +145,7 @@
       ],
       "template": {
         "id": "template-ricochet",
-        "name": "Gabarit Ricochet",
+        "name": "Gabarit de Ricochet",
         "image": "big_gabarit_1_sprite.png"
       },
       "stat": "multiTargetPct",
@@ -186,7 +186,7 @@
       ],
       "template": {
         "id": "template-echo",
-        "name": "Gabarit Écho",
+        "name": "Gabarit d'Écho",
         "image": "big_gabarit_4_sprite.png"
       },
       "stat": "echoPct",
@@ -225,7 +225,7 @@
       ],
       "template": {
         "id": "template-freeze",
-        "name": "Gabarit Gel",
+        "name": "Gabarit de Gel",
         "image": "big_gabarit_6_sprite.png"
       },
       "effect": {
@@ -265,7 +265,7 @@
       ],
       "template": {
         "id": "template-overcharge",
-        "name": "Gabarit Surcharge",
+        "name": "Gabarit de Surcharge",
         "image": "big_gabarit_2_sprite.png"
       },
       "stat": "overchargeMult",
@@ -305,7 +305,7 @@
       ],
       "template": {
         "id": "template-fracture",
-        "name": "Gabarit Fracture",
+        "name": "Gabarit de Fracture",
         "image": "big_gabarit_7_sprite.png"
       },
       "stat": "fracturePct",

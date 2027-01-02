@@ -40,7 +40,7 @@ async function renderBugCatalog() {
     const [sortBy, direction] = sort.value.split("-");
     const multiplier = direction === "desc" ? -1 : 1;
     const visibleBugs = bugs.filter(bug =>
-      `${bug.name} ${bug.type} ${formatBugArrival(bug, bugsById)} ${bug.drop} ${bug["glint-color"]}`
+      `${bug.name} ${bug.type} ${formatBugArrival(bug, bugsById)} ${bug.dropName} ${bug["glint-color"]}`
         .toLocaleLowerCase("fr")
         .includes(query)
     );

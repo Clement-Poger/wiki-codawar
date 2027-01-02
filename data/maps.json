@@ -5,7 +5,7 @@
     "src": "../../assets/img/TowerDefense/maps/open_space.png",
     "from": 1,
     "to": 10,
-    "board_image": "../../assets/img/maps/open-space.png",
+    "board_image": "../../assets/img/maps/open-space.avif",
     "path": [[0, 2.5], [20.5, 2.5], [20.5, 5.5], [3.5, 5.5], [3.5, 9.5], [24, 9.5]],
     "slots": [[3, 0], [9, 0], [15, 0], [21, 3], [16, 6], [12, 6], [7, 6], [1, 6], [10, 10], [19, 10]]
   },
@@ -15,7 +15,7 @@
     "src": "../../assets/img/TowerDefense/maps/salle_des_serveurs.png",
     "from": 11,
     "to": 20,
-    "board_image": "../../assets/img/maps/server-room.png",
+    "board_image": "../../assets/img/maps/server-room.avif",
     "path": [[0, 0.5], [4.5, 0.5], [4.5, 11.5], [10.5, 11.5], [10.5, 0.5], [16.5, 0.5], [16.5, 11.5], [21.5, 11.5], [21.5, 5.5], [24, 5.5]],
     "slots": [[2, 1], [6, 5], [2, 9], [7, 9], [12, 7], [7, 1], [13, 2], [13, 9], [18, 9], [22, 7]]
   },
@@ -25,7 +25,7 @@
     "src": "../../assets/img/TowerDefense/maps/cafetaria.png",
     "from": 21,
     "to": 30,
-    "board_image": "../../assets/img/maps/cafeteria.png",
+    "board_image": "../../assets/img/maps/cafeteria.avif",
     "path": [[0, 6.5], [3.5, 6.5], [3.5, 0.5], [8.5, 0.5], [8.5, 11.5], [13.5, 11.5], [13.5, 0.5], [18.5, 0.5], [18.5, 11.5], [24, 11.5]],
     "slots": [[1, 8], [5, 3], [5, 1], [5, 8], [10, 9], [11, 3], [15, 2], [20, 5], [16, 8], [20, 9]]
   },
@@ -35,7 +35,7 @@
     "src": "../../assets/img/TowerDefense/maps/salle_de_reunion.png",
     "from": 31,
     "to": 40,
-    "board_image": "../../assets/img/maps/meeting-room.png",
+    "board_image": "../../assets/img/maps/meeting-room.avif",
     "path": [[0, 5.5], [5.5, 5.5], [5.5, 1.5], [20.5, 1.5], [20.5, 7.5], [9.5, 7.5], [9.5, 10.5], [24, 10.5]],
     "slots": [[2, 3], [3, 0], [9, 3], [14, 2], [22, 3], [17, 4], [19, 8], [13, 8], [12, 5], [6, 8]]
   },
@@ -45,7 +45,7 @@
     "src": "../../assets/img/TowerDefense/maps/production.png",
     "from": 41,
     "to": 50,
-    "board_image": "../../assets/img/maps/production.png",
+    "board_image": "../../assets/img/maps/production.avif",
     "path": [[0, 1.5], [10.5, 1.5], [10.5, 6.5], [2.5, 6.5], [2.5, 10.5], [15.5, 10.5], [15.5, 3.5], [21.5, 3.5], [21.5, 8.5], [24, 8.5]],
     "slots": [[2, 2], [7, 3], [12, 2], [0, 8], [6, 8], [11, 8], [13, 4], [18, 5], [22, 1], [19, 9]]
   },
@@ -55,7 +55,7 @@
     "src": "../../assets/img/TowerDefense/maps/l_effondrement.png",
     "from": 51,
     "to": 51,
-    "board_image": "../../assets/img/maps/collapse.png",
+    "board_image": "../../assets/img/maps/collapse.avif",
     "path": [
       [0, 5.5],
       [2.5, 5.5],

@@ -136,15 +136,25 @@ function getLines(plan, chutePerMinute) {
     const fastest = edges.reduce((sum, edge) => sum + edge.amount * lines.get(edge.to).pace, 0);
     const isShared = goals.size > 1 || edges.length > 1;
     const needed = isShared ? fastest : planned;
-    const used = edges.length ? ceil(needed / capacity) : 0;
-    // Un seul client et la moitié de la production suffit à chacun : un aiguillage partage la machine.
-    const client = edges.length === 1 && lines.get(edges[0].to);
-    const isSplit = Boolean(target) && !node.byproduct && client && client.delivered + client.used === 1
-      && Math.max(needed, target.amount) <= capacity / 2 + 1e-6;
+    // Chaque aiguillage garantit au pire la moitié de ce qu'il reçoit. Si cette part suffit à chaque
+    // client et au monte-charge, une seule machine les sert tous.
+    const clients = edges.map((edge) => {
+      const client = lines.get(edge.to);
+      const count = client.delivered + client.used;
+      return { count, amount: (edge.amount * (count > 1 ? client.pace : client.minPace)) / count };
+    });
+    const splits = clients.reduce((sum, { count }) => sum + count, 0);
+    const required = Math.max(target?.amount || 0, ...clients.map(({ amount }) => amount)) * 2 ** splits;
+    const isSplit = Boolean(target) && !node.byproduct && splits > 0 && required <= capacity + 1e-6;
+    const used = isSplit ? 1 : edges.length ? ceil(needed / capacity) : 0;
     const delivered = target && !isSplit ? ceil(target.amount / capacity) : 0;
     const made = isSplit ? capacity : delivered * capacity + Math.min(used * capacity, fastest);
-    // pace : vitesse possible par rapport au débit prévu.
-    lines.set(node.item, { isShared, isSplit, goals, capacity, delivered, used, pace: made / node.amount });
+    // pace : vitesse possible par rapport au débit prévu ; minPace : celle qu'il faut au moins.
+    const pace = made / node.amount;
+    const minPace = isSplit ? required / node.amount
+      : !edges.length ? 1
+        : edges.length === 1 && !target && splits === 1 ? clients[0].amount / node.amount : pace;
+    lines.set(node.item, { isShared, isSplit, goals, capacity, delivered, used, pace, minPace });
   }
   return lines;
 }
@@ -250,7 +260,7 @@ function createModel({ plan, columns, buildings, belts, chutePerMinute, free = f
     }
     const makers = group.filter((machine) => !machine.forLift);
     const rest = line.capacity - uses.reduce((sum, use) => sum + use.amount, 0);
-    addNets(node.item, makers.map(toSource), line.isSplit ? [...uses, { lift, amount: rest }] : uses);
+    addNets(node.item, makers.map(toSource), line.isSplit ? [...uses, { lift, amount: Math.max(rest, target.amount) }] : uses);
     if (node.byproduct && makers.length)
       addNets(node.byproduct.item, makers.map((machine) => ({ machine, sorter: true })), [
         { lift: { kind: "output", ...node.byproduct, bonus: true }, amount: extra * makers.length },

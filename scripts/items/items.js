@@ -647,6 +647,7 @@ function parseCatalog(chestStats, metadataCatalog, bugsData, foundryData) {
 
           itemsMap.set(id, {
             id: meta?.id || id,
+            dropKey: id,
             name: meta?.name || itemName,
             rarity: rarityMeta.key,
             rarityLabel: rarityMeta.label,
@@ -2049,6 +2050,10 @@ async function initItemsPage() {
   chestSelect?.addEventListener("change", render);
   sortSelect?.addEventListener("change", render);
 
+  // Tri demandé par un lien, par exemple ?sort=cost-asc
+  const requestedSort = new URLSearchParams(window.location.search).get("sort");
+  if ([...(sortSelect?.options || [])].some((option) => option.value === requestedSort)) sortSelect.value = requestedSort;
+
   render();
 
   const requestedItemId = new URLSearchParams(window.location.search).get("item");
@@ -2056,7 +2061,7 @@ async function initItemsPage() {
     const key = normalizeKey(requestedItemId);
     const requestedItem =
       itemsById.get(key) ||
-      scopedItems.find((item) => normalizeKey(item.name) === key);
+      scopedItems.find((item) => normalizeKey(item.name) === key || item.dropKey === key);
     if (requestedItem && !requestedItem.isMobDrop && !requestedItem.isForgeItem) {
       openModal(requestedItem, { pushHistory: false });
     }

@@ -503,6 +503,14 @@
           "sign": "×",
           "step": 0.05,
           "placeholder": "0"
+        },
+        {
+          "key": "specKernelEntryMult",
+          "label": "Kernel : multiplicateur à l’entrée en zone",
+          "unit": "",
+          "sign": "×",
+          "step": 0.5,
+          "placeholder": "0"
         }
       ],
       "image": "assets/img/TowerDefense/Asset/gif_gallery/rubber_duck.gif"
@@ -632,11 +640,11 @@
         },
         {
           "key": "ruleExtraHeartsLevel",
-          "label": "Cœurs en plus (niveaux acquis)",
+          "label": "Cœurs en plus (niveau 0 à 2)",
           "unit": "cœurs",
           "sign": "+",
           "step": 1,
-          "max": 5,
+          "max": 2,
           "placeholder": "0"
         },
         {
@@ -713,7 +721,7 @@
         },
         {
           "key": "ruleEnchantment",
-          "label": "Enchantement des tourelles (à venir — +1 emplacement)",
+          "label": "Enchantement des tourelles — +1 emplacement par tourelle",
           "type": "boolean"
         }
       ],
@@ -1152,6 +1160,7 @@
     "specRollbackPeriodSec",
     "specErasePeriodSec",
     "specOracleToughMult",
+    "specKernelEntryMult",
     "weakHordeCount",
     "weakHeisenbugPhaseSec",
     "weakEncryptedHits",

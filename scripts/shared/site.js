@@ -2,7 +2,6 @@ import { setIcons } from "./icons.js";
 import { loadGameData } from "./game-data.js";
 import { findRarity } from "./rarities.js";
 const siteRoot = new URL("../../", import.meta.url);
-const bugsDataFile = new URL("data/bugs.json", siteRoot);
 const paletteDataFile = new URL("data/codawar-palette.json", siteRoot);
 const canvasToolsDataFile = new URL("data/canvas-tools.json", siteRoot);
 const canvasInventoryDataFile = new URL("data/canvas-inventory.json", siteRoot);
@@ -96,13 +95,10 @@ export async function loadPaletteData() {
 }
 
 export async function loadBugsData() {
-  bugsDataPromise ??= fetch(bugsDataFile).then(response => {
-    if (!response.ok) {
-      throw new Error(`Impossible de charger les données des bugs : ${response.status}`);
-    }
-
-    return response.json();
-  }).then(data => {
+  bugsDataPromise ??= Promise.all([
+    loadGameData("data/bugs.json"),
+    loadGameData("data/item-catalog.json")
+  ]).then(([data, { mob_drops: drops }]) => {
     if (!data || typeof data !== "object" || Array.isArray(data)) {
       throw new Error("Le fichier bugs.json doit contenir un objet de bugs.");
     }
@@ -130,7 +126,8 @@ export async function loadBugsData() {
       }
     });
 
-    return bugs;
+    // « drop » est un identifiant : les pages affichent le nom du catalogue.
+    return bugs.map(bug => ({ ...bug, dropName: drops[bug.drop]?.name || bug.drop }));
   });
 
   return bugsDataPromise;
