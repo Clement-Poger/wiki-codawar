@@ -6,6 +6,9 @@
     "accent": "var(--color-rarity-rare)",
     "image": "assets/img/Boutique/Asset_boutique/buyable_box_open.png",
     "price": "30 bits",
+    "price_bits": 30,
+    "items_per_box": 3,
+    "upgrades_to": "Lootbox standard",
     "odds": {
       "weights": {
         "Commun": 62,
@@ -25,6 +28,9 @@
     "accent": "var(--color-rarity-epic)",
     "image": "assets/img/Boutique/Asset_boutique/buyable_box_open.png",
     "price": "60 bits",
+    "price_bits": 60,
+    "items_per_box": 3,
+    "upgrades_to": "Grande lootbox",
     "odds": {
       "weights": {
         "Commun": 55,
@@ -45,6 +51,9 @@
     "accent": "var(--color-rarity-legendary)",
     "image": "assets/img/Boutique/Asset_boutique/buyable_box_open.png",
     "price": "150 bits",
+    "price_bits": 150,
+    "items_per_box": 3,
+    "upgrades_to": "Lootbox ultime",
     "odds": {
       "weights": {
         "Peu commun": 40,
@@ -66,6 +75,8 @@
     "accent": "var(--color-rarity-mythic)",
     "image": "assets/img/Boutique/Asset_boutique/buyable_box_open.png",
     "price": "400 bits",
+    "price_bits": 400,
+    "items_per_box": 3,
     "odds": {
       "weights": {
         "Rare": 45,
@@ -80,6 +91,46 @@
       ],
       "time_skip_pct": 3
     }
+  },
+  {
+    "key": "Hello World",
+    "label": "Hello World",
+    "tag": "Série 1",
+    "series": true,
+    "temporary": false,
+    "accent": "var(--color-rarity-mythic)",
+    "image": "assets/img/Boutique/Asset_boutique/serie_1_hello_world.png",
+    "price": "150 bits",
+    "price_bits": 150,
+    "items_per_box": 3,
+    "contents": "3 tourelles de la série",
+    "odds": {
+      "weights": {
+        "Commun": 43.9,
+        "Peu commun": 30.9,
+        "Rare": 19,
+        "Épique": 5.65,
+        "Légendaire": 0.4,
+        "Mythique": 0.15
+      },
+      "luck_rarities": [
+        "Épique",
+        "Légendaire",
+        "Mythique"
+      ],
+      "time_skip_pct": 0
+    }
+  },
+  {
+    "key": "Breaking Changes",
+    "label": "Breaking Changes",
+    "tag": "Série 2",
+    "series": true,
+    "coming_soon": true,
+    "temporary": false,
+    "accent": "var(--muted)",
+    "image": "",
+    "note": "Bientôt disponible dans le jeu."
   },
   {
     "key": "1h",

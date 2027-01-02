@@ -51,3 +51,40 @@ export function applyLootboxBonuses(stats, chests, bonuses) {
   }
   return result;
 }
+
+/** Bits de consolation reçus en moyenne par tirage, lus dans son libellé : « (6 à 15 bits) ». */
+function getConsolationBits(groups) {
+  for (const [label, { Global: rate }] of Object.entries(groups)) {
+    const range = label.match(/^Lot de consolation \((\d+) à (\d+)/);
+    if (range) return ((rate / 100) * (Number(range[1]) + Number(range[2]))) / 2;
+  }
+  return 0;
+}
+
+/**
+ * Renvoie une fonction (coffre, objet) → bits dépensés en moyenne pour obtenir l'objet, ou null.
+ * Chaque tirage du coffre (items_per_box) donne un objet ou un lot de consolation.
+ * Coût = (prix − bits de consolation) ÷ exemplaires par coffre. Un « Coffre supérieur » ouvre
+ * gratuitement le coffre suivant (upgrades_to) : ses objets et ses bits comptent aussi.
+ */
+export function createCostFinder(stats, chests) {
+  const byKey = new Map(chests.map((chest) => [chest.key, chest]));
+  const getYield = (key, item) => {
+    const groups = stats[key];
+    const chest = byKey.get(key);
+    const rates = Object.entries(groups)
+      .filter(([group]) => group !== "Garantie")
+      .map(([, entries]) => entries[item] || 0);
+    const own = { count: (chest.items_per_box * sum(rates)) / 100, bits: chest.items_per_box * getConsolationBits(groups) };
+    if (!chest.upgrades_to || !groups["Coffre supérieur"]) return own;
+    const chance = groups["Coffre supérieur"].Global / 100;
+    const next = getYield(chest.upgrades_to, item);
+    return { count: own.count + chance * next.count, bits: own.bits + chance * next.bits };
+  };
+  return (key, item) => {
+    const price = byKey.get(key)?.price_bits;
+    if (!price) return null;
+    const { count, bits } = getYield(key, item);
+    return count > 0 ? (price - bits) / count : null;
+  };
+}

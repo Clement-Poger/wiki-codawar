@@ -253,5 +253,45 @@
       "Saut dans le temps (12 h)": 0.29,
       "Saut dans le temps (1 jour)": 0.16
     }
+  },
+  "Hello World": {
+    "Garantie": {
+      "Épique": 50,
+      "Légendaire": 400,
+      "Mythique": 1600
+    },
+    "Commun": {
+      "Global": 43.9,
+      "Curl": 14.6,
+      "Proxy": 14.6,
+      "Timeout": 14.6
+    },
+    "Peu commun": {
+      "Global": 30.9,
+      "Broadcast": 10.3,
+      "Hotfix": 10.3,
+      "Rubber Duck": 10.3
+    },
+    "Rare": {
+      "Global": 19,
+      "Antivirus": 6.3,
+      "Garbage Collector": 6.3,
+      "Mutex": 6.3
+    },
+    "Épique": {
+      "Global": 5.65,
+      "CI/CD Pipeline": 1.88,
+      "Rollback": 1.88,
+      "Scanner": 1.88
+    },
+    "Légendaire": {
+      "Global": 0.4,
+      "Cluster": 0.2,
+      "Rm -rf": 0.2
+    },
+    "Mythique": {
+      "Global": 0.15,
+      "Oracle": 0.15
+    }
   }
 }

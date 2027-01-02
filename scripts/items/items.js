@@ -1,7 +1,7 @@
 import { loadGameData } from "../shared/game-data.js";
 import { ITEM_CATEGORIES, RARITIES } from "../shared/rarities.js";
 import { resolveSiteAsset } from "../shared/site.js";
-import { applyLootboxBonuses, hasLootboxBonus } from "../shared/lootbox-odds.js";
+import { applyLootboxBonuses, createCostFinder, hasLootboxBonus } from "../shared/lootbox-odds.js";
 import { loadPlayerData } from "../shared/player-data.js";
 import { setIcons } from "../shared/icons.js";
 import {
@@ -118,6 +118,11 @@ function resolveAssetPath(rawPath) {
 
 function formatRate(rate) {
   return `${rateFormatter.format(rate)} %`;
+}
+
+/** Bits dépensés en moyenne pour obtenir un exemplaire. */
+function formatCost(cost) {
+  return `≈ ${rateFormatter.format(cost < 10 ? Math.round(cost * 10) / 10 : Math.round(cost))} bits`;
 }
 
 function buildMetadataCatalog(inventoryData, towersData, canvasInventoryData, canvasToolsData) {
@@ -557,7 +562,7 @@ function linkFoundryUsage(items) {
 }
 
 function parseCatalog(chestStats, metadataCatalog, bugsData, foundryData) {
-  const chestList = CHEST_DEFINITIONS.filter((chest) => chest.key in chestStats);
+  const chestList = CHEST_DEFINITIONS.filter((chest) => chest.coming_soon || chest.key in chestStats);
   for (const key of Object.keys(chestStats)) {
     if (!chestList.some((chest) => chest.key === key)) {
       chestList.push({
@@ -570,12 +575,13 @@ function parseCatalog(chestStats, metadataCatalog, bugsData, foundryData) {
     }
   }
 
+  const getCost = createCostFinder(chestStats, chestList);
   const chests = [];
   const itemsMap = new Map();
   const matchedMetaKeys = new Set();
 
   for (const chestDef of chestList) {
-    const groups = chestStats[chestDef.key];
+    const groups = chestStats[chestDef.key] || (chestDef.coming_soon ? {} : null);
     if (!groups || typeof groups !== "object") continue;
 
     const guaranteesMap = groups.Garantie && typeof groups.Garantie === "object"
@@ -672,6 +678,7 @@ function parseCatalog(chestStats, metadataCatalog, bugsData, foundryData) {
           chestLabel: chestDef.label,
           temporary: chestDef.temporary,
           rate,
+          cost: getCost(chestDef.key, itemName),
           pity
         });
       }
@@ -786,10 +793,12 @@ function getActiveItemStats(item, activeChestKeys) {
 
   const bestRate = Math.max(...drops.map((drop) => drop.rate));
   const bestDrops = drops.filter((drop) => drop.rate === bestRate);
+  const paidDrops = drops.filter((drop) => drop.cost).sort((a, b) => a.cost - b.cost);
   return {
     drops,
     bestRate,
     bestDrops,
+    cheapest: paidDrops[0] || null,
     isNonChest: false,
     isMobDrop: false,
     isForgeItem: false
@@ -859,6 +868,9 @@ function createChestStatCard(chest, isSelected, onToggleSelect) {
   card.setAttribute("aria-pressed", String(isSelected));
   if (isSelected) card.classList.add("is-selected");
   if (chest.temporary) card.classList.add("is-temporary");
+  if (chest.series) card.classList.add("is-series");
+  // Sans taux connus, il n'y a aucun objet à filtrer.
+  card.disabled = chest.rarities.length === 0;
 
   const header = document.createElement("div");
   header.className = "chest-stat-head";
@@ -887,7 +899,7 @@ function createChestStatCard(chest, isSelected, onToggleSelect) {
 
   const tag = document.createElement("span");
   tag.className = "chest-stat-tag";
-  tag.textContent = chest.temporary ? "Temporaire" : "Lootbox";
+  tag.textContent = chest.tag || (chest.temporary ? "Temporaire" : "Lootbox");
 
   const title = document.createElement("h3");
   title.className = "chest-stat-title";
@@ -899,6 +911,13 @@ function createChestStatCard(chest, isSelected, onToggleSelect) {
     price.className = "chest-stat-price";
     price.textContent = chest.price;
     headText.append(price);
+  }
+  for (const text of [chest.contents, chest.note]) {
+    if (!text) continue;
+    const line = document.createElement("span");
+    line.className = text === chest.note ? "chest-stat-note" : "chest-stat-contents";
+    line.textContent = text;
+    headText.append(line);
   }
   header.append(headText);
   card.append(header);
@@ -975,9 +994,20 @@ function createChestStatCard(chest, isSelected, onToggleSelect) {
   return card;
 }
 
-function compareItemsWithinGroup(entryA, entryB, sortValue) {
+/** Coût dans le coffre choisi, sinon dans le coffre le plus rentable. Sans coût, l'objet passe en dernier. */
+function getSortCost({ drops, cheapest }, selectedOrigin) {
+  const selected = drops.find((drop) => drop.chestKey === selectedOrigin);
+  return (selected || cheapest)?.cost || Number.MAX_VALUE;
+}
+
+function compareItemsWithinGroup(entryA, entryB, sortValue, selectedOrigin) {
   const { item: a, stats: statsA } = entryA;
   const { item: b, stats: statsB } = entryB;
+
+  if (sortValue === "cost-asc") {
+    return getSortCost(statsA, selectedOrigin) - getSortCost(statsB, selectedOrigin)
+      || nameCollator.compare(a.name, b.name);
+  }
 
   if (sortValue === "rate-desc") {
     if (statsB.bestRate !== statsA.bestRate) return statsB.bestRate - statsA.bestRate;
@@ -1171,7 +1201,7 @@ function createItemCard(item, stats, selectedOrigin, onOpenModal) {
     for (const drop of visibleDrops) {
       const row = document.createElement("div");
       row.className = "item-drop-row";
-      if (drop.rate === stats.bestRate) {
+      if (stats.cheapest ? drop === stats.cheapest : drop.rate === stats.bestRate) {
         row.classList.add("is-best");
       }
 
@@ -1180,6 +1210,11 @@ function createItemCard(item, stats, selectedOrigin, onOpenModal) {
 
       const rateValue = document.createElement("strong");
       rateValue.textContent = formatRate(drop.rate);
+      if (drop.cost) {
+        const cost = document.createElement("small");
+        cost.textContent = formatCost(drop.cost);
+        rateValue.append(cost);
+      }
 
       row.append(chestName, rateValue);
       dropsWrap.append(row);
@@ -1334,20 +1369,25 @@ function renderModalContent(
 
     const bestEyebrow = document.createElement("p");
     bestEyebrow.className = "item-best-eyebrow";
-    bestEyebrow.textContent = stats.bestDrops.length > 1
-      ? "Meilleurs coffres"
-      : "Meilleur coffre";
+    bestEyebrow.textContent = stats.cheapest
+      ? "Coffre le plus rentable"
+      : stats.bestDrops.length > 1 ? "Meilleurs coffres" : "Meilleur coffre";
 
     const bestValue = document.createElement("p");
     bestValue.className = "item-best-value";
-    bestValue.textContent = `${stats.bestDrops.map((d) => d.chestLabel).join(" / ")} — ${formatRate(stats.bestRate)}`;
+    bestValue.textContent = stats.cheapest
+      ? `${stats.cheapest.chestLabel} — ${formatCost(stats.cheapest.cost)}`
+      : `${stats.bestDrops.map((d) => d.chestLabel).join(" / ")} — ${formatRate(stats.bestRate)}`;
 
     const bestSub = document.createElement("p");
     bestSub.className = "item-best-sub";
     const chestCount = stats.drops.length;
-    bestSub.textContent = chestCount > 1
-      ? `Disponible dans ${chestCount} coffres affichés.`
-      : "Disponible uniquement dans ce coffre.";
+    bestSub.textContent = [
+      stats.cheapest && "C’est ce que vous dépensez en moyenne pour en obtenir un.",
+      chestCount > 1
+        ? `Disponible dans ${chestCount} coffres affichés.`
+        : "Disponible uniquement dans ce coffre."
+    ].filter(Boolean).join(" ");
 
     bestBox.append(bestEyebrow, bestValue, bestSub);
     modalBody.append(bestBox);
@@ -1363,7 +1403,7 @@ function renderModalContent(
     for (const drop of stats.drops) {
       const li = document.createElement("li");
       li.className = "item-chest-bar-row";
-      if (drop.rate === stats.bestRate) {
+      if (stats.cheapest ? drop === stats.cheapest : drop.rate === stats.bestRate) {
         li.classList.add("is-best");
       }
 
@@ -1376,7 +1416,7 @@ function renderModalContent(
 
       const rate = document.createElement("span");
       rate.className = "item-chest-rate";
-      rate.textContent = formatRate(drop.rate);
+      rate.textContent = drop.cost ? `${formatRate(drop.rate)} · ${formatCost(drop.cost)}` : formatRate(drop.rate);
 
       head.append(name, rate);
 
@@ -1633,6 +1673,7 @@ async function initItemsPage() {
     chestsGroup.append(allChestsOption);
 
     for (const chest of activeChests) {
+      if (!chest.rarities.length) continue;
       const option = document.createElement("option");
       option.value = chest.key;
       option.textContent = chest.label;
@@ -1775,7 +1816,7 @@ async function initItemsPage() {
 
     if (metaEl) {
       metaEl.textContent = scope === "chests"
-        ? `${activeChests.length} coffres · ${activeItems.length} objets`
+        ? `${activeChests.filter((chest) => !chest.coming_soon).length} coffres · ${activeItems.length} objets`
         : `${activeItems.length} objets`;
       metaEl.hidden = false;
     }
@@ -1837,6 +1878,7 @@ async function initItemsPage() {
     if (emptyEl) emptyEl.hidden = true;
 
     const isFlatSort =
+      sortValue === "cost-asc" ||
       sortValue === "name-asc" ||
       sortValue === "name-desc" ||
       sortValue === "rate-desc";
@@ -1883,7 +1925,7 @@ async function initItemsPage() {
 
     if (isFlatSort) {
       const sortedEntries = [...otherEntries].sort((a, b) =>
-        compareItemsWithinGroup(a, b, sortValue)
+        compareItemsWithinGroup(a, b, sortValue, selectedOrigin)
       );
 
       const section = document.createElement("section");
@@ -1897,7 +1939,9 @@ async function initItemsPage() {
 
       const title = document.createElement("h3");
       title.className = "items-category-title";
-      title.textContent = sortValue === "rate-desc"
+      title.textContent = sortValue === "cost-asc"
+        ? "Du plus rentable au plus cher"
+        : sortValue === "rate-desc"
         ? "Classement par meilleur taux de drop"
         : sortValue === "name-desc"
           ? "Tous les objets (Z à A)"

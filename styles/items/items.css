@@ -175,6 +175,54 @@
   font-weight: 700;
 }
 
+.chest-stat-contents,
+.chest-stat-note {
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.chest-stat-note {
+  color: var(--muted);
+}
+
+/* Boîtes des séries : carte large avec la jaquette du jeu */
+.chest-stat-card.is-series {
+  grid-column: span 2;
+}
+
+.chests-grid.has-temp .chest-stat-card.is-series {
+  grid-column: auto;
+}
+
+.is-series .chest-stat-media {
+  width: 104px;
+  height: auto;
+  padding: 0;
+}
+
+.is-series .chest-stat-head:last-child {
+  flex: 1;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.chest-stat-head + .chest-stat-pity {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.chest-stat-card:disabled {
+  transform: none;
+  border-color: var(--border);
+  box-shadow: var(--card-shadow);
+  filter: none;
+  cursor: default;
+}
+
+.chest-stat-card:disabled .chest-stat-img {
+  transform: none;
+}
+
 .chests-note {
   max-width: 75ch;
   margin: 0 0 16px;
@@ -511,6 +559,20 @@
   color: var(--muted);
   font-size: 0.9rem;
   font-weight: 600;
+}
+
+.item-drop-row small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.item-card-drops .item-drop-row strong {
+  text-align: right;
+}
+
+.item-drop-row.is-best small {
+  color: inherit;
 }
 
 .item-drop-row span {
@@ -1100,6 +1162,10 @@ a.item-foundry-link:focus-visible {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .chest-stat-card.is-series {
+    grid-column: auto;
+  }
+
   .chests-grid,
   .chests-grid.has-temp {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1124,6 +1190,10 @@ a.item-foundry-link:focus-visible {
 }
 
 @media (max-width: 600px) {
+  .chest-stat-card.is-series {
+    grid-column: auto;
+  }
+
   .chests-grid,
   .chests-grid.has-temp {
     grid-template-columns: 1fr;
