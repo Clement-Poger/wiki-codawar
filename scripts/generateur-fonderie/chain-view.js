@@ -14,7 +14,7 @@ const svg = (name, attributes) => {
   return element;
 };
 
-/** createCard(bloc) renvoie le contenu de la carte ; formatAmount(quantité) son libellé. */
+/** createCard(bloc) renvoie le contenu de la carte ; formatAmount(quantité) son libellé, ou null. */
 export function renderChain(root, layers, { createCard, formatAmount }) {
   const boxes = new Map();
   const sizeOf = (block) =>
@@ -71,7 +71,7 @@ export function renderChain(root, layers, { createCard, formatAmount }) {
       svg("path", { d: curve + through, class: "chain-belt" }),
       svg("path", { d: curve + through, class: "chain-flow" }),
     );
-    if (to.block.kind !== "relay") {
+    if (formatAmount && to.block.kind !== "relay") {
       const label = document.createElement("span");
       label.className = "chain-amount";
       label.textContent = formatAmount(link.amount);

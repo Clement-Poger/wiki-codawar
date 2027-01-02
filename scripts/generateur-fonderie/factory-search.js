@@ -32,7 +32,7 @@ function getSmallerAmounts(amount) {
 }
 
 /**
- * planOptions : options de createPlan ; layoutOptions : options de createFactoryLayout, sans le plan ;
+ * planOptions : options de createPlan (free : peu importe le débit) ; layoutOptions : options de createFactoryLayout, sans le plan ;
  * largest : { limits, sizes, belts } de la plus grande usine du jeu, ou null si c'est déjà elle.
  * Renvoie { layout, targets, kind, blocker }. kind vaut :
  * « exact », « more » (débit un peu plus haut), « less » (le maximum qui tient),
@@ -42,35 +42,39 @@ function getSmallerAmounts(amount) {
  */
 export function findFactory({ planOptions, layoutOptions, largest }) {
   const { targets } = planOptions;
-  const own = findInside(planOptions, layoutOptions);
+  const own = findInside(planOptions, layoutOptions, WORK);
   if (own.kind === "exact" || own.kind === "more") return { ...own, blocker: null };
   const { blocker } = prepare(planOptions, layoutOptions, targets);
   if (own.layout) return { ...own, blocker };
-  const bigger = largest && findInside(planOptions, { ...layoutOptions, ...largest });
+  const bigger = largest && findInside(planOptions, { ...layoutOptions, ...largest }, WORK);
   if (bigger?.layout) return { ...bigger, kind: "larger", blocker };
   // Trop d'objets différents : on montre le plan des premiers.
-  for (let count = targets.length - 1; count > 0; count--) {
-    const part = findInside({ ...planOptions, targets: targets.slice(0, count) }, { ...layoutOptions, ...largest });
-    if (part.layout) return { ...part, kind: "partial", blocker };
-  }
-  return { layout: null, targets, kind: "none", blocker };
+  let partial = null;
+  findLast(targets.length - 2, (index) => {
+    const part = findInside({ ...planOptions, targets: targets.slice(0, index + 1) }, { ...layoutOptions, ...largest }, QUICK_WORK);
+    if (part.layout) partial = { ...part, kind: "partial", blocker };
+    return Boolean(part.layout);
+  });
+  return partial || { layout: null, targets, kind: "none", blocker };
 }
 
 function prepare(planOptions, layoutOptions, targets) {
   const plan = createPlan({ ...planOptions, targets });
   if (plan.machines.reduce((sum, entry) => sum + entry.needed, 0) > MAX_MACHINES) return { blocker: { kind: "place" } };
-  const options = { ...layoutOptions, plan, columns: createLayers(plan).columns };
+  const options = { ...layoutOptions, plan, columns: createLayers(plan).columns, free: Boolean(planOptions.free) };
   return { options, blocker: getLayoutBlocker(options) || null };
 }
 
-function findInside(planOptions, layoutOptions) {
+function findInside(planOptions, layoutOptions, work) {
   const { targets } = planOptions;
   const attempt = (wanted, maxWork = QUICK_WORK) => {
     const { options, blocker } = prepare(planOptions, layoutOptions, wanted);
     return blocker ? null : createFactoryLayout({ ...options, maxWork });
   };
-  const exact = attempt(targets, WORK);
+  const exact = attempt(targets, work);
   if (exact) return { layout: exact, targets, kind: "exact" };
+  // Sans débit demandé, il n'y a pas d'autre quantité à essayer.
+  if (planOptions.free) return { layout: null, targets, kind: "none" };
   if (!prepare(planOptions, layoutOptions, targets).blocker)
     for (const factor of EXTRA) {
       const wanted = targets.map((target) => ({ ...target, amount: Math.ceil(target.amount * factor * 10 - 1e-6) / 10 }));

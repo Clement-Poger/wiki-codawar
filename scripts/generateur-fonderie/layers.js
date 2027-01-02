@@ -14,8 +14,9 @@ export function createLayers(plan) {
     blocks.set(id, { id, item, amount, kind: "output" });
     edges.push({ from: item, to: id, amount, item });
   }
+  const shared = new Set(plan.nodes.filter((node) => node.kind === "shared").map((node) => node.from));
   for (const { item: from, byproduct } of plan.nodes) {
-    if (!byproduct) continue;
+    if (!byproduct || shared.has(from)) continue;
     const id = `${OUTPUT_PREFIX}bonus:${from}`;
     blocks.set(id, { id, ...byproduct, kind: "output", bonus: true });
     edges.push({ from, to: id, ...byproduct });

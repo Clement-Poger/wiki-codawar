@@ -66,6 +66,7 @@ function getSeconds(way, foundry, rules) {
  * targets : [{ item, amount }] en objets par minute ;
  * choices : { "alloy-*": "alloy-power" } ; wayChoices : { "alloy-power": "wild-patch" } ;
  * supplied : objets déjà en stock, non fabriqués ;
+ * free : peu importe le débit, une seule machine par objet, partagée entre tous ses usages ;
  * foundry : fonderie du joueur (voir player-data.js), ou null ; rules : voir createRules ;
  * limits : goulottes, monte-charges et machines débloquées (0 ou 1).
  */
@@ -76,11 +77,15 @@ export function createPlan({
   choices = {},
   wayChoices = {},
   supplied = new Set(),
+  free = false,
   foundry = null,
   limits = { chutes: rules.chutes, lifts: rules.lifts },
 }) {
   const isTarget = new Set(targets.map((target) => target.item));
+  // Objet → objet dont la fabrication le donne en plus : inutile de lui dédier une machine.
+  const madeWith = new Map();
   const recipeOf = (item) => {
+    if (madeWith.has(item)) return { ways: [], ingredients: [{ item: madeWith.get(item), quantity: 1 }] };
     const recipe = supplied.has(item) && !isTarget.has(item) ? null : book.get(item);
     if (!recipe) return null;
     const way = recipe.ways.find((entry) => getWayKey(entry) === wayChoices[item]);
@@ -98,8 +103,8 @@ export function createPlan({
     }));
 
   // Ordre : un objet vient toujours après tous ceux qui le consomment.
-  const order = [];
-  const visited = new Set();
+  let order = [];
+  let visited = new Set();
   const visit = (item) => {
     if (visited.has(item)) return;
     visited.add(item);
@@ -108,6 +113,15 @@ export function createPlan({
     order.unshift(item);
   };
   targets.forEach((target) => visit(target.item));
+  if (free) {
+    for (const item of order) {
+      const byproduct = recipeOf(item)?.byproduct?.item;
+      if (byproduct && visited.has(byproduct) && recipeOf(byproduct)) madeWith.set(byproduct, item);
+    }
+    order = [];
+    visited = new Set();
+    targets.forEach((target) => visit(target.item));
+  }
 
   const demand = new Map();
   const need = (item, amount) =>
@@ -121,15 +135,22 @@ export function createPlan({
     const recipe = recipeOf(item);
     if (!recipe) {
       // Une ressource sort du stock par une ou plusieurs goulottes.
-      const machines = Math.max(1, ceil(amount / rules.chutePerMinute));
+      const machines = free ? 1 : Math.max(1, ceil(amount / rules.chutePerMinute));
       nodes.push({ item, amount, kind: "raw", craftable: book.has(item), machines });
+      continue;
+    }
+    if (madeWith.has(item)) {
+      const from = madeWith.get(item);
+      need(from, amount);
+      edges.push({ from, to: item, amount });
+      nodes.push({ item, amount, kind: "shared", from, machines: 0 });
       continue;
     }
     const seconds = getSeconds(recipe, foundry, rules);
     const bonus = 1 + ((foundry?.yieldLevel || 0) * rules.yieldPercent) / 100;
     const output = recipe.output * (recipe.yieldOnByproduct ? 1 : bonus);
     const crafts = amount / output;
-    const exactMachines = (crafts * seconds) / 60;
+    const exactMachines = free ? 1 : (crafts * seconds) / 60;
     const machines = Math.max(1, ceil(exactMachines));
     const ingredients = ingredientsOf(recipe).map((entry) => ({
       ...entry,
@@ -187,7 +208,8 @@ export function createPlan({
     raws,
     ports: [
       createPort("input", raws.reduce((sum, node) => sum + node.machines, 0), limits.chutes),
-      createPort("output", outputs, limits.lifts),
+      // Peu importe le débit : plusieurs objets sortent par le même monte-charge.
+      createPort("output", free ? Math.min(outputs, limits.lifts) : outputs, limits.lifts),
     ],
   };
 }

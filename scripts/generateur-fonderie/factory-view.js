@@ -88,7 +88,7 @@ export function createFactoryView({ canvas, tooltip, factory, assetUrl, itemUrl,
     });
     const paths = plan.routes.map((route, index) => {
       const cells = route.cells.map(([x, y, level]) =>
-        byPlace.get(`${x},${y}`).find((cell) => cell.track === route.track && cell.level === level));
+        byPlace.get(`${x},${y}`).find((cell) => cell.level === level));
       cells.forEach((cell) => cell.routes.push(route));
       return { route, cells, offset: (index * 1.27) % ITEM_SPACING };
     });
@@ -101,7 +101,7 @@ export function createFactoryView({ canvas, tooltip, factory, assetUrl, itemUrl,
 
     const sheets = new Map();
     const items = new Map();
-    const names = new Set([...plan.buildings.map(({ block }) => block.item), ...plan.routes.map(({ item }) => item)]);
+    const names = new Set([...plan.buildings.map(({ block }) => block.item), ...plan.routes.map(({ item }) => item)].filter(Boolean));
     const ports = plan.buildings.filter(({ block }) => block.kind !== "craft");
     const [decor] = await Promise.all([
       scenery.load(plan.width, ports),
@@ -217,6 +217,7 @@ export function createFactoryView({ canvas, tooltip, factory, assetUrl, itemUrl,
 
   /** Pastille au-dessus d'une machine : ce qu'elle produit, ou « ! » s'il en manque une. */
   function drawBadge(entry) {
+    if (!entry.building.block.item && !entry.blocked) return; // sortie commune à plusieurs objets
     const box = getBuildingBox(entry);
     const x = box.x + box.width / 2;
     const y = box.y - 4;

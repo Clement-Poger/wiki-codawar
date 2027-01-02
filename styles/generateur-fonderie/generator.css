@@ -130,9 +130,31 @@ body.light-theme .gen-page {
 }
 
 /* Objectifs */
+.gen-mode {
+  margin-bottom: 16px;
+}
+.gen-mode p {
+  margin-top: 10px;
+  color: var(--muted);
+}
 .gen-targets {
   display: grid;
   gap: 12px;
+}
+.gen-targets.is-compact {
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+  max-height: 420px;
+  margin-bottom: 12px;
+  overflow-y: auto;
+}
+.is-compact .gen-target {
+  gap: 6px;
+  padding: 4px 4px 4px 8px;
+}
+.is-compact .gen-target-item {
+  gap: 8px;
+  font-size: 1rem;
 }
 .gen-target {
   display: flex;

@@ -84,6 +84,8 @@ function readState() {
     wayChoices,
     supplied: new Set(list("s").filter((item) => book.has(item))),
     useFoundry: params.get("f") !== "0",
+    // Peu importe le débit : chaque objet est produit, les aiguillages partagent le reste.
+    isFree: params.get("m") === "libre",
   };
 }
 
@@ -95,7 +97,8 @@ function writeState() {
     return;
   }
   const params = new URLSearchParams();
-  params.set("t", state.targets.map(({ item, amount }) => `${item}:${amount}`).join(","));
+  params.set("t", state.targets.map(({ item, amount }) => (state.isFree ? item : `${item}:${amount}`)).join(","));
+  if (state.isFree) params.set("m", "libre");
   const choices = Object.values(state.choices);
   if (choices.length) params.set("c", choices.join(","));
   const ways = Object.entries(state.wayChoices).map(([item, key]) => `${key}@${item}`);
@@ -128,6 +131,7 @@ const getOptions = (foundry) => ({
   supplied: state.supplied,
   foundry,
   limits: getLimits(foundry),
+  free: state.isFree,
 });
 /** Noms des machines du plan que le joueur n'a pas débloquées. */
 const getLocked = (plan) => plan.machines.filter((entry) => entry.locked).map(({ machine }) => machineName(machine));
@@ -151,6 +155,7 @@ function update({ keepTargets = false } = {}) {
   const foundry = getFoundry();
   const plan = createPlan(getOptions(foundry));
   const layers = createLayers(plan);
+  renderMode();
   if (!keepTargets) renderTargets();
   renderChoices(plan);
   renderSupplied();
@@ -160,12 +165,23 @@ function update({ keepTargets = false } = {}) {
   renderRaws(plan);
   renderSteps(plan);
   renderFactory(plan, foundry);
-  renderChain($("chain"), layers, { createCard: createChainCard, formatAmount });
+  renderChain($("chain"), layers, { createCard: createChainCard, formatAmount: state.isFree ? null : formatAmount });
 }
 
 // --- Réglages ---
 
+function renderMode() {
+  for (const button of document.querySelectorAll("[data-rate-mode]"))
+    button.setAttribute("aria-pressed", String((button.dataset.rateMode === "free") === state.isFree));
+  $("mode-help").textContent = state.isFree
+    ? "Tout est produit, une machine par objet. Les aiguillages partagent les ingrédients : les objets les plus longs à fabriquer sortent lentement."
+    : "L’usine a assez de machines pour tenir chaque quantité demandée.";
+  $("add-all").hidden = state.targets.length >= book.size;
+  $("clear").hidden = state.targets.length < 2;
+}
+
 function renderTargets() {
+  $("targets").classList.toggle("is-compact", state.isFree);
   $("targets").replaceChildren(
     ...state.targets.map((target) => {
       const input = el("input", {
@@ -195,8 +211,8 @@ function renderTargets() {
           type: "button", class: "gen-target-item",
           "aria-label": `Remplacer ${itemName(target.item)}`,
           onclick: () => openPicker(target),
-        }, sprite(target.item, 48), el("span", {}, itemName(target.item), el("small", {}, "Changer"))),
-        el("div", { class: "gen-stepper" }, step(-1, "Baisser"), input, step(1, "Augmenter"), el("span", { class: "gen-per" }, "/min")),
+        }, sprite(target.item, state.isFree ? 32 : 48), el("span", {}, itemName(target.item), !state.isFree && el("small", {}, "Changer"))),
+        !state.isFree && el("div", { class: "gen-stepper" }, step(-1, "Baisser"), input, step(1, "Augmenter"), el("span", { class: "gen-per" }, "/min")),
         el("button", {
           type: "button", class: "gen-remove", "aria-label": `Retirer ${itemName(target.item)}`,
           onclick: () => {
@@ -295,9 +311,9 @@ function renderSummary(plan, foundry) {
       locked.length ? `À débloquer : ${locked.join(", ")}`
         : missing ? "Il manque des goulottes ou des monte-charges"
           : foundry && "Vous avez tout débloqué"),
-    stat("Étapes de fabrication", formatNumber(plan.nodes.length - plan.raws.length)),
-    stat("Ressources à apporter", formatAmount(raws)),
-    stat("Usage moyen des machines", `${formatNumber(Math.round(
+    stat("Étapes de fabrication", formatNumber(plan.nodes.filter((node) => node.kind === "craft").length)),
+    stat("Ressources à apporter", state.isFree ? formatNumber(plan.raws.length) : formatAmount(raws)),
+    state.isFree ? stat("Objets produits", formatNumber(state.targets.length)) : stat("Usage moyen des machines", `${formatNumber(Math.round(
       (100 * plan.nodes.reduce((sum, node) => sum + (node.exactMachines || 0), 0)) / machines))} %`),
   );
 }
@@ -339,7 +355,7 @@ function renderRaws(plan) {
   $("raws").replaceChildren(
     ...plan.raws.map((node) =>
       el("li", { class: "gen-raw" }, sprite(node.item, 40),
-        el("div", {}, el("h4", {}, itemName(node.item)), el("p", {}, el("b", {}, formatAmount(node.amount)))),
+        el("div", {}, el("h4", {}, itemName(node.item)), !state.isFree && el("p", {}, el("b", {}, formatAmount(node.amount)))),
         node.craftable && el("button", { type: "button", class: "gen-link", onclick: () => toggleSupplied(node.item) }, "Fabriquer")),
     ),
   );
@@ -361,18 +377,18 @@ function renderSteps(plan) {
             el("h4", {}, el("a", {
               href: `${resolveSiteAsset("wiki/fonderie/crafts/index.html")}?item=${encodeURIComponent(node.item)}`,
             }, itemName(node.item))),
-            el("p", {}, el("b", {}, formatAmount(node.amount))))),
+            !state.isFree && el("p", {}, el("b", {}, formatAmount(node.amount))))),
         el("ul", { class: "gen-ingredients" },
           ...(node.ingredients.length
-            ? node.ingredients.map((entry) => el("li", {}, sprite(entry.item, 28), `${formatAmount(entry.amount)} ${itemName(entry.item)}`))
+            ? node.ingredients.map((entry) => el("li", {}, sprite(entry.item, 28), `${state.isFree ? `${formatNumber(entry.amount / node.crafts)} ×` : formatAmount(entry.amount)} ${itemName(entry.item)}`))
             : [el("li", {}, "Aucun ingrédient")])),
         el("div", { class: "gen-stepcard-machine" }, machineSprite(node.machine),
           el("div", {},
             el("b", {}, `${formatNumber(node.machines)} × ${machineName(node.machine)}`),
             el("small", {}, `${formatNumber(node.output)} toutes les ${formatNumber(node.seconds)} s par machine`),
-            createLoad(node))),
+            !state.isFree && createLoad(node))),
         node.byproduct && el("p", { class: "gen-byproduct" }, sprite(node.byproduct.item, 28),
-          `En plus : ${formatAmount(node.byproduct.amount)} ${itemName(node.byproduct.item)}`),
+          `En plus : ${state.isFree ? "" : `${formatAmount(node.byproduct.amount)} `}${itemName(node.byproduct.item)}`),
         !isTarget && el("button", { type: "button", class: "gen-link", onclick: () => toggleSupplied(node.item) }, "J’en ai déjà"),
       );
     }),
@@ -388,17 +404,20 @@ function createChainCard(block) {
   if (block.kind !== "craft")
     return el("article", { class: `is-${block.kind}` }, sprite(block.item, 40),
       el("div", {}, el("h4", {}, itemName(block.item)),
-        el("p", {}, el("b", {}, formatAmount(block.amount))),
-        el("small", {}, block.kind === "raw" ? "À apporter" : block.bonus ? "En plus" : "Objectif")));
+        !state.isFree && el("p", {}, el("b", {}, formatAmount(block.amount))),
+        el("small", {}, block.kind === "shared" ? `Sort avec ${itemName(block.from)}`
+          : block.kind === "raw" ? "À apporter" : block.bonus ? "En plus" : "Objectif")));
   return el("article", { class: "is-craft", style: `--machine:${machineInfo[block.machine].accent}` },
     sprite(block.item, 40),
-    el("div", {}, el("h4", {}, itemName(block.item)), el("p", {}, el("b", {}, formatAmount(block.amount)))),
+    el("div", {}, el("h4", {}, itemName(block.item)), !state.isFree && el("p", {}, el("b", {}, formatAmount(block.amount)))),
     el("footer", {}, machineSprite(block.machine),
       el("small", {}, `${formatNumber(block.machines)} × ${machineName(block.machine)}`),
-      createLoad(block)));
+      !state.isFree && createLoad(block)));
 }
 
 // --- Plan de l'usine ---
+
+const withAmount = ({ item, amount }) => (state.isFree ? itemName(item) : `${itemName(item)} · ${formatAmount(amount)}`);
 
 const view = createFactoryView({
   canvas: $("factory"),
@@ -412,18 +431,19 @@ const view = createFactoryView({
       const seen = new Map(routes.map((route) => [`${route.item}>${route.to}`, route]));
       return [el("strong", {}, type === "splitter" ? "Aiguillage" : "Tapis"),
         ...[...seen.values()].slice(0, 6).map((route) =>
-          el("span", {}, sprite(route.item, 20), `${itemName(route.item)} · ${formatAmount(route.amount)}`))];
+          el("span", {}, sprite(route.item, 20), withAmount(route)))];
     }
     const { block } = building;
     if (block.kind !== "craft")
       return [el("strong", {}, block.kind === "raw"
         ? "Goulotte"
-        : block.bonus ? "Monte-charge (en plus)" : "Monte-charge"),
-        el("span", {}, sprite(block.item, 20), `${itemName(block.item)} · ${formatAmount(block.amount)}`),
+        : block.bonus && block.item ? "Monte-charge (en plus)" : "Monte-charge"),
+        ...(block.item ? [el("span", {}, sprite(block.item, 20), withAmount(block))]
+          : (block.items || []).map((item) => el("span", {}, sprite(item, 20), itemName(item)))),
         blocked && el("span", { class: "is-missing" }, "Dépasse votre limite")].filter(Boolean);
     return [el("strong", {}, machineName(block.machine)),
       el("span", {}, sprite(block.item, 20), itemName(block.item)),
-      el("span", {}, formatAmount(block.amount)),
+      !state.isFree && el("span", {}, formatAmount(block.amount)),
       blocked && el("span", { class: "is-missing" }, "Il vous manque cette machine")].filter(Boolean);
   },
 });
@@ -433,7 +453,7 @@ function describeBelt({ perMinute, cells }) {
   const level = Math.max(...cells.map((cell) => cell.beltLevel));
   const { label } = factory.upgrades.find((field) => field.key === "beltLevel").options
     .find((option) => option.value === level);
-  return `Tapis le plus chargé : ${formatNumber(perMinute)}/min. Il faut au moins : ${label}.`;
+  return `${state.isFree ? "" : `Tapis le plus chargé : ${formatNumber(perMinute)}/min. `}Il faut au moins : ${label}.`;
 }
 
 const FACTORY_SIZES = factory.upgrades.find((field) => field.key === "size").options.map((option) => option.value);
@@ -483,7 +503,7 @@ function describeBlocker(blocker, foundry) {
 }
 
 const listTargets = (targets) =>
-  targets.map(({ item, amount }) => `${formatAmount(amount)} ${itemName(item)}`).join(", ");
+  targets.map(({ item, amount }) => (state.isFree ? itemName(item) : `${formatAmount(amount)} ${itemName(item)}`)).join(", ");
 
 /** Message au-dessus du plan quand il ne montre pas exactement la demande. */
 function describeDifference({ kind, blocker, targets }, foundry) {
@@ -492,9 +512,11 @@ function describeDifference({ kind, blocker, targets }, foundry) {
   if (kind === "more") return `Le plan produit un peu plus que demandé : ${list}. À la quantité exacte, les tapis ne trouvent pas de passage.`;
   const reason = describeBlocker(blocker, foundry);
   if (kind === "less") return `La quantité demandée ne rentre pas : ${reason}. Le plan montre le maximum trouvé : ${list}.`;
+  if (kind === "larger" && state.isFree) return `Votre usine ne peut pas tout fabriquer : ${reason}. Le plan montre une usine plus grande que la vôtre.`;
   if (kind === "larger") return `Votre usine ne peut pas fabriquer cela, même en petite quantité : ${reason}. Le plan montre une usine plus grande que la vôtre : ${list}.`;
   const several = `Ces objets ne tiennent pas ensemble dans une usine : ${reason}.`;
-  return kind === "partial" ? `${several} Le plan montre seulement : ${list}.` : `${several} Retirez un objet.`;
+  const advice = state.isFree ? "" : " Le mode « Peu importe » demande moins de machines.";
+  return (kind === "partial" ? `${several} Le plan montre seulement : ${list}.` : `${several} Retirez un objet.`) + advice;
 }
 
 const useShown = $("use-shown");
@@ -517,7 +539,7 @@ function renderFactory(plan, foundry) {
     },
     largest: foundry && { limits: LARGEST, sizes: FACTORY_SIZES, belts: beltsFor(LARGEST) },
   };
-  const key = JSON.stringify([plan.nodes, plan.targets, limits, Boolean(foundry)]);
+  const key = JSON.stringify([state.isFree, plan.nodes, plan.targets, limits, Boolean(foundry)]);
   if (key === searchKey) return;
   searchKey = key;
   playable = null;
@@ -610,6 +632,30 @@ function pick(item) {
 
 // --- Actions ---
 
+for (const button of document.querySelectorAll("[data-rate-mode]"))
+  button.addEventListener("click", () => {
+    state.isFree = button.dataset.rateMode === "free";
+    update();
+  });
+/** Une usine pour tous les objets : les quantités ne peuvent pas compter. */
+function makeEverything() {
+  const chosen = new Set(state.targets.map(({ item }) => item));
+  for (const item of book.keys()) if (!chosen.has(item)) state.targets.push({ item, amount: 1 });
+  state.supplied.clear();
+  state.isFree = true;
+  update();
+}
+$("add-all").addEventListener("click", makeEverything);
+$("ask-all").addEventListener("click", () => {
+  makeEverything();
+  window.scrollTo({ top: 0 });
+});
+$("clear").addEventListener("click", () => {
+  state.targets = [];
+  update();
+  $("ask-search").focus();
+});
+
 $("add-target").addEventListener("click", () => openPicker(null));
 $("picker-search").addEventListener("input", renderPicker);
 $("ask-search").addEventListener("input", () => update());
@@ -643,6 +689,9 @@ for (const tab of document.querySelectorAll("[data-view]"))
       other.setAttribute("aria-selected", String(selected));
       document.getElementById(other.getAttribute("aria-controls")).hidden = !selected;
     }
+    // Les colonnes sont centrées : en haut d'un grand schéma, il n'y a rien à voir.
+    const chain = $("chain");
+    chain.scrollTop = (chain.scrollHeight - chain.clientHeight) / 2;
   });
 
 $("zoom-in").addEventListener("click", () => view.zoomBy(1.3));
@@ -681,7 +730,7 @@ $("download").addEventListener("click", async () => {
 
 $("export").addEventListener("click", () => {
   if (!playable) return;
-  const name = itemName(state.targets[0].item);
+  const name = state.targets.length > 3 ? `Fonderie ${state.targets.length} objets` : itemName(state.targets[0].item);
   const file = createPlanFile(playable, factory.buildings, name);
   const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: "application/json" }));
   el("a", { href: url, download: getPlanFileName(name) }).click();

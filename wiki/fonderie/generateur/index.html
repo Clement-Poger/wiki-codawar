@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta
       name="description"
-      content="Choisissez un objet et une quantité : machines, ressources et plan d’usine de la Fonderie CodaWar sont calculés pour vous."
+      content="Choisissez vos objets, avec ou sans quantité par minute : machines, ressources et plan d’usine de la Fonderie CodaWar sont calculés pour vous."
     />
     <meta
       name="viewport"
@@ -53,7 +53,7 @@
       <section class="wiki-page-intro gen-hero" aria-labelledby="gen-title">
         <h2 id="gen-title">Générateur de fonderie</h2>
         <p>
-          Choisissez ce que vous voulez produire et combien par minute.
+          Choisissez ce que vous voulez produire, avec ou sans quantité par minute.
           Vous obtenez les machines, les ressources à apporter et un plan d’usine.
         </p>
       </section>
@@ -62,7 +62,9 @@
 
       <div data-app hidden>
         <section class="wiki-section" aria-labelledby="ask-title" data-ask hidden>
-          <header class="wiki-section-heading"><h2 id="ask-title">Que voulez-vous fabriquer ?</h2></header>
+          <header class="wiki-section-heading"><h2 id="ask-title">Que voulez-vous fabriquer ?</h2>
+            <button type="button" class="gen-btn" data-ask-all>Tout fabriquer</button>
+          </header>
           <input class="gen-search" type="search" placeholder="Rechercher un objet" aria-label="Rechercher un objet" data-ask-search />
           <div class="gen-picker-list" data-ask-list></div>
         </section>
@@ -75,9 +77,19 @@
           </header>
           <div class="gen-setup">
             <div class="gen-panel">
+              <div class="gen-mode">
+                <h3 id="rate-mode">Quelle quantité ?</h3>
+                <div class="gen-units" role="group" aria-labelledby="rate-mode">
+                  <button type="button" data-rate-mode="minute">Par minute</button>
+                  <button type="button" data-rate-mode="free">Peu importe</button>
+                </div>
+                <p data-mode-help></p>
+              </div>
               <ul class="gen-targets" data-targets></ul>
               <div class="gen-row">
                 <button type="button" class="gen-btn" data-add-target>Ajouter un objet</button>
+                <button type="button" class="gen-btn" data-add-all>Tout fabriquer</button>
+                <button type="button" class="gen-btn" data-clear>Vider la liste</button>
               </div>
             </div>
             <div class="gen-panel">
